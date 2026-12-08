@@ -2,8 +2,35 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bloopy</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Bloopy: UI that feels good to press</title>
+    <meta
+      name="description"
+      content="A chunky, bubbly React component library with a reward kit built in: streaks, XP bars, confetti, and a friendly blob named Bloop. Built on Base UI and Tailwind CSS."
+    />
+    <meta property="og:title" content="Bloopy: UI that feels good to press" />
+    <meta
+      property="og:description"
+      content="A chunky, bubbly React component library with a reward kit built in."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Set the theme before the first paint, so dark mode does not flash.
+      try {
+        const theme = localStorage.getItem("bloopy:theme");
+        const dark =
+          theme === "dark" ||
+          (theme !== "light" &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      } catch {
+        // Storage is blocked. The app sets the theme when it loads.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

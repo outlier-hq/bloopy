@@ -1,14 +1,12 @@
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { useRef } from "react";
-import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 
-export type SliderProps = Omit<
-  ComponentProps<typeof BaseSlider.Root>,
-  "className"
-> & {
+export type SliderProps<
+  Value extends number | readonly number[] = number | readonly number[],
+> = Omit<BaseSlider.Root.Props<Value>, "className"> & {
   className?: string;
   /** Labels each thumb for screen readers when there is no visible label. */
   thumbLabel?: string;
@@ -16,8 +14,13 @@ export type SliderProps = Omit<
   cue?: boolean;
 };
 
-/** A slider with a thick candy track and a chunky thumb that grows while you drag it. */
-export const Slider = ({
+/**
+ * A slider with a thick candy track and a chunky thumb that grows while you drag it. Pass a
+ * number for one thumb or an array for a range.
+ */
+export const Slider = <
+  Value extends number | readonly number[] = number | readonly number[],
+>({
   className,
   thumbLabel,
   cue = true,
@@ -25,14 +28,14 @@ export const Slider = ({
   defaultValue,
   value,
   ...props
-}: SliderProps) => {
+}: SliderProps<Value>) => {
   const { play } = useFeedback();
   const lastTick = useRef(0);
   const values = value ?? defaultValue;
   const thumbs = Array.isArray(values) ? values.length : 1;
 
   return (
-    <BaseSlider.Root
+    <BaseSlider.Root<Value>
       className={cn(
         "w-full touch-none select-none data-disabled:opacity-50",
         className

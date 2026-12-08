@@ -1,0 +1,80 @@
+/**
+ * The docs pages, in sidebar order. Plain data, so vite.config.ts can read it to write one HTML
+ * file per route.
+ */
+
+interface DocLink {
+  slug: string;
+  title: string;
+}
+
+export interface DocGroup {
+  title: string;
+  links: DocLink[];
+}
+
+export const docGroups: DocGroup[] = [
+  {
+    links: [
+      { slug: "getting-started", title: "Getting started" },
+      { slug: "theme", title: "Theme" },
+      { slug: "sound-and-haptics", title: "Sound and haptics" },
+      { slug: "for-agents", title: "For AI agents" },
+    ],
+    title: "Start",
+  },
+  {
+    links: [
+      { slug: "button", title: "Button" },
+      { slug: "field", title: "Field and Input" },
+      { slug: "checkbox", title: "Checkbox" },
+      { slug: "radio-group", title: "Radio group" },
+      { slug: "switch", title: "Switch" },
+      { slug: "slider", title: "Slider" },
+      { slug: "choice-group", title: "Choice group" },
+    ],
+    title: "Controls",
+  },
+  {
+    links: [
+      { slug: "card", title: "Card" },
+      { slug: "badge", title: "Badge" },
+      { slug: "avatar", title: "Avatar" },
+      { slug: "progress", title: "Progress" },
+      { slug: "tabs", title: "Tabs" },
+      { slug: "tab-bar", title: "Tab bar" },
+    ],
+    title: "Layout and display",
+  },
+  {
+    links: [
+      { slug: "dialog", title: "Dialog" },
+      { slug: "sheet", title: "Sheet" },
+      { slug: "toast", title: "Toast" },
+      { slug: "tooltip", title: "Tooltip" },
+      { slug: "popover", title: "Popover" },
+    ],
+    title: "Overlays",
+  },
+  {
+    links: [
+      { slug: "xp-bar", title: "XP bar" },
+      { slug: "streak", title: "Streak" },
+      { slug: "achievement", title: "Achievement" },
+      { slug: "celebration", title: "Celebration" },
+      { slug: "confetti", title: "Confetti" },
+      { slug: "mascot", title: "Mascot" },
+    ],
+    title: "Reward kit",
+  },
+];
+
+export const docLinks = docGroups.flatMap((group) => group.links);
+
+/** Every route of the site, without the base path. */
+export const routes = [
+  "/",
+  "/demo",
+  "/docs",
+  ...docLinks.map((link) => `/docs/${link.slug}`),
+];
