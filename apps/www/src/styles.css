@@ -2,5 +2,5 @@
 @import "@bloopy/ui/styles.css";
 
 body {
-  @apply bg-surface text-ink font-sans antialiased;
+  @apply bg-background text-foreground font-sans antialiased;
 }

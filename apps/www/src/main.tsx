@@ -1,3 +1,4 @@
+import "@fontsource-variable/fredoka";
 import "@fontsource-variable/nunito";
 import "./styles.css";
 import { StrictMode } from "react";

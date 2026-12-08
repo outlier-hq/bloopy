@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@bloopy/ui": "catalog:",
+    "@fontsource-variable/fredoka": "catalog:",
     "@fontsource-variable/nunito": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
