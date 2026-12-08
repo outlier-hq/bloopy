@@ -1,28 +1,440 @@
 /*
- * Bloopy design tokens. Draft: the values will change while the style is explored.
+ * Bloopy design tokens.
+ *
  * Import this file after Tailwind in your app stylesheet:
  *
  *   @import "tailwindcss";
  *   @import "@bloopy/ui/styles.css";
+ *
+ * The structure follows shadcn/ui: raw values in `:root` and `.dark`, and Tailwind names in
+ * `@theme inline`. The shadcn names (background, primary, card, ...) mean the same thing here, so
+ * other shadcn components pick up the Bloopy look. Bloopy adds edges, soft tints, the candy
+ * palette, press depth, and springs. Read DESIGN.md before you change a value.
  */
 
 /* Let Tailwind find the classes that Bloopy components use. */
 @source "./";
 
-@theme {
-  --font-sans: "Nunito Variable", ui-rounded, system-ui, sans-serif;
-
-  --radius-chunk: 1rem;
-
-  --color-surface: oklch(0.99 0.01 300);
-  --color-ink: oklch(0.28 0.04 290);
-
-  --color-primary: oklch(0.68 0.19 290);
-  --color-primary-edge: oklch(0.52 0.19 290);
-  --color-primary-foreground: oklch(0.99 0 0);
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* How far a chunky control sinks when pressed. */
-  --bloopy-press-depth: 4px;
+  /* Shape */
+  --radius: 1rem;
+
+  /* How far a chunky surface sits above its edge, and so how far it sinks when pressed. */
+  --press-depth: 4px;
+  --press-depth-sm: 3px;
+  --press-depth-lg: 6px;
+
+  /* Motion. Pressing is fast; releasing springs back. */
+  --duration-press: 70ms;
+  --duration-release: 420ms;
+  --duration-enter: 360ms;
+  --duration-exit: 160ms;
+  /* A bouncy spring (about 20% overshoot) for presses, toggles, and rewards. */
+  --spring: linear(
+    0,
+    0.048 2.5%,
+    0.17 5%,
+    0.336 7.5%,
+    0.521 10%,
+    0.702 12.5%,
+    0.864 15%,
+    0.998 17.5%,
+    1.097 20%,
+    1.163 22.5%,
+    1.197 25%,
+    1.205 27.5%,
+    1.192 30%,
+    1.165 32.5%,
+    1.055 40%,
+    1.023 42.5%,
+    0.996 45%,
+    0.977 47.5%,
+    0.965 50%,
+    0.959 52.5%,
+    0.958 55%,
+    1.002 72.5%,
+    1
+  );
+  /* A gentle spring (about 3% overshoot) for overlays and large surfaces. */
+  --spring-soft: linear(
+    0,
+    0.047 3.3%,
+    0.158 6.7%,
+    0.298 10%,
+    0.444 13.3%,
+    0.581 16.7%,
+    0.7 20%,
+    0.798 23.3%,
+    0.875 26.7%,
+    0.933 30%,
+    0.974 33.3%,
+    1.001 36.7%,
+    1.017 40%,
+    1.025 43.3%,
+    1.028 46.7%,
+    1.028 50%,
+    1
+  );
+  /* A smooth ease-out for things that should not bounce. */
+  --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /*
+   * The candy palette. Each hue has a fill, an edge (the solid side under a raised fill),
+   * a soft tint (backgrounds), and an ink (text on the soft tint).
+   */
+  --grape: oklch(0.58 0.2 292);
+  --grape-edge: oklch(0.46 0.18 292);
+  --grape-soft: oklch(0.94 0.04 292);
+  --grape-ink: oklch(0.44 0.17 292);
+
+  --bubblegum: oklch(0.8 0.13 355);
+  --bubblegum-edge: oklch(0.66 0.16 355);
+  --bubblegum-soft: oklch(0.95 0.035 355);
+  --bubblegum-ink: oklch(0.47 0.15 355);
+
+  --tangerine: oklch(0.79 0.15 60);
+  --tangerine-edge: oklch(0.66 0.15 50);
+  --tangerine-soft: oklch(0.95 0.045 65);
+  --tangerine-ink: oklch(0.48 0.12 50);
+
+  --lemon: oklch(0.88 0.15 95);
+  --lemon-edge: oklch(0.75 0.14 82);
+  --lemon-soft: oklch(0.96 0.05 95);
+  --lemon-ink: oklch(0.47 0.1 75);
+
+  --mint: oklch(0.82 0.14 162);
+  --mint-edge: oklch(0.67 0.13 164);
+  --mint-soft: oklch(0.95 0.04 162);
+  --mint-ink: oklch(0.45 0.1 165);
+
+  --sky: oklch(0.8 0.11 228);
+  --sky-edge: oklch(0.65 0.12 238);
+  --sky-soft: oklch(0.95 0.03 228);
+  --sky-ink: oklch(0.46 0.12 240);
+
+  --cherry: oklch(0.59 0.2 22);
+  --cherry-edge: oklch(0.47 0.17 22);
+  --cherry-soft: oklch(0.94 0.04 22);
+  --cherry-ink: oklch(0.5 0.18 22);
+
+  /* Text on the bright candies (bubblegum, tangerine, lemon, mint, sky). */
+  --candy-foreground: oklch(0.3 0.06 290);
+
+  /* Surfaces */
+  --background: oklch(0.975 0.012 295);
+  --foreground: oklch(0.3 0.06 290);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --card-edge: oklch(0.89 0.03 295);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --muted: oklch(0.94 0.018 295);
+  --muted-foreground: oklch(0.52 0.05 290);
+  --border: oklch(0.89 0.03 295);
+  --input: oklch(0.89 0.03 295);
+  --ring: oklch(0.58 0.2 292 / 0.45);
+  --overlay: oklch(0.25 0.05 290 / 0.4);
+
+  /* Roles */
+  --primary: var(--grape);
+  --primary-foreground: oklch(1 0 0);
+  --primary-edge: var(--grape-edge);
+  --primary-soft: var(--grape-soft);
+  --primary-ink: var(--grape-ink);
+
+  --secondary: var(--card);
+  --secondary-foreground: var(--foreground);
+  --secondary-edge: var(--card-edge);
+
+  --accent: var(--grape-soft);
+  --accent-foreground: var(--grape-ink);
+
+  --destructive: var(--cherry);
+  --destructive-foreground: oklch(1 0 0);
+  --destructive-edge: var(--cherry-edge);
+  --destructive-soft: var(--cherry-soft);
+  --destructive-ink: var(--cherry-ink);
+
+  --success: var(--mint);
+  --success-foreground: var(--candy-foreground);
+  --success-edge: var(--mint-edge);
+  --success-soft: var(--mint-soft);
+  --success-ink: var(--mint-ink);
+
+  --warning: var(--lemon);
+  --warning-foreground: var(--candy-foreground);
+  --warning-edge: var(--lemon-edge);
+  --warning-soft: var(--lemon-soft);
+  --warning-ink: var(--lemon-ink);
+
+  --info: var(--sky);
+  --info-foreground: var(--candy-foreground);
+  --info-edge: var(--sky-edge);
+  --info-soft: var(--sky-soft);
+  --info-ink: var(--sky-ink);
+
+  /* Rewards */
+  --xp: var(--lemon);
+  --xp-foreground: var(--candy-foreground);
+  --xp-edge: var(--lemon-edge);
+  --xp-soft: var(--lemon-soft);
+  --xp-ink: var(--lemon-ink);
+
+  --streak: var(--tangerine);
+  --streak-foreground: var(--candy-foreground);
+  --streak-edge: var(--tangerine-edge);
+  --streak-soft: var(--tangerine-soft);
+  --streak-ink: var(--tangerine-ink);
+
+  /* The glossy highlight at the top of a raised fill. */
+  --shine: oklch(1 0 0 / 0.3);
+}
+
+.dark {
+  --grape: oklch(0.6 0.19 292);
+  --grape-edge: oklch(0.42 0.16 292);
+  --grape-soft: oklch(0.33 0.08 292);
+  --grape-ink: oklch(0.84 0.09 292);
+
+  --bubblegum: oklch(0.78 0.13 355);
+  --bubblegum-edge: oklch(0.58 0.15 355);
+  --bubblegum-soft: oklch(0.34 0.07 355);
+  --bubblegum-ink: oklch(0.86 0.08 355);
+
+  --tangerine: oklch(0.78 0.15 60);
+  --tangerine-edge: oklch(0.58 0.14 48);
+  --tangerine-soft: oklch(0.35 0.07 55);
+  --tangerine-ink: oklch(0.87 0.09 65);
+
+  --lemon: oklch(0.87 0.15 95);
+  --lemon-edge: oklch(0.66 0.13 80);
+  --lemon-soft: oklch(0.36 0.06 90);
+  --lemon-ink: oklch(0.9 0.11 95);
+
+  --mint: oklch(0.8 0.14 162);
+  --mint-edge: oklch(0.58 0.12 164);
+  --mint-soft: oklch(0.34 0.06 162);
+  --mint-ink: oklch(0.87 0.1 162);
+
+  --sky: oklch(0.79 0.11 228);
+  --sky-edge: oklch(0.57 0.12 238);
+  --sky-soft: oklch(0.34 0.06 235);
+  --sky-ink: oklch(0.86 0.08 228);
+
+  --cherry: oklch(0.6 0.2 22);
+  --cherry-edge: oklch(0.43 0.16 22);
+  --cherry-soft: oklch(0.34 0.08 22);
+  --cherry-ink: oklch(0.84 0.09 22);
+
+  --candy-foreground: oklch(0.25 0.05 290);
+
+  --background: oklch(0.2 0.035 290);
+  --foreground: oklch(0.96 0.01 295);
+  --card: oklch(0.27 0.045 290);
+  --card-edge: oklch(0.16 0.03 290);
+  --popover: oklch(0.29 0.045 290);
+  --muted: oklch(0.31 0.04 290);
+  --muted-foreground: oklch(0.76 0.04 290);
+  --border: oklch(0.37 0.045 290);
+  --input: oklch(0.37 0.045 290);
+  --ring: oklch(0.72 0.16 292 / 0.6);
+  --overlay: oklch(0.1 0.03 290 / 0.6);
+
+  --shine: oklch(1 0 0 / 0.2);
+}
+
+@theme inline {
+  --font-sans: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-display:
+    "Fredoka Variable", "Fredoka", "Nunito Variable", ui-rounded, system-ui,
+    sans-serif;
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+
+  --color-grape: var(--grape);
+  --color-grape-edge: var(--grape-edge);
+  --color-grape-soft: var(--grape-soft);
+  --color-grape-ink: var(--grape-ink);
+  --color-bubblegum: var(--bubblegum);
+  --color-bubblegum-edge: var(--bubblegum-edge);
+  --color-bubblegum-soft: var(--bubblegum-soft);
+  --color-bubblegum-ink: var(--bubblegum-ink);
+  --color-tangerine: var(--tangerine);
+  --color-tangerine-edge: var(--tangerine-edge);
+  --color-tangerine-soft: var(--tangerine-soft);
+  --color-tangerine-ink: var(--tangerine-ink);
+  --color-lemon: var(--lemon);
+  --color-lemon-edge: var(--lemon-edge);
+  --color-lemon-soft: var(--lemon-soft);
+  --color-lemon-ink: var(--lemon-ink);
+  --color-mint: var(--mint);
+  --color-mint-edge: var(--mint-edge);
+  --color-mint-soft: var(--mint-soft);
+  --color-mint-ink: var(--mint-ink);
+  --color-sky: var(--sky);
+  --color-sky-edge: var(--sky-edge);
+  --color-sky-soft: var(--sky-soft);
+  --color-sky-ink: var(--sky-ink);
+  --color-cherry: var(--cherry);
+  --color-cherry-edge: var(--cherry-edge);
+  --color-cherry-soft: var(--cherry-soft);
+  --color-cherry-ink: var(--cherry-ink);
+  --color-candy-foreground: var(--candy-foreground);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-edge: var(--card-edge);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --color-shine: var(--shine);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-edge: var(--primary-edge);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-ink: var(--primary-ink);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-edge: var(--secondary-edge);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-edge: var(--destructive-edge);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-ink: var(--destructive-ink);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-edge: var(--success-edge);
+  --color-success-soft: var(--success-soft);
+  --color-success-ink: var(--success-ink);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-edge: var(--warning-edge);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-ink: var(--warning-ink);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-edge: var(--info-edge);
+  --color-info-soft: var(--info-soft);
+  --color-info-ink: var(--info-ink);
+  --color-xp: var(--xp);
+  --color-xp-foreground: var(--xp-foreground);
+  --color-xp-edge: var(--xp-edge);
+  --color-xp-soft: var(--xp-soft);
+  --color-xp-ink: var(--xp-ink);
+  --color-streak: var(--streak);
+  --color-streak-foreground: var(--streak-foreground);
+  --color-streak-edge: var(--streak-edge);
+  --color-streak-soft: var(--streak-soft);
+  --color-streak-ink: var(--streak-ink);
+
+  --ease-spring: var(--spring);
+  --ease-spring-soft: var(--spring-soft);
+  --ease-smooth: var(--smooth);
+
+  --animate-pop-in: pop-in var(--duration-enter) var(--spring) both;
+  --animate-wiggle: wiggle 500ms var(--smooth) both;
+  --animate-float: float 3s ease-in-out infinite;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes wiggle {
+  20% {
+    rotate: -8deg;
+  }
+  40% {
+    rotate: 7deg;
+  }
+  60% {
+    rotate: -4deg;
+  }
+  80% {
+    rotate: 2deg;
+  }
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+/*
+ * A raised, pressable surface: a solid edge under the fill and a glossy highlight on top.
+ * Set the edge color with `--chunky-edge`, for example `[--chunky-edge:var(--color-primary-edge)]`.
+ * Set `data-pressed` (the usePress hook does this) or use :active to sink it.
+ */
+@utility chunky {
+  --chunky-depth: var(--press-depth);
+  box-shadow:
+    0 var(--chunky-depth) 0 0 var(--chunky-edge, var(--card-edge)),
+    inset 0 2px 0 0 var(--chunky-shine, var(--shine));
+  transition-property:
+    translate, scale, box-shadow, background-color, color, opacity;
+  transition-duration: var(--duration-release);
+  transition-timing-function: var(--spring);
+
+  &:is([data-pressed], :active):not(
+      [data-disabled],
+      :disabled,
+      [aria-disabled="true"]
+    ) {
+    translate: 0 var(--chunky-depth);
+    scale: 1.015 0.985;
+    box-shadow:
+      0 0 0 0 var(--chunky-edge, var(--card-edge)),
+      inset 0 2px 0 0 var(--chunky-shine, var(--shine));
+    transition-duration: var(--duration-press);
+    transition-timing-function: ease-out;
+  }
+}
+
+/* A raised surface that does not press, such as a card. */
+@utility chunky-static {
+  box-shadow:
+    0 var(--chunky-depth, var(--press-depth)) 0 0
+      var(--chunky-edge, var(--card-edge)),
+    inset 0 2px 0 0 var(--chunky-shine, transparent);
+}
+
+/* The thick, soft focus ring for every focusable control. */
+@utility focus-ring {
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition-property: outline-color;
+
+  &:focus-visible {
+    outline-color: var(--ring);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-release: 120ms;
+    --duration-enter: 1ms;
+    --duration-exit: 1ms;
+    --spring: ease-out;
+    --spring-soft: ease-out;
+  }
 }
