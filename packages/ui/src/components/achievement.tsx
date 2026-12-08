@@ -1,0 +1,119 @@
+import type { ComponentProps, ReactNode } from "react";
+
+import { cn } from "../lib/cn.ts";
+import { Progress } from "./progress.tsx";
+
+export type AchievementTone =
+  | "grape"
+  | "bubblegum"
+  | "tangerine"
+  | "lemon"
+  | "mint"
+  | "sky";
+
+const tones: Record<AchievementTone, string> = {
+  bubblegum:
+    "bg-bubblegum text-candy-foreground [--chunky-edge:var(--bubblegum-edge)]",
+  grape: "bg-grape text-primary-foreground [--chunky-edge:var(--grape-edge)]",
+  lemon: "bg-lemon text-candy-foreground [--chunky-edge:var(--lemon-edge)]",
+  mint: "bg-mint text-candy-foreground [--chunky-edge:var(--mint-edge)]",
+  sky: "bg-sky text-candy-foreground [--chunky-edge:var(--sky-edge)]",
+  tangerine:
+    "bg-tangerine text-candy-foreground [--chunky-edge:var(--tangerine-edge)]",
+};
+
+export type AchievementBadgeProps = ComponentProps<"span"> & {
+  icon: ReactNode;
+  tone?: AchievementTone;
+  unlocked?: boolean;
+  size?: "md" | "lg";
+};
+
+/**
+ * The medal of an achievement: a candy gumdrop with an icon. Locked medals are gray and show a
+ * lock. A newly unlocked medal pops in with a shine.
+ */
+export const AchievementBadge = ({
+  icon,
+  tone = "grape",
+  unlocked = true,
+  size = "md",
+  className,
+  ...props
+}: AchievementBadgeProps) => (
+  <span
+    className={cn(
+      "chunky-static relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[38%] [--chunky-depth:5px]",
+      size === "md" ? "size-16 [&_svg]:size-8" : "size-24 [&_svg]:size-12",
+      unlocked
+        ? cn(tones[tone], "animate-pop-in")
+        : "bg-muted text-muted-foreground [--chunky-edge:var(--border)] [--chunky-shine:transparent]",
+      className
+    )}
+    {...props}
+  >
+    <span aria-hidden="true" className={cn("flex", !unlocked && "opacity-40")}>
+      {icon}
+    </span>
+    {unlocked ? (
+      <span
+        aria-hidden="true"
+        className="animate-shimmer absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-linear-to-r from-transparent via-white/50 to-transparent [animation-delay:300ms] motion-reduce:hidden"
+      />
+    ) : (
+      <span
+        aria-hidden="true"
+        className="bg-card text-muted-foreground absolute right-0.5 bottom-0.5 flex size-6 items-center justify-center rounded-full shadow-[0_2px_0_0_var(--border)] [&_svg]:size-3.5"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10Zm2.5 0h5V8a2.5 2.5 0 0 0-5 0Z" />
+        </svg>
+      </span>
+    )}
+  </span>
+);
+
+export type AchievementProps = Omit<ComponentProps<"div">, "title"> & {
+  title: ReactNode;
+  description?: ReactNode;
+  icon: ReactNode;
+  tone?: AchievementTone;
+  unlocked?: boolean;
+  /** Progress toward a locked achievement, from 0 to 1. */
+  progress?: number;
+};
+
+/** An achievement row: the medal, its name, what it is for, and progress while it is locked. */
+export const Achievement = ({
+  title,
+  description,
+  icon,
+  tone,
+  unlocked = false,
+  progress,
+  className,
+  ...props
+}: AchievementProps) => (
+  <div className={cn("flex items-center gap-4", className)} {...props}>
+    <AchievementBadge icon={icon} tone={tone} unlocked={unlocked} />
+    <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <p className="font-extrabold">
+        {title}
+        <span className="sr-only">{unlocked ? ", unlocked" : ", locked"}</span>
+      </p>
+      {description === undefined ? null : (
+        <p className="text-muted-foreground text-sm font-semibold">
+          {description}
+        </p>
+      )}
+      {!unlocked && progress !== undefined ? (
+        <Progress
+          value={Math.round(Math.min(Math.max(progress, 0), 1) * 100)}
+          tone="xp"
+          aria-label="Progress"
+          className="mt-1"
+        />
+      ) : null}
+    </div>
+  </div>
+);
