@@ -1,0 +1,120 @@
+# DESIGN.md
+
+Style rules for building UI with Bloopy. They are for AI agents and people alike. Follow them to keep an app playful, consistent, and easy to use.
+
+The reasons behind these rules are in [docs/design/foundations.md](docs/design/foundations.md). The tokens are in [packages/ui/src/styles.css](packages/ui/src/styles.css). Every component has a docs page at https://outlier-hq.github.io/bloopy/docs.
+
+## The idea
+
+Bloopy is "UI that feels good to press". Things people press look like soft candy on a solid edge. They sink when pressed and spring back when released. Rewards are bright and a little silly. Everything else stays calm, so the fun parts stand out.
+
+## Install
+
+Install components with the shadcn CLI. Do not copy them from GitHub by hand.
+
+```sh
+npx shadcn@latest add https://outlier-hq.github.io/bloopy/r/bloopy.json -o   # everything
+npx shadcn@latest add https://outlier-hq.github.io/bloopy/r/button.json      # one component
+```
+
+Components land in `@/components/ui`. The feedback provider is in `@/lib/feedback`, and the press hook is in `@/hooks/use-press`.
+
+## Pick the right component
+
+| To do this | Use | Not |
+| --- | --- | --- |
+| Run an action | `Button` | A `div` with `onClick`, or a styled `a` |
+| Run an action with only an icon | `IconButton` with `aria-label` | `Button` with no text |
+| Go to another page | `a` or your router link, styled with `buttonStyles()` | `Button` with `onClick` that navigates |
+| Pick one answer in a quiz or a big list | `ChoiceGroup` and `Choice` | `RadioGroup` |
+| Pick one option in a form | `RadioGroup` and `Radio` | `ChoiceGroup` |
+| Turn a setting on or off right away | `Switch` | `Checkbox` |
+| Tick an item in a form that people submit | `Checkbox` | `Switch` |
+| Enter text | `Field`, `FieldLabel`, and `Input` | A bare `Input` without a label |
+| Ask a question that needs an answer | `Dialog` | A `Sheet` on desktop |
+| Show options or detail on a phone | `Sheet` | `Dialog` or `Popover` |
+| Name an icon control | `Tooltip` | `Popover` |
+| Show detail people read or use | `Popover` | `Tooltip` |
+| Confirm that something happened | `toast()` | A `Dialog` |
+| Navigate a phone app | `TabBar` and `TabBarItem` | `Tabs` |
+| Switch between views of the same thing | `Tabs` | `TabBar` |
+| Show a status or a count | `Badge` | A small `Button` |
+| Show progress through a task | `Progress` | `XpBar` |
+| Show experience points | `XpBar` | `Progress` |
+| Show days in a row | `StreakCounter` and `StreakWeek` | A `Badge` with a number |
+| Show a milestone | `Achievement` or `AchievementBadge` | A `Card` with an icon |
+| Mark a big win | `Celebration` | `confetti()` with no message |
+| Add a small burst of joy | `confetti()` | `Celebration` |
+| Fill an empty state or cheer someone on | `Mascot` | A stock illustration |
+
+## Buttons
+
+- Use one `primary` button per screen, for the main action.
+- Use `secondary` for other actions, `soft` for quiet actions in a group, and `ghost` for the least important ones, such as "Skip".
+- Use `success`, `warning`, `info`, and `destructive` only when the button's meaning matches. A "Check" button turns `success` or `destructive` after the answer is checked. "Quit" and "Delete" are `destructive`.
+- Use `block` for the main action at the bottom of a phone screen.
+- Write labels in sentence case, with a verb when you can: "Start lesson", not "START" or "Lesson".
+
+## Color
+
+- Use role tokens: `bg-primary`, `text-primary-ink`, `bg-success-soft`, `border-border`. Never hardcode a hex, `rgb()`, or `oklch()` value, and never use Tailwind's default palette (`bg-blue-500`).
+- Put text on a soft tint with its `-ink` token: `bg-success-soft text-success-ink`.
+- Put text on a fill with its `-foreground` token: `bg-primary text-primary-foreground`.
+- Use the candy hues (`grape`, `bubblegum`, `tangerine`, `lemon`, `mint`, `sky`, `cherry`) for decoration, such as medals and mascot colors. Use roles for meaning.
+- Keep `xp` (lemon) for XP and `streak` (tangerine) for streaks, so they mean the same thing everywhere.
+- Do not add colors. To rebrand, change the role tokens in CSS.
+
+## Shape and depth
+
+- Make something look pressable only if it is pressable. Things people press use `Button`, `Choice`, `TabBarItem`, or the `chunky` utility. Things people only read use `Card` or `chunky-static`, which has an edge but does not sink.
+- Do not hardcode press depth, radii, or shadows. Use `--press-depth`, the `rounded-*` scale, and `chunky`.
+- Do not add drop shadows or gradients. Depth comes from the solid edge and the top shine.
+- Keep corners round. Do not use `rounded-none` or `rounded-sm` on Bloopy surfaces.
+
+## Type
+
+- Use `font-display` (Fredoka) for headings and big numbers. Use the default `font-sans` (Nunito) for everything else.
+- Use bold and extra bold weights for labels. Use semibold for body text.
+- Do not use all caps, except for small eyebrow labels above a heading.
+
+## Motion
+
+- Use the motion tokens: `ease-spring` for presses, toggles, and rewards; `ease-spring-soft` for overlays; `ease-smooth` for things that must not bounce.
+- Do not add new keyframe animations for things Bloopy already animates.
+- Respect reduced motion. Bloopy components already do. If you add motion, use `motion-safe:` or check `prefers-reduced-motion`.
+
+## Rewards
+
+- Reward real progress: a finished lesson, a goal met, a streak kept. Do not reward a click.
+- Use `Celebration` rarely, for a level up or a finished course. Use a reward `toast()` for small wins.
+- Show the reward right after the action that earned it.
+- A lost streak or a wrong answer is gentle: a sad mascot and a clear next step, not a punishment.
+
+## Sound and haptics
+
+- Keep both off by default. Turn them on with `<FeedbackProvider sound haptics>` only from a setting the person controls.
+- Do not play a cue on page load or on scroll. Play cues only in response to what the person does.
+- Use the built-in cues. Components already play them, so do not call `play()` from a `Button`'s `onClick` as well.
+
+## Touch and layout
+
+- Design for a phone first. Make targets at least 44px tall. The default controls are 48px.
+- Put the main action at the bottom of the screen on phones, where thumbs reach.
+- Use `Sheet` for overlays on phones and `TabBar` for app navigation.
+- Keep inputs at 16px text, so iOS does not zoom in.
+- Respect safe areas. `Sheet`, `TabBar`, and `Toaster` already do.
+
+## Accessibility
+
+- Every icon-only control has an `aria-label`.
+- Every `Input` sits in a `Field` with a `FieldLabel`.
+- Every `Dialog` and `Sheet` has a title.
+- Label groups (`RadioGroup`, `ChoiceGroup`) with `aria-labelledby` or `aria-label`.
+- Pass `label` to a `Mascot` that means something, and leave it out when it is decoration.
+- Do not rely on color alone. A wrong answer also shakes and says "Not quite".
+
+## Writing
+
+- Write short, friendly sentences in plain English. Talk to the person as "you".
+- Cheer people on without overdoing it: "Nice one!" is better than "AMAZING!!!".
+- Say what went wrong and what to do next: "Enter your email to save your streak."

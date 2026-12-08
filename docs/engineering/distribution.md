@@ -17,6 +17,12 @@ updated: 2026-12-09
 | Build | [`apps/www/scripts/build-registry.ts`](../../apps/www/scripts/build-registry.ts) runs before every site build and dev server. The output in `apps/www/public/r/` is not committed. |
 | Links | Items link to each other by absolute URL. The build reads `BLOOPY_URL`. The default is the production site. |
 | Install everything | `bloopy.json` is a `registry:style` item that depends on every item. |
+| Hosting | GitHub Pages at https://outlier-hq.github.io/bloopy, deployed by [`deploy-www.yml`](../../.github/workflows/deploy-www.yml) on each push to `main`. It needs no secrets. Moving to Cloudflare with Alchemy and Infisical, like other Outlier apps, is a follow-up: it needs a Cloudflare account token in Infisical and a Secret Sync for this repository. |
+| Agents | The site serves `llms.txt`, built by [`apps/www/scripts/build-llms.ts`](../../apps/www/scripts/build-llms.ts) from the docs content. The style rules are in [`DESIGN.md`](../../DESIGN.md). |
+
+## The site on a static host
+
+GitHub Pages serves files only. The site build copies `index.html` to a folder for each route (such as `docs/button/index.html`) and to `404.html`, so deep links load. The base path comes from `BLOOPY_URL`, so a custom domain needs only a new `BLOOPY_URL`.
 
 ## How the build changes the source
 
