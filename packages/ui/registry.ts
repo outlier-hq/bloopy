@@ -1,0 +1,223 @@
+/**
+ * The source of the Bloopy shadcn registry. Each item lists the files it ships.
+ * apps/www/scripts/build-registry.ts turns it into public/r/*.json. Add every new component here.
+ */
+
+export type RegistryItemType =
+  | "registry:theme"
+  | "registry:lib"
+  | "registry:hook"
+  | "registry:ui";
+
+export interface RegistrySourceItem {
+  name: string;
+  type: RegistryItemType;
+  title: string;
+  description: string;
+  /** Paths relative to packages/ui. */
+  files: string[];
+}
+
+export const registry = {
+  homepage: "https://github.com/outlier-hq/bloopy",
+  name: "bloopy",
+  items: [
+    {
+      name: "theme",
+      type: "registry:theme",
+      title: "Theme",
+      description:
+        "The Bloopy design tokens: the candy palette, light and dark mode, radii, press depth, springs, and the chunky utilities.",
+      files: ["src/styles.css"],
+    },
+    {
+      name: "feedback",
+      type: "registry:lib",
+      title: "Feedback",
+      description:
+        "Opt-in sound and haptics. Wrap your app in FeedbackProvider to turn them on.",
+      files: ["src/lib/feedback.tsx"],
+    },
+    {
+      name: "use-press",
+      type: "registry:hook",
+      title: "usePress",
+      description:
+        "Sets data-pressed while a control is held down and plays a feedback cue.",
+      files: ["src/lib/use-press.ts"],
+    },
+    {
+      name: "button",
+      type: "registry:ui",
+      title: "Button",
+      description:
+        "The chunky button and IconButton. They sink into their edge when pressed and spring back.",
+      files: ["src/components/button.tsx"],
+    },
+    {
+      name: "field",
+      type: "registry:ui",
+      title: "Field and Input",
+      description:
+        "A labeled field with a description and an error, and a text input in a soft well.",
+      files: ["src/components/field.tsx"],
+    },
+    {
+      name: "checkbox",
+      type: "registry:ui",
+      title: "Checkbox",
+      description: "A chunky checkbox whose check mark pops in.",
+      files: ["src/components/checkbox.tsx"],
+    },
+    {
+      name: "radio-group",
+      type: "registry:ui",
+      title: "Radio group",
+      description: "Radios where only one can be chosen.",
+      files: ["src/components/radio-group.tsx"],
+    },
+    {
+      name: "switch",
+      type: "registry:ui",
+      title: "Switch",
+      description: "An on and off switch with a stretchy thumb.",
+      files: ["src/components/switch.tsx"],
+    },
+    {
+      name: "slider",
+      type: "registry:ui",
+      title: "Slider",
+      description:
+        "A thick candy slider with a chunky thumb and a tick at each step.",
+      files: ["src/components/slider.tsx"],
+    },
+    {
+      name: "card",
+      type: "registry:ui",
+      title: "Card",
+      description: "A raised surface that groups content.",
+      files: ["src/components/card.tsx"],
+    },
+    {
+      name: "choice-group",
+      type: "registry:ui",
+      title: "Choice group",
+      description:
+        "Big pressable answer tiles with correct and incorrect states.",
+      files: ["src/components/choice-group.tsx"],
+    },
+    {
+      name: "badge",
+      type: "registry:ui",
+      title: "Badge",
+      description: "A small pill for a status, a count, or a label.",
+      files: ["src/components/badge.tsx"],
+    },
+    {
+      name: "avatar",
+      type: "registry:ui",
+      title: "Avatar",
+      description: "A round picture, or initials on a candy color.",
+      files: ["src/components/avatar.tsx"],
+    },
+    {
+      name: "progress",
+      type: "registry:ui",
+      title: "Progress",
+      description: "A thick candy progress bar.",
+      files: ["src/components/progress.tsx"],
+    },
+    {
+      name: "tabs",
+      type: "registry:ui",
+      title: "Tabs",
+      description:
+        "Tabs that look like a segmented control, with a springy indicator.",
+      files: ["src/components/tabs.tsx"],
+    },
+    {
+      name: "dialog",
+      type: "registry:ui",
+      title: "Dialog",
+      description: "A window that pops in with a spring.",
+      files: ["src/components/dialog.tsx"],
+    },
+    {
+      name: "sheet",
+      type: "registry:ui",
+      title: "Sheet",
+      description: "A bottom sheet that people swipe down to close.",
+      files: ["src/components/sheet.tsx"],
+    },
+    {
+      name: "toast",
+      type: "registry:ui",
+      title: "Toast",
+      description: "Toasts at the top of the screen, with a cue for each type.",
+      files: ["src/components/toast.tsx"],
+    },
+    {
+      name: "tooltip",
+      type: "registry:ui",
+      title: "Tooltip",
+      description: "A short hint in a dark bubble.",
+      files: ["src/components/tooltip.tsx"],
+    },
+    {
+      name: "popover",
+      type: "registry:ui",
+      title: "Popover",
+      description: "A card bubble of extra content.",
+      files: ["src/components/popover.tsx"],
+    },
+    {
+      name: "tab-bar",
+      type: "registry:ui",
+      title: "Tab bar",
+      description: "The bottom navigation bar of a mobile app.",
+      files: ["src/components/tab-bar.tsx"],
+    },
+    {
+      name: "mascot",
+      type: "registry:ui",
+      title: "Mascot",
+      description: "Bloop, the candy blob mascot, with five moods.",
+      files: ["src/components/mascot.tsx"],
+    },
+    {
+      name: "confetti",
+      type: "registry:ui",
+      title: "Confetti",
+      description: "A dependency-free burst of candy confetti.",
+      files: ["src/components/confetti.ts"],
+    },
+    {
+      name: "xp-bar",
+      type: "registry:ui",
+      title: "XP bar",
+      description: "An experience bar that floats a +XP chip when XP goes up.",
+      files: ["src/components/xp-bar.tsx"],
+    },
+    {
+      name: "streak",
+      type: "registry:ui",
+      title: "Streak",
+      description: "A streak counter, a week of flames, and the flame icon.",
+      files: ["src/components/streak.tsx"],
+    },
+    {
+      name: "achievement",
+      type: "registry:ui",
+      title: "Achievement",
+      description: "Candy medals for achievements, locked or unlocked.",
+      files: ["src/components/achievement.tsx"],
+    },
+    {
+      name: "celebration",
+      type: "registry:ui",
+      title: "Celebration",
+      description: "A full-screen moment with confetti for big wins.",
+      files: ["src/components/celebration.tsx"],
+    },
+  ],
+} satisfies { homepage: string; name: string; items: RegistrySourceItem[] };

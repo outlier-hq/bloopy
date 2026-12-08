@@ -19,3 +19,6 @@ dist/
 !.vscode/settings.json
 !.vscode/extensions.json
 .idea
+
+# Built by apps/www/scripts/build-registry.ts
+apps/www/public/r/

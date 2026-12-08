@@ -1,0 +1,34 @@
+---
+title: Distribution
+status: accepted
+owner: Outlier
+updated: 2026-12-09
+---
+
+# Distribution
+
+## Decisions
+
+| Topic | Decision |
+| --- | --- |
+| Channel | A shadcn registry, served by the site at `<site>/r/<name>.json`. |
+| npm | Not for v0.1. `@bloopy/ui` stays private. A registry gives people the source, which suits a style library that they will change. Revisit when someone needs versioned updates. |
+| Source | [`packages/ui/registry.ts`](../../packages/ui/registry.ts) lists each item and its files. A test fails when a component is missing from it. |
+| Build | [`apps/www/scripts/build-registry.ts`](../../apps/www/scripts/build-registry.ts) runs before every site build and dev server. The output in `apps/www/public/r/` is not committed. |
+| Links | Items link to each other by absolute URL. The build reads `BLOOPY_URL`. The default is the production site. |
+| Install everything | `bloopy.json` is a `registry:style` item that depends on every item. |
+
+## How the build changes the source
+
+- Relative imports become shadcn aliases: components to `@/components/ui/<name>`, `src/lib/feedback.tsx` to `@/lib/feedback`, `src/lib/use-press.ts` to `@/hooks/use-press`, and `src/lib/cn.ts` to `@/lib/utils`. The shadcn CLI creates `lib/utils.ts` with the same `cn`.
+- npm dependencies come from the imports. React is a peer and is not listed.
+- Every item depends on `theme.json`.
+- `theme.json` comes from `packages/ui/src/styles.css`: `:root` becomes `cssVars.light`, `.dark` becomes `cssVars.dark`, `@theme inline` becomes `cssVars.theme`, and keyframes, utilities, and the reduced-motion query go into `css`. It also adds the Nunito and Fredoka font packages and their `@import`s.
+
+## Things we learned from the shadcn CLI
+
+Tested on 2026-12-09 with shadcn 4.24.1 in a new Vite app after `shadcn init -d`.
+
+- The CLI replaces existing CSS variables only when the item you add is a `registry:theme` or `registry:style`. A theme that arrives as a dependency only adds new variables. So people install the theme first, or install `bloopy.json`, which is a style.
+- shadcn themes set every role, such as `--primary`, again in `.dark`. Bloopy sets roles once in `:root` as aliases (`--primary: var(--grape)`). The build copies these aliases into `cssVars.dark`, so they replace the shadcn values in dark mode too.
+- `shadcn init` creates its own `button.tsx`. Adding Bloopy's button asks before it overwrites the file. Pass `--overwrite` to skip the question.

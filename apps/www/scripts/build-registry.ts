@@ -1,0 +1,347 @@
+/**
+ * Builds the Bloopy shadcn registry from the @bloopy/ui source.
+ *
+ * Reads the registry source (packages/ui/registry.ts), inlines each file, rewrites relative imports
+ * to shadcn aliases, finds npm and registry dependencies, and turns the token stylesheet into
+ * `cssVars` and `css`. Writes public/r/<name>.json for each item and public/r/registry.json.
+ *
+ * Items link to each other by absolute URL. Set BLOOPY_URL to the site URL, without a trailing
+ * slash, when the site is not at the default URL.
+ *
+ *   vpx scripts/build-registry.ts
+ */
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+import { registry } from "@bloopy/ui/registry";
+import type { RegistryItemType, RegistrySourceItem } from "@bloopy/ui/registry";
+
+interface RegistryFile {
+  path: string;
+  type: RegistryItemType;
+  content?: string;
+}
+
+interface CssObject {
+  [key: string]: string | CssObject;
+}
+
+interface RegistryItem {
+  $schema?: string;
+  name: string;
+  type: RegistryItemType | "registry:style";
+  title: string;
+  description: string;
+  dependencies?: string[];
+  registryDependencies?: string[];
+  files?: RegistryFile[];
+  cssVars?: Record<"theme" | "light" | "dark", Record<string, string>>;
+  css?: CssObject;
+}
+
+const ui = path.resolve(import.meta.dirname, "../../../packages/ui");
+const out = path.resolve(import.meta.dirname, "../public/r");
+
+const siteUrl = (
+  process.env.BLOOPY_URL ?? "https://outlier-hq.github.io/bloopy"
+).replace(/\/$/u, "");
+
+const itemUrl = (name: string) => `${siteUrl}/r/${name}.json`;
+
+/* Where a file lands in the user's project, and how other files import it. */
+const placement = (file: string, type: RegistryItemType) => {
+  const { base, name } = path.parse(file);
+
+  if (type === "registry:lib") {
+    return { importPath: `@/lib/${name}`, target: `lib/${base}` };
+  }
+
+  if (type === "registry:hook") {
+    return { importPath: `@/hooks/${name}`, target: `hooks/${base}` };
+  }
+
+  return { importPath: `@/components/ui/${name}`, target: `ui/${base}` };
+};
+
+/* Each source file (absolute path), the item that ships it, and its import path. */
+const owners = new Map<string, { item: string; importPath: string }>(
+  registry.items.flatMap((item: RegistrySourceItem) =>
+    item.type === "registry:theme"
+      ? []
+      : item.files.map((file) => [
+          path.join(ui, file),
+          {
+            importPath: placement(file, item.type).importPath,
+            item: item.name,
+          },
+        ])
+  )
+);
+
+// The shadcn CLI creates lib/utils.ts with the same `cn` helper.
+owners.set(path.join(ui, "src/lib/cn.ts"), {
+  importPath: "@/lib/utils",
+  item: "",
+});
+
+const packageName = (specifier: string) => {
+  const parts = specifier.split("/");
+
+  return specifier.startsWith("@")
+    ? parts.slice(0, 2).join("/")
+    : (parts[0] ?? specifier);
+};
+
+const peerPackages = new Set(["react", "react-dom"]);
+
+const buildFile = (item: RegistrySourceItem, file: string) => {
+  const source = path.join(ui, file);
+  const dependencies = new Set<string>();
+  const registryDependencies = new Set<string>();
+
+  const content = readFileSync(source, "utf-8").replaceAll(
+    /from "(?<specifier>[^"]+)"/gu,
+    (match, specifier: string) => {
+      if (!specifier.startsWith(".")) {
+        const name = packageName(specifier);
+
+        if (!peerPackages.has(name)) {
+          dependencies.add(name);
+        }
+
+        return match;
+      }
+
+      const owner = owners.get(path.resolve(path.dirname(source), specifier));
+
+      if (owner === undefined) {
+        throw new Error(
+          `${file} imports ${specifier}, which no registry item ships.`
+        );
+      }
+
+      if (owner.item !== "" && owner.item !== item.name) {
+        registryDependencies.add(itemUrl(owner.item));
+      }
+
+      return `from "${owner.importPath}"`;
+    }
+  );
+
+  return {
+    dependencies,
+    file: { content, path: placement(file, item.type).target, type: item.type },
+    registryDependencies,
+  };
+};
+
+interface RegistryIndex {
+  $schema: string;
+  name: string;
+  homepage: string;
+  items: Omit<RegistryItem, "css" | "cssVars">[];
+}
+
+interface CssBlock {
+  declarations: Record<string, string>;
+  blocks: Record<string, CssBlock>;
+}
+
+/* Finds the index of the `}` that closes the block opened just before `start`. */
+const closingBrace = (source: string, start: number) => {
+  let depth = 1;
+  let index = start;
+
+  while (depth > 0 && index < source.length) {
+    if (source[index] === "{") {
+      depth += 1;
+    } else if (source[index] === "}") {
+      depth -= 1;
+    }
+
+    index += 1;
+  }
+
+  return index - 1;
+};
+
+/* Finds the next `;` or `{` outside parentheses. */
+const statementEnd = (source: string, start: number) => {
+  let parens = 0;
+
+  for (let index = start; index < source.length; index += 1) {
+    const character = source[index];
+
+    if (character === "(") {
+      parens += 1;
+    } else if (character === ")") {
+      parens -= 1;
+    } else if (parens === 0 && (character === ";" || character === "{")) {
+      return index;
+    }
+  }
+
+  return source.length;
+};
+
+/* A small parser for the token stylesheet. It skips statement at-rules such as @source. */
+const parseCss = (source: string): CssBlock => {
+  const block: CssBlock = { blocks: {}, declarations: {} };
+  let index = 0;
+
+  while (index < source.length) {
+    const end = statementEnd(source, index);
+    const head = source.slice(index, end).trim().replaceAll(/\s+/gu, " ");
+
+    if (end >= source.length) {
+      break;
+    }
+
+    if (source[end] === "{") {
+      const close = closingBrace(source, end + 1);
+      block.blocks[head] = parseCss(source.slice(end + 1, close));
+      index = close + 1;
+    } else {
+      const colon = head.indexOf(":");
+
+      if (head !== "" && !head.startsWith("@")) {
+        block.declarations[head.slice(0, colon).trim()] = head
+          .slice(colon + 1)
+          .trim();
+      }
+
+      index = end + 1;
+    }
+  }
+
+  return block;
+};
+
+const toCssObject = (block: CssBlock): CssObject => ({
+  ...block.declarations,
+  ...Object.fromEntries(
+    Object.entries(block.blocks).map(([selector, child]) => [
+      selector,
+      toCssObject(child),
+    ])
+  ),
+});
+
+const variables = (block: CssBlock | undefined) =>
+  Object.fromEntries(
+    Object.entries(block?.declarations ?? {}).map(([name, value]) => [
+      name.replace(/^--/u, ""),
+      value,
+    ])
+  );
+
+const fonts = ["@fontsource-variable/fredoka", "@fontsource-variable/nunito"];
+
+const buildTheme = (item: RegistrySourceItem): RegistryItem => {
+  const source = item.files
+    .map((file) => readFileSync(path.join(ui, file), "utf-8"))
+    .join("\n");
+
+  const styles = parseCss(source.replaceAll(/\/\*[\s\S]*?\*\//gu, ""));
+
+  const {
+    ":root": light,
+    ".dark": dark,
+    "@theme inline": theme,
+    ...rest
+  } = styles.blocks;
+
+  return {
+    css: {
+      // Load the two open-source fonts that the theme names.
+      ...Object.fromEntries(fonts.map((font) => [`@import "${font}"`, {}])),
+      ...toCssObject({ blocks: rest, declarations: {} }),
+    },
+    dependencies: fonts,
+    cssVars: {
+      // shadcn themes set every role in .dark. Repeat the light aliases there, so they replace it.
+      dark: {
+        ...Object.fromEntries(
+          Object.entries(variables(light)).filter(([, value]) =>
+            value.startsWith("var(")
+          )
+        ),
+        ...variables(dark),
+      },
+      light: variables(light),
+      theme: variables(theme),
+    },
+    description: item.description,
+    name: item.name,
+    title: item.title,
+    type: item.type,
+  };
+};
+
+const buildItem = (item: RegistrySourceItem): RegistryItem => {
+  if (item.type === "registry:theme") {
+    return buildTheme(item);
+  }
+
+  const built = item.files.map((file) => buildFile(item, file));
+
+  return {
+    dependencies: [
+      ...new Set(built.flatMap((entry) => [...entry.dependencies])),
+    ].toSorted(),
+    description: item.description,
+    files: built.map((entry) => entry.file),
+    name: item.name,
+    registryDependencies: [
+      itemUrl("theme"),
+      ...new Set(built.flatMap((entry) => [...entry.registryDependencies])),
+    ],
+    title: item.title,
+    type: item.type,
+  };
+};
+
+const items: RegistryItem[] = [
+  ...registry.items.map(buildItem),
+  {
+    description:
+      "Every Bloopy component, the reward kit, sound and haptics, and the theme.",
+    name: "bloopy",
+    registryDependencies: registry.items.map((item) => itemUrl(item.name)),
+    title: "Bloopy",
+    // A style, so the shadcn CLI replaces the existing theme variables instead of keeping them.
+    type: "registry:style",
+  },
+];
+
+const json = (value: RegistryItem | RegistryIndex) =>
+  `${JSON.stringify(value, undefined, 2)}\n`;
+
+rmSync(out, { force: true, recursive: true });
+
+mkdirSync(out, { recursive: true });
+
+for (const item of items) {
+  writeFileSync(
+    path.join(out, `${item.name}.json`),
+    json({
+      $schema: "https://ui.shadcn.com/schema/registry-item.json",
+      ...item,
+    })
+  );
+}
+
+writeFileSync(
+  path.join(out, "registry.json"),
+  json({
+    $schema: "https://ui.shadcn.com/schema/registry.json",
+    homepage: siteUrl,
+    items: items.map(({ css: _css, cssVars: _cssVars, files, ...item }) => ({
+      ...item,
+      files: files?.map((file) => ({ path: file.path, type: file.type })) ?? [],
+    })),
+    name: registry.name,
+  })
+);
+
+console.log(`Built ${items.length} registry items for ${siteUrl}.`);
