@@ -1,6 +1,6 @@
 ---
 title: Product brief
-status: draft
+status: accepted
 owner: Outlier
 updated: 2026-12-09
 ---
@@ -49,8 +49,24 @@ Research on 2026-12-09 found many playful shadcn-style libraries, each with a lo
 | Primitives | Base UI (`@base-ui/react`) |
 | Styling | Tailwind CSS v4 with design tokens |
 | Platform | React first. React Native and other targets are possible later. Keep tokens independent of the platform. |
-| Distribution | A shadcn registry. An npm package is Not yet decided. |
-| AI agents | The shadcn MCP server, `llms.txt`, and a style rules file so agents keep the style. |
+| Distribution | A shadcn registry, served from the site. No npm package for v0.1. See [distribution](../engineering/distribution.md). |
+| AI agents | The shadcn MCP server, `llms.txt`, and [`DESIGN.md`](../../DESIGN.md) so agents keep the style. |
+| Hosting | GitHub Pages for v0.1. Cloudflare with Alchemy and Infisical later. |
+
+## v0.1 scope
+
+Shipped in v0.1:
+
+- **Design system:** the candy palette, role tokens, the gummy shape language, springs, and Fredoka and Nunito type, in light and dark mode. See [design foundations](../design/foundations.md).
+- **Controls:** Button, IconButton, Field and Input, Checkbox, Radio group, Switch, Slider, and Choice group.
+- **Layout and display:** Card, Badge, Avatar, Progress, Tabs, and Tab bar.
+- **Overlays:** Dialog, Sheet, Toast, Tooltip, and Popover.
+- **Reward kit:** XP bar, Streak, Achievement, Celebration, Confetti, and the mascot Bloop.
+- **Feedback:** a provider for synthesized sounds and haptics, off by default.
+- **Site:** a landing page, docs for every component, and a demo quiz app.
+- **For agents:** a shadcn registry, `llms.txt`, and `DESIGN.md`.
+
+Not in v0.1: swipe actions, a select or combobox, a date picker, React Native, an npm package, a custom domain, and paid templates.
 
 ## Business model
 
@@ -62,4 +78,4 @@ Prices and launch dates: TBD.
 
 ## Name
 
-Bloopy. The name suggests the soft "bloop" a chunky button makes and a possible blob mascot. GitHub: `outlier-hq/bloopy`. npm `bloopy` and `bloopy-ui` were free on 2026-12-09. Domains are not registered yet.
+Bloopy. The name suggests the soft "bloop" a chunky button makes and a possible blob mascot. GitHub: `outlier-hq/bloopy`. npm `bloopy` and `bloopy-ui` were free on 2026-12-09. Domains are not registered yet. The v0.1 site lives at https://outlier-hq.github.io/bloopy.
