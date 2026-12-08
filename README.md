@@ -1,28 +1,89 @@
-# Bloopy
+<p align="center">
+  <img src="apps/www/public/favicon.svg" width="88" alt="" />
+</p>
 
-**UI that feels good to press.**
+<h1 align="center">Bloopy</h1>
 
-Bloopy is a chunky, bubbly, tactile React component library. It is built on [Base UI](https://base-ui.com) and Tailwind CSS v4. It is made for mobile apps and playful web products, not for formal dashboards.
+<p align="center"><strong>UI that feels good to press.</strong></p>
 
-> Status: early exploration. Nothing is published yet, and every API can change.
+<p align="center">
+  <a href="https://outlier-hq.github.io/bloopy">Website</a> ·
+  <a href="https://outlier-hq.github.io/bloopy/docs/getting-started">Docs</a> ·
+  <a href="https://outlier-hq.github.io/bloopy/demo">Demo app</a> ·
+  <a href="DESIGN.md">Style rules</a>
+</p>
 
-## What makes it different
+Bloopy is a chunky, bubbly React component library with a reward kit built in: streaks, XP bars, achievements, confetti, and a friendly blob named Bloop. It is built on [Base UI](https://base-ui.com) and Tailwind CSS v4, and it ships as a [shadcn](https://ui.shadcn.com) registry, so you own the code.
 
-- **Tactile.** Every control has a solid edge and sinks when you press it. Springs, not fades.
-- **Mobile first.** Bottom sheets, tab bars, big touch targets, and safe areas are the default.
-- **A reward kit.** Streaks, XP bars, level-up toasts, and celebrations are real components.
-- **Sound and haptics.** Optional, per component, and off by default.
-- **Ready for AI agents.** It ships as a shadcn registry, so agents can install it.
+![The Bloopy landing page: a big headline, "UI that feels good to press", next to a press-me button and the mascot Bloop](docs/assets/hero.png)
 
-Read the full [product brief](docs/product/brief.md).
+## Why Bloopy
+
+- **A press you can feel.** Every button, tile, and toggle sinks into its solid edge when you press it and springs back when you let go. It works with touch, mouse, and keyboard.
+- **A reward kit, built in.** XP bars, streaks, achievements, level-up celebrations, and confetti are real components, not something you build yourself.
+- **Made for thumbs.** Large targets, bottom sheets, a tab bar, and safe areas by default.
+- **Sound and haptics, if you want them.** Tiny synthesized sounds and short vibrations, off by default.
+- **Easy for AI agents.** A shadcn registry, an [`llms.txt`](https://outlier-hq.github.io/bloopy/llms.txt), and [`DESIGN.md`](DESIGN.md) style rules.
+
+<p align="center">
+  <img src="docs/assets/demo.gif" width="320" alt="The demo quiz app: a lesson with a right answer, a wrong answer that shakes, and a celebration with confetti" />
+</p>
+
+![Bloopy components in dark mode: answer tiles, a checkbox, a slider, progress, tabs, avatars, badges, medals, buttons, and three mascots](docs/assets/components-dark.png)
+
+## Install
+
+You need a React 19 app with Tailwind CSS v4. Set up shadcn if you have not yet:
+
+```sh
+npx shadcn@latest init
+```
+
+Add all of Bloopy: the theme, the fonts, the feedback provider, and every component.
+
+```sh
+npx shadcn@latest add https://outlier-hq.github.io/bloopy/r/bloopy.json -o
+```
+
+Or add one component and what it needs:
+
+```sh
+npx shadcn@latest add https://outlier-hq.github.io/bloopy/r/xp-bar.json
+```
+
+Then use it:
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { XpBar } from "@/components/ui/xp-bar";
+
+export const Lesson = () => (
+  <>
+    <XpBar value={40} max={100} level={3} />
+    <Button block>Continue</Button>
+  </>
+);
+```
+
+Read the [getting started guide](https://outlier-hq.github.io/bloopy/docs/getting-started) for sound, haptics, and theming.
+
+## Components
+
+| Group | Components |
+| --- | --- |
+| Controls | Button, IconButton, Field and Input, Checkbox, Radio group, Switch, Slider, Choice group |
+| Layout and display | Card, Badge, Avatar, Progress, Tabs, Tab bar |
+| Overlays | Dialog, Sheet, Toast, Tooltip, Popover |
+| Reward kit | XP bar, Streak, Achievement, Celebration, Confetti, Mascot |
 
 ## Repository
 
 | Path | Contents |
 | --- | --- |
-| [`packages/ui`](packages/ui) | `@bloopy/ui`: components and design tokens |
-| [`apps/www`](apps/www) | The playground site |
-| [`docs`](docs/README.md) | Product and engineering documentation |
+| [`packages/ui`](packages/ui) | The components, the design tokens, and the registry manifest |
+| [`apps/www`](apps/www) | The website, the docs, the demo app, and the registry build |
+| [`docs`](docs/README.md) | Product, design, and engineering decisions |
+| [`DESIGN.md`](DESIGN.md) | Style rules for agents and contributors |
 
 ## Development
 
@@ -30,11 +91,11 @@ This repository uses [Vite+](https://viteplus.dev) (`vp`) and pnpm.
 
 ```sh
 vp install          # install dependencies
-vp run dev          # start the playground
+vp run dev          # start the site at http://localhost:5173
 vp run ready        # format, lint, types, unused code, and tests
 vp run build        # build everything
 ```
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Made by Outlier.
