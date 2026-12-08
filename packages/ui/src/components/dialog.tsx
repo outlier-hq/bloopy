@@ -1,0 +1,102 @@
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
+import type { ComponentProps } from "react";
+
+import { cn } from "../lib/cn.ts";
+
+type WithClassName<T> = Omit<T, "className"> & { className?: string };
+
+/** A window over the page that needs attention. On phones, prefer a Sheet. */
+export const Dialog = BaseDialog.Root;
+
+/** Opens the dialog. Use `render={<Button />}` to make it a Bloopy button. */
+export const DialogTrigger = BaseDialog.Trigger;
+
+export type DialogContentProps = WithClassName<
+  ComponentProps<typeof BaseDialog.Popup>
+> & {
+  /** Shows a round close button in the corner. */
+  showClose?: boolean;
+};
+
+/** The dialog card, with its backdrop. It pops in with a spring. */
+export const DialogContent = ({
+  className,
+  children,
+  showClose = true,
+  ...props
+}: DialogContentProps) => (
+  <BaseDialog.Portal>
+    <BaseDialog.Backdrop className="bg-overlay ease-smooth fixed inset-0 z-50 backdrop-blur-[2px] transition-opacity duration-(--duration-enter) data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:opacity-0" />
+    <BaseDialog.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <BaseDialog.Popup
+        className={cn(
+          "chunky-static border-border bg-popover text-popover-foreground relative flex w-full max-w-md flex-col gap-4 rounded-2xl border-2 p-6 outline-none [--chunky-depth:var(--press-depth-lg)]",
+          "ease-spring transition-[scale,opacity] duration-(--duration-enter)",
+          "data-starting-style:scale-75 data-starting-style:opacity-0",
+          "data-ending-style:ease-smooth data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit)",
+          className
+        )}
+        {...props}
+      >
+        {children}
+        {showClose ? (
+          <BaseDialog.Close
+            aria-label="Close"
+            className="focus-ring text-muted-foreground hover:bg-muted absolute top-4 right-4 flex size-10 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={3.5}
+              strokeLinecap="round"
+              className="size-5"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </BaseDialog.Close>
+        ) : null}
+      </BaseDialog.Popup>
+    </BaseDialog.Viewport>
+  </BaseDialog.Portal>
+);
+
+export const DialogTitle = ({
+  className,
+  ...props
+}: WithClassName<ComponentProps<typeof BaseDialog.Title>>) => (
+  <BaseDialog.Title
+    className={cn(
+      "font-display pr-10 text-2xl leading-tight font-semibold",
+      className
+    )}
+    {...props}
+  />
+);
+
+export const DialogDescription = ({
+  className,
+  ...props
+}: WithClassName<ComponentProps<typeof BaseDialog.Description>>) => (
+  <BaseDialog.Description
+    className={cn("text-muted-foreground text-base font-semibold", className)}
+    {...props}
+  />
+);
+
+export const DialogFooter = ({
+  className,
+  ...props
+}: ComponentProps<"div">) => (
+  <div
+    className={cn(
+      "mt-2 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end",
+      className
+    )}
+    {...props}
+  />
+);
+
+/** Closes the dialog. Use `render={<Button />}` to make it a Bloopy button. */
+export const DialogClose = BaseDialog.Close;

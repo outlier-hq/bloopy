@@ -1,0 +1,83 @@
+import { Popover as BasePopover } from "@base-ui/react/popover";
+import type { ComponentProps } from "react";
+
+import { cn } from "../lib/cn.ts";
+
+type WithClassName<T> = Omit<T, "className"> & { className?: string };
+
+/** A bubble of extra content next to its trigger, such as a word hint or a stat breakdown. */
+export const Popover = BasePopover.Root;
+
+/** Opens the popover. Use `render={<Button />}` to make it a Bloopy button. */
+export const PopoverTrigger = BasePopover.Trigger;
+
+export type PopoverContentProps = WithClassName<
+  ComponentProps<typeof BasePopover.Popup>
+> & {
+  side?: ComponentProps<typeof BasePopover.Positioner>["side"];
+  align?: ComponentProps<typeof BasePopover.Positioner>["align"];
+  sideOffset?: number;
+};
+
+/** A raised card bubble with a tail. It pops in from its trigger. */
+export const PopoverContent = ({
+  className,
+  children,
+  side = "bottom",
+  align = "center",
+  sideOffset = 12,
+  ...props
+}: PopoverContentProps) => (
+  <BasePopover.Portal>
+    <BasePopover.Positioner
+      side={side}
+      align={align}
+      sideOffset={sideOffset}
+      className="z-50"
+    >
+      <BasePopover.Popup
+        className={cn(
+          "chunky-static border-border bg-popover text-popover-foreground flex max-w-[min(20rem,calc(100vw-2rem))] origin-(--transform-origin) flex-col gap-2 rounded-xl border-2 p-4 outline-none",
+          "ease-spring transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-50 data-starting-style:opacity-0",
+          className
+        )}
+        {...props}
+      >
+        {children}
+        <BasePopover.Arrow className="data-[side=bottom]:top-[-11px] data-[side=left]:right-[-15px] data-[side=left]:rotate-90 data-[side=right]:left-[-15px] data-[side=right]:-rotate-90 data-[side=top]:bottom-[-11px] data-[side=top]:rotate-180">
+          <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true">
+            <path d="M0 12c4 0 7-9 11-9s7 9 11 9Z" className="fill-popover" />
+            <path
+              d="M0 12c4 0 7-9 11-9s7 9 11 9"
+              fill="none"
+              strokeWidth={2}
+              className="stroke-border"
+            />
+          </svg>
+        </BasePopover.Arrow>
+      </BasePopover.Popup>
+    </BasePopover.Positioner>
+  </BasePopover.Portal>
+);
+
+export const PopoverTitle = ({
+  className,
+  ...props
+}: WithClassName<ComponentProps<typeof BasePopover.Title>>) => (
+  <BasePopover.Title
+    className={cn("text-base font-extrabold", className)}
+    {...props}
+  />
+);
+
+export const PopoverDescription = ({
+  className,
+  ...props
+}: WithClassName<ComponentProps<typeof BasePopover.Description>>) => (
+  <BasePopover.Description
+    className={cn("text-muted-foreground text-sm font-semibold", className)}
+    {...props}
+  />
+);
+
+export const PopoverClose = BasePopover.Close;

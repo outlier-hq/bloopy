@@ -1,0 +1,73 @@
+import { Button as BaseButton } from "@base-ui/react/button";
+import { mergeProps } from "@base-ui/react/merge-props";
+import type { ComponentProps, ReactNode } from "react";
+
+import { cn } from "../lib/cn.ts";
+import { usePress } from "../lib/use-press.ts";
+
+export type TabBarProps = ComponentProps<"nav">;
+
+/**
+ * The bottom navigation bar of a mobile app. It sits above the home indicator. Give it an
+ * `aria-label`, such as "Main".
+ */
+export const TabBar = ({ className, children, ...props }: TabBarProps) => (
+  <nav
+    className={cn(
+      "border-border bg-card flex w-full items-stretch justify-around gap-1 border-t-2 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]",
+      className
+    )}
+    {...props}
+  >
+    {children}
+  </nav>
+);
+
+export type TabBarItemProps = Omit<
+  ComponentProps<typeof BaseButton>,
+  "className"
+> & {
+  className?: string;
+  icon: ReactNode;
+  label: ReactNode;
+  /** The current page. It gets a candy pill and `aria-current="page"`. */
+  active?: boolean;
+};
+
+/**
+ * One destination in a TabBar. It renders a button. To render a link, pass
+ * `render={<a href="/learn" />}` and `nativeButton={false}`.
+ */
+export const TabBarItem = ({
+  className,
+  icon,
+  label,
+  active = false,
+  ...props
+}: TabBarItemProps) => {
+  const pressProps = usePress();
+
+  return (
+    <BaseButton
+      aria-current={active ? "page" : undefined}
+      data-active={active ? "" : undefined}
+      className={cn(
+        "group/tab focus-ring text-muted-foreground flex min-h-14 min-w-16 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg text-xs font-extrabold select-none [-webkit-tap-highlight-color:transparent]",
+        "data-active:text-primary-ink",
+        className
+      )}
+      {...mergeProps(pressProps, props)}
+    >
+      <span
+        aria-hidden="true"
+        className={cn(
+          "ease-spring flex h-9 w-14 items-center justify-center rounded-full transition-[background-color,scale,translate] duration-(--duration-release) [&_svg]:size-6",
+          "group-data-active/tab:bg-primary-soft group-data-active/tab:shadow-[inset_0_-3px_0_0_color-mix(in_oklch,var(--primary),transparent_70%)] group-data-pressed/tab:scale-90"
+        )}
+      >
+        {icon}
+      </span>
+      <span>{label}</span>
+    </BaseButton>
+  );
+};
