@@ -1,0 +1,59 @@
+import { mergeProps } from "@base-ui/react/merge-props";
+import { Switch as BaseSwitch } from "@base-ui/react/switch";
+import type { ComponentProps } from "react";
+
+import { cn } from "../lib/cn.ts";
+import { useFeedback } from "../lib/feedback.tsx";
+import { usePress } from "../lib/use-press.ts";
+
+export type SwitchProps = Omit<
+  ComponentProps<typeof BaseSwitch.Root>,
+  "className"
+> & {
+  className?: string;
+  /** Plays the toggle sound when the switch changes. Needs a FeedbackProvider. */
+  cue?: boolean;
+};
+
+/**
+ * An on and off switch. The thumb is a chunky ball that stretches while pressed and springs to
+ * the other side.
+ */
+export const Switch = ({
+  className,
+  cue = true,
+  onCheckedChange,
+  ...props
+}: SwitchProps) => {
+  const { play } = useFeedback();
+  const pressProps = usePress(false);
+
+  return (
+    <BaseSwitch.Root
+      className={cn(
+        "group/switch focus-ring bg-muted relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full p-1",
+        "shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)] transition-colors duration-200",
+        "data-checked:bg-primary data-checked:shadow-[inset_0_3px_0_0_var(--primary-edge)]",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        className
+      )}
+      onCheckedChange={(checked, details) => {
+        if (cue) {
+          play(checked ? "toggle-on" : "toggle-off");
+        }
+
+        onCheckedChange?.(checked, details);
+      }}
+      {...mergeProps(pressProps, props)}
+    >
+      <BaseSwitch.Thumb
+        className={cn(
+          "bg-knob block h-6 w-6 rounded-full shadow-[0_3px_0_0_var(--knob-edge)]",
+          "ease-spring transition-[translate,width] duration-(--duration-release)",
+          "data-checked:translate-x-6",
+          "group-data-pressed/switch:w-7 group-data-pressed/switch:data-checked:translate-x-5"
+        )}
+      />
+    </BaseSwitch.Root>
+  );
+};
