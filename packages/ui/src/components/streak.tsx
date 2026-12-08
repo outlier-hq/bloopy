@@ -1,0 +1,130 @@
+import type { ComponentProps } from "react";
+
+import { cn } from "../lib/cn.ts";
+
+export type FlameProps = ComponentProps<"svg"> & {
+  /** A lit flame is candy orange. An unlit flame is gray. */
+  lit?: boolean;
+};
+
+/** The streak flame: a soft, round flame with a lemon core. */
+export const Flame = ({ lit = true, className, ...props }: FlameProps) => (
+  <svg
+    viewBox="0 0 32 32"
+    aria-hidden="true"
+    className={cn("size-8", className)}
+    {...props}
+  >
+    <path
+      d="M16 3c1 4.5 4.6 6.6 6.9 9.7 2.1 2.8 3.1 5.3 3.1 8C26 26.4 21.5 30 16 30S6 26.4 6 20.7c0-3.4 1.6-6.2 3.8-8.3.6 2.2 1.8 3.5 3.2 4 .2-5.2 1-9.6 3-13.4Z"
+      fill={lit ? "var(--streak)" : "var(--muted)"}
+      stroke={lit ? "var(--streak-edge)" : "var(--border)"}
+      strokeWidth={2}
+      strokeLinejoin="round"
+    />
+    <path
+      d="M16 16c2.8 2 4.6 3.9 4.6 6.4 0 2.8-2.1 4.6-4.6 4.6s-4.6-1.8-4.6-4.6c0-2.5 1.8-4.4 4.6-6.4Z"
+      fill={lit ? "var(--lemon)" : "var(--card)"}
+    />
+    <ellipse
+      cx="11.5"
+      cy="13"
+      rx="1.6"
+      ry="3"
+      transform="rotate(25 11.5 13)"
+      fill="white"
+      opacity={lit ? 0.55 : 0.35}
+    />
+  </svg>
+);
+
+export type StreakCounterProps = ComponentProps<"output"> & {
+  /** Days in a row. */
+  count: number;
+  /** Whether today's goal is done. A streak that still needs today shows a gray flame. */
+  active?: boolean;
+  size?: "sm" | "md" | "lg";
+};
+
+const counterSizes = {
+  lg: { flame: "size-14", text: "text-5xl" },
+  md: { flame: "size-9", text: "text-3xl" },
+  sm: { flame: "size-6", text: "text-xl" },
+} as const;
+
+/**
+ * A flame and a day count. When the count changes, the flame wiggles and the number bumps.
+ */
+export const StreakCounter = ({
+  count,
+  active = true,
+  size = "md",
+  className,
+  ...props
+}: StreakCounterProps) => (
+  <output
+    aria-label={`${count} day streak${active ? "" : ", not done today"}`}
+    className={cn("inline-flex items-center gap-1.5", className)}
+    {...props}
+  >
+    <Flame
+      key={`flame-${count}`}
+      lit={active}
+      className={cn(counterSizes[size].flame, "animate-wiggle")}
+    />
+    <span
+      key={`count-${count}`}
+      aria-hidden="true"
+      className={cn(
+        "animate-bump font-display leading-none font-semibold tabular-nums",
+        active ? "text-streak-ink" : "text-muted-foreground",
+        counterSizes[size].text
+      )}
+    >
+      {count}
+    </span>
+  </output>
+);
+
+export type StreakWeekProps = ComponentProps<"ol"> & {
+  /** One entry per day, oldest first. `true` means the goal was met that day. */
+  days: { label: string; done: boolean }[];
+  /** The index of today in `days`. */
+  today?: number;
+};
+
+/** A week of days. Each day with the goal met gets a lit flame. */
+export const StreakWeek = ({
+  days,
+  today,
+  className,
+  ...props
+}: StreakWeekProps) => (
+  <ol className={cn("flex w-full justify-between gap-1", className)} {...props}>
+    {days.map((day, index) => (
+      <li key={day.label} className="flex flex-col items-center gap-1.5">
+        <span
+          className={cn(
+            "text-muted-foreground text-xs font-extrabold",
+            index === today && "text-streak-ink"
+          )}
+        >
+          {day.label}
+        </span>
+        <span
+          className={cn(
+            "bg-muted flex size-10 items-center justify-center rounded-full",
+            day.done && "bg-streak-soft",
+            index === today &&
+              "ring-streak ring-offset-card ring-3 ring-offset-2"
+          )}
+        >
+          <Flame lit={day.done} className="size-6" />
+          <span className="sr-only">
+            {day.done ? "Goal met" : "Goal not met"}
+          </span>
+        </span>
+      </li>
+    ))}
+  </ol>
+);

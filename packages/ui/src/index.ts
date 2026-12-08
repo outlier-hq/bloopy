@@ -8,6 +8,42 @@ export type {
   IconButtonProps,
 } from "./components/button.tsx";
 
+export { Achievement, AchievementBadge } from "./components/achievement.tsx";
+
+export type {
+  AchievementBadgeProps,
+  AchievementProps,
+  AchievementTone,
+} from "./components/achievement.tsx";
+
+export { Celebration } from "./components/celebration.tsx";
+
+export type { CelebrationProps } from "./components/celebration.tsx";
+
+export { confetti } from "./components/confetti.ts";
+
+export type { ConfettiOptions } from "./components/confetti.ts";
+
+export { Mascot } from "./components/mascot.tsx";
+
+export type {
+  MascotColor,
+  MascotMood,
+  MascotProps,
+} from "./components/mascot.tsx";
+
+export { Flame, StreakCounter, StreakWeek } from "./components/streak.tsx";
+
+export type {
+  FlameProps,
+  StreakCounterProps,
+  StreakWeekProps,
+} from "./components/streak.tsx";
+
+export { XpBar } from "./components/xp-bar.tsx";
+
+export type { XpBarProps } from "./components/xp-bar.tsx";
+
 export { Avatar } from "./components/avatar.tsx";
 
 export type { AvatarProps } from "./components/avatar.tsx";
