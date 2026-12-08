@@ -8,6 +8,99 @@ export type {
   IconButtonProps,
 } from "./components/button.tsx";
 
+export { Avatar } from "./components/avatar.tsx";
+
+export type { AvatarProps } from "./components/avatar.tsx";
+
+export { Badge } from "./components/badge.tsx";
+
+export type { BadgeProps, BadgeTone } from "./components/badge.tsx";
+
+export {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "./components/card.tsx";
+
+export { Choice, ChoiceGroup } from "./components/choice-group.tsx";
+
+export type {
+  ChoiceGroupProps,
+  ChoiceProps,
+  ChoiceStatus,
+} from "./components/choice-group.tsx";
+
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogTitle,
+  DialogTrigger,
+} from "./components/dialog.tsx";
+
+export type { DialogContentProps } from "./components/dialog.tsx";
+
+export {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "./components/popover.tsx";
+
+export type { PopoverContentProps } from "./components/popover.tsx";
+
+export { Progress } from "./components/progress.tsx";
+
+export type { ProgressProps, ProgressTone } from "./components/progress.tsx";
+
+export {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "./components/sheet.tsx";
+
+export type { SheetContentProps } from "./components/sheet.tsx";
+
+export { TabBar, TabBarItem } from "./components/tab-bar.tsx";
+
+export type { TabBarItemProps, TabBarProps } from "./components/tab-bar.tsx";
+
+export { Tabs, TabsList, TabsPanel, TabsTab } from "./components/tabs.tsx";
+
+export type {
+  TabsListProps,
+  TabsPanelProps,
+  TabsProps,
+  TabsTabProps,
+} from "./components/tabs.tsx";
+
+export { Toaster, dismissToast, toast } from "./components/toast.tsx";
+
+export type {
+  ToastOptions,
+  ToastType,
+  ToasterProps,
+} from "./components/toast.tsx";
+
+export {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "./components/tooltip.tsx";
+
+export type { TooltipContentProps } from "./components/tooltip.tsx";
+
 export { Checkbox } from "./components/checkbox.tsx";
 
 export type { CheckboxProps } from "./components/checkbox.tsx";
