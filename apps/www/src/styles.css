@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "@bloopy/ui/styles.css";
+
+body {
+  @apply bg-surface text-ink font-sans antialiased;
+}

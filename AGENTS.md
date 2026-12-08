@@ -1,0 +1,48 @@
+# AGENTS.md
+
+Instructions for AI agents that read or change this repository.
+
+## Project
+
+Bloopy is an open-source React component library from Outlier. Its style is chunky, bubbly, soft, cartoonish, and gamified: "UI that feels good to press". Read [docs/product/brief.md](docs/product/brief.md) before you make design or scope decisions.
+
+- Build components on Base UI (`@base-ui/react`). Do not write accessibility primitives from scratch.
+- Style with Tailwind CSS v4 and the tokens in `packages/ui/src/styles.css`. Do not hardcode colors, radii, or press depth in components.
+- Keep components composable, in the shadcn style. The library will ship as a shadcn registry.
+- Design for touch first: large targets, bottom sheets, and safe areas.
+- Take the principles of Duolingo-style UI (press depth, springs, bright colors, round shapes). Do not copy Duolingo's shapes, colors, or characters.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `packages/ui` | `@bloopy/ui`. Components in `src/components/`, tokens in `src/styles.css`, tests in `tests/`. |
+| `apps/www` | The playground site. It imports `@bloopy/ui` from source. |
+| `docs/` | Product and engineering documentation. |
+
+Do not create empty directories for future work. Add a package or app only when real content exists for it.
+
+## Workflow
+
+- Run `vp run ready` before you hand off code. It formats, lints, type checks, finds unused code, and runs tests.
+- Run `vp run build` when you change build or app code.
+- Each pull request that changes a package adds a changeset (`vp run changeset`).
+- Commit messages and pull request titles follow Conventional Commits, for example `feat(ui): add switch`.
+- Never commit secrets.
+
+## Writing
+
+Write documentation in plain English. Use short sentences, active voice, and the same term for the same thing.
+
+<!--VITE PLUS START-->
+
+## Vite+
+
+This project uses Vite+, a unified toolchain built on Vite, Rolldown, Vitest, tsdown, Oxlint, Oxfmt, and Vite Task. Run `vp help` for commands. Docs are at `node_modules/vite-plus/docs` or https://viteplus.dev/guide/.
+
+- `vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script. Check `package.json` first.
+- Run TypeScript files with `vpx <file>`. Do not add `tsx` or `ts-node`.
+- Import test helpers from `vite-plus/test`, not from `vitest`.
+- Run `vp install` after you pull changes.
+
+<!--VITE PLUS END-->

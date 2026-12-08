@@ -1,0 +1,28 @@
+/*
+ * Bloopy design tokens. Draft: the values will change while the style is explored.
+ * Import this file after Tailwind in your app stylesheet:
+ *
+ *   @import "tailwindcss";
+ *   @import "@bloopy/ui/styles.css";
+ */
+
+/* Let Tailwind find the classes that Bloopy components use. */
+@source "./";
+
+@theme {
+  --font-sans: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+
+  --radius-chunk: 1rem;
+
+  --color-surface: oklch(0.99 0.01 300);
+  --color-ink: oklch(0.28 0.04 290);
+
+  --color-primary: oklch(0.68 0.19 290);
+  --color-primary-edge: oklch(0.52 0.19 290);
+  --color-primary-foreground: oklch(0.99 0 0);
+}
+
+:root {
+  /* How far a chunky control sinks when pressed. */
+  --bloopy-press-depth: 4px;
+}

@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Dependencies and build output
+node_modules/
+dist/
+*.local
+
+# Secrets never live in files.
+.env
+.env.*
+!.env.example
+
+# Local agent settings
+.claude/
+
+# Editor settings: only the shared ones are committed
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea

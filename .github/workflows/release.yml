@@ -1,0 +1,39 @@
+# Keeps one "Version Packages" pull request open while changesets are waiting.
+# Merging it updates versions and changelogs, then creates tags and GitHub Releases.
+# Changesets versions only the packages that have a changeset, and tags each one (for example www@0.1.0).
+# Releases do not control deployment: each app deploys on push (see deploy-<app>.yml).
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Version and tag
+    runs-on: ${{ vars.RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version-file: .node-version
+          cache: true
+          run-install: false
+      - run: vp install --frozen-lockfile
+      - uses: changesets/action@v2.1.2
+        with:
+          version-script: pnpm changeset version
+          publish-script: pnpm changeset tag
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
+        env:
+          # @changesets/changelog-github reads this to link each change to its pull request.
+          GITHUB_TOKEN: ${{ github.token }}

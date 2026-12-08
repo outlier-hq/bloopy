@@ -1,0 +1,36 @@
+import ultracite from "ultracite/oxfmt";
+import antiSlop from "ultracite/oxlint/anti-slop";
+import core from "ultracite/oxlint/core";
+import react from "ultracite/oxlint/react";
+import vitest from "ultracite/oxlint/vitest";
+import { defineConfig } from "vite-plus";
+
+// Vite+ settings for the whole repository: format (Oxfmt), lint (Oxlint), staged checks, and tasks.
+const ignorePatterns = [
+  ...(core.ignorePatterns ?? []),
+  ...(ultracite.ignorePatterns ?? []),
+  "**/*.md",
+  ".changeset/**",
+];
+
+export default defineConfig({
+  staged: {
+    "*": "vp check --fix",
+  },
+  fmt: {
+    ...ultracite,
+    ignorePatterns,
+  },
+  lint: {
+    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+    extends: [core, react, vitest, antiSlop],
+    options: { typeAware: true, typeCheck: true },
+    rules: {
+      "vite-plus/prefer-vite-plus-imports": "error",
+    },
+    ignorePatterns,
+  },
+  run: {
+    cache: true,
+  },
+});
