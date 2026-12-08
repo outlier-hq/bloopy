@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "registry": "vpx scripts/build-registry.ts",
-    "dev": "vpx scripts/build-registry.ts && vp dev",
-    "build": "vpx scripts/build-registry.ts && vp build",
+    "registry": "vpx scripts/build-registry.ts && vpx scripts/build-llms.ts",
+    "dev": "vp run registry && vp dev",
+    "build": "vp run registry && vp build",
     "preview": "vp preview",
     "typecheck": "tsc --noEmit"
   },

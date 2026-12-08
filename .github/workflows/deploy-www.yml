@@ -1,0 +1,52 @@
+# Builds apps/www (the site and the shadcn registry) and deploys it to GitHub Pages on each push
+# to main. See docs/engineering/distribution.md.
+name: Deploy www
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-www
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ${{ vars.RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version-file: .node-version
+          cache: true
+          run-install: false
+      - run: vp install --frozen-lockfile
+      - name: Build the site and the registry
+        run: vp run build
+        working-directory: apps/www
+        env:
+          BLOOPY_URL: https://outlier-hq.github.io/bloopy
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: apps/www/dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1

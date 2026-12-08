@@ -20,5 +20,6 @@ dist/
 !.vscode/extensions.json
 .idea
 
-# Built by apps/www/scripts/build-registry.ts
+# Built by apps/www/scripts
 apps/www/public/r/
+apps/www/public/llms.txt
