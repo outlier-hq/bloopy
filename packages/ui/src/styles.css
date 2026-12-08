@@ -136,6 +136,9 @@
   --input: oklch(0.89 0.03 295);
   --ring: oklch(0.58 0.2 292 / 0.45);
   --overlay: oklch(0.25 0.05 290 / 0.4);
+  /* The ball of a switch or a slider. It stays light in both modes. */
+  --knob: oklch(1 0 0);
+  --knob-edge: oklch(0.85 0.035 295);
 
   /* Roles */
   --primary: var(--grape);
@@ -230,10 +233,10 @@
 
   --candy-foreground: oklch(0.25 0.05 290);
 
-  --background: oklch(0.2 0.035 290);
+  --background: oklch(0.215 0.045 290);
   --foreground: oklch(0.96 0.01 295);
-  --card: oklch(0.27 0.045 290);
-  --card-edge: oklch(0.16 0.03 290);
+  --card: oklch(0.28 0.055 290);
+  --card-edge: oklch(0.17 0.04 290);
   --popover: oklch(0.29 0.045 290);
   --muted: oklch(0.31 0.04 290);
   --muted-foreground: oklch(0.76 0.04 290);
@@ -241,6 +244,8 @@
   --input: oklch(0.37 0.045 290);
   --ring: oklch(0.72 0.16 292 / 0.6);
   --overlay: oklch(0.1 0.03 290 / 0.6);
+  --knob: oklch(0.97 0.01 295);
+  --knob-edge: oklch(0.72 0.04 295);
 
   --shine: oklch(1 0 0 / 0.2);
 }
@@ -301,6 +306,8 @@
   --color-ring: var(--ring);
   --color-overlay: var(--overlay);
   --color-shine: var(--shine);
+  --color-knob: var(--knob);
+  --color-knob-edge: var(--knob-edge);
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -349,6 +356,7 @@
 
   --animate-pop-in: pop-in var(--duration-enter) var(--spring) both;
   --animate-wiggle: wiggle 500ms var(--smooth) both;
+  --animate-shake: shake 400ms var(--smooth) both;
   --animate-float: float 3s ease-in-out infinite;
 }
 
@@ -371,6 +379,21 @@
   }
   80% {
     rotate: 2deg;
+  }
+}
+
+@keyframes shake {
+  20% {
+    translate: -6px 0;
+  }
+  40% {
+    translate: 5px 0;
+  }
+  60% {
+    translate: -3px 0;
+  }
+  80% {
+    translate: 2px 0;
   }
 }
 

@@ -27,6 +27,13 @@ export default defineConfig({
     options: { typeAware: true, typeCheck: true },
     rules: {
       "vite-plus/prefer-vite-plus-imports": "error",
+      // Bloopy form controls render the input themselves, so a label may wrap them.
+      "jsx-a11y/label-has-associated-control": [
+        "error",
+        {
+          controlComponents: ["Checkbox", "Input", "Radio", "Slider", "Switch"],
+        },
+      ],
     },
     ignorePatterns,
   },
