@@ -27,7 +27,7 @@ How this differs from Duolingo: Duolingo draws a gray border on secondary button
 ## Color
 
 - **Palette.** Seven candy hues: grape, bubblegum, tangerine, lemon, mint, sky, and cherry. Each has four values: a fill, an edge, a soft tint, and an ink for text on the tint.
-- **Roles.** `primary` is grape. `success` is mint, `warning` is lemon, `info` is sky, and `destructive` is cherry. The reward roles are `xp` (lemon) and `streak` (tangerine).
+- **Roles.** `primary` is grape. `success` is mint, `warning` is lemon, `info` is sky, and `destructive` is cherry. The reward roles are `xp` (lemon), `streak` (tangerine), and `heart` (cherry, for lives).
 - **Text on fills.** White text sits only on the deep fills, at 4.5:1 or more: grape 4.7:1 and cherry 4.5:1 in light mode, grape 4.8:1 and cherry 4.9:1 in dark mode. The bright fills (mint, lemon, sky, tangerine, bubblegum) use dark ink text, at 7:1 or more. Measured with WCAG 2 contrast on 2026-12-09.
 - **Edges of controls.** The focus ring (`--ring`) is solid and has at least 3:1 contrast with every surface: 3.6:1 in light mode and 5.1:1 in dark mode. The edge of a text box, checkbox, radio, or switch that is off (`--input`) has 3:1 or more, so people can see where to type and tap. Card edges (`--border`) are decoration and stay soft.
 - **Color space.** All values are OKLCH, so lightness steps are even across hues.

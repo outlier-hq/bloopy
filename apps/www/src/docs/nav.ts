@@ -49,6 +49,7 @@ export const docGroups: DocGroup[] = [
       { slug: "badge", title: "Badge" },
       { slug: "avatar", title: "Avatar" },
       { slug: "progress", title: "Progress" },
+      { slug: "steps", title: "Steps" },
       { slug: "tabs", title: "Tabs" },
       { slug: "tab-bar", title: "Tab bar" },
     ],
@@ -69,7 +70,9 @@ export const docGroups: DocGroup[] = [
   {
     links: [
       { slug: "xp-bar", title: "XP bar" },
+      { slug: "progress-ring", title: "Progress ring" },
       { slug: "streak", title: "Streak" },
+      { slug: "hearts", title: "Hearts" },
       { slug: "number-ticker", title: "Number ticker" },
       { slug: "achievement", title: "Achievement" },
       { slug: "celebration", title: "Celebration" },

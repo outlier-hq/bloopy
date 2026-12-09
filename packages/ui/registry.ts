@@ -174,6 +174,14 @@ export const registry = {
       files: ["src/components/progress.tsx"],
     },
     {
+      name: "steps",
+      type: "registry:ui",
+      title: "Steps",
+      description:
+        "Onboarding progress, such as step 2 of 4, as segments that fill or dots that grow.",
+      files: ["src/components/steps.tsx"],
+    },
+    {
       name: "tabs",
       type: "registry:ui",
       title: "Tabs",
@@ -259,6 +267,22 @@ export const registry = {
       title: "XP bar",
       description: "An experience bar that floats a +XP chip when XP goes up.",
       files: ["src/components/xp-bar.tsx"],
+    },
+    {
+      name: "progress-ring",
+      type: "registry:ui",
+      title: "Progress ring",
+      description:
+        "A chunky ring for a daily goal, with content in the middle. It bumps when the goal is met.",
+      files: ["src/components/progress-ring.tsx"],
+    },
+    {
+      name: "hearts",
+      type: "registry:ui",
+      title: "Hearts",
+      description:
+        "Lives as hearts, in a row or as one heart and a count. A lost heart pops off.",
+      files: ["src/components/hearts.tsx"],
     },
     {
       name: "number-ticker",

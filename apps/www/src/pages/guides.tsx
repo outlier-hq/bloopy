@@ -131,7 +131,7 @@ const Theme = () => (
     <List
       items={[
         "`success`, `warning`, and `info` for feedback, next to shadcn's `destructive`.",
-        "`xp` and `streak` for rewards, so XP and streaks look the same everywhere.",
+        "`xp`, `streak`, and `heart` for rewards, so XP, streaks, and lives look the same everywhere.",
         "Each role has `-edge`, `-soft`, and `-ink` steps, like the hues.",
       ]}
     />
