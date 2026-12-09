@@ -537,6 +537,69 @@ export const registry = {
       files: ["src/components/direction.tsx"],
     },
     {
+      name: "table",
+      type: "registry:ui",
+      title: "Table",
+      description:
+        "A table in a raised, rounded card. It scrolls sideways inside the card on a phone, and numbers line up in columns.",
+      files: ["src/components/table.tsx"],
+    },
+    {
+      name: "pagination",
+      type: "registry:ui",
+      title: "Pagination",
+      description:
+        'Round page links that press like buttons, with Previous and Next. On a phone it shows "Page 2 of 9" instead of the page links.',
+      files: ["src/components/pagination.tsx"],
+    },
+    {
+      name: "toolbar",
+      type: "registry:ui",
+      title: "Toolbar",
+      description:
+        "A raised bar of tools, toggles, and separators. The arrow keys move between tools in the reading direction.",
+      files: ["src/components/toolbar.tsx"],
+    },
+    {
+      name: "preview-card",
+      type: "registry:ui",
+      title: "Preview card",
+      description:
+        "A peek at what a link leads to, on hover or focus, with the look of a popover.",
+      files: ["src/components/preview-card.tsx"],
+    },
+    {
+      name: "scroll-area",
+      type: "registry:ui",
+      title: "Scroll area",
+      description:
+        "A box that scrolls its content, with round, chunky scrollbars that show on hover and while scrolling.",
+      files: ["src/components/scroll-area.tsx"],
+    },
+    {
+      name: "meter",
+      type: "registry:ui",
+      title: "Meter",
+      description:
+        "A thick bar for a value in a known range, such as storage used. It looks like a progress bar.",
+      files: ["src/components/meter.tsx"],
+    },
+    {
+      name: "collapsible",
+      type: "registry:ui",
+      title: "Collapsible",
+      description:
+        'One section that opens and closes, such as "Show more", with a trigger that presses.',
+      files: ["src/components/collapsible.tsx"],
+    },
+    {
+      name: "separator",
+      type: "registry:ui",
+      title: "Separator",
+      description: "A thick, round line between groups of content.",
+      files: ["src/components/separator.tsx"],
+    },
+    {
       name: "lesson-complete",
       type: "registry:block",
       title: "Lesson complete",

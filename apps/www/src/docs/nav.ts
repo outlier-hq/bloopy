@@ -61,6 +61,8 @@ export const docGroups: DocGroup[] = [
       { slug: "swipe-actions", title: "Swipe actions" },
       { slug: "pull-to-refresh", title: "Pull to refresh" },
       { slug: "accordion", title: "Accordion" },
+      { slug: "collapsible", title: "Collapsible" },
+      { slug: "separator", title: "Separator" },
       { slug: "empty-state", title: "Empty state" },
       { slug: "alert", title: "Alert" },
       { slug: "speech-bubble", title: "Speech bubble" },
@@ -107,6 +109,17 @@ export const docGroups: DocGroup[] = [
       { slug: "mascot", title: "Mascot" },
     ],
     title: "Reward kit",
+  },
+  {
+    links: [
+      { slug: "table", title: "Table" },
+      { slug: "pagination", title: "Pagination" },
+      { slug: "toolbar", title: "Toolbar" },
+      { slug: "preview-card", title: "Preview card" },
+      { slug: "scroll-area", title: "Scroll area" },
+      { slug: "meter", title: "Meter" },
+    ],
+    title: "Desktop",
   },
   {
     links: [{ slug: "lesson-complete", title: "Lesson complete" }],

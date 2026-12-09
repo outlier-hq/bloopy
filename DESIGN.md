@@ -60,6 +60,8 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Offer quick actions on a list row, such as Archive and Delete | `SwipeItem` and `SwipeAction` in a `List` | A row of small icon buttons on every row |
 | Let people load new content at the top of a feed | `PullToRefresh` | A Refresh button alone, or the browser's own pull to refresh |
 | Let people open one of many answers or sections | `Accordion` | A list of `Card`s with a show-more button |
+| Let people open one section, such as "Show more" under a tip | `Collapsible` | An `Accordion` with one item, or a `Button` that swaps the text |
+| Set apart groups that space alone does not | `Separator` | A `div` with a border, or an `hr` styled by hand |
 | Show a phone sheet at half height that people can drag to full | `Sheet` with `snapPoints={[0.5, 1]}` | Two sheets of different heights |
 | Confirm that something happened | `toast()` | A `Dialog` |
 | Show a message inside a screen, such as "You are offline" or a tip | `Alert` | A `toast()` that people miss, or a `Card` with a colored border |
@@ -73,6 +75,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Hold the place of content that is loading | `Skeleton` | A `Spinner` in the middle of an empty card |
 | Show a short wait, such as saving | `Spinner` | A `Skeleton`, or text that says "Loading..." |
 | Show progress through a task | `Progress` | `XpBar` |
+| Show an amount in a known range, such as storage used | `Meter` | `Progress`, which screen readers read as a task |
 | Show where people are in a short flow, such as onboarding | `Steps` | `Progress` or a "2/4" `Badge` |
 | Show a few slides people swipe, such as welcome screens or a row of lesson cards | `Carousel` with `CarouselDots` | `Tabs`, or a carousel that moves by itself |
 | Point out the parts of a new screen, once | `CoachMarks` | A `Popover` on each part, or a `Dialog` full of screenshots |
@@ -90,6 +93,11 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Cheer someone on | `Mascot` | A stock illustration |
 | Let Bloop, or a tutor, say something | `SpeechBubble` next to a `Mascot` or an `Avatar` | A `Card` or a `Tooltip` |
 | Show the end of a lesson | The `lesson-complete` block | A `Celebration` on top of the lesson |
+| Show data people compare across rows and columns, on a desktop screen | `Table` | A grid of `div`s, or a `List` with columns |
+| Move through the pages of a long list or table | `Pagination` | A row of `Button`s, or Previous and Next alone |
+| Group tools that act on one thing, such as Bold and Undo | `Toolbar` with `ToolbarToggle` and `ToolbarButton` | A row of `ToggleButton`s and `IconButton`s |
+| Preview a profile or a lesson behind a link, on hover | `PreviewCard` | A `Tooltip` with rich content, or a `Popover` that opens on hover |
+| Scroll a list inside a fixed space, with styled scrollbars | `ScrollArea` | A `div` with `overflow-auto` and browser scrollbars |
 
 ## Buttons
 
