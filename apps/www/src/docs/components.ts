@@ -1011,6 +1011,103 @@ const docs = {
       "With reduced motion, the check mark appears without the spring.",
     ],
   },
+  "checkbox-group": {
+    anatomy: `<CheckboxGroup>
+  <CheckboxGroupLabel />
+  <CheckboxGroupItem parent />
+  <CheckboxGroupItem />
+</CheckboxGroup>`,
+    demos: ["checkbox-group"],
+    item: "checkbox-group",
+    lede: 'Chunky checkboxes that share one list of ticked values, with a label for the group and a "Select all" box.',
+    notes: [
+      "Use it when people tick any number of items from one list, such as which notifications to get.",
+      "Give each `CheckboxGroupItem` a `value`. The group's value is the list of ticked values.",
+      'For a "Select all" box, pass every value as `allValues`, and add a `CheckboxGroupItem` with `parent` first. It shows a dash when only some boxes are ticked, and the other boxes move in under it.',
+      "In a `Form`, wrap the group in a `Field` with a `name`. The form submits the list of ticked values.",
+      "For short options that look like buttons, such as topics, use `ChipGroup`.",
+    ],
+    baseUi: "checkbox-group",
+    api: [
+      {
+        name: "CheckboxGroup",
+        baseUi: "CheckboxGroup",
+        description:
+          "Holds the shared value. It renders a Base UI `Fieldset`, so `CheckboxGroupLabel` names the group.",
+        props: [
+          {
+            name: "value",
+            type: "string[]",
+            description: "The ticked values, when you control them.",
+          },
+          {
+            name: "defaultValue",
+            type: "string[]",
+            description:
+              "The values ticked at the start, when the group controls itself.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: string[], details) => void",
+            description: "Called when a box is ticked or unticked.",
+          },
+          {
+            name: "allValues",
+            type: "string[]",
+            description: "Every value in the group. Needed for a `parent` box.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims every box and its label, and stops changes.",
+          },
+        ],
+      },
+      {
+        name: "CheckboxGroupLabel",
+        baseUi: "Fieldset.Legend",
+        description:
+          "The name of the group. Screen readers read it with each box.",
+        props: [],
+      },
+      {
+        name: "CheckboxGroupItem",
+        description:
+          "A `Checkbox` with its text in a `label`, so the whole row is a target. `className` goes on the row. Every other prop goes on the `Checkbox`.",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            description: "The value this box adds to the group when ticked.",
+          },
+          {
+            name: "parent",
+            type: "boolean",
+            default: "false",
+            description:
+              'Makes it the "Select all" box. It ticks or unticks every box in `allValues`.',
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays the toggle sound when the box changes. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Space", action: "Ticks or unticks the box in focus." },
+      { keys: "Tab", action: "Moves focus to the next box." },
+    ],
+    accessibility: [
+      "The group has the `group` role, named by `CheckboxGroupLabel`.",
+      "Each box has the `checkbox` role, named by its text. The parent box is announced as mixed when only some boxes are ticked.",
+      "With reduced motion, the check marks appear without the spring.",
+    ],
+  },
   chip: {
     anatomy: `<ChipGroup>
   <Chip />
@@ -2289,6 +2386,109 @@ const docs = {
       "With reduced motion, errors appear without the shake.",
     ],
   },
+  fieldset: {
+    anatomy: `<Fieldset>
+  <FieldsetLegend />
+  <Field />
+</Fieldset>`,
+    demos: ["fieldset"],
+    item: "fieldset",
+    lede: "Groups related fields under one title, such as an address.",
+    notes: [
+      'Use it when a form has more than one part, such as "Your account" and "Your address".',
+      "`disabled` on the `Fieldset` disables every field in it.",
+      "For a single field, a `FieldLabel` is enough. For a list of checkboxes, use `CheckboxGroup`.",
+    ],
+    baseUi: "fieldset",
+    api: [
+      {
+        name: "Fieldset",
+        baseUi: "Fieldset.Root",
+        description: "A native `fieldset` with no border.",
+        props: [
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Disables every field in the group.",
+          },
+        ],
+      },
+      {
+        name: "FieldsetLegend",
+        baseUi: "Fieldset.Legend",
+        description: "The title of the group, in the display font.",
+        props: [],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "The fieldset is a group, named by its legend. Screen readers read the legend when focus enters the group.",
+    ],
+  },
+  form: {
+    anatomy: `<Form>
+  <Field>
+    <FieldLabel />
+    <Input />
+    <FieldError />
+  </Field>
+</Form>`,
+    demos: ["form"],
+    item: "form",
+    lede: "A form that checks its fields before it submits, and puts each server error on the field it belongs to.",
+    notes: [
+      "Give each `Field` a `name`. `onFormSubmit` gets the values as an object keyed by those names.",
+      'Check values with native rules, such as `required`, `type="email"`, and `minLength`. Show a message for each rule with `FieldError` and `match`.',
+      'After the server answers, pass its errors as `errors`, such as `{ username: "That name is taken." }`. A `FieldError` without `match` shows it. The error goes away when the person changes the field.',
+      "On submit, focus moves to the first field with an error.",
+      "To use React Hook Form or TanStack Form, see the forms guide.",
+    ],
+    baseUi: "form",
+    api: [
+      {
+        name: "Form",
+        baseUi: "Form",
+        description: "A native `form` with a gap between its fields.",
+        props: [
+          {
+            name: "onFormSubmit",
+            type: "(values: Record<string, any>, details) => void",
+            description:
+              "Called with the values when every field is valid. It stops the page from reloading.",
+          },
+          {
+            name: "errors",
+            type: "Record<string, string | string[]>",
+            description:
+              "Errors from the server, keyed by each `Field`'s `name`.",
+          },
+          {
+            name: "validationMode",
+            type: '"onSubmit" | "onBlur" | "onChange"',
+            default: '"onSubmit"',
+            description:
+              "When fields check their values. After the first submit, they check again on each change.",
+          },
+          {
+            name: "actionsRef",
+            type: "RefObject<{ validate: (name?: string) => void }>",
+            description: "Lets you check all fields, or one, from your code.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter",
+        action: "Submits the form from a text input.",
+      },
+    ],
+    accessibility: [
+      "Each invalid input gets `aria-invalid`, and its `FieldError` is linked to it with `aria-describedby`.",
+      "On a submit with errors, focus moves to the first invalid field, so screen reader users hear what to fix.",
+    ],
+  },
   hearts: {
     demos: ["hearts"],
     item: "hearts",
@@ -2370,6 +2570,161 @@ const docs = {
       "Each change is read from a polite live region that stays in the page.",
       "Empty hearts are gray with an outline, so the count does not rely on color alone.",
       "With reduced motion, the row does not shake, and a lost heart turns gray without popping off.",
+    ],
+  },
+  "input-group": {
+    anatomy: `<InputGroup>
+  <InputGroupAddon />
+  <InputGroupInput />
+  <InputGroupAddon>
+    <InputGroupButton />
+  </InputGroupAddon>
+</InputGroup>`,
+    demos: ["input-group", "password-input", "search-input"],
+    item: "input-group",
+    lede: "An input with an icon, text, or a button at the start or the end. It ships with a password input and a search input.",
+    notes: [
+      "Put `InputGroupAddon`s before or after the `InputGroupInput`. Their place sets their side, and it mirrors right to left.",
+      "Wrap it in a `Field` with a `FieldLabel`, as you would an `Input`. The label names the input inside.",
+      'In an addon, use `InputGroupButton` for a short word, or an `IconButton` with `size="sm"` and an `aria-label` for an icon.',
+      '`PasswordInput` has a "Show" button that shows the password as text. Focus and the caret stay put, so people can keep typing.',
+      "`SearchInput` has a search icon and a clear button that shows while there is text. Escape clears the text too. Give it an `aria-label` when it has no `FieldLabel`.",
+      "For an input that picks from a list, use `Combobox`.",
+    ],
+    baseUi: "input",
+    api: [
+      {
+        name: "InputGroup",
+        description:
+          "The soft well around the input and its addons. A click on an icon or text in it focuses the input.",
+        props: [],
+      },
+      {
+        name: "InputGroupInput",
+        baseUi: "Input",
+        description:
+          "The input inside the well. It takes every prop of `Input`.",
+        props: [],
+      },
+      {
+        name: "InputGroupAddon",
+        description:
+          "An icon, text, or a button at the start or the end. A button at the edge moves closer to the edge of the well.",
+        props: [],
+      },
+      {
+        name: "InputGroupButton",
+        description: "A small chunky `Button` that fits in the well.",
+        props: [
+          {
+            name: "size",
+            type: '"sm" | "icon"',
+            default: '"sm"',
+            description:
+              "`sm` holds a short word. `icon` holds only an icon and needs an `aria-label`.",
+          },
+          {
+            name: "variant",
+            type: "ButtonVariant",
+            default: '"soft"',
+            description: "The color, as on `Button`.",
+          },
+        ],
+      },
+      {
+        name: "PasswordInput",
+        description:
+          'A password input with a "Show" button. `className` goes on the well. Every other prop goes on the input.',
+        props: [
+          {
+            name: "showLabel",
+            type: "string",
+            default: '"Show"',
+            description: "The button text while the password is hidden.",
+          },
+          {
+            name: "hideLabel",
+            type: "string",
+            default: '"Hide"',
+            description: "The button text while the password shows.",
+          },
+          {
+            name: "showAriaLabel",
+            type: "string",
+            default: '"Show password"',
+            description:
+              "The name of the button for screen readers while the password is hidden. Start it with the button text.",
+          },
+          {
+            name: "hideAriaLabel",
+            type: "string",
+            default: '"Hide password"',
+            description:
+              "The name of the button for screen readers while the password shows. Start it with the button text.",
+          },
+          {
+            name: "shownMessage",
+            type: "string",
+            default: '"Your password is visible"',
+            description: "What screen readers hear after the password shows.",
+          },
+          {
+            name: "hiddenMessage",
+            type: "string",
+            default: '"Your password is hidden"',
+            description:
+              "What screen readers hear after the password hides again.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Disables the input and the button.",
+          },
+        ],
+      },
+      {
+        name: "SearchInput",
+        description:
+          "A search input with a search icon and a clear button. `className` goes on the well. Every other prop goes on the input.",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            description: "The text, when you control it.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: string, details) => void",
+            description:
+              "Called when the text changes, including when it is cleared.",
+          },
+          {
+            name: "clearLabel",
+            type: "string",
+            default: '"Clear search"',
+            description: "The name of the clear button, for screen readers.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Escape",
+        action:
+          "In `SearchInput`, clears the text. When it is already empty, Escape goes on to close a dialog around it.",
+      },
+      {
+        keys: "Space Enter",
+        action: 'Presses the button in focus, such as "Show".',
+      },
+      { keys: "Tab", action: "Moves focus from the input to its buttons." },
+    ],
+    accessibility: [
+      "The input takes its name from the `FieldLabel`. Icons and text in addons are decoration, so give the input a label that says what to type.",
+      'The button\'s name changes with its text, from "Show password" to "Hide password", so the visible word is always part of the name. A status message says whether the password is visible. This follows the GOV.UK password input.',
+      '`SearchInput` is a native `type="search"` input, so it has the `searchbox` role, and phones show a search key.',
+      "The clear button returns focus to the input, so keyboard users do not lose their place.",
     ],
   },
   list: {

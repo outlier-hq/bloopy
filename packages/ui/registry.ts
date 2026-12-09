@@ -77,6 +77,29 @@ export const registry = {
       files: ["src/components/field.tsx"],
     },
     {
+      name: "input-group",
+      type: "registry:ui",
+      title: "Input group",
+      description:
+        "An input with an icon, text, or a button at the start or end, plus a password input with a Show button and a search input with a clear button.",
+      files: ["src/components/input-group.tsx"],
+    },
+    {
+      name: "form",
+      type: "registry:ui",
+      title: "Form",
+      description:
+        "A form that checks its fields before it submits, and shows server errors on the fields they belong to.",
+      files: ["src/components/form.tsx"],
+    },
+    {
+      name: "fieldset",
+      type: "registry:ui",
+      title: "Fieldset",
+      description: "Groups related fields under one legend.",
+      files: ["src/components/fieldset.tsx"],
+    },
+    {
       name: "select",
       type: "registry:ui",
       title: "Select",
@@ -154,6 +177,14 @@ export const registry = {
       title: "Checkbox",
       description: "A chunky checkbox whose check mark pops in.",
       files: ["src/components/checkbox.tsx"],
+    },
+    {
+      name: "checkbox-group",
+      type: "registry:ui",
+      title: "Checkbox group",
+      description:
+        "Chunky checkboxes that share one value, with a group label and a Select all box that shows a dash when only some are ticked.",
+      files: ["src/components/checkbox-group.tsx"],
     },
     {
       name: "radio-group",

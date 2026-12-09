@@ -295,6 +295,47 @@ export type {
   TextareaProps,
 } from "./components/field.tsx";
 
+export {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  PasswordInput,
+  SearchInput,
+} from "./components/input-group.tsx";
+
+export type {
+  InputGroupAddonProps,
+  InputGroupButtonProps,
+  InputGroupInputProps,
+  InputGroupProps,
+  PasswordInputProps,
+  SearchInputProps,
+} from "./components/input-group.tsx";
+
+export { Form } from "./components/form.tsx";
+
+export type { FormProps } from "./components/form.tsx";
+
+export { Fieldset, FieldsetLegend } from "./components/fieldset.tsx";
+
+export type {
+  FieldsetLegendProps,
+  FieldsetProps,
+} from "./components/fieldset.tsx";
+
+export {
+  CheckboxGroup,
+  CheckboxGroupItem,
+  CheckboxGroupLabel,
+} from "./components/checkbox-group.tsx";
+
+export type {
+  CheckboxGroupItemProps,
+  CheckboxGroupLabelProps,
+  CheckboxGroupProps,
+} from "./components/checkbox-group.tsx";
+
 export { NumberStepper } from "./components/number-stepper.tsx";
 
 export type { NumberStepperProps } from "./components/number-stepper.tsx";

@@ -32,7 +32,13 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Show an average rating | `Rating` with `readOnly` | Star icons with no accessible name |
 | Turn a setting on or off right away | `Switch` | `Checkbox` |
 | Tick an item in a form that people submit | `Checkbox` | `Switch` |
+| Tick any number of items in a list, with "Select all" | `CheckboxGroup` and `CheckboxGroupItem` | `Checkbox`es with your own select-all state |
 | Enter text | `Field`, `FieldLabel`, and `Input` | A bare `Input` without a label |
+| Enter a password | `Field`, `FieldLabel`, and `PasswordInput` | An `Input` with your own show button |
+| Search a list or a page | `SearchInput` | An `Input` with a search icon placed on top |
+| Put an icon, a unit, or a button inside an input | `InputGroup`, `InputGroupAddon`, and `InputGroupInput` | An icon placed over an `Input` with padding |
+| Submit a form and show server errors on its fields | `Form` with `errors`, and a `Field` with a `name` for each control | A `form` with your own error state |
+| Group related fields under a title, such as an address | `Fieldset` and `FieldsetLegend` | A heading above a `div` |
 | Enter a longer answer, such as a note | `Field`, `FieldLabel`, and `Textarea` | An `Input` |
 | Enter a one-time code, such as a sign-in code | `Field`, `FieldLabel`, and `OtpField` | Six separate `Input`s, or one `Input` |
 | Pick one option from five or more in a form | `Select` | `RadioGroup` with a long list |
