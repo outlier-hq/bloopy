@@ -1,5 +1,17 @@
 # @bloopy/ui
 
+## 0.8.0
+
+### Minor Changes
+
+- [#48](https://github.com/outlier-hq/bloopy/pull/48) [`9ccde36`](https://github.com/outlier-hq/bloopy/commit/9ccde3627e3bb7e3dcc02794ff41a26fc1a53d22) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add Table, Pagination, Toolbar, Preview card, Scroll area, Meter, Collapsible, and Separator. `MenuSeparator` now builds on `Separator`, with no change in how it looks.
+
+- [#49](https://github.com/outlier-hq/bloopy/pull/49) [`5be946f`](https://github.com/outlier-hq/bloopy/commit/5be946f464f0b979d1f25acc0f0ee0fd631894ab) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add the desktop navigation parts. `Sidebar` is a side panel that collapses to icons on a wide screen and slides in from the start side as a sheet on a phone. `CommandPalette` searches for any action, with groups, an empty state, and keyboard hints, in a dialog on a desktop and a bottom sheet on a phone. `NavigationMenu` gives a site header pressable triggers and springy panels of links. `Menubar` and `ContextMenu` open menus with the look of `Menu`, and a long press opens a context menu on a touch screen. `Breadcrumb` shows the trail of pages, with a menu for a long middle and separators that mirror right to left. `Kbd` and `KbdGroup` show keys and shortcuts. `menu.tsx` now exports `MenuDropdown` and `menuPopupStyles`, which the new menus share.
+
+- [#45](https://github.com/outlier-hq/bloopy/pull/45) [`c4cb387`](https://github.com/outlier-hq/bloopy/commit/c4cb3879955176ad5d6ddda8061612e270e6fdba) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add `InputGroup`, with `PasswordInput` (a "Show" button) and `SearchInput` (a clear button and Escape to clear), plus `Form`, `Fieldset`, and `CheckboxGroup` with a "Select all" box. A new forms guide shows them with React Hook Form and TanStack Form.
+
+- [#46](https://github.com/outlier-hq/bloopy/pull/46) [`815b51b`](https://github.com/outlier-hq/bloopy/commit/815b51b3dafe6470b705f638485af365b5066bb2) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add the lesson kit. `Alert` shows a message inside a screen, such as "You are offline", in the info, success, warning, and destructive tones, with an icon or Bloop and an action. `AvatarGroup` stacks avatars with a ring and a "+N" count, and reads as one sentence to screen readers. `SpeechBubble` lets Bloop or a tutor speak, with a tail that points at the speaker and mirrors right to left. `AnswerFeedback` is the panel that slides up after "Check" in a lesson: right or wrong, why, and "Continue". It plays the success or error cue, moves focus to "Continue", and keeps clear of the home indicator. `Leaderboard` ranks people by XP in an ordered `List`, with medals for the top three, the current person highlighted, and promotion and demotion zones. `List` takes a `render` prop, so it can be an `ol`, and `Avatar` takes its size from an `AvatarGroup`.
+
 ## 0.7.0
 
 ### Minor Changes
