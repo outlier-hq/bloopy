@@ -41,7 +41,7 @@ Do not change the decision in an approved ADR. Write a new ADR, set the old one 
 | [ADR-0006](0006-build-the-chart-on-recharts.md) | Build the chart on Recharts | `approved` | 2026-12-09 |
 | [ADR-0007](0007-highlight-code-with-shiki.md) | Highlight code with Shiki | `approved` | 2026-12-09 |
 | [ADR-0008](0008-build-resizable-panels-on-react-resizable-panels.md) | Build resizable panels on react-resizable-panels | `approved` | 2026-12-09 |
-| [ADR-0009](0009-test-in-the-browser-with-vitest-and-playwright.md) | Test in the browser with Vitest browser mode and Playwright | `proposed` | 2026-12-09 |
+| [ADR-0009](0009-test-in-the-browser-with-vitest-and-playwright.md) | Test in the browser with Vitest browser mode and Playwright | `approved` | 2026-12-09 |
 
 ADR-0001 to ADR-0003 were written on 2026-12-09, after the decisions. They record what the [product brief](../../product/brief.md) and [Distribution](../distribution.md) already say.
 

@@ -207,8 +207,10 @@ export const CarouselContent = ({
   return (
     <div
       ref={context?.setViewport}
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- A scroller must take focus, or Safari does not let the keyboard scroll it (axe `scrollable-region-focusable`).
+      tabIndex={0}
       className={cn(
-        "flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth motion-reduce:scroll-auto",
+        "focus-ring flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth focus-visible:-outline-offset-4 motion-reduce:scroll-auto",
         "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         className
       )}

@@ -126,6 +126,36 @@ const packageName = (specifier: string) => {
 const peerPackages = new Set(["react", "react-dom"]);
 
 /*
+ * The version range of each npm package, from the pnpm catalog. Items name their dependencies with
+ * these ranges, such as `recharts@^3.11.3`, so the shadcn CLI installs a release within the major
+ * version Bloopy is built and tested with, and a new major release cannot break an install.
+ */
+const catalog = new Map(
+  [
+    ...readFileSync(
+      path.resolve(import.meta.dirname, "../../../pnpm-workspace.yaml"),
+      "utf-8"
+    )
+      .split(/^catalog:\n/mu)[1]
+      .split(/^\S/mu)[0]
+      .matchAll(/^ {2}"?(?<name>[^":\s]+)"?: (?<range>\S+)$/gmu),
+  ].map((match) => [match.groups?.name ?? "", match.groups?.range ?? ""])
+);
+
+/** Adds the catalog range to an npm package name. Fails when the catalog does not list it. */
+const withVersion = (name: string) => {
+  const range = catalog.get(name);
+
+  if (range === undefined || !/^[\^~]?\d/u.test(range)) {
+    throw new Error(
+      `${name} needs a version range in the catalog in pnpm-workspace.yaml.`
+    );
+  }
+
+  return `${name}@${range}`;
+};
+
+/*
  * Peer dependencies that a package needs at the same version as React. Recharts reads React
  * elements with `react-is`, and a package manager may give it an old copy that misreads React 19
  * elements. See ADR-0006.
@@ -144,11 +174,11 @@ const buildFile = (item: RegistrySourceItem, file: string) => {
         const name = packageName(specifier);
 
         if (!peerPackages.has(name)) {
-          dependencies.add(name);
+          dependencies.add(withVersion(name));
         }
 
         for (const companion of companions.get(name) ?? []) {
-          dependencies.add(companion);
+          dependencies.add(withVersion(companion));
         }
 
         return match;
@@ -325,7 +355,7 @@ const buildTheme = (item: RegistrySourceItem): RegistryItem => {
       ...Object.fromEntries(fonts.map((font) => [`@import "${font}"`, {}])),
       ...toCssObject({ blocks: rest, declarations: {} }),
     },
-    dependencies: fonts,
+    dependencies: fonts.map(withVersion),
     cssVars: {
       // shadcn themes set every role in .dark. Repeat the light aliases there, so they replace it.
       dark: {

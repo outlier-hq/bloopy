@@ -411,7 +411,9 @@ export const PullToRefresh = ({
       <div
         ref={scroller}
         aria-busy={phase === "refreshing"}
-        className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain group-data-pulling/pull:select-none"
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- A scroller must take focus, or Safari does not let the keyboard scroll it (axe `scrollable-region-focusable`).
+        tabIndex={0}
+        className="focus-ring min-h-0 flex-1 overflow-y-auto overscroll-y-contain group-data-pulling/pull:select-none focus-visible:-outline-offset-4"
         {...mouseHandlers}
       >
         <div className="ease-spring-soft translate-y-(--pull) transition-[translate] duration-(--duration-release) group-data-pulling/pull:transition-none motion-reduce:translate-y-0">
