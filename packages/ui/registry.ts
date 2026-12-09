@@ -56,6 +56,30 @@ export const registry = {
       files: ["src/themes/sorbet.css"],
     },
     {
+      name: "theme-blueberry",
+      type: "registry:theme",
+      title: "Blueberry theme",
+      description:
+        "A theme preset: royal blue on cool surfaces, a deep indigo night, very round corners, and the deepest press. Add it after the Bloopy theme.",
+      files: ["src/themes/blueberry.css"],
+    },
+    {
+      name: "theme-licorice",
+      type: "registry:theme",
+      title: "Licorice theme",
+      description:
+        "A theme preset: black and white on neutral gray surfaces, crisp corners, and a shallow press, calm enough for dashboards. Add it after the Bloopy theme.",
+      files: ["src/themes/licorice.css"],
+    },
+    {
+      name: "theme-toffee",
+      type: "registry:theme",
+      title: "Toffee theme",
+      description:
+        "A theme preset: caramel on oat surfaces, an espresso night, and a slightly deeper press. Add it after the Bloopy theme.",
+      files: ["src/themes/toffee.css"],
+    },
+    {
       name: "feedback",
       type: "registry:lib",
       title: "Feedback",

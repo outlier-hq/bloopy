@@ -37,8 +37,8 @@ const themes = [
 ];
 
 describe("themes", () => {
-  it("has at least two presets", () => {
-    expect(presets.length).toBeGreaterThanOrEqual(2);
+  it("has five presets", () => {
+    expect(presets).toHaveLength(5);
   });
 
   describe.each(themes)("$name", ({ stylesheets }) => {
@@ -130,10 +130,13 @@ describe("themes", () => {
           item.type === "registry:theme" &&
           item.files.some((file) => file.startsWith("src/themes/"))
       )
-      .map((item) => `${item.name} ${item.files.join(" ")}`);
+      .map((item) => `${item.name} ${item.files.join(" ")}`)
+      .toSorted();
 
     expect(shipped).toStrictEqual(
-      presets.map((file) => `theme-${path.basename(file, ".css")} src/${file}`)
+      presets
+        .map((file) => `theme-${path.basename(file, ".css")} src/${file}`)
+        .toSorted()
     );
   });
 });

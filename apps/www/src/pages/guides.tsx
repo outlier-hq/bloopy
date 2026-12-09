@@ -141,9 +141,11 @@ const Theme = () => (
 
     <H2>Presets</H2>
     <P>
-      Lagoon (teal on sea-glass) and Sorbet (berry on cream) change the
-      surfaces, the primary color, and the shape, and keep everything else. Add
-      one after the Bloopy theme:
+      Five presets change the surfaces, the primary color, and the shape, and
+      keep everything else: Blueberry (royal blue, very round), Lagoon (teal on
+      sea-glass), Licorice (black and white, crisp, for dashboards), Sorbet
+      (berry on cream), and Toffee (caramel on oat). Add one after the Bloopy
+      theme:
     </P>
     {presets
       .filter((preset) => preset.item !== "theme")

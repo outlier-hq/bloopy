@@ -121,7 +121,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 - Put text on a fill with its `-foreground` token: `bg-primary text-primary-foreground`.
 - Use the candy hues (`grape`, `bubblegum`, `tangerine`, `lemon`, `mint`, `sky`, `cherry`) for decoration, such as medals and mascot colors. Use roles for meaning.
 - Keep `xp` (lemon) for XP, `streak` (tangerine) for streaks, and `heart` (cherry) for lives, so they mean the same thing everywhere.
-- Do not add colors. To rebrand, pick a theme preset (`theme-lagoon` or `theme-sorbet`), or tune one in the theme editor at https://outlier-hq.github.io/bloopy/themes and paste its CSS. Change role tokens by hand only for what the editor does not cover.
+- Do not add colors. To rebrand, pick a theme preset (`theme-blueberry`, `theme-lagoon`, `theme-licorice`, `theme-sorbet`, or `theme-toffee`), or tune one in the theme editor at https://outlier-hq.github.io/bloopy/themes and paste its CSS. Change role tokens by hand only for what the editor does not cover.
 - Keep contrast: 4.5:1 for text, and 3:1 for the focus ring (`--ring`) and the edges of controls (`--input`). Card edges (`--border`) are decoration and may stay soft. Check a new token pair before you use it.
 
 ## Shape and depth

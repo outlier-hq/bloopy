@@ -241,7 +241,7 @@ const text = [
   "",
   `Install everything (theme, fonts, feedback provider, and all components): \`${install("bloopy")} -o\``,
   "",
-  `Theme presets change the look on top of the theme: \`${install("theme-lagoon")}\` (teal, sea-glass surfaces) or \`${install("theme-sorbet")}\` (berry, cream surfaces). The theme editor at ${siteUrl}/themes tunes the primary color, roundness, and press depth, and gives CSS to paste.`,
+  `Theme presets change the look on top of the theme. Add one: \`${install("theme-blueberry")}\` (royal blue, very round), \`theme-lagoon\` (teal, sea-glass surfaces), \`theme-licorice\` (black and white, crisp, for dashboards), \`theme-sorbet\` (berry, cream surfaces), or \`theme-toffee\` (caramel, oat surfaces). The theme editor at ${siteUrl}/themes tunes the primary color, roundness, and press depth, and gives CSS to paste.`,
   "",
   "Components install into `@/components/ui`. The feedback provider installs into `@/lib/feedback` and the press hook into `@/hooks/use-press`.",
   "",
