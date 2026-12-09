@@ -4,6 +4,7 @@ import { useRender } from "@base-ui/react/use-render";
 import {
   createContext,
   use,
+  useCallback,
   useEffect,
   useId,
   useLayoutEffect,
@@ -15,6 +16,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 
 /**
@@ -62,9 +64,6 @@ const sharesOf = (results: Record<string, number>) => {
 /* Custom properties for `style`, such as `{ "--poll-share": "0.5" }`. */
 const cssVariables = (variables: Record<`--${string}`, string>) =>
   Object.fromEntries(Object.entries(variables));
-
-const defaultCountLabel = (count: number) =>
-  `${new Intl.NumberFormat().format(count)} ${count === 1 ? "vote" : "votes"}`;
 
 interface PollContextValue {
   results: Record<string, number>;
@@ -130,13 +129,23 @@ export const Poll = ({
   revealed = false,
   disabled = false,
   cue = true,
-  getCountLabel = defaultCountLabel,
-  yourVoteLabel = "Your vote",
+  getCountLabel: getCountLabelProp,
+  yourVoteLabel: yourVoteLabelProp,
   className,
   children,
   ...props
 }: PollProps) => {
   const { play } = useFeedback();
+  const { locale, messages } = useLocale();
+  const yourVoteLabel = yourVoteLabelProp ?? messages.poll.yourVote;
+
+  const getCountLabel = useCallback(
+    (count: number) =>
+      getCountLabelProp?.(count) ??
+      messages.poll.votes(count, new Intl.NumberFormat(locale).format(count)),
+    [getCountLabelProp, messages, locale]
+  );
+
   const rootRef = useRef<HTMLDivElement>(null);
   const questionId = useId();
   const [hasQuestion, setHasQuestion] = useState(false);

@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { Spinner } from "./spinner.tsx";
 
 /* The gesture numbers. See docs/design/gestures.md. */
@@ -105,7 +106,7 @@ export const SlideToConfirm = ({
   className,
   label,
   doneLabel = label,
-  loadingLabel = "Loading",
+  loadingLabel: loadingLabelProp,
   onConfirm,
   done: doneProp,
   loading = false,
@@ -115,6 +116,8 @@ export const SlideToConfirm = ({
   ...props
 }: SlideToConfirmProps) => {
   const { play } = useFeedback();
+  const { messages } = useLocale();
+  const loadingLabel = loadingLabelProp ?? messages.slideToConfirm.loading;
   const [confirmed, setConfirmed] = useState(false);
   const done = doneProp ?? confirmed;
   const [position, setPosition] = useState(0);

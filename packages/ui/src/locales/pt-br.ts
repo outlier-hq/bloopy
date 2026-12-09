@@ -18,6 +18,10 @@ export const ptBRMessages: Messages = {
     unlocked: ", desbloqueada",
   },
   answerFeedback: { correct: "Correto", incorrect: "Incorreto" },
+  autocomplete: {
+    empty: "Nada corresponde. Você pode manter o que digitou.",
+    showSuggestions: "Mostrar sugestões",
+  },
   breadcrumb: { label: "Trilha de navegação", more: "Mostrar mais páginas" },
   calendar: {
     selected: (day) => `${day}, selecionado`,
@@ -38,7 +42,20 @@ export const ptBRMessages: Messages = {
     next: "Próximo",
     skip: "Pular",
   },
-  codeBlock: { copied: "Copiado", copy: "Copiar", text: "Texto" },
+  codeBlock: { text: "Texto" },
+  colorPicker: {
+    bubblegum: "Chiclete",
+    grape: "Uva",
+    hex: "Código hexadecimal",
+    hue: "Matiz",
+    lemon: "Limão",
+    lightness: "Luminosidade",
+    mint: "Menta",
+    saturation: "Saturação",
+    sky: "Céu",
+    swatches: "Cores",
+    tangerine: "Tangerina",
+  },
   combobox: {
     clear: "Limpar",
     empty: "Nada encontrado. Tente outra palavra.",
@@ -56,6 +73,11 @@ export const ptBRMessages: Messages = {
     pick: "Escolher",
     search: "Buscar comandos",
     upArrow: "Seta para cima",
+  },
+  copyButton: {
+    copied: "Copiado",
+    copy: "Copiar",
+    failed: "Não foi possível copiar",
   },
   countdown: {
     timeLeft: ({ hours, minutes, seconds }) =>
@@ -80,9 +102,33 @@ export const ptBRMessages: Messages = {
   },
   datePicker: { placeholder: "Escolha uma data", title: "Escolha uma data" },
   dialog: { close: "Fechar" },
+  fileUpload: {
+    added: (name) => `${name} adicionado.`,
+    addedMany: (value) =>
+      `${count(value, "arquivo adicionado", "arquivos adicionados")}.`,
+    countMany: (max) =>
+      `Você pode adicionar até ${count(max, "arquivo", "arquivos")}.`,
+    countOne: "Você só pode adicionar um arquivo.",
+    remove: (name) => `Remover ${name}`,
+    removed: (name) => `${name} removido.`,
+    sizeMany: (value, limit) =>
+      `${count(value, "arquivo é", "arquivos são")} grandes demais. Escolha arquivos de até ${limit}.`,
+    sizeOne: (name, limit) =>
+      `${name} é grande demais. Escolha um arquivo de até ${limit}.`,
+    typeMany: (value) =>
+      `${count(value, "arquivo não é", "arquivos não são")} de um tipo que pode ser adicionado aqui.`,
+    typeOne: (name) =>
+      `${name} não é um tipo de arquivo que pode ser adicionado aqui.`,
+  },
   hearts: {
     label: "Vidas",
     value: (lives, max) => `${lives} de ${count(max, "vida", "vidas")}`,
+  },
+  holdButton: { hold: "Toque e segure" },
+  infiniteScroll: {
+    end: "Você chegou ao fim",
+    loadMore: "Carregar mais",
+    loading: "Carregando mais",
   },
   leaderboard: { unit: "XP" },
   numberStepper: { decrement: "Diminuir", increment: "Aumentar" },
@@ -105,6 +151,11 @@ export const ptBRMessages: Messages = {
     showPassword: "Mostrar senha",
     shown: "Sua senha está visível",
   },
+  poll: {
+    votes: (value, formatted) =>
+      `${formatted} ${rules.select(value) === "one" ? "voto" : "votos"}`,
+    yourVote: "Seu voto",
+  },
   progressRing: {
     complete: "Meta concluída",
     value: (value, max) => `${value} de ${max}`,
@@ -121,6 +172,7 @@ export const ptBRMessages: Messages = {
   searchInput: { clear: "Limpar busca" },
   sheet: { close: "Fechar" },
   sidebar: { label: "Principal", trigger: "Barra lateral" },
+  slideToConfirm: { loading: "Carregando" },
   spinner: { label: "Carregando" },
   steps: {
     done: ", concluída",
@@ -132,6 +184,7 @@ export const ptBRMessages: Messages = {
     goalMet: "Meta cumprida",
     goalNotMet: "Meta não cumprida",
   },
+  tableOfContents: { label: "Nesta página" },
   toast: { dismiss: "Fechar", region: "Notificações" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

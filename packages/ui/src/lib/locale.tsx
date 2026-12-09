@@ -25,6 +25,12 @@ export interface Messages {
     correct: string;
     incorrect: string;
   };
+  autocomplete: {
+    /** The name of the chevron button. */
+    showSuggestions: string;
+    /** Shown when no suggestion matches. The typed text still counts. */
+    empty: string;
+  };
   breadcrumb: {
     /** The name of the `nav`. */
     label: string;
@@ -59,10 +65,24 @@ export interface Messages {
     done: string;
   };
   codeBlock: {
-    copy: string;
-    copied: string;
     /** The language pill of plain text. */
     text: string;
+  };
+  colorPicker: {
+    /** The name of the swatch group. */
+    swatches: string;
+    hue: string;
+    saturation: string;
+    lightness: string;
+    /** The label of the hex code field. */
+    hex: string;
+    /** The names of the palette colors, for screen readers. */
+    grape: string;
+    bubblegum: string;
+    tangerine: string;
+    lemon: string;
+    mint: string;
+    sky: string;
   };
   combobox: {
     clear: string;
@@ -83,6 +103,12 @@ export interface Messages {
     move: string;
     pick: string;
     close: string;
+  };
+  copyButton: {
+    copy: string;
+    copied: string;
+    /** Shown when the browser blocks the clipboard. */
+    failed: string;
   };
   countdown: {
     /** What screen readers hear, such as "1 minute 30 seconds left". Parts at 0 are left out. */
@@ -107,10 +133,36 @@ export interface Messages {
   dialog: {
     close: string;
   };
+  fileUpload: {
+    /** One file of a type that is not allowed, such as "notes.exe is not a type of file you can add here." */
+    typeOne: (name: string) => string;
+    typeMany: (count: number) => string;
+    /** One file that is too big. `limit` is already formatted, such as "5 MB". */
+    sizeOne: (name: string, limit: string) => string;
+    sizeMany: (count: number, limit: string) => string;
+    /** Too many files, when only one is allowed. */
+    countOne: string;
+    countMany: (max: number) => string;
+    /** What screen readers hear after a file is added or removed. */
+    added: (name: string) => string;
+    addedMany: (count: number) => string;
+    removed: (name: string) => string;
+    /** The name of a file's remove button, such as "Remove photo.png". */
+    remove: (name: string) => string;
+  };
   hearts: {
     label: string;
     /** Such as "3 of 5 lives". */
     value: (lives: number, max: number) => string;
+  };
+  holdButton: {
+    /** The description that tells people to hold, such as "Press and hold". */
+    hold: string;
+  };
+  infiniteScroll: {
+    loadMore: string;
+    loading: string;
+    end: string;
   };
   leaderboard: {
     /** The word after the XP. */
@@ -145,6 +197,12 @@ export interface Messages {
     shown: string;
     hidden: string;
   };
+  poll: {
+    /** Marks the option people voted for. */
+    yourVote: string;
+    /** A vote count. `formatted` is the count in the current number format, such as "1,234". */
+    votes: (count: number, formatted: string) => string;
+  };
   progressRing: {
     complete: string;
     /** Such as "3 of 5". */
@@ -174,6 +232,9 @@ export interface Messages {
     /** The name of the trigger button. */
     trigger: string;
   };
+  slideToConfirm: {
+    loading: string;
+  };
   spinner: {
     label: string;
   };
@@ -188,6 +249,10 @@ export interface Messages {
     counter: (count: number, active: boolean) => string;
     goalMet: string;
     goalNotMet: string;
+  };
+  tableOfContents: {
+    /** The name of the `nav`, and the toggle on phones. */
+    label: string;
   };
   toast: {
     dismiss: string;
@@ -229,6 +294,10 @@ export const enMessages: Messages = {
     unlocked: ", unlocked",
   },
   answerFeedback: { correct: "Correct", incorrect: "Incorrect" },
+  autocomplete: {
+    empty: "Nothing matches that. You can keep what you typed.",
+    showSuggestions: "Show suggestions",
+  },
   breadcrumb: { label: "Breadcrumb", more: "Show more pages" },
   calendar: {
     selected: (day) => `${day}, selected`,
@@ -244,7 +313,20 @@ export const enMessages: Messages = {
   },
   celebration: { action: "Continue" },
   coachMarks: { back: "Back", done: "Done", next: "Next", skip: "Skip" },
-  codeBlock: { copied: "Copied", copy: "Copy", text: "Text" },
+  codeBlock: { text: "Text" },
+  colorPicker: {
+    bubblegum: "Bubblegum",
+    grape: "Grape",
+    hex: "Hex code",
+    hue: "Hue",
+    lemon: "Lemon",
+    lightness: "Lightness",
+    mint: "Mint",
+    saturation: "Saturation",
+    sky: "Sky",
+    swatches: "Colors",
+    tangerine: "Tangerine",
+  },
   combobox: {
     clear: "Clear",
     empty: "Nothing matches that. Try another word.",
@@ -263,6 +345,7 @@ export const enMessages: Messages = {
     search: "Search commands",
     upArrow: "Up arrow",
   },
+  copyButton: { copied: "Copied", copy: "Copy", failed: "Couldn't copy" },
   countdown: {
     timeLeft: ({ hours, minutes, seconds }) =>
       `${[
@@ -286,9 +369,28 @@ export const enMessages: Messages = {
   },
   datePicker: { placeholder: "Pick a date", title: "Pick a date" },
   dialog: { close: "Close" },
+  fileUpload: {
+    added: (name) => `Added ${name}.`,
+    addedMany: (count) => `Added ${count} files.`,
+    countMany: (max) => `You can add up to ${max} files.`,
+    countOne: "You can add one file.",
+    remove: (name) => `Remove ${name}`,
+    removed: (name) => `Removed ${name}.`,
+    sizeMany: (count, limit) =>
+      `${count} files are too big. Pick files up to ${limit}.`,
+    sizeOne: (name, limit) => `${name} is too big. Pick a file up to ${limit}.`,
+    typeMany: (count) => `${count} files are not a type you can add here.`,
+    typeOne: (name) => `${name} is not a type of file you can add here.`,
+  },
   hearts: {
     label: "Lives",
     value: (lives, max) => `${lives} of ${max} lives`,
+  },
+  holdButton: { hold: "Press and hold" },
+  infiniteScroll: {
+    end: "You have reached the end",
+    loadMore: "Load more",
+    loading: "Loading more",
   },
   leaderboard: { unit: "XP" },
   numberStepper: { decrement: "Decrease", increment: "Increase" },
@@ -311,6 +413,11 @@ export const enMessages: Messages = {
     showPassword: "Show password",
     shown: "Your password is visible",
   },
+  poll: {
+    votes: (count, formatted) =>
+      `${formatted} ${count === 1 ? "vote" : "votes"}`,
+    yourVote: "Your vote",
+  },
   progressRing: {
     complete: "Goal complete",
     value: (value, max) => `${value} of ${max}`,
@@ -327,6 +434,7 @@ export const enMessages: Messages = {
   searchInput: { clear: "Clear search" },
   sheet: { close: "Close" },
   sidebar: { label: "Main", trigger: "Sidebar" },
+  slideToConfirm: { loading: "Loading" },
   spinner: { label: "Loading" },
   steps: {
     done: ", done",
@@ -338,6 +446,7 @@ export const enMessages: Messages = {
     goalMet: "Goal met",
     goalNotMet: "Goal not met",
   },
+  tableOfContents: { label: "On this page" },
   toast: { dismiss: "Dismiss", region: "Notifications" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

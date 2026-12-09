@@ -69,6 +69,22 @@ const days: Forms = {
   two: "يومين",
 };
 
+const files: Forms = {
+  few: "ملفات",
+  many: "ملفًا",
+  one: "ملف واحد",
+  other: "ملف",
+  two: "ملفان",
+};
+
+const votes: Forms = {
+  few: "أصوات",
+  many: "صوتًا",
+  one: "صوت واحد",
+  other: "صوت",
+  two: "صوتان",
+};
+
 /**
  * Arabic (`ar`). Pass it to `LocaleProvider` as `messages`, with `locale="ar"`, and wrap the app
  * in `<DirectionProvider direction="rtl">` with `dir="rtl"` on the `html` element. It wants review
@@ -81,6 +97,10 @@ export const arMessages: Messages = {
     unlocked: "، مفتوح",
   },
   answerFeedback: { correct: "صحيح", incorrect: "خطأ" },
+  autocomplete: {
+    empty: "لا توجد نتائج مطابقة. يمكنك إبقاء ما كتبته.",
+    showSuggestions: "عرض الاقتراحات",
+  },
   breadcrumb: { label: "مسار التنقّل", more: "عرض المزيد من الصفحات" },
   calendar: {
     selected: (day) => `${day}، محدّد`,
@@ -96,7 +116,20 @@ export const arMessages: Messages = {
   },
   celebration: { action: "متابعة" },
   coachMarks: { back: "رجوع", done: "تم", next: "التالي", skip: "تخطٍّ" },
-  codeBlock: { copied: "تم النسخ", copy: "نسخ", text: "نص" },
+  codeBlock: { text: "نص" },
+  colorPicker: {
+    bubblegum: "علكة",
+    grape: "عنب",
+    hex: "الرمز الست عشري",
+    hue: "تدرّج اللون",
+    lemon: "ليمون",
+    lightness: "الإضاءة",
+    mint: "نعناع",
+    saturation: "التشبّع",
+    sky: "سماء",
+    swatches: "الألوان",
+    tangerine: "يوسفي",
+  },
   combobox: {
     clear: "مسح",
     empty: "لا توجد نتائج مطابقة. جرّب كلمة أخرى.",
@@ -115,6 +148,7 @@ export const arMessages: Messages = {
     search: "البحث في الأوامر",
     upArrow: "سهم لأعلى",
   },
+  copyButton: { copied: "تم النسخ", copy: "نسخ", failed: "تعذّر النسخ" },
   countdown: {
     timeLeft: (time) =>
       `الوقت المتبقي: ${[
@@ -137,9 +171,29 @@ export const arMessages: Messages = {
   },
   datePicker: { placeholder: "اختر تاريخًا", title: "اختر تاريخًا" },
   dialog: { close: "إغلاق" },
+  fileUpload: {
+    added: (name) => `تمت إضافة ${name}.`,
+    addedMany: (value) => `تمت إضافة ${count(value, files)}.`,
+    countMany: (max) => `يمكنك إضافة ${count(max, files)} كحد أقصى.`,
+    countOne: "يمكنك إضافة ملف واحد فقط.",
+    remove: (name) => `إزالة ${name}`,
+    removed: (name) => `تمت إزالة ${name}.`,
+    sizeMany: (value, limit) =>
+      `حجم ${count(value, files)} كبير جدًا. اختر ملفات لا يتجاوز حجمها ${limit}.`,
+    sizeOne: (name, limit) =>
+      `حجم ${name} كبير جدًا. اختر ملفًا لا يتجاوز حجمه ${limit}.`,
+    typeMany: (value) => `لا يمكن إضافة ${count(value, files)} هنا بسبب نوعها.`,
+    typeOne: (name) => `لا يمكن إضافة ${name} هنا بسبب نوعه.`,
+  },
   hearts: {
     label: "الأرواح",
     value: (lives, max) => `الأرواح: ${lives} من ${max}`,
+  },
+  holdButton: { hold: "اضغط مطوّلًا" },
+  infiniteScroll: {
+    end: "لقد وصلت إلى النهاية",
+    loadMore: "تحميل المزيد",
+    loading: "جارٍ تحميل المزيد",
   },
   leaderboard: { unit: "XP" },
   numberStepper: { decrement: "إنقاص", increment: "زيادة" },
@@ -162,6 +216,7 @@ export const arMessages: Messages = {
     showPassword: "إظهار كلمة المرور",
     shown: "كلمة المرور ظاهرة",
   },
+  poll: { votes: (value) => count(value, votes), yourVote: "صوتك" },
   progressRing: {
     complete: "تحقّق الهدف",
     value: (value, max) => `${value} من ${max}`,
@@ -178,6 +233,7 @@ export const arMessages: Messages = {
   searchInput: { clear: "مسح البحث" },
   sheet: { close: "إغلاق" },
   sidebar: { label: "التنقّل الرئيسي", trigger: "الشريط الجانبي" },
+  slideToConfirm: { loading: "جارٍ التحميل" },
   spinner: { label: "جارٍ التحميل" },
   steps: {
     done: "، مكتملة",
@@ -189,6 +245,7 @@ export const arMessages: Messages = {
     goalMet: "تحقّق الهدف",
     goalNotMet: "لم يتحقّق الهدف",
   },
+  tableOfContents: { label: "في هذه الصفحة" },
   toast: { dismiss: "إغلاق", region: "الإشعارات" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

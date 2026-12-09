@@ -21,6 +21,10 @@ export const frMessages: Messages = {
     unlocked: ", débloqué",
   },
   answerFeedback: { correct: "Correct", incorrect: "Incorrect" },
+  autocomplete: {
+    empty: "Aucune suggestion. Vous pouvez garder ce que vous avez saisi.",
+    showSuggestions: "Afficher les suggestions",
+  },
   breadcrumb: { label: "Fil d’Ariane", more: "Afficher plus de pages" },
   calendar: {
     selected: (day) => `${day}, sélectionné`,
@@ -41,7 +45,20 @@ export const frMessages: Messages = {
     next: "Suivant",
     skip: "Passer",
   },
-  codeBlock: { copied: "Copié", copy: "Copier", text: "Texte" },
+  codeBlock: { text: "Texte" },
+  colorPicker: {
+    bubblegum: "Chewing-gum",
+    grape: "Raisin",
+    hex: "Code hexadécimal",
+    hue: "Teinte",
+    lemon: "Citron",
+    lightness: "Luminosité",
+    mint: "Menthe",
+    saturation: "Saturation",
+    sky: "Ciel",
+    swatches: "Couleurs",
+    tangerine: "Mandarine",
+  },
   combobox: {
     clear: "Effacer",
     empty: "Aucun résultat. Essaie un autre mot.",
@@ -60,6 +77,7 @@ export const frMessages: Messages = {
     search: "Rechercher une commande",
     upArrow: "Flèche haut",
   },
+  copyButton: { copied: "Copié", copy: "Copier", failed: "Copie impossible" },
   countdown: {
     timeLeft: ({ hours, minutes, seconds }) =>
       `Temps restant${colon} ${[
@@ -83,9 +101,32 @@ export const frMessages: Messages = {
   },
   datePicker: { placeholder: "Choisir une date", title: "Choisir une date" },
   dialog: { close: "Fermer" },
+  fileUpload: {
+    added: (name) => `${name} ajouté.`,
+    addedMany: (value) =>
+      `${count(value, "fichier ajouté", "fichiers ajoutés")}.`,
+    countMany: (max) =>
+      `Vous pouvez ajouter jusqu’à ${count(max, "fichier", "fichiers")}.`,
+    countOne: "Vous ne pouvez ajouter qu’un fichier.",
+    remove: (name) => `Retirer ${name}`,
+    removed: (name) => `${name} retiré.`,
+    sizeMany: (value, limit) =>
+      `${count(value, "fichier est trop lourd", "fichiers sont trop lourds")}. Choisissez des fichiers de ${limit} maximum.`,
+    sizeOne: (name, limit) =>
+      `${name} est trop lourd. Choisissez un fichier de ${limit} maximum.`,
+    typeMany: (value) =>
+      `${count(value, "fichier n’est", "fichiers ne sont")} pas d’un type accepté ici.`,
+    typeOne: (name) => `${name} n’est pas un type de fichier accepté ici.`,
+  },
   hearts: {
     label: "Vies",
     value: (lives, max) => `${count(lives, "vie", "vies")} sur ${max}`,
+  },
+  holdButton: { hold: "Appuyez longuement" },
+  infiniteScroll: {
+    end: "Vous êtes arrivé au bout",
+    loadMore: "Charger plus",
+    loading: "Chargement",
   },
   leaderboard: { unit: "XP" },
   numberStepper: { decrement: "Diminuer", increment: "Augmenter" },
@@ -108,6 +149,11 @@ export const frMessages: Messages = {
     showPassword: "Afficher le mot de passe",
     shown: "Ton mot de passe est visible",
   },
+  poll: {
+    votes: (value, formatted) =>
+      `${formatted} ${rules.select(value) === "one" ? "vote" : "votes"}`,
+    yourVote: "Votre vote",
+  },
   progressRing: {
     complete: "Objectif atteint",
     value: (value, max) => `${value} sur ${max}`,
@@ -124,6 +170,7 @@ export const frMessages: Messages = {
   searchInput: { clear: "Effacer la recherche" },
   sheet: { close: "Fermer" },
   sidebar: { label: "Principal", trigger: "Barre latérale" },
+  slideToConfirm: { loading: "Chargement" },
   spinner: { label: "Chargement" },
   steps: {
     done: ", terminée",
@@ -135,6 +182,7 @@ export const frMessages: Messages = {
     goalMet: "Objectif atteint",
     goalNotMet: "Objectif non atteint",
   },
+  tableOfContents: { label: "Sur cette page" },
   toast: { dismiss: "Fermer", region: "Notifications" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

@@ -1,6 +1,6 @@
 ---
 title: "ADR-0010: Translate with a locale provider and language packs"
-status: proposed
+status: approved
 owner: Founder
 updated: 2026-12-09
 ---
@@ -9,7 +9,7 @@ updated: 2026-12-09
 
 | Field | Value |
 | --- | --- |
-| Status | `proposed` |
+| Status | `approved` |
 | Date | 2026-12-09 |
 | Owner | Founder |
 | Scope | Bloopy: every component that shows or says words, `src/lib/locale.tsx`, `src/locales/`, and the registry |

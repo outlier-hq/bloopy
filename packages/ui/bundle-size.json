@@ -101,7 +101,7 @@
       "lazy": 0
     },
     "color-picker": {
-      "initial": 31900,
+      "initial": 33800,
       "lazy": 0
     },
     "combobox": {
@@ -121,7 +121,7 @@
       "lazy": 0
     },
     "copy-button": {
-      "initial": 15100,
+      "initial": 16700,
       "lazy": 0
     },
     "countdown": {
@@ -161,7 +161,7 @@
       "lazy": 0
     },
     "file-upload": {
-      "initial": 21900,
+      "initial": 23700,
       "lazy": 0
     },
     "form": {
@@ -173,11 +173,11 @@
       "lazy": 0
     },
     "hold-button": {
-      "initial": 14900,
+      "initial": 16500,
       "lazy": 0
     },
     "infinite-scroll": {
-      "initial": 15000,
+      "initial": 16700,
       "lazy": 0
     },
     "input-group": {
@@ -237,7 +237,7 @@
       "lazy": 0
     },
     "poll": {
-      "initial": 15400,
+      "initial": 17100,
       "lazy": 0
     },
     "popover": {
@@ -301,7 +301,7 @@
       "lazy": 0
     },
     "slide-to-confirm": {
-      "initial": 23500,
+      "initial": 25300,
       "lazy": 0
     },
     "slider": {
@@ -341,7 +341,7 @@
       "lazy": 0
     },
     "table-of-contents": {
-      "initial": 19700,
+      "initial": 21400,
       "lazy": 0
     },
     "tabs": {

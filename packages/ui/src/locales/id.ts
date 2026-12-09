@@ -11,6 +11,10 @@ export const idMessages: Messages = {
     unlocked: ", terbuka",
   },
   answerFeedback: { correct: "Benar", incorrect: "Salah" },
+  autocomplete: {
+    empty: "Tidak ada yang cocok. Teksmu tetap bisa dipakai.",
+    showSuggestions: "Tampilkan saran",
+  },
   breadcrumb: { label: "Jejak halaman", more: "Tampilkan halaman lain" },
   calendar: {
     selected: (day) => `${day}, dipilih`,
@@ -31,7 +35,20 @@ export const idMessages: Messages = {
     next: "Lanjut",
     skip: "Lewati",
   },
-  codeBlock: { copied: "Tersalin", copy: "Salin", text: "Teks" },
+  codeBlock: { text: "Teks" },
+  colorPicker: {
+    bubblegum: "Permen karet",
+    grape: "Anggur",
+    hex: "Kode hex",
+    hue: "Rona",
+    lemon: "Lemon",
+    lightness: "Kecerahan",
+    mint: "Mint",
+    saturation: "Saturasi",
+    sky: "Langit",
+    swatches: "Warna",
+    tangerine: "Jeruk",
+  },
   combobox: {
     clear: "Hapus",
     empty: "Tidak ada yang cocok. Coba kata lain.",
@@ -50,6 +67,7 @@ export const idMessages: Messages = {
     search: "Cari perintah",
     upArrow: "Panah atas",
   },
+  copyButton: { copied: "Tersalin", copy: "Salin", failed: "Gagal menyalin" },
   countdown: {
     timeLeft: ({ hours, minutes, seconds }) =>
       `Sisa ${[
@@ -72,9 +90,31 @@ export const idMessages: Messages = {
   },
   datePicker: { placeholder: "Pilih tanggal", title: "Pilih tanggal" },
   dialog: { close: "Tutup" },
+  fileUpload: {
+    added: (name) => `${name} ditambahkan.`,
+    addedMany: (count) => `${count} file ditambahkan.`,
+    countMany: (max) => `Kamu bisa menambahkan hingga ${max} file.`,
+    countOne: "Kamu hanya bisa menambahkan satu file.",
+    remove: (name) => `Hapus ${name}`,
+    removed: (name) => `${name} dihapus.`,
+    sizeMany: (count, limit) =>
+      `${count} file terlalu besar. Pilih file hingga ${limit}.`,
+    sizeOne: (name, limit) =>
+      `${name} terlalu besar. Pilih file hingga ${limit}.`,
+    typeMany: (count) =>
+      `${count} file bukan jenis yang bisa ditambahkan di sini.`,
+    typeOne: (name) =>
+      `${name} bukan jenis file yang bisa ditambahkan di sini.`,
+  },
   hearts: {
     label: "Nyawa",
     value: (lives, max) => `${lives} dari ${max} nyawa`,
+  },
+  holdButton: { hold: "Tekan dan tahan" },
+  infiniteScroll: {
+    end: "Kamu sudah sampai di akhir",
+    loadMore: "Muat lagi",
+    loading: "Memuat lagi",
   },
   leaderboard: { unit: "XP" },
   numberStepper: { decrement: "Kurangi", increment: "Tambah" },
@@ -97,6 +137,10 @@ export const idMessages: Messages = {
     showPassword: "Lihat kata sandi",
     shown: "Kata sandi terlihat",
   },
+  poll: {
+    votes: (_count, formatted) => `${formatted} suara`,
+    yourVote: "Pilihanmu",
+  },
   progressRing: {
     complete: "Target tercapai",
     value: (value, max) => `${value} dari ${max}`,
@@ -113,6 +157,7 @@ export const idMessages: Messages = {
   searchInput: { clear: "Hapus pencarian" },
   sheet: { close: "Tutup" },
   sidebar: { label: "Utama", trigger: "Bilah samping" },
+  slideToConfirm: { loading: "Memuat" },
   spinner: { label: "Memuat" },
   steps: {
     done: ", selesai",
@@ -124,6 +169,7 @@ export const idMessages: Messages = {
     goalMet: "Target tercapai",
     goalNotMet: "Target belum tercapai",
   },
+  tableOfContents: { label: "Di halaman ini" },
   toast: { dismiss: "Tutup", region: "Notifikasi" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

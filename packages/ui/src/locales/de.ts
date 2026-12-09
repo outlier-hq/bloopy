@@ -18,6 +18,10 @@ export const deMessages: Messages = {
     unlocked: ", freigeschaltet",
   },
   answerFeedback: { correct: "Richtig", incorrect: "Falsch" },
+  autocomplete: {
+    empty: "Nichts passt. Du kannst deine Eingabe behalten.",
+    showSuggestions: "Vorschläge anzeigen",
+  },
   breadcrumb: { label: "Pfadnavigation", more: "Weitere Seiten anzeigen" },
   calendar: {
     selected: (day) => `${day}, ausgewählt`,
@@ -38,7 +42,20 @@ export const deMessages: Messages = {
     next: "Weiter",
     skip: "Überspringen",
   },
-  codeBlock: { copied: "Kopiert", copy: "Kopieren", text: "Text" },
+  codeBlock: { text: "Text" },
+  colorPicker: {
+    bubblegum: "Kaugummi",
+    grape: "Traube",
+    hex: "Hex-Code",
+    hue: "Farbton",
+    lemon: "Zitrone",
+    lightness: "Helligkeit",
+    mint: "Minze",
+    saturation: "Sättigung",
+    sky: "Himmel",
+    swatches: "Farben",
+    tangerine: "Mandarine",
+  },
   combobox: {
     clear: "Leeren",
     empty: "Nichts gefunden. Versuch es mit einem anderen Wort.",
@@ -56,6 +73,11 @@ export const deMessages: Messages = {
     pick: "Auswählen",
     search: "Befehle suchen",
     upArrow: "Pfeil nach oben",
+  },
+  copyButton: {
+    copied: "Kopiert",
+    copy: "Kopieren",
+    failed: "Kopieren nicht möglich",
   },
   countdown: {
     timeLeft: ({ hours, minutes, seconds }) =>
@@ -80,9 +102,32 @@ export const deMessages: Messages = {
   },
   datePicker: { placeholder: "Datum wählen", title: "Datum wählen" },
   dialog: { close: "Schließen" },
+  fileUpload: {
+    added: (name) => `${name} hinzugefügt.`,
+    addedMany: (value) => `${count(value, "Datei", "Dateien")} hinzugefügt.`,
+    countMany: (max) =>
+      `Du kannst bis zu ${count(max, "Datei", "Dateien")} hinzufügen.`,
+    countOne: "Du kannst nur eine Datei hinzufügen.",
+    remove: (name) => `${name} entfernen`,
+    removed: (name) => `${name} entfernt.`,
+    sizeMany: (value, limit) =>
+      `${count(value, "Datei ist", "Dateien sind")} zu groß. Wähle Dateien bis ${limit}.`,
+    sizeOne: (name, limit) =>
+      `${name} ist zu groß. Wähle eine Datei bis ${limit}.`,
+    typeMany: (value) =>
+      `${count(value, "Datei hat", "Dateien haben")} einen Typ, der hier nicht erlaubt ist.`,
+    typeOne: (name) =>
+      `${name} hat einen Dateityp, der hier nicht erlaubt ist.`,
+  },
   hearts: {
     label: "Leben",
     value: (lives, max) => `${lives} von ${max} Leben`,
+  },
+  holdButton: { hold: "Gedrückt halten" },
+  infiniteScroll: {
+    end: "Du hast das Ende erreicht",
+    loadMore: "Mehr laden",
+    loading: "Lädt mehr",
   },
   leaderboard: { unit: "XP" },
   numberStepper: { decrement: "Verringern", increment: "Erhöhen" },
@@ -105,6 +150,11 @@ export const deMessages: Messages = {
     showPassword: "Passwort zeigen",
     shown: "Dein Passwort ist sichtbar",
   },
+  poll: {
+    votes: (value, formatted) =>
+      `${formatted} ${rules.select(value) === "one" ? "Stimme" : "Stimmen"}`,
+    yourVote: "Deine Stimme",
+  },
   progressRing: {
     complete: "Ziel erreicht",
     value: (value, max) => `${value} von ${max}`,
@@ -121,6 +171,7 @@ export const deMessages: Messages = {
   searchInput: { clear: "Suche leeren" },
   sheet: { close: "Schließen" },
   sidebar: { label: "Hauptnavigation", trigger: "Seitenleiste" },
+  slideToConfirm: { loading: "Lädt" },
   spinner: { label: "Wird geladen" },
   steps: {
     done: ", erledigt",
@@ -132,6 +183,7 @@ export const deMessages: Messages = {
     goalMet: "Ziel erreicht",
     goalNotMet: "Ziel nicht erreicht",
   },
+  tableOfContents: { label: "Auf dieser Seite" },
   toast: { dismiss: "Schließen", region: "Benachrichtigungen" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

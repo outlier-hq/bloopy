@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { Button } from "./button.tsx";
 import type { ButtonProps } from "./button.tsx";
 
@@ -141,9 +142,9 @@ export type CopyButtonProps = Omit<ButtonProps, "children" | "cue"> & {
  */
 export const CopyButton = ({
   value,
-  label = "Copy",
-  copiedLabel = "Copied",
-  failedLabel = "Couldn't copy",
+  label: labelProp,
+  copiedLabel: copiedLabelProp,
+  failedLabel: failedLabelProp,
   cue = "success",
   resetAfter,
   onCopyResult,
@@ -154,6 +155,10 @@ export const CopyButton = ({
   ...props
 }: CopyButtonProps) => {
   const { play } = useFeedback();
+  const { messages } = useLocale();
+  const label = labelProp ?? messages.copyButton.copy;
+  const copiedLabel = copiedLabelProp ?? messages.copyButton.copied;
+  const failedLabel = failedLabelProp ?? messages.copyButton.failed;
   const { copy, state } = useCopyToClipboard({ resetAfter });
   const iconOnly = iconSizes.has(size);
 

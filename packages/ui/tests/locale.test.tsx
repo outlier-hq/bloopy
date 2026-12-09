@@ -13,8 +13,21 @@ import {
 } from "vite-plus/test";
 
 import {
+  Autocomplete,
+  AutocompleteInput,
   Avatar,
   AvatarGroup,
+  ColorPicker,
+  CopyButton,
+  FileUpload,
+  FileUploadList,
+  HoldButton,
+  InfiniteScroll,
+  Poll,
+  PollOption,
+  PollTotal,
+  SlideToConfirm,
+  TableOfContents,
   DatePicker,
   Dialog,
   DialogContent,
@@ -148,6 +161,68 @@ describe(LocaleProvider, () => {
     ).toBeTruthy();
     expect(screen.getByRole("link", { name: "Sebelumnya" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Berikutnya" })).toBeTruthy();
+  });
+
+  it("names the newest buttons in Indonesian", () => {
+    render(
+      <Indonesian>
+        <CopyButton value="BLOOP-42" />
+        <HoldButton>Atur ulang</HoldButton>
+        <SlideToConfirm label="Geser untuk mulai" loading done />
+        <InfiniteScroll
+          hasMore
+          loading={false}
+          onLoadMore={vi.fn<() => void>()}
+        >
+          <ul />
+        </InfiniteScroll>
+      </Indonesian>
+    );
+
+    expect(screen.getByRole("button", { name: "Salin" })).toBeTruthy();
+    expect(screen.getByText("Tekan dan tahan")).toBeTruthy();
+    expect(screen.getByText("Memuat")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Muat lagi" })).toBeTruthy();
+  });
+
+  it("names the newest pickers in Indonesian", () => {
+    const photo = new File(["x"], "foto.png", { type: "image/png" });
+
+    render(
+      <Indonesian>
+        <ColorPicker aria-label="Warna tim" />
+        <FileUpload defaultValue={[photo]}>
+          <FileUploadList />
+        </FileUpload>
+        <Autocomplete items={["Jakarta"]}>
+          <AutocompleteInput aria-label="Kota" showTrigger />
+        </Autocomplete>
+      </Indonesian>
+    );
+
+    expect(screen.getByRole("radio", { name: "Anggur" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Hapus foto.png" })).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: "Tampilkan saran" })
+    ).toBeTruthy();
+  });
+
+  it("counts poll votes and names the contents in Indonesian", () => {
+    render(
+      <Indonesian>
+        <TableOfContents items={[{ id: "a", level: 2, title: "Pembuka" }]} />
+        <Poll results={{ malam: 1, pagi: 1234 }} revealed>
+          <PollOption value="pagi">Pagi</PollOption>
+          <PollOption value="malam">Malam</PollOption>
+          <PollTotal />
+        </Poll>
+      </Indonesian>
+    );
+
+    expect(
+      screen.getAllByRole("navigation", { name: "Di halaman ini" }).length
+    ).toBeGreaterThan(0);
+    expect(screen.getByText("1.235 suara")).toBeTruthy();
   });
 
   it("names the close button of a dialog", () => {

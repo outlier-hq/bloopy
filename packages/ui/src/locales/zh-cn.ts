@@ -11,6 +11,10 @@ export const zhCNMessages: Messages = {
     unlocked: "，已解锁",
   },
   answerFeedback: { correct: "正确", incorrect: "错误" },
+  autocomplete: {
+    empty: "没有匹配项。你输入的内容仍可使用。",
+    showSuggestions: "显示建议",
+  },
   breadcrumb: { label: "面包屑导航", more: "显示更多页面" },
   calendar: {
     selected: (day) => `${day}，已选中`,
@@ -26,7 +30,20 @@ export const zhCNMessages: Messages = {
   },
   celebration: { action: "继续" },
   coachMarks: { back: "上一步", done: "完成", next: "下一步", skip: "跳过" },
-  codeBlock: { copied: "已复制", copy: "复制", text: "文本" },
+  codeBlock: { text: "文本" },
+  colorPicker: {
+    bubblegum: "泡泡糖",
+    grape: "葡萄",
+    hex: "十六进制色值",
+    hue: "色相",
+    lemon: "柠檬",
+    lightness: "亮度",
+    mint: "薄荷",
+    saturation: "饱和度",
+    sky: "天空",
+    swatches: "颜色",
+    tangerine: "橘子",
+  },
   combobox: {
     clear: "清除",
     empty: "没有匹配项，换个词试试吧。",
@@ -45,6 +62,7 @@ export const zhCNMessages: Messages = {
     search: "搜索命令",
     upArrow: "上箭头",
   },
+  copyButton: { copied: "已复制", copy: "复制", failed: "无法复制" },
   countdown: {
     timeLeft: ({ hours, minutes, seconds }) =>
       `还剩 ${[
@@ -67,9 +85,28 @@ export const zhCNMessages: Messages = {
   },
   datePicker: { placeholder: "选择日期", title: "选择日期" },
   dialog: { close: "关闭" },
+  fileUpload: {
+    added: (name) => `已添加 ${name}。`,
+    addedMany: (count) => `已添加 ${count} 个文件。`,
+    countMany: (max) => `最多可添加 ${max} 个文件。`,
+    countOne: "只能添加一个文件。",
+    remove: (name) => `移除 ${name}`,
+    removed: (name) => `已移除 ${name}。`,
+    sizeMany: (count, limit) =>
+      `${count} 个文件太大。请选择不超过 ${limit} 的文件。`,
+    sizeOne: (name, limit) => `${name} 太大。请选择不超过 ${limit} 的文件。`,
+    typeMany: (count) => `${count} 个文件的类型不能在这里添加。`,
+    typeOne: (name) => `${name} 的文件类型不能在这里添加。`,
+  },
   hearts: {
     label: "生命",
     value: (lives, max) => `剩余 ${lives} 条命，共 ${max} 条`,
+  },
+  holdButton: { hold: "按住不放" },
+  infiniteScroll: {
+    end: "已经到底了",
+    loadMore: "加载更多",
+    loading: "正在加载",
   },
   leaderboard: { unit: "XP" },
   numberStepper: { decrement: "减少", increment: "增加" },
@@ -92,6 +129,10 @@ export const zhCNMessages: Messages = {
     showPassword: "显示密码",
     shown: "密码已显示",
   },
+  poll: {
+    votes: (_count, formatted) => `${formatted} 票`,
+    yourVote: "你的选择",
+  },
   progressRing: {
     complete: "目标达成",
     value: (value, max) => `${value}，共 ${max}`,
@@ -108,6 +149,7 @@ export const zhCNMessages: Messages = {
   searchInput: { clear: "清除搜索" },
   sheet: { close: "关闭" },
   sidebar: { label: "主导航", trigger: "侧边栏" },
+  slideToConfirm: { loading: "正在加载" },
   spinner: { label: "加载中" },
   steps: {
     done: "，已完成",
@@ -119,6 +161,7 @@ export const zhCNMessages: Messages = {
     goalMet: "已达成目标",
     goalNotMet: "未达成目标",
   },
+  tableOfContents: { label: "本页内容" },
   toast: { dismiss: "关闭", region: "通知" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

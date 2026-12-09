@@ -5,6 +5,8 @@ import type { ComponentProps, RefObject } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
+import type { Messages } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { RadioGroup } from "./radio-group.tsx";
 
@@ -272,20 +274,23 @@ export const ColorSwatch = ({
  * ------------------------------------------------------------------------------------------- */
 
 export interface ColorPickerSwatch {
-  /** The color name that screen readers hear, such as "Grape" or "Team red". */
-  label: string;
+  /**
+   * The color name that screen readers hear, such as "Team red". A palette color without one
+   * uses its name in the current language, such as "Grape".
+   */
+  label?: string;
   /** A palette name, such as `"grape"`, or any CSS color, such as `"#ff8800"` or `"var(--brand)"`. */
   color: string;
 }
 
 /** The six palette colors. They follow the theme, so they change with a theme preset or dark mode. */
 export const colorPickerSwatches: ColorPickerSwatch[] = [
-  { color: "grape", label: "Grape" },
-  { color: "bubblegum", label: "Bubblegum" },
-  { color: "tangerine", label: "Tangerine" },
-  { color: "lemon", label: "Lemon" },
-  { color: "mint", label: "Mint" },
-  { color: "sky", label: "Sky" },
+  { color: "grape" },
+  { color: "bubblegum" },
+  { color: "tangerine" },
+  { color: "lemon" },
+  { color: "mint" },
+  { color: "sky" },
 ];
 
 /** The words of the color picker, for screen readers and the hex field. */
@@ -296,14 +301,6 @@ export interface ColorPickerLabels {
   lightness: string;
   hex: string;
 }
-
-const defaultLabels: ColorPickerLabels = {
-  hex: "Hex code",
-  hue: "Hue",
-  lightness: "Lightness",
-  saturation: "Saturation",
-  swatches: "Colors",
-};
 
 /* The start of the custom section when no color is picked yet: a friendly grape. */
 const startHsl: Hsl = { h: 262, l: 62, s: 72 };
@@ -579,6 +576,21 @@ const ColorPickerCustom = ({
  * group, so arrow keys move between them. Pass `custom` for sliders and a hex field to mix any
  * color. Name the picker with `aria-label` or `aria-labelledby`.
  */
+/* The picker's own words from the locale. */
+const pick = (words: Messages["colorPicker"]): ColorPickerLabels => ({
+  hex: words.hex,
+  hue: words.hue,
+  lightness: words.lightness,
+  saturation: words.saturation,
+  swatches: words.swatches,
+});
+
+/* The labels people passed, without keys set to `undefined`, so those keep the locale's word. */
+const withoutUndefined = (labels: Partial<ColorPickerLabels> | undefined) =>
+  Object.fromEntries(
+    Object.entries(labels ?? {}).filter(([, word]) => word !== undefined)
+  );
+
 export const ColorPicker = ({
   value: valueProp,
   defaultValue = null,
@@ -592,6 +604,8 @@ export const ColorPicker = ({
   className,
   ...props
 }: ColorPickerProps) => {
+  const { messages } = useLocale();
+  const words = messages.colorPicker;
   const rootRef = useRef<HTMLDivElement>(null);
   const [own, setOwn] = useState(() => hexOrNull(defaultValue));
   const value = valueProp === undefined ? own : hexOrNull(valueProp);
@@ -630,7 +644,7 @@ export const ColorPicker = ({
       {...props}
     >
       <RadioGroup<number | null>
-        aria-label={labels?.swatches ?? defaultLabels.swatches}
+        aria-label={labels?.swatches ?? words.swatches}
         value={checked === -1 ? null : checked}
         disabled={disabled}
         cue={cue}
@@ -664,7 +678,7 @@ export const ColorPicker = ({
           value={value}
           disabled={disabled}
           cue={cue}
-          labels={{ ...defaultLabels, ...labels }}
+          labels={{ ...pick(words), ...withoutUndefined(labels) }}
           onChange={change}
         />
       ) : null}
@@ -689,11 +703,24 @@ const ColorPickerSwatchRadio = ({
   unavailable: boolean;
 }) => {
   const pressProps = usePress(false);
+  const { messages } = useLocale();
+  const words = messages.colorPicker;
+
+  const paletteName = new Map(
+    Object.entries({
+      bubblegum: words.bubblegum,
+      grape: words.grape,
+      lemon: words.lemon,
+      mint: words.mint,
+      sky: words.sky,
+      tangerine: words.tangerine,
+    })
+  ).get(swatch.color);
 
   return (
     <BaseRadio.Root
       value={index}
-      aria-label={swatch.label}
+      aria-label={swatch.label ?? paletteName ?? swatch.color}
       disabled={unavailable ? true : undefined}
       className={cn(
         "chunky focus-ring hit-area border-card relative inline-flex aspect-square w-full max-w-12 cursor-pointer items-center justify-center justify-self-center rounded-full border-[3px] bg-(--swatch)",

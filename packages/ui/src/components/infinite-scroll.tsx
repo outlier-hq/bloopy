@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import type { ComponentProps, ReactNode, RefObject } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 import { Button } from "./button.tsx";
 import { Spinner } from "./spinner.tsx";
 
@@ -106,13 +107,21 @@ export const InfiniteScroll = ({
   onLoadMore,
   root,
   rootMargin = "0px 0px 400px 0px",
-  loadMoreLabel = "Load more",
-  loadingLabel = "Loading more",
-  endMessage = "You have reached the end",
+  loadMoreLabel: loadMoreLabelProp,
+  loadingLabel: loadingLabelProp,
+  endMessage: endMessageProp,
   className,
   children,
   ...props
 }: InfiniteScrollProps) => {
+  const { messages } = useLocale();
+  const loadMoreLabel = loadMoreLabelProp ?? messages.infiniteScroll.loadMore;
+  const loadingLabel = loadingLabelProp ?? messages.infiniteScroll.loading;
+
+  // `null` hides the end message, so only `undefined` falls back to the words.
+  const endMessage =
+    endMessageProp === undefined ? messages.infiniteScroll.end : endMessageProp;
+
   const sentinel = useRef<HTMLDivElement>(null);
   // Where the end of the list was when the last page was asked for.
   const lastOffset = useRef<number | undefined>(undefined);
