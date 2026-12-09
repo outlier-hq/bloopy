@@ -1843,6 +1843,28 @@ const docs = {
             type: "(open: boolean, details) => void",
             description: "Called when the sheet opens or closes.",
           },
+          {
+            name: "snapPoints",
+            type: "(number | string)[]",
+            description:
+              "Heights where the sheet stops, lowest first. Numbers up to 1 are parts of the screen height. Make `1` the last one.",
+          },
+          {
+            name: "defaultSnapPoint",
+            type: "number | string | null",
+            description:
+              "The height the sheet opens at, when it controls itself. The default is the first snap point.",
+          },
+          {
+            name: "snapPoint",
+            type: "number | string | null",
+            description: "The current snap point, when you control it.",
+          },
+          {
+            name: "onSnapPointChange",
+            type: "(snapPoint, details) => void",
+            description: "Called when the sheet snaps to another height.",
+          },
         ],
       },
       {
