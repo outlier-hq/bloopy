@@ -1,5 +1,17 @@
 # @bloopy/ui
 
+## 0.10.0
+
+### Minor Changes
+
+- [#55](https://github.com/outlier-hq/bloopy/pull/55) [`61a2906`](https://github.com/outlier-hq/bloopy/commit/61a2906624017d174832f15d4a965fa687f1ec69) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add `Chart`, built on Recharts 3 (ADR-0006). `ChartContainer` takes a shadcn-style `config` of series names and colors, and `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, and `ChartLegendContent` work as in shadcn/ui. `ChartBar`, `ChartLine`, `ChartArea`, `ChartXAxis`, and `ChartYAxis` add the Bloopy look: candy bars on a darker edge, thick round lines, and axes that mirror right to left. The theme adds five chart colors, `--chart-1` to `--chart-5`, with 3:1 contrast in light and dark mode.
+
+- [#53](https://github.com/outlier-hq/bloopy/pull/53) [`532a067`](https://github.com/outlier-hq/bloopy/commit/532a06765b6ad831b3f1116cae7844306c1fbc15) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add `CodeBlock`: code in a raised card, highlighted by Shiki with the candy inks, so the colors follow dark mode and every theme preset. It has `CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockLanguage`, a pressable `CodeBlockCopyButton` that plays a cue and announces "Copied", and `CodeBlockContent` with optional line numbers and marked lines. It highlights 20 languages, including Python, HTML, CSS, SQL, and shell, and loads each grammar on first use. The code shows as plain text until then, and always reads left to right. See ADR-0007.
+
+- [#52](https://github.com/outlier-hq/bloopy/pull/52) [`80fa0e7`](https://github.com/outlier-hq/bloopy/commit/80fa0e733c461fe04f3871e83dd1ee6bcb7a7d1a) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add Data table, on TanStack Table v9 (`@tanstack/react-table`). `useDataTable` makes the table, and composable parts show it: `DataTable`, `DataTableToolbar`, `DataTableSearch`, `DataTableColumnToggle`, `DataTableContent`, `DataTableSelectAll`, `DataTableSelectRow`, `DataTableFooter`, `DataTableSelectionCount`, and `DataTablePagination`. Headers press to sort and set `aria-sort`, the column list is a popover on a desktop and a sheet on a phone, and the pagination is `Pagination` wired to the table. The `data-table` registry item installs `@tanstack/react-table`.
+
+- [#54](https://github.com/outlier-hq/bloopy/pull/54) [`2dcd5f5`](https://github.com/outlier-hq/bloopy/commit/2dcd5f52a534971d4ed6b705e7c87d2b6545450e) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add resizable panels: `ResizablePanelGroup`, `ResizablePanel`, and `ResizableHandle`, built on react-resizable-panels 4 (ADR-0008). Panels sit side by side or stacked, and people resize them by dragging the line between them or with the arrow keys. `withHandle` adds a chunky grip that sinks while it is dragged. The handle has a 44px hit area on touch screens. In right-to-left text, the first panel sits at the start side, and the arrow keys and drags move the handle the way they point.
+
 ## 0.9.0
 
 ### Minor Changes
