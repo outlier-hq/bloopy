@@ -79,11 +79,11 @@ Read the [getting started guide](https://outlier-hq.github.io/bloopy/docs/gettin
 | Group | Components |
 | --- | --- |
 | Controls | Button, IconButton, Button group, Copy button, Toggle button, Toggle group, Field and Input, Textarea, Input group (password and search), Form, Fieldset, OTP field, Select, Native select, Combobox, Autocomplete, Date picker, Calendar, Checkbox, Checkbox group, Radio group, Switch, Slider, Number stepper, Segmented control, Chip, Choice group, Rating |
-| Layout and display | Card, List, Carousel, Accordion, Collapsible, Separator, Empty state, Alert, Speech bubble, Code block (highlighted by Shiki), Badge, Avatar, Avatar group, Progress, Skeleton, Spinner, Steps, Countdown, Tabs, Tab bar, Top app bar, Floating action button |
-| Gestures | Swipe actions, Pull to refresh, Hold button, Slide to confirm, Wheel picker |
+| Layout and display | Card, Typography (heading, text, and prose), Aspect ratio, List, Carousel, Accordion, Collapsible, Tree view, Separator, Empty state, Alert, Speech bubble, Code block (highlighted by Shiki), Badge, Avatar, Avatar group, Progress, Skeleton, Spinner, Steps, Countdown, Tabs, Tab bar, Top app bar, Floating action button |
+| Gestures | Swipe actions, Pull to refresh, Infinite scroll, Hold button, Slide to confirm, Wheel picker |
 | Overlays | Dialog, Alert dialog, Sheet (with snap points), Toast, Tooltip, Popover, Coach marks, Menu (a sheet on phones) |
 | Reward kit | XP bar, Progress ring, Streak, Hearts, Answer feedback, Leaderboard, Number ticker, Achievement, Celebration, Confetti, Mascot |
-| Desktop | Sidebar (a sheet on phones), Command palette, Navigation menu, Menubar, Context menu, Breadcrumb, Kbd, Table, Data table, Pagination (compact on phones), Toolbar, Preview card, Scroll area, Resizable panels, Meter, Chart (on Recharts) |
+| Desktop | Sidebar (a sheet on phones), Command palette, Navigation menu, Menubar, Context menu, Breadcrumb, Table of contents, Kbd, Table, Data table, Pagination (compact on phones), Toolbar, Preview card, Scroll area, Resizable panels, Meter, Chart (on Recharts) |
 | Blocks | Lesson complete: a whole screen built from the components above |
 | Utilities | Direction provider, for right-to-left layouts |
 

@@ -20,6 +20,10 @@
       "initial": 15100,
       "lazy": 0
     },
+    "aspect-ratio": {
+      "initial": 10300,
+      "lazy": 0
+    },
     "autocomplete": {
       "initial": 59600,
       "lazy": 0
@@ -162,6 +166,10 @@
     },
     "hold-button": {
       "initial": 14900,
+      "lazy": 0
+    },
+    "infinite-scroll": {
+      "initial": 15000,
       "lazy": 0
     },
     "input-group": {
@@ -320,6 +328,10 @@
       "initial": 10600,
       "lazy": 0
     },
+    "table-of-contents": {
+      "initial": 19700,
+      "lazy": 0
+    },
     "tabs": {
       "initial": 22600,
       "lazy": 0
@@ -346,6 +358,14 @@
     },
     "top-app-bar": {
       "initial": 12300,
+      "lazy": 0
+    },
+    "tree-view": {
+      "initial": 18000,
+      "lazy": 0
+    },
+    "typography": {
+      "initial": 13000,
       "lazy": 0
     },
     "wheel-picker": {

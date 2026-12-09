@@ -566,6 +566,36 @@ const docs = {
       "With reduced motion, the panel fades in place instead of sliding up, and the icon does not pop.",
     ],
   },
+  "aspect-ratio": {
+    demos: ["aspect-ratio"],
+    item: "aspect-ratio",
+    lede: "A box that keeps its shape as its width changes, for pictures, video, and lesson thumbnails.",
+    notes: [
+      "Pass `ratio` as width divided by height: `16 / 9` for video, `4 / 3` for a photo, and `1` for a square, the default.",
+      "The element inside fills the box. A picture or a video is cropped to fit with `object-fit: cover`. Add `object-contain` to the picture to show all of it.",
+      "Round the corners and add an edge with `className`, such as `rounded-xl border-2 border-border`, so it sits in a card like the other surfaces.",
+      "It uses the CSS `aspect-ratio` property, so the box keeps its space before the picture loads and the page does not jump.",
+    ],
+    api: [
+      {
+        name: "AspectRatio",
+        description: "It renders a `div` and takes its props.",
+        props: [
+          {
+            name: "ratio",
+            type: "number",
+            default: "1",
+            description: "The width divided by the height.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      'The box has no role. Give each picture inside it an `alt` text, or `alt=""` when it is decoration.',
+      "Give a video captions, and do not play it with sound on its own.",
+    ],
+  },
   autocomplete: {
     anatomy: `<Autocomplete>
   <AutocompleteInput />
@@ -4483,6 +4513,87 @@ const docs = {
       "With reduced motion, the fill still sweeps at a steady speed, because it shows the progress. Letting go fades it back without a bounce, and the check does not pop.",
     ],
   },
+  "infinite-scroll": {
+    demos: ["infinite-scroll", "infinite-scroll-pull"],
+    item: "infinite-scroll",
+    lede: "Loads the next page as people scroll near the end of a list. A spinner shows while it loads, a Load more button works for everyone, and a message shows at the end.",
+    notes: [
+      "Wrap the list in it. It puts a Load more button, or the end message, below the list.",
+      "Set `loading` while a page loads and `hasMore` while there are more pages. It calls `onLoadMore` once when the end of the list comes within `rootMargin` of the box that scrolls, and not again until `loading` is `false`.",
+      "It finds the box that scrolls on its own: the nearest `ScrollArea`, `PullToRefresh`, or other scrolling ancestor, or the window. Pass `root` to pick another one.",
+      "If a page fails, set `loading` back to `false` and show the error, for example in an `Alert`. It does not ask again until people scroll back to the end or press Load more, so a failing request does not repeat forever.",
+      "Use it with `PullToRefresh` for a feed: pull down for new items at the top, scroll down for older items at the end.",
+      "Use `Pagination` instead when people need to come back to a place in the list, or to reach the footer of the page.",
+    ],
+    api: [
+      {
+        name: "InfiniteScroll",
+        description:
+          "Holds the list, the Load more button or the end message, and a live region. It renders a `div` and takes its props.",
+        props: [
+          {
+            name: "hasMore",
+            type: "boolean",
+            description: "Whether there is more to load. Required.",
+          },
+          {
+            name: "loading",
+            type: "boolean",
+            description:
+              "Whether a page is loading. It marks the list busy and shows the spinner. Required.",
+          },
+          {
+            name: "onLoadMore",
+            type: "() => void",
+            description: "Loads the next page. Required.",
+          },
+          {
+            name: "root",
+            type: "Element | RefObject<Element | null> | null",
+            description:
+              "The box that scrolls. Leave it out to use the nearest scrolling ancestor, or pass `null` for the window.",
+          },
+          {
+            name: "rootMargin",
+            type: "string",
+            default: '"0px 0px 400px 0px"',
+            description:
+              "How far below the box the end of the list may be when the next page starts to load, as CSS margins.",
+          },
+          {
+            name: "loadMoreLabel",
+            type: "ReactNode",
+            default: '"Load more"',
+            description: "The text of the button.",
+          },
+          {
+            name: "loadingLabel",
+            type: "string",
+            default: '"Loading more"',
+            description:
+              "The text of the button, and what screen readers announce, while a page loads.",
+          },
+          {
+            name: "endMessage",
+            type: "ReactNode",
+            default: '"You have reached the end"',
+            description:
+              "What shows when there is no more. Pass `null` for nothing.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves to the Load more button after the list." },
+      { keys: "Enter Space", action: "Loads the next page." },
+    ],
+    accessibility: [
+      "Scrolling is a shortcut. The Load more button stays visible below the list, so keyboard, switch, and screen reader users load pages on purpose. It is also the way to load more where the browser has no IntersectionObserver.",
+      'While a page loads, the box around the list has `aria-busy`, and a polite live region says "Loading more". Change the words with `loadingLabel`.',
+      "The button stays in place while it loads, with `aria-disabled`, so it keeps focus. Tab from it reaches the new items' controls in order.",
+      "With reduced motion, the spinner's dots fade instead of hopping.",
+    ],
+  },
   kbd: {
     anatomy: `<KbdGroup>
   <Kbd />
@@ -8313,6 +8424,81 @@ const docs = {
       "When the table is wider than its card, the browser lets keyboard users focus the card and scroll it with the arrow keys.",
     ],
   },
+  "table-of-contents": {
+    demos: ["table-of-contents", "table-of-contents-collapsible"],
+    item: "table-of-contents",
+    lede: 'Links to the headings of a long page, with the section people are reading marked as they scroll. A list in a sidebar on a desktop, and a collapsed "On this page" on a phone.',
+    notes: [
+      "Pass `items`: the `id`, `title`, and `level` of each heading, in the order of the page. A heading nests under the one before it with a lower level.",
+      "For rendered Markdown, read the headings with `useHeadings(ref)`. It takes the `h2` and `h3` elements that have an `id`, and reads them again when the content changes. Pass `selector` to read other levels.",
+      'By default it is `responsive`: an "On this page" button that opens the links on small screens, and a list from the `lg` breakpoint up. Pass `variant="list"` or `variant="collapsible"` to keep one.',
+      "The current section is the last heading that has scrolled past 40% of the box that scrolls. It works in the window, a `ScrollArea`, or an app's main pane.",
+      "A click scrolls to the heading, smoothly unless people ask for reduced motion, and puts its `#id` in the address. Give headings a `scroll-mt-*` class when a sticky header would cover them.",
+      "Show it for pages with three or more sections. For a short page, it adds noise.",
+    ],
+    api: [
+      {
+        name: "TableOfContents",
+        description:
+          "A `nav` landmark with the links. It takes the props of `nav`.",
+        props: [
+          {
+            name: "items",
+            type: "{ id: string; title: string; level: number }[]",
+            description: "The headings to link to. Required.",
+          },
+          {
+            name: "label",
+            type: "string",
+            default: '"On this page"',
+            description:
+              "The name of the landmark, and the title above the links.",
+          },
+          {
+            name: "variant",
+            type: '"responsive" | "list" | "collapsible"',
+            default: '"responsive"',
+            description:
+              "A list, a collapsed button, or the button on small screens and the list from `lg` up.",
+          },
+        ],
+      },
+      {
+        name: "useHeadings",
+        description:
+          "`useHeadings(ref, options?)` reads the headings in the element `ref` points to and returns them as `items`.",
+        props: [
+          {
+            name: "selector",
+            type: "string",
+            default: '"h2, h3"',
+            description: "Which headings to read.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action: "Moves through the links, in the order of the page.",
+      },
+      {
+        keys: "Enter",
+        action:
+          "Scrolls to the heading and moves focus to it, so Tab goes on from that section.",
+      },
+      {
+        keys: "Enter Space",
+        action: 'Opens and closes "On this page" on a phone.',
+      },
+    ],
+    accessibility: [
+      'It is a `nav` landmark named "On this page", so screen reader users can jump to it. Change the name with `label`.',
+      'The link to the section people are reading has `aria-current="location"`. Its candy bar and ink color also show it, so it does not rely on color alone.',
+      "The links are nested lists, so screen readers say how deep each heading is.",
+      "With reduced motion, a click jumps to the heading at once, and the bar does not spring.",
+    ],
+  },
   tabs: {
     anatomy: `<Tabs>
   <TabsList>
@@ -9105,6 +9291,231 @@ const docs = {
       "The title is a heading, so screen reader users can jump to it.",
       "Icon buttons in the bar need an `aria-label`, such as Back or Search.",
       "The edge fades in without movement, so it is the same with reduced motion.",
+    ],
+  },
+  "tree-view": {
+    anatomy: `<TreeView>
+  <TreeViewBranch>
+    <TreeViewTrigger />
+    <TreeViewPanel>
+      <TreeViewLink />
+      <TreeViewItem />
+      <TreeViewBranch />
+    </TreeViewPanel>
+  </TreeViewBranch>
+</TreeView>`,
+    demos: ["tree-view", "tree-view-files"],
+    item: "tree-view",
+    lede: "A nested list of branches that open and close, with guide lines, for a course outline, a file list, or docs navigation. Each row presses like a button.",
+    notes: [
+      "It is a disclosure tree, not an ARIA tree widget. Each branch is a button that shows and hides a nested list, and each leaf is a plain button or link. See Accessibility for why.",
+      "Use `TreeViewLink` for a leaf that goes to a page, such as a lesson, and `TreeViewItem` for a leaf that runs an action, such as opening a file. Pass `active` to the current one.",
+      "Each branch controls itself. Pass `defaultOpen`, or `open` and `onOpenChange` to control it. Open the branches above the current leaf, so people see where they are.",
+      "Put an icon before the label in a trigger or a leaf, and something such as a check or a `Badge` after it with `ms-auto`.",
+      "Wrap it in a `nav` with an `aria-label` when it navigates, such as a course outline. A file list needs no landmark: give the `TreeView` an `aria-label`.",
+      "Keep it to three or four levels. Each level steps in, and a deep tree runs out of room on a phone.",
+      "For one level of sections, use `Accordion`. For the main navigation of an app, use `Sidebar`.",
+    ],
+    baseUi: "collapsible",
+    api: [
+      {
+        name: "TreeView",
+        description: "The list at the top. It renders a `ul`.",
+        props: [],
+      },
+      {
+        name: "TreeViewBranch",
+        baseUi: "Collapsible.Root",
+        description: "A row that opens to show more rows. It renders an `li`.",
+        props: [
+          {
+            name: "open",
+            type: "boolean",
+            description: "Whether the branch is open, when you control it.",
+          },
+          {
+            name: "defaultOpen",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the branch starts open, when it controls itself.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean, details) => void",
+            description: "Called when the branch opens or closes.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Stops the branch from opening or closing.",
+          },
+        ],
+      },
+      {
+        name: "TreeViewTrigger",
+        baseUi: "Collapsible.Trigger",
+        description:
+          "The button that opens and closes a branch, with a chevron that turns down when it opens.",
+        props: [
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none.",
+          },
+        ],
+      },
+      {
+        name: "TreeViewPanel",
+        baseUi: "Collapsible.Panel",
+        description:
+          "The rows inside a branch, next to a guide line. Its height animates. `className` styles the nested list.",
+        props: [
+          {
+            name: "hiddenUntilFound",
+            type: "boolean",
+            default: "false",
+            description:
+              "Lets the browser's find in page search the closed branch and open it.",
+          },
+          {
+            name: "keepMounted",
+            type: "boolean",
+            default: "false",
+            description:
+              "Keeps the rows in the page while the branch is closed.",
+          },
+        ],
+      },
+      {
+        name: "TreeViewLink",
+        description:
+          'A leaf that goes to a page. It renders an `a` in an `li`. Pass `render={<Link to="..." />}` to use your router\'s link.',
+        props: [
+          {
+            name: "active",
+            type: "boolean",
+            default: "false",
+            description:
+              'Marks the current page with `aria-current="page"` and a tint.',
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none.",
+          },
+        ],
+      },
+      {
+        name: "TreeViewItem",
+        baseUi: "Button",
+        description:
+          "A leaf that runs an action. It renders a `button` in an `li`.",
+        props: [
+          {
+            name: "active",
+            type: "boolean",
+            default: "false",
+            description:
+              'Marks the selected row with `aria-current="true"` and a tint.',
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action:
+          "Moves to the next row that shows. Rows inside a closed branch are skipped.",
+      },
+      {
+        keys: "Enter Space",
+        action: "Opens or closes a branch, or presses a leaf.",
+      },
+    ],
+    accessibility: [
+      "It follows the WAI-ARIA disclosure navigation pattern, not the `tree` pattern. A branch is a native `button` with `aria-expanded` and `aria-controls`, from Base UI Collapsible. A leaf is a native link or button. The rows are nested lists, so screen readers say how deep each row is and how many rows a list has.",
+      'Why not an ARIA tree: `role="tree"` needs a full keyboard model (arrow keys, Home, End, type to find, one tab stop) that Base UI does not offer, and screen readers support it unevenly, mostly for desktop apps. In a tree, links lose their link behavior, such as opening in a new tab. Disclosures work the same in every screen reader and on touch screens.',
+      "The cost: Tab stops on every row that shows, not once for the whole tree. Keep branches closed except the one around the current leaf, and keep the tree to a few levels.",
+      'The current leaf has `aria-current` (`"page"` for a link, `"true"` for a button) and a tint, so it does not rely on color alone.',
+      "The chevron points to the end of the line, so it flips right to left, and turns down when the branch opens. With reduced motion, branches open at once.",
+    ],
+  },
+  typography: {
+    demos: ["typography", "typography-prose"],
+    item: "typography",
+    lede: "Headings in the round display font, body text in Nunito, and Prose, which gives rendered Markdown or CMS HTML the Bloopy look.",
+    notes: [
+      "`Heading` takes a `level` from 1 to 6, which sets the element (`h1` to `h6`), and a `size`, which sets the look. Each level has a default size, so pick the level from the outline of the page, then change `size` only when the design needs it.",
+      '`Text` is a `p`. Pass `render={<span />}` for text inside a line. Use `tone="neutral"` for secondary text, and the other tones only when their meaning fits, such as `success` for a finished lesson.',
+      "Wrap HTML that you do not write by hand in `Prose`: a lesson in Markdown, a help article, or release notes. It styles headings, paragraphs, lists, links, inline code, code blocks, quotes, tables, pictures, and lines, without `@tailwindcss/typography`.",
+      "Prose rules add no specificity, so a class on an element inside always wins. A `CodeBlock` inside Prose keeps its own look. To show highlighted code, render each `pre` as a `CodeBlock`.",
+      "Prose sets no width. Keep lines short to read, for example with `max-w-prose`.",
+      "Headings in Prose get a small scroll margin, so a `TableOfContents` link does not put them against the edge.",
+    ],
+    api: [
+      {
+        name: "Heading",
+        description:
+          "A title in Fredoka, semibold, balanced over its lines. Pass `render` to use another element.",
+        props: [
+          {
+            name: "level",
+            type: "1 | 2 | 3 | 4 | 5 | 6",
+            default: "2",
+            description: "The heading level. It sets the element.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg" | "xl" | "2xl"',
+            description:
+              "How big it looks. By default `xl` for level 1, `lg` for 2, `md` for 3, and `sm` for 4 to 6.",
+          },
+        ],
+      },
+      {
+        name: "Text",
+        description:
+          "Body text in Nunito, semibold, without one lonely word on the last line. It renders a `p`.",
+        props: [
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg"',
+            default: '"md"',
+            description: "The size of the text.",
+          },
+          {
+            name: "tone",
+            type: '"neutral" | "primary" | "success" | "warning" | "info" | "destructive" | "xp" | "streak"',
+            description: "The color. Leave it out to take the color around it.",
+          },
+        ],
+      },
+      {
+        name: "Prose",
+        description:
+          "Styles the HTML inside it. It renders a `div`. Pass `render={<article />}` for a whole article.",
+        props: [],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "Pick `level` from the outline of the page, not from the size you want. Screen reader users jump between headings by level.",
+      "Every tone has 4.5:1 contrast on the page and on its soft tint, in light and dark mode.",
+      "Links in Prose are underlined, not only colored, and show the focus ring.",
+      "Code blocks in Prose read left to right, also on a right-to-left page, and scroll sideways inside their card.",
     ],
   },
   "wheel-picker": {
