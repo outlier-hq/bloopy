@@ -1,6 +1,6 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vite-plus/test";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {
   Avatar,
@@ -93,6 +93,29 @@ describe("surfaces and overlays", () => {
     await expect(
       screen.findByRole("dialog", { name: "Nice work!" })
     ).resolves.toBeTruthy();
+  });
+
+  it("stops a sheet at its snap point", async () => {
+    // jsdom has no layout. Give the viewport and the popup the same height, like a long sheet.
+    const offsetHeight = vi
+      .spyOn(HTMLElement.prototype, "offsetHeight", "get")
+      .mockReturnValue(800);
+
+    render(
+      <Sheet open snapPoints={[0.5, 1]} defaultSnapPoint={0.5}>
+        <SheetContent>
+          <SheetTitle>Lessons</SheetTitle>
+        </SheetContent>
+      </Sheet>
+    );
+
+    const sheet = await screen.findByRole("dialog", { name: "Lessons" });
+
+    expect(sheet.style.getPropertyValue("--drawer-snap-point-offset")).toBe(
+      "400px"
+    );
+
+    offsetHeight.mockRestore();
   });
 
   it("switches tabs", async () => {
