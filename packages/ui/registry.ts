@@ -77,6 +77,14 @@ export const registry = {
       files: ["src/components/select.tsx"],
     },
     {
+      name: "otp-field",
+      type: "registry:ui",
+      title: "OTP field",
+      description:
+        "Big slots for a one-time sign-in code. It fills from a paste or the phone's suggestion, and shakes when the code is wrong.",
+      files: ["src/components/otp-field.tsx"],
+    },
+    {
       name: "number-stepper",
       type: "registry:ui",
       title: "Number stepper",
@@ -91,6 +99,22 @@ export const registry = {
       description:
         "A pill of segments where one is chosen, with a bubble that springs to it.",
       files: ["src/components/segmented-control.tsx"],
+    },
+    {
+      name: "chip",
+      type: "registry:ui",
+      title: "Chip",
+      description:
+        "Pressable pills that people pick as many of as they like, such as topics, with a plus that turns into a check mark.",
+      files: ["src/components/chip.tsx"],
+    },
+    {
+      name: "toggle-button",
+      type: "registry:ui",
+      title: "Toggle button",
+      description:
+        "A chunky button that stays on or off, such as a favorite. Its icon fills in when it is on.",
+      files: ["src/components/toggle-button.tsx"],
     },
     {
       name: "checkbox",
@@ -180,6 +204,22 @@ export const registry = {
       description:
         "Onboarding progress, such as step 2 of 4, as segments that fill or dots that grow.",
       files: ["src/components/steps.tsx"],
+    },
+    {
+      name: "skeleton",
+      type: "registry:ui",
+      title: "Skeleton",
+      description:
+        "Soft blocks that breathe in place of content while it loads.",
+      files: ["src/components/skeleton.tsx"],
+    },
+    {
+      name: "spinner",
+      type: "registry:ui",
+      title: "Spinner",
+      description:
+        "Three candy dots that hop in turn while something loads, with a label for screen readers.",
+      files: ["src/components/spinner.tsx"],
     },
     {
       name: "tabs",

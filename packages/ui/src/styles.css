@@ -389,6 +389,9 @@
   --animate-fade: fade 1.1s var(--smooth) both;
   --animate-shimmer: shimmer 1.2s var(--smooth) both;
   --animate-float: float 3s ease-in-out infinite;
+  /* Loops for loading states. Set `--animate-delay` on an element to start it later. */
+  --animate-hop: hop 1s ease-in-out var(--animate-delay, 0s) infinite;
+  --animate-breathe: breathe 1.6s ease-in-out var(--animate-delay, 0s) infinite;
 }
 
 @keyframes pop-in {
@@ -503,6 +506,31 @@
 @keyframes float {
   50% {
     translate: 0 -6px;
+  }
+}
+
+/* A dot that jumps, stretches on the way up, and squashes when it lands. */
+@keyframes hop {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  25% {
+    translate: 0 -70%;
+    scale: 0.9 1.1;
+  }
+  45% {
+    translate: 0 0;
+    scale: 1.15 0.85;
+  }
+}
+
+/* A slow fade down and back, for things that load. */
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
   }
 }
 
