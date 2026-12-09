@@ -40,6 +40,7 @@ import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { useSheetQuery } from "../lib/use-sheet-query.ts";
 import { Button } from "./button.tsx";
@@ -241,10 +242,11 @@ export type DataTableSearchProps = Omit<
 export const DataTableSearch = ({
   column: columnId,
   className,
-  placeholder = "Search",
+  placeholder,
   ...props
 }: DataTableSearchProps) => {
   const table = useDataTableContext();
+  const { messages } = useLocale();
   const column = columnId === undefined ? undefined : table.getColumn(columnId);
 
   const value: unknown =
@@ -253,7 +255,7 @@ export const DataTableSearch = ({
   return (
     <SearchInput
       className={cn("@xl:flex-1", className)}
-      placeholder={placeholder}
+      placeholder={placeholder ?? messages.dataTable.search}
       // TanStack types filter values as `unknown`. This search only writes text.
       // oxlint-disable-next-line anti-slop/no-runtime-typeof -- The value comes from table state, not from input.
       value={typeof value === "string" ? value : ""}
@@ -313,14 +315,20 @@ export type DataTableColumnToggleProps = Omit<ButtonProps, "children"> & {
  * out of the list.
  */
 export const DataTableColumnToggle = ({
-  children = "Columns",
-  title = "Show columns",
+  children: childrenProp,
+  title: titleProp,
   sheet,
   variant = "secondary",
   size = "sm",
   ...props
 }: DataTableColumnToggleProps) => {
   const table = useDataTableContext();
+  const { messages } = useLocale();
+
+  const children =
+    childrenProp === undefined ? messages.dataTable.columns : childrenProp;
+
+  const title = titleProp ?? messages.dataTable.showColumns;
   const phone = useSheetQuery(sheet === undefined);
   const asSheet = sheet ?? phone;
   const titleId = useId();
@@ -382,7 +390,7 @@ export const DataTableColumnToggle = ({
           <SheetTitle id={titleId}>{title}</SheetTitle>
           {list}
           {/* Swiping and the backdrop are hard to reach with a screen reader on a touch screen. */}
-          <SheetClose className="sr-only">Close</SheetClose>
+          <SheetClose className="sr-only">{messages.sheet.close}</SheetClose>
         </SheetContent>
       </Sheet>
     );
@@ -550,11 +558,13 @@ export type DataTableContentProps = TableProps & {
  * a primary tint. Name it with an `aria-label` or a `TableCaption` child.
  */
 export const DataTableContent = ({
-  empty = "No results.",
+  empty: emptyProp,
   children,
   ...props
 }: DataTableContentProps) => {
   const table = useDataTableContext();
+  const { messages } = useLocale();
+  const empty = emptyProp === undefined ? messages.dataTable.empty : emptyProp;
   const { rows } = table.getRowModel();
 
   return (
@@ -607,15 +617,16 @@ export type DataTableSelectAllProps = Omit<
  * and shows a dash when only some are selected.
  */
 export const DataTableSelectAll = ({
-  "aria-label": ariaLabel = "Select all rows on this page",
+  "aria-label": ariaLabel,
   ...props
 }: DataTableSelectAllProps) => {
   const table = useDataTableContext();
+  const { messages } = useLocale();
   const all = table.getIsAllPageRowsSelected();
 
   return (
     <Checkbox
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? messages.dataTable.selectAll}
       checked={all}
       indeterminate={!all && table.getIsSomePageRowsSelected()}
       onCheckedChange={(checked) => {
@@ -640,23 +651,28 @@ export type DataTableSelectRowProps<TData extends RowData = RowData> = Omit<
  */
 export const DataTableSelectRow = <TData extends RowData>({
   row,
-  "aria-label": ariaLabel = "Select row",
+  "aria-label": ariaLabel,
   ...props
-}: DataTableSelectRowProps<TData>) => (
-  <Checkbox
-    aria-label={ariaLabel}
-    checked={row.getIsSelected()}
-    disabled={!row.getCanSelect()}
-    onCheckedChange={(checked, details) => {
-      // TanStack's handler reads the checked value and the Shift key from the event.
-      row.getToggleSelectedHandler()({
-        shiftKey: details.event instanceof MouseEvent && details.event.shiftKey,
-        target: { checked },
-      });
-    }}
-    {...props}
-  />
-);
+}: DataTableSelectRowProps<TData>) => {
+  const { messages } = useLocale();
+
+  return (
+    <Checkbox
+      aria-label={ariaLabel ?? messages.dataTable.selectRow}
+      checked={row.getIsSelected()}
+      disabled={!row.getCanSelect()}
+      onCheckedChange={(checked, details) => {
+        // TanStack's handler reads the checked value and the Shift key from the event.
+        row.getToggleSelectedHandler()({
+          shiftKey:
+            details.event instanceof MouseEvent && details.event.shiftKey,
+          target: { checked },
+        });
+      }}
+      {...props}
+    />
+  );
+};
 
 export type DataTableSelectionCountProps = Omit<
   ComponentProps<"p">,
@@ -666,16 +682,15 @@ export type DataTableSelectionCountProps = Omit<
   children?: (selected: number, total: number) => ReactNode;
 };
 
-const defaultCount = (selected: number, total: number) =>
-  `${selected} of ${total} ${total === 1 ? "row" : "rows"} selected`;
-
 /** "2 of 40 rows selected". Screen readers read it again when it changes. */
 export const DataTableSelectionCount = ({
   className,
-  children = defaultCount,
+  children,
   ...props
 }: DataTableSelectionCountProps) => {
   const table = useDataTableContext();
+  const { messages } = useLocale();
+  const count = children ?? messages.dataTable.selected;
 
   return (
     <p
@@ -686,7 +701,7 @@ export const DataTableSelectionCount = ({
       )}
       {...props}
     >
-      {children(
+      {count(
         table.getFilteredSelectedRowModel().rows.length,
         table.getFilteredRowModel().rows.length
       )}
@@ -754,6 +769,7 @@ export const DataTablePagination = ({
   ...props
 }: PaginationProps) => {
   const table = useDataTableContext();
+  const { messages } = useLocale();
   const { pageIndex } = table.state.pagination;
   const pageCount = Math.max(1, table.getPageCount());
   const canPrevious = table.getCanPreviousPage();
@@ -778,7 +794,7 @@ export const DataTablePagination = ({
             <PaginationItem key={item.page}>
               <PaginationLink
                 render={renderPageButton}
-                aria-label={`Page ${item.page + 1}`}
+                aria-label={messages.pagination.page(item.page + 1)}
                 active={item.page === pageIndex}
                 onClick={() => {
                   table.setPageIndex(item.page);

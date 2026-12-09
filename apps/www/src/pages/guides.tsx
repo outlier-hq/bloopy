@@ -3,7 +3,18 @@ import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { DatePicker } from "@/components/ui/date-picker";
 import type { Direction } from "@/components/ui/direction";
+import { PasswordInput } from "@/components/ui/input-group";
+import { NumberTicker } from "@/components/ui/number-ticker";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 import { Progress } from "@/components/ui/progress";
 import { Segment, SegmentedControl } from "@/components/ui/segmented-control";
 import { Slider } from "@/components/ui/slider";
@@ -16,6 +27,7 @@ import type { FeedbackCue } from "@/lib/feedback";
 import { CodeBlock, installCommand } from "../components/code-block.tsx";
 import { DemoFrame } from "../components/demo-frame.tsx";
 import { Code, H2, List, P } from "../components/prose.tsx";
+import { languages } from "../lib/languages.ts";
 import { Link } from "../lib/router.tsx";
 import { useSettings } from "../lib/settings.tsx";
 import { presets } from "../lib/theme.ts";
@@ -537,6 +549,187 @@ export const App = () => (
   </>
 );
 
+const LanguagePreview = () => {
+  const { language, setLanguage } = useSettings();
+
+  return (
+    <Card className="gap-6">
+      <fieldset className="flex flex-wrap gap-2">
+        <legend className="sr-only">Component language</legend>
+        {languages.map((item) => (
+          <Button
+            key={item.code}
+            lang={item.code}
+            size="sm"
+            variant={item.code === language.code ? "primary" : "secondary"}
+            aria-pressed={item.code === language.code}
+            onClick={() => {
+              setLanguage(item.code);
+            }}
+          >
+            {item.name}
+          </Button>
+        ))}
+      </fieldset>
+      <div lang={language.code} className="flex flex-col gap-4">
+        <PasswordInput aria-label="Password" defaultValue="bloopy123" />
+        <DatePicker sheet={false} />
+        <p className="font-display text-3xl font-semibold">
+          <NumberTicker value={1_234_567.5} cue={false} />
+        </p>
+        <Pagination>
+          <PaginationContent>
+            <PaginationItem>
+              <PaginationPrevious href="#translate" />
+            </PaginationItem>
+            <PaginationItem>
+              <PaginationLink href="#translate" active>
+                1
+              </PaginationLink>
+            </PaginationItem>
+            <PaginationItem>
+              <PaginationLink href="#translate">2</PaginationLink>
+            </PaginationItem>
+            <PaginationItem>
+              <PaginationNext href="#translate" />
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
+      </div>
+    </Card>
+  );
+};
+
+const Translate = () => (
+  <>
+    <P>
+      Every word that a Bloopy component shows or says, such as the Close button
+      of a dialog, the name of a spinner, or “Page 2 of 9”, comes from one
+      place: <Code>LocaleProvider</Code>. Without it, components speak English,
+      as they always did. Numbers and dates follow its <Code>locale</Code> too.
+    </P>
+    <H2>Try it</H2>
+    <P>
+      Pick a language. The globe button in the header does the same for every
+      demo on the site. Arabic also turns the site right to left.
+    </P>
+    <LanguagePreview />
+    <H2>Set it up</H2>
+    <P>
+      Add a language pack. It brings <Code>LocaleProvider</Code> with it. The
+      packs are Indonesian (<Code>id</Code>), Spanish (<Code>es</Code>),
+      Brazilian Portuguese (<Code>pt-br</Code>), French (<Code>fr</Code>),
+      German (<Code>de</Code>), Japanese (<Code>ja</Code>), Simplified Chinese (
+      <Code>zh-cn</Code>), and Arabic (<Code>ar</Code>).
+    </P>
+    <CodeBlock language="shell" code={installCommand("locale-id")} />
+    <P>
+      Then wrap your app in the provider, with the language tag and the pack:
+    </P>
+    <CodeBlock
+      code={`// index.html: <html lang="id">
+
+import { LocaleProvider } from "@/lib/locale";
+import { idMessages } from "@/lib/locales/id";
+
+export const App = () => (
+  <LocaleProvider locale="id" messages={idMessages}>
+    {/* your app */}
+  </LocaleProvider>
+);`}
+    />
+    <List
+      items={[
+        "`locale` is a BCP 47 tag, such as `id`, `pt-BR`, or `ar`. `NumberTicker`, `AvatarGroup`, `Chart`, `Progress`, `Meter`, `Slider`, `NumberStepper`, and the `DatePicker` trigger format numbers and dates with it. Without it, they use the browser's language.",
+        '`messages` holds the words. A component\'s own prop still wins, so `<Spinner label="Saving" />` says "Saving" in every language.',
+        "Set `lang` on the `html` element too, so screen readers pick the right voice.",
+        "English needs no pack. It is built into `LocaleProvider`, as `enMessages`.",
+      ]}
+    />
+    <H2>Arabic and right to left</H2>
+    <P>
+      Arabic reads right to left. Pair the pack with a{" "}
+      <Code>DirectionProvider</Code>, as the{" "}
+      <Link to="/docs/right-to-left">Right to left</Link> guide shows:
+    </P>
+    <CodeBlock
+      code={`// index.html: <html lang="ar" dir="rtl">
+
+import { DirectionProvider } from "@/components/ui/direction";
+import { LocaleProvider } from "@/lib/locale";
+import { arMessages } from "@/lib/locales/ar";
+
+export const App = () => (
+  <DirectionProvider direction="rtl">
+    <LocaleProvider locale="ar" messages={arMessages}>
+      {/* your app */}
+    </LocaleProvider>
+  </DirectionProvider>
+);`}
+    />
+    <H2>The calendar</H2>
+    <P>
+      The month and the weekdays of <Code>Calendar</Code> and{" "}
+      <Code>DatePicker</Code> come from react-day-picker. Pass its own locale to
+      the calendar. Its locales also translate the arrow buttons.
+    </P>
+    <CodeBlock
+      code={`import { id } from "react-day-picker/locale";
+
+<DatePicker calendarProps={{ locale: id }} />;`}
+    />
+    <H2>Change one word</H2>
+    <P>
+      Pass only the keys you want. They go over the pack of the provider around
+      it, or over English. Providers nest, so one screen can use its own words.
+    </P>
+    <CodeBlock
+      code={`<LocaleProvider
+  messages={{
+    hearts: { label: "Energy", value: (left, max) => \`\${left} of \${max} energy\` },
+    celebration: { action: "Keep going" },
+  }}
+>
+  {/* your app */}
+</LocaleProvider>`}
+    />
+    <H2>Write a new pack</H2>
+    <P>
+      A pack is a <Code>Messages</Code> object. Copy <Code>enMessages</Code>{" "}
+      from <Code>lib/locale.tsx</Code> into a new file, and translate each word.
+      Give it the <Code>Messages</Code> type, so TypeScript tells you when a key
+      is missing.
+    </P>
+    <CodeBlock
+      code={`import type { Messages } from "@/lib/locale";
+
+const rules = new Intl.PluralRules("nl");
+
+export const nlMessages: Messages = {
+  // ...every group, as in enMessages
+  rating: {
+    item: (value) => \`\${value} \${rules.select(value) === "one" ? "ster" : "sterren"}\`,
+    value: (value, max) => \`\${value} van \${max} sterren\`,
+  },
+};`}
+    />
+    <List
+      items={[
+        "A word with a number in it is a function. Put the number where your language wants it.",
+        "Pick the plural with `Intl.PluralRules`. Some languages have more than two forms: Arabic has six.",
+        "Keep words short and friendly. Buttons are small, and Bloopy is playful.",
+        "The name of a button contains the word on it, such as Show and Show password, so voice control can match it.",
+      ]}
+    />
+    <H2>Review</H2>
+    <P>
+      The packs other than English and Indonesian want a review by native
+      speakers. If a word sounds wrong in your language, open an issue or a pull
+      request on GitHub.
+    </P>
+  </>
+);
+
 const reactHookFormSample = `import { Controller, useForm } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
@@ -835,6 +1028,11 @@ const guidePages = {
     body: ForAgents,
     lede: "Everything an AI agent needs to build with Bloopy and keep the style right.",
     title: "For AI agents",
+  },
+  translate: {
+    body: Translate,
+    lede: "Show every component's words in your people's language, with a provider and a language pack.",
+    title: "Translate Bloopy",
   },
   "right-to-left": {
     body: RightToLeft,

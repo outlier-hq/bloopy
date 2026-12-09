@@ -21,6 +21,8 @@
       "@/components/*": ["../../packages/ui/src/blocks/*"],
       "@/hooks/use-press": ["../../packages/ui/src/lib/use-press.ts"],
       "@/lib/feedback": ["../../packages/ui/src/lib/feedback.tsx"],
+      "@/lib/locale": ["../../packages/ui/src/lib/locale.tsx"],
+      "@/lib/locales/*": ["../../packages/ui/src/locales/*"],
       "@/lib/utils": ["../../packages/ui/src/lib/cn.ts"]
     }
   },

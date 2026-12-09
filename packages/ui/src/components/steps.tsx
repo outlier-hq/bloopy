@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 
 export type StepsProps = Omit<ComponentProps<"ol">, "children"> & {
   /** The number of steps. */
@@ -9,7 +10,7 @@ export type StepsProps = Omit<ComponentProps<"ol">, "children"> & {
   step: number;
   /** `segments` is a row of bars that fill up. `dots` is a row of dots where the current one grows. */
   variant?: "segments" | "dots";
-  /** A name for each step, for screen readers. Without it, each step is "Step 1 of 4". */
+  /** A name for each step, for screen readers. Without it, each step is "Step 1 of 4", in the language of the `LocaleProvider`. */
   labels?: string[];
 };
 
@@ -27,6 +28,7 @@ export const Steps = ({
   ...props
 }: StepsProps) => {
   const current = Math.min(Math.max(Math.round(step), 1), count);
+  const { messages } = useLocale();
 
   return (
     <ol
@@ -49,7 +51,7 @@ export const Steps = ({
           status = "current";
         }
 
-        const name = labels?.[index] ?? `Step ${number} of ${count}`;
+        const name = labels?.[index] ?? messages.steps.step(number, count);
 
         return (
           <li
@@ -93,7 +95,7 @@ export const Steps = ({
             ) : null}
             <span className="sr-only">
               {name}
-              {done ? ", done" : ""}
+              {done ? messages.steps.done : ""}
             </span>
           </li>
         );

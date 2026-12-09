@@ -217,6 +217,12 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 - Flip icons that point, such as arrows, with `rtl:-scale-x-100`.
 - Keep code and other left-to-right text in an element with `dir="ltr"`.
 
+## Language
+
+- Components speak English without setup. For another language, add its pack (`locale-id`, `locale-es`, `locale-pt-br`, `locale-fr`, `locale-de`, `locale-ja`, `locale-zh-cn`, or `locale-ar`) and wrap the app in `<LocaleProvider locale="id" messages={idMessages}>` from `@/lib/locale`. Set the same `lang` on the `html` element.
+- Do not pass English words to a component only to name it, such as `label="Loading"` on a `Spinner`. The provider already gives it a name in the app's language. Pass a prop when the words are about your app, such as `label="Saving your streak"`.
+- Pass the react-day-picker locale to `Calendar` and to `DatePicker` (`calendarProps={{ locale }}`), so the month and the weekdays match.
+
 ## Accessibility
 
 - Every icon-only control has an `aria-label`.

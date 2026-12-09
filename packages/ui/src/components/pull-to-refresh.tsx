@@ -3,6 +3,7 @@ import type { ComponentProps, MouseEvent, PointerEvent } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { Button } from "./button.tsx";
 import { Spinner } from "./spinner.tsx";
 
@@ -70,13 +71,20 @@ export const PullToRefresh = ({
   onRefresh,
   disabled = false,
   cue = true,
-  refreshLabel = "Refresh",
-  refreshingLabel = "Refreshing",
-  doneLabel = "Updated",
+  refreshLabel: refreshLabelProp,
+  refreshingLabel: refreshingLabelProp,
+  doneLabel: doneLabelProp,
   children,
   ...props
 }: PullToRefreshProps) => {
   const { play } = useFeedback();
+  const { messages } = useLocale();
+  const refreshLabel = refreshLabelProp ?? messages.pullToRefresh.refresh;
+
+  const refreshingLabel =
+    refreshingLabelProp ?? messages.pullToRefresh.refreshing;
+
+  const doneLabel = doneLabelProp ?? messages.pullToRefresh.done;
   const [phase, setPhase] = useState<Phase>("idle");
   const [message, setMessage] = useState("");
   const phaseRef = useRef<Phase>("idle");

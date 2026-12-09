@@ -4,7 +4,11 @@ import type { ReactNode } from "react";
 import { DirectionProvider } from "@/components/ui/direction";
 import type { Direction } from "@/components/ui/direction";
 import { FeedbackProvider } from "@/lib/feedback";
+import { LocaleProvider, enMessages } from "@/lib/locale";
+import type { Messages } from "@/lib/locale";
 
+import { findLanguage } from "./languages.ts";
+import type { Language } from "./languages.ts";
 import { pageCss, parseChoice, stringifyChoice } from "./theme.ts";
 import type { ThemeChoice } from "./theme.ts";
 
@@ -19,6 +23,9 @@ interface Settings {
   setHaptics: (haptics: boolean) => void;
   direction: Direction;
   setDirection: (direction: Direction) => void;
+  /** The language of the Bloopy components in the demos. The site's own text stays English. */
+  language: Language;
+  setLanguage: (code: string) => void;
   /** The theme preset and the editor's tweaks. */
   themeChoice: ThemeChoice;
   setThemeChoice: (choice: ThemeChoice) => void;
@@ -79,8 +86,9 @@ const applyThemeCss = (css: string) => {
 const prefersDark = () => window.matchMedia("(prefers-color-scheme: dark)");
 
 /**
- * The site settings: light or dark mode, the theme preset, sound, haptics, and reading direction.
- * It also turns on Bloopy feedback and gives Bloopy components the direction.
+ * The site settings: light or dark mode, the theme preset, sound, haptics, reading direction, and
+ * the language of the components. It also turns on Bloopy feedback and gives Bloopy components the
+ * direction and the language.
  */
 export const SettingsProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setTheme] = useState(readTheme);
@@ -105,6 +113,36 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     document.documentElement.dir = direction;
   }, [direction]);
 
+  // The site's own text stays English, so `lang` on `html` stays "en". Only the components change.
+  const [language, setLanguage] = useState(() =>
+    findLanguage(read("language"))
+  );
+
+  // The words of the chosen language, loaded on demand. Until a pack arrives, the components keep
+  // the language they had, so the locale and the words always change together.
+  const [words, setWords] = useState<{ code: string; messages: Messages }>({
+    code: "en",
+    messages: enMessages,
+  });
+
+  useEffect(() => {
+    let current = true;
+
+    const load = async () => {
+      const messages = await language.load();
+
+      if (current) {
+        setWords({ code: language.code, messages });
+      }
+    };
+
+    void load();
+
+    return () => {
+      current = false;
+    };
+  }, [language]);
+
   useEffect(() => {
     const media = prefersDark();
 
@@ -126,11 +164,25 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     () => ({
       direction,
       haptics,
+      language,
       setDirection: (next) => {
         // Flip the page before React renders, so tab indicators measure the mirrored layout.
         document.documentElement.dir = next;
         setDirection(next);
         write("direction", next);
+      },
+      setLanguage: (code) => {
+        const next = findLanguage(code);
+
+        // Arabic reads right to left. Leaving it goes back to left to right.
+        if (next.direction !== language.direction) {
+          document.documentElement.dir = next.direction;
+          setDirection(next.direction);
+          write("direction", next.direction);
+        }
+
+        setLanguage(next);
+        write("language", next.code);
       },
       setHaptics: (next) => {
         setHaptics(next);
@@ -152,15 +204,17 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
       theme,
       themeChoice,
     }),
-    [theme, sound, haptics, direction, themeChoice]
+    [theme, sound, haptics, direction, language, themeChoice]
   );
 
   return (
     <SettingsContext value={value}>
       <DirectionProvider direction={direction}>
-        <FeedbackProvider sound={sound} haptics={haptics}>
-          {children}
-        </FeedbackProvider>
+        <LocaleProvider locale={words.code} messages={words.messages}>
+          <FeedbackProvider sound={sound} haptics={haptics}>
+            {children}
+          </FeedbackProvider>
+        </LocaleProvider>
       </DirectionProvider>
     </SettingsContext>
   );

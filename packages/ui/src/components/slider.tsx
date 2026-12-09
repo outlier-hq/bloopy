@@ -3,6 +3,7 @@ import { useRef } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 
 export type SliderProps<
   Value extends number | readonly number[] = number | readonly number[],
@@ -30,6 +31,7 @@ export const Slider = <
   ...props
 }: SliderProps<Value>) => {
   const { play } = useFeedback();
+  const { locale } = useLocale();
   const lastTick = useRef(0);
   const values = value ?? defaultValue;
   const thumbs = Array.isArray(values) ? values.length : 1;
@@ -42,6 +44,7 @@ export const Slider = <
       )}
       defaultValue={defaultValue}
       value={value}
+      locale={locale}
       onValueChange={(next, details) => {
         // At most one tick every 40ms, so a fast drag does not buzz.
         if (cue && details.event.timeStamp - lastTick.current > 40) {

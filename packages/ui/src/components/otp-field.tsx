@@ -2,6 +2,7 @@ import { OTPField as BaseOTPField } from "@base-ui/react/otp-field";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 
 export type OtpFieldProps = Omit<
   ComponentProps<typeof BaseOTPField.Root>,
@@ -47,36 +48,43 @@ export type OtpFieldSlotProps = Omit<
  * zoom in, and the focused slot lifts so people can see where the next character goes.
  *
  * The first slot takes its name from the field label. Each other slot is named "Character 2 of 6"
- * and so on. Pass `aria-label` to name it in another language.
+ * and so on, in the language of the `LocaleProvider`. Pass `aria-label` to name it yourself.
  */
-export const OtpFieldSlot = ({ className, ...props }: OtpFieldSlotProps) => (
-  <BaseOTPField.Input
-    className={cn(
-      "border-input bg-card text-foreground font-display caret-primary h-14 w-12 min-w-0 shrink rounded-lg border-2 p-0 text-center text-2xl font-semibold",
-      "shadow-[inset_0_3px_0_0_var(--muted)] outline-none",
-      "ease-spring transition-[scale,border-color,box-shadow,background-color] duration-(--duration-release)",
-      "focus:border-primary focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)] motion-safe:focus:scale-105",
-      "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:text-destructive-ink data-invalid:focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
-      "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed",
-      className
-    )}
-    render={(inputProps, state) => {
-      // Base UI names every slot after the field label. Give each later slot its place in the code,
-      // so a screen reader says which character it is on.
-      const named =
-        state.index === 0 || inputProps["aria-label"] !== undefined
-          ? inputProps
-          : {
-              ...inputProps,
-              "aria-label": `Character ${state.index + 1} of ${state.length}`,
-              "aria-labelledby": undefined,
-            };
+export const OtpFieldSlot = ({ className, ...props }: OtpFieldSlotProps) => {
+  const { messages } = useLocale();
 
-      return <input {...named} />;
-    }}
-    {...props}
-  />
-);
+  return (
+    <BaseOTPField.Input
+      className={cn(
+        "border-input bg-card text-foreground font-display caret-primary h-14 w-12 min-w-0 shrink rounded-lg border-2 p-0 text-center text-2xl font-semibold",
+        "shadow-[inset_0_3px_0_0_var(--muted)] outline-none",
+        "ease-spring transition-[scale,border-color,box-shadow,background-color] duration-(--duration-release)",
+        "focus:border-primary focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)] motion-safe:focus:scale-105",
+        "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:text-destructive-ink data-invalid:focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
+        "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed",
+        className
+      )}
+      render={(inputProps, state) => {
+        // Base UI names every slot after the field label. Give each later slot its place in the code,
+        // so a screen reader says which character it is on.
+        const named =
+          state.index === 0 || inputProps["aria-label"] !== undefined
+            ? inputProps
+            : {
+                ...inputProps,
+                "aria-label": messages.otpField.character(
+                  state.index + 1,
+                  state.length
+                ),
+                "aria-labelledby": undefined,
+              };
+
+        return <input {...named} />;
+      }}
+      {...props}
+    />
+  );
+};
 
 export type OtpFieldSeparatorProps = Omit<
   ComponentProps<typeof BaseOTPField.Separator>,

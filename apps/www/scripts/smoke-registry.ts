@@ -10,7 +10,8 @@
  * 4. Runs each case: `shadcn add`, then `tsc -b` and `vite build` in the app.
  *
  * Cases:
- * - everything: `bloopy.json`, then every block and every theme preset, by URL, as the README says.
+ * - everything: `bloopy.json`, then every block, every theme preset, and every language pack, by
+ *   URL, as the README says.
  * - each block alone, by the `@bloopy` namespace, so one command must bring all it needs.
  * - with --each: each other item alone, by the `@bloopy` namespace. This is slow.
  *
@@ -239,7 +240,7 @@ const runAll = async (cases: Case[], jobs: number) => {
 /* The new app imports every file that the registry installs, so the build checks every import. */
 const smokeEntry = `// Added by the Bloopy registry smoke test: import every installed file.
 const modules = import.meta.glob(
-  ["./components/**/*.{ts,tsx}", "./hooks/*.{ts,tsx}", "./lib/*.{ts,tsx}"],
+  ["./components/**/*.{ts,tsx}", "./hooks/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   { eager: true }
 );
 
@@ -303,6 +304,10 @@ try {
     (item) => item.type === "registry:theme" && item.name !== "theme"
   );
 
+  const languagePacks = items.filter((item) =>
+    item.files.every((file) => file.startsWith("src/locales/"))
+  );
+
   const singles = items.filter((item) => item.type !== "registry:block");
 
   const only = options.only?.split(",").map((name) => name.trim());
@@ -323,6 +328,7 @@ try {
               [url("bloopy")],
               ...blocks.map((item) => [url(item.name)]),
               ...presets.map((item) => [url(item.name)]),
+              ...languagePacks.map((item) => [url(item.name)]),
             ],
             name: "everything",
           },

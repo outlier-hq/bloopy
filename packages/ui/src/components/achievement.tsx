@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 import { Progress } from "./progress.tsx";
 
 export type AchievementColor =
@@ -115,27 +116,35 @@ export const Achievement = ({
   progress,
   className,
   ...props
-}: AchievementProps) => (
-  <div className={cn("flex items-center gap-4", className)} {...props}>
-    <AchievementBadge icon={icon} color={color} unlocked={unlocked} />
-    <div className="flex min-w-0 flex-1 flex-col gap-1">
-      <p className="font-extrabold">
-        {title}
-        <span className="sr-only">{unlocked ? ", unlocked" : ", locked"}</span>
-      </p>
-      {description === undefined ? null : (
-        <p className="text-muted-foreground text-sm font-semibold">
-          {description}
+}: AchievementProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <div className={cn("flex items-center gap-4", className)} {...props}>
+      <AchievementBadge icon={icon} color={color} unlocked={unlocked} />
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <p className="font-extrabold">
+          {title}
+          <span className="sr-only">
+            {unlocked
+              ? messages.achievement.unlocked
+              : messages.achievement.locked}
+          </span>
         </p>
-      )}
-      {!unlocked && progress !== undefined ? (
-        <Progress
-          value={Math.round(Math.min(Math.max(progress, 0), 1) * 100)}
-          tone="xp"
-          aria-label="Progress"
-          className="mt-1"
-        />
-      ) : null}
+        {description === undefined ? null : (
+          <p className="text-muted-foreground text-sm font-semibold">
+            {description}
+          </p>
+        )}
+        {!unlocked && progress !== undefined ? (
+          <Progress
+            value={Math.round(Math.min(Math.max(progress, 0), 1) * 100)}
+            tone="xp"
+            aria-label={messages.achievement.progress}
+            className="mt-1"
+          />
+        ) : null}
+      </div>
     </div>
-  </div>
-);
+  );
+};

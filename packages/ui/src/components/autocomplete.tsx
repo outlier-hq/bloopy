@@ -3,6 +3,7 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import {
   ComboboxCollection,
   ComboboxContent,
@@ -76,15 +77,19 @@ export type AutocompleteInputProps = ComboboxInputProps;
  */
 export const AutocompleteInput = ({
   showTrigger = false,
-  triggerLabel = "Show suggestions",
+  triggerLabel,
   ...props
-}: AutocompleteInputProps) => (
-  <ComboboxInput
-    showTrigger={showTrigger}
-    triggerLabel={triggerLabel}
-    {...props}
-  />
-);
+}: AutocompleteInputProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <ComboboxInput
+      showTrigger={showTrigger}
+      triggerLabel={triggerLabel ?? messages.autocomplete.showSuggestions}
+      {...props}
+    />
+  );
+};
 
 export type AutocompleteContentProps = ComboboxContentProps;
 
@@ -117,11 +122,17 @@ export type AutocompleteEmptyProps = ComboboxEmptyProps;
  * such as "No saved cities match. You can keep what you typed."
  */
 export const AutocompleteEmpty = ({
-  children = "Nothing matches that. You can keep what you typed.",
+  children,
   ...props
-}: AutocompleteEmptyProps) => (
-  <ComboboxEmpty {...props}>{children}</ComboboxEmpty>
-);
+}: AutocompleteEmptyProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <ComboboxEmpty {...props}>
+      {children ?? messages.autocomplete.empty}
+    </ComboboxEmpty>
+  );
+};
 
 export type AutocompleteGroupProps = ComboboxGroupProps;
 

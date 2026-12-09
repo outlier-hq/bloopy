@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 
 export type FlameProps = ComponentProps<"svg"> & {
   /** A lit flame is candy orange. An unlit flame is gray. */
@@ -73,9 +74,11 @@ export const StreakCounter = ({
     setChanged(true);
   }
 
+  const { messages } = useLocale();
+
   return (
     <output
-      aria-label={`${count} day streak${active ? "" : ", not done today"}`}
+      aria-label={messages.streak.counter(count, active)}
       className={cn("inline-flex items-center gap-1.5", className)}
       {...props}
     >
@@ -116,36 +119,40 @@ export const StreakWeek = ({
   today,
   className,
   ...props
-}: StreakWeekProps) => (
-  // A grid of equal columns, so seven days fit a narrow phone. The gap leaves room for today's ring.
-  <ol className={cn("grid w-full grid-cols-7 gap-2", className)} {...props}>
-    {days.map((day, index) => (
-      <li
-        key={day.label}
-        className="flex min-w-0 flex-col items-center gap-1.5"
-      >
-        <span
-          className={cn(
-            "text-muted-foreground text-xs font-extrabold",
-            index === today && "text-streak-ink"
-          )}
+}: StreakWeekProps) => {
+  const { messages } = useLocale();
+
+  return (
+    // A grid of equal columns, so seven days fit a narrow phone. The gap leaves room for today's ring.
+    <ol className={cn("grid w-full grid-cols-7 gap-2", className)} {...props}>
+      {days.map((day, index) => (
+        <li
+          key={day.label}
+          className="flex min-w-0 flex-col items-center gap-1.5"
         >
-          {day.label}
-        </span>
-        <span
-          className={cn(
-            "bg-muted flex aspect-square w-full max-w-10 items-center justify-center rounded-full",
-            day.done && "bg-streak-soft",
-            index === today &&
-              "ring-streak ring-offset-card ring-3 ring-offset-2"
-          )}
-        >
-          <Flame lit={day.done} className="size-6" />
-          <span className="sr-only">
-            {day.done ? "Goal met" : "Goal not met"}
+          <span
+            className={cn(
+              "text-muted-foreground text-xs font-extrabold",
+              index === today && "text-streak-ink"
+            )}
+          >
+            {day.label}
           </span>
-        </span>
-      </li>
-    ))}
-  </ol>
-);
+          <span
+            className={cn(
+              "bg-muted flex aspect-square w-full max-w-10 items-center justify-center rounded-full",
+              day.done && "bg-streak-soft",
+              index === today &&
+                "ring-streak ring-offset-card ring-3 ring-offset-2"
+            )}
+          >
+            <Flame lit={day.done} className="size-6" />
+            <span className="sr-only">
+              {day.done ? messages.streak.goalMet : messages.streak.goalNotMet}
+            </span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+};

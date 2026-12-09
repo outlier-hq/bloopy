@@ -1,3 +1,5 @@
+import { Suspense, lazy } from "react";
+
 import { IconButton, buttonStyles } from "@/components/ui/button";
 import {
   Sheet,
@@ -18,6 +20,7 @@ import { useSettings } from "../lib/settings.tsx";
 import {
   DirectionIcon,
   GitHubIcon,
+  LanguageIcon,
   MenuIcon,
   MoonIcon,
   SoundOffIcon,
@@ -92,6 +95,31 @@ const DirectionToggle = () => {
   );
 };
 
+/*
+ * The language menu loads on its own, so Base UI's menu stays out of the main bundle. Until it
+ * arrives, the same button shows without the menu.
+ */
+const LanguageMenu = lazy(async () => {
+  const { LanguageMenu: Menu } = await import("./language-menu.tsx");
+
+  return { default: Menu };
+});
+
+const LanguageMenuPlaceholder = () => {
+  const { language } = useSettings();
+
+  return (
+    <IconButton
+      aria-label="Component language"
+      variant={language.code === "en" ? "ghost" : "soft"}
+      size="sm"
+      disabled
+    >
+      <LanguageIcon />
+    </IconButton>
+  );
+};
+
 const ThemeToggle = () => {
   const { setTheme } = useSettings();
 
@@ -147,6 +175,9 @@ export const SiteHeader = () => {
         </nav>
         <SiteSearch />
         <SoundToggle />
+        <Suspense fallback={<LanguageMenuPlaceholder />}>
+          <LanguageMenu />
+        </Suspense>
         <DirectionToggle />
         <ThemeToggle />
         <span className="hidden md:inline-flex">

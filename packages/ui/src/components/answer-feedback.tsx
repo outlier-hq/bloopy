@@ -3,6 +3,7 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { Button } from "./button.tsx";
 import type { ButtonProps } from "./button.tsx";
 
@@ -70,6 +71,7 @@ export const AnswerFeedback = ({
   ...props
 }: AnswerFeedbackProps) => {
   const { play } = useFeedback();
+  const { messages } = useLocale();
   const look = looks[status];
   const id = useId();
   const played = useRef<AnswerFeedbackStatus>(undefined);
@@ -126,7 +128,10 @@ export const AnswerFeedback = ({
           </svg>
         </span>
         <span id={context.statusId} className="sr-only">
-          {statusLabel ?? (status === "correct" ? "Correct" : "Incorrect")}
+          {statusLabel ??
+            (status === "correct"
+              ? messages.answerFeedback.correct
+              : messages.answerFeedback.incorrect)}
         </span>
         {children}
       </div>

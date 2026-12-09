@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { Button } from "./button.tsx";
 import { confetti } from "./confetti.ts";
 import { Mascot } from "./mascot.tsx";
@@ -33,10 +34,12 @@ export const Celebration = ({
   description,
   art,
   children,
-  actionLabel = "Continue",
+  actionLabel: actionLabelProp,
   className,
 }: CelebrationProps) => {
   const { play } = useFeedback();
+  const { messages } = useLocale();
+  const actionLabel = actionLabelProp ?? messages.celebration.action;
   const artRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

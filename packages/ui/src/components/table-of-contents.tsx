@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ComponentProps, MouseEvent, RefObject } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 import {
   Collapsible,
   CollapsiblePanel,
@@ -292,11 +293,13 @@ export type TableOfContentsProps = Omit<ComponentProps<"nav">, "children"> & {
  */
 export const TableOfContents = ({
   items,
-  label = "On this page",
+  label: labelProp,
   variant = "responsive",
   className,
   ...props
 }: TableOfContentsProps) => {
+  const { messages } = useLocale();
+  const label = labelProp ?? messages.tableOfContents.label;
   const { active, jump } = useScrollSpy(items.map((item) => item.id));
   const [open, setOpen] = useState(false);
   const nodes = nest(items);

@@ -21,6 +21,7 @@ export const docGroups: DocGroup[] = [
       { slug: "theme", title: "Theme" },
       { slug: "sound-and-haptics", title: "Sound and haptics" },
       { slug: "right-to-left", title: "Right to left" },
+      { slug: "translate", title: "Translate Bloopy" },
       { slug: "forms", title: "Forms" },
       { slug: "for-agents", title: "For AI agents" },
     ],

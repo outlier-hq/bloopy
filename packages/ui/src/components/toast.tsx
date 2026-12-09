@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 
 export type ToastType =
   | "default"
@@ -86,6 +87,7 @@ const ToastItem = ({
   item: BaseToast.Root.ToastObject<ToastData>;
 }) => {
   const { play } = useFeedback();
+  const { messages } = useLocale();
   const type = isToastType(item.type) ? item.type : "default";
   const style = styles[type];
 
@@ -142,7 +144,7 @@ const ToastItem = ({
           <BaseToast.Description className="text-muted-foreground text-sm font-semibold text-pretty" />
         </div>
         <BaseToast.Close
-          aria-label="Dismiss"
+          aria-label={messages.toast.dismiss}
           className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90"
         >
           <svg
@@ -178,17 +180,22 @@ export interface ToasterProps {
  * Renders toasts at the top of the screen, below the safe area, where a thumb does not cover them.
  * Render it once near the root of the app.
  */
-export const Toaster = ({ limit = 3, className }: ToasterProps) => (
-  <BaseToast.Provider toastManager={manager} limit={limit}>
-    <BaseToast.Portal>
-      <BaseToast.Viewport
-        className={cn(
-          "fixed top-[calc(env(safe-area-inset-top,0px)+1rem)] right-4 left-4 z-[60] mx-auto max-w-sm",
-          className
-        )}
-      >
-        <ToastList />
-      </BaseToast.Viewport>
-    </BaseToast.Portal>
-  </BaseToast.Provider>
-);
+export const Toaster = ({ limit = 3, className }: ToasterProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <BaseToast.Provider toastManager={manager} limit={limit}>
+      <BaseToast.Portal>
+        <BaseToast.Viewport
+          aria-label={messages.toast.region}
+          className={cn(
+            "fixed top-[calc(env(safe-area-inset-top,0px)+1rem)] right-4 left-4 z-[60] mx-auto max-w-sm",
+            className
+          )}
+        >
+          <ToastList />
+        </BaseToast.Viewport>
+      </BaseToast.Portal>
+    </BaseToast.Provider>
+  );
+};

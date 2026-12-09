@@ -23,6 +23,7 @@ Bloopy is a chunky, bubbly React component library with a reward kit built in: s
 - **A reward kit, built in.** XP bars, streaks, achievements, level-up celebrations, and confetti are real components, not something you build yourself.
 - **Made for thumbs.** Large targets, bottom sheets, a tab bar, and safe areas by default.
 - **Right to left.** Every component mirrors for Arabic, Hebrew, Persian, and Urdu.
+- **Your people's language.** A `LocaleProvider` and language packs for Indonesian, Spanish, Brazilian Portuguese, French, German, Japanese, Simplified Chinese, and Arabic translate every word that components show or say, and format numbers and dates.
 - **Sound and haptics, if you want them.** Tiny synthesized sounds and short vibrations, off by default.
 - **Easy for AI agents.** A shadcn registry with a `@bloopy` namespace, an [`llms.txt`](https://outlier-hq.github.io/bloopy/llms.txt), a [`components.json`](https://outlier-hq.github.io/bloopy/components.json) with every prop and example, [`DESIGN.md`](DESIGN.md) style rules, and an agent skill: `npx skills add outlier-hq/bloopy`.
 
@@ -85,7 +86,7 @@ Read the [getting started guide](https://outlier-hq.github.io/bloopy/docs/gettin
 | Reward kit | XP bar, Progress ring, Streak, Hearts, Answer feedback, Leaderboard, Number ticker, Achievement, Celebration, Confetti, Mascot |
 | Desktop | Sidebar (a sheet on phones), Command palette, Navigation menu, Menubar, Context menu, Breadcrumb, Table of contents, Kbd, Table, Data table, Pagination (compact on phones), Toolbar, Preview card, Scroll area, Resizable panels, Meter, Chart (on Recharts) |
 | Blocks | Lesson complete: a whole screen built from the components above |
-| Utilities | Direction provider, for right-to-left layouts |
+| Utilities | Direction provider, for right-to-left layouts; Locale provider and language packs, for translated words |
 
 ## Repository
 

@@ -15,6 +15,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { useSheetQuery } from "../lib/use-sheet-query.ts";
 import { buttonStyles } from "./button.tsx";
@@ -138,10 +139,12 @@ export type SidebarProps = ComponentProps<"nav">;
 export const Sidebar = ({
   className,
   children,
-  "aria-label": ariaLabel = "Main",
+  "aria-label": ariaLabelProp,
   ...props
 }: SidebarProps) => {
   const { collapsed, open, phone, setOpen, sidebarId } = useSidebarContext();
+  const { messages } = useLocale();
+  const ariaLabel = ariaLabelProp ?? messages.sidebar.label;
   const direction = useDirection();
 
   const nav = (
@@ -185,7 +188,9 @@ export const Sidebar = ({
                 {nav}
               </BaseDrawer.Content>
               {/* Swiping and the backdrop are hard to reach with a screen reader on a touch screen. */}
-              <BaseDrawer.Close className="sr-only">Close</BaseDrawer.Close>
+              <BaseDrawer.Close className="sr-only">
+                {messages.sheet.close}
+              </BaseDrawer.Close>
             </BaseDrawer.Popup>
           </BaseDrawer.Viewport>
         </BaseDrawer.Portal>
@@ -377,15 +382,16 @@ export const SidebarTrigger = ({
   className,
   cue,
   children,
-  "aria-label": ariaLabel = "Sidebar",
+  "aria-label": ariaLabel,
   ...props
 }: SidebarTriggerProps) => {
   const { open, phone, sidebarId, toggle } = useSidebarContext();
+  const { messages } = useLocale();
   const pressProps = usePress(cue);
 
   return (
     <BaseButton
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? messages.sidebar.trigger}
       aria-expanded={open}
       aria-controls={phone && !open ? undefined : sidebarId}
       className={cn(

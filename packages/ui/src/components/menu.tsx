@@ -6,6 +6,7 @@ import type { CSSProperties, ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { useSheetQuery } from "../lib/use-sheet-query.ts";
 import { Separator } from "./separator.tsx";
@@ -142,6 +143,7 @@ export const MenuContent = ({
   ...props
 }: MenuContentProps) => {
   const { sheet, triggerId } = use(MenuContext);
+  const { messages } = useLocale();
 
   if (sheet) {
     return (
@@ -153,7 +155,7 @@ export const MenuContent = ({
         {/* Items line up with the sheet's edge, and their highlight reaches past the text. */}
         <div className="-mx-2 flex flex-col gap-1">{children}</div>
         {/* Swiping and the backdrop are hard to reach with a screen reader on a touch screen. */}
-        <SheetClose className="sr-only">Close</SheetClose>
+        <SheetClose className="sr-only">{messages.sheet.close}</SheetClose>
       </SheetContent>
     );
   }

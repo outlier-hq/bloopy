@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 
 const sizes = {
   sm: { dot: "size-1.5", gap: "gap-1" },
@@ -31,24 +32,28 @@ export type SpinnerProps = Omit<ComponentProps<"output">, "children"> & {
 export const Spinner = ({
   className,
   size = "md",
-  label = "Loading",
+  label,
   ...props
-}: SpinnerProps) => (
-  <output
-    className={cn("inline-flex items-center", sizes[size].gap, className)}
-    {...props}
-  >
-    {delays.map((delay) => (
-      <span
-        key={delay}
-        aria-hidden="true"
-        className={cn(
-          "animate-hop motion-reduce:animate-breathe shrink-0 rounded-full bg-current",
-          sizes[size].dot,
-          delay
-        )}
-      />
-    ))}
-    <span className="sr-only">{label}</span>
-  </output>
-);
+}: SpinnerProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <output
+      className={cn("inline-flex items-center", sizes[size].gap, className)}
+      {...props}
+    >
+      {delays.map((delay) => (
+        <span
+          key={delay}
+          aria-hidden="true"
+          className={cn(
+            "animate-hop motion-reduce:animate-breathe shrink-0 rounded-full bg-current",
+            sizes[size].dot,
+            delay
+          )}
+        />
+      ))}
+      <span className="sr-only">{label ?? messages.spinner.label}</span>
+    </output>
+  );
+};

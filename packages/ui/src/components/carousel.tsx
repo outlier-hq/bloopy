@@ -10,6 +10,7 @@ import {
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 import { IconButton } from "./button.tsx";
 import type { IconButtonProps } from "./button.tsx";
 
@@ -56,21 +57,27 @@ export const useCarousel = (): CarouselState => {
  * Names each slide by its place, such as "2 of 3", unless it has a name of its own. The slides
  * are in the DOM, so this counts them as they are, however the app renders them.
  */
-const nameSlides = (slides: HTMLElement[]) => {
+const nameSlides = (
+  slides: HTMLElement[],
+  slideLabel: (slide: number, count: number) => string
+) => {
   for (const [index, slide] of slides.entries()) {
     if (slide.dataset.named === undefined) {
-      slide.setAttribute("aria-label", `${index + 1} of ${slides.length}`);
+      slide.setAttribute("aria-label", slideLabel(index + 1, slides.length));
     }
   }
 };
 
 /* The slide whose start edge is nearest the start edge of the viewport. */
-const findCurrent = (viewport: HTMLElement) => {
+const findCurrent = (
+  viewport: HTMLElement,
+  slideLabel: (slide: number, count: number) => string
+) => {
   const slides = [...viewport.children].filter(
     (slide) => slide instanceof HTMLElement
   );
 
-  nameSlides(slides);
+  nameSlides(slides, slideLabel);
 
   const rtl = getComputedStyle(viewport).direction === "rtl";
   const box = viewport.getBoundingClientRect();
@@ -118,6 +125,8 @@ export const Carousel = ({
   const [position, setPosition] = useState({ count: 0, index: 0 });
   const { count, index } = position;
   const onIndexChangeRef = useRef(onIndexChange);
+  const { messages } = useLocale();
+  const slideLabel = messages.carousel.slide;
 
   useEffect(() => {
     onIndexChangeRef.current = onIndexChange;
@@ -134,7 +143,7 @@ export const Carousel = ({
           return;
         }
 
-        const next = findCurrent(viewport);
+        const next = findCurrent(viewport, slideLabel);
 
         setPosition(next);
 
@@ -164,7 +173,7 @@ export const Carousel = ({
       children.disconnect();
       size?.disconnect();
     };
-  }, [viewport]);
+  }, [viewport, slideLabel]);
 
   const scrollTo = useCallback(
     (target: number) => {
@@ -185,7 +194,7 @@ export const Carousel = ({
   return (
     <CarouselContext value={value}>
       <section
-        aria-roledescription="carousel"
+        aria-roledescription={messages.carousel.roleDescription}
         className={cn("relative flex flex-col gap-4", className)}
         {...props}
       />
@@ -225,17 +234,21 @@ export type CarouselItemProps = ComponentProps<"div">;
  * One slide. It fills the row by default. Give it a basis such as `basis-4/5` to let the next
  * slide peek in. It is named by its place, such as "2 of 3", unless you pass `aria-label`.
  */
-export const CarouselItem = ({ className, ...props }: CarouselItemProps) => (
-  <div
-    // The WAI-ARIA carousel pattern makes each slide a group with the "slide" role description.
-    // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
-    role="group"
-    aria-roledescription="slide"
-    data-named={props["aria-label"] === undefined ? undefined : ""}
-    className={cn("min-w-0 shrink-0 grow-0 basis-full snap-start", className)}
-    {...props}
-  />
-);
+export const CarouselItem = ({ className, ...props }: CarouselItemProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <div
+      // The WAI-ARIA carousel pattern makes each slide a group with the "slide" role description.
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
+      role="group"
+      aria-roledescription={messages.carousel.slideRoleDescription}
+      data-named={props["aria-label"] === undefined ? undefined : ""}
+      className={cn("min-w-0 shrink-0 grow-0 basis-full snap-start", className)}
+      {...props}
+    />
+  );
+};
 
 /* Points to the next slide, or back with `back`. It mirrors right to left. */
 const Chevron = ({ back = false }: { back?: boolean }) => (
@@ -265,17 +278,18 @@ export const CarouselPrevious = ({
   children,
   disabled,
   onClick,
-  "aria-label": ariaLabel = "Previous slide",
+  "aria-label": ariaLabel,
   ...props
 }: CarouselButtonProps) => {
   const context = use(CarouselContext);
+  const { messages } = useLocale();
   const index = context?.index ?? 0;
 
   return (
     <IconButton
       variant={variant}
       size={size}
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? messages.carousel.previous}
       disabled={disabled === true || index <= 0}
       onClick={(event) => {
         onClick?.(event);
@@ -295,10 +309,11 @@ export const CarouselNext = ({
   children,
   disabled,
   onClick,
-  "aria-label": ariaLabel = "Next slide",
+  "aria-label": ariaLabel,
   ...props
 }: CarouselButtonProps) => {
   const context = use(CarouselContext);
+  const { messages } = useLocale();
   const index = context?.index ?? 0;
   const count = context?.count ?? 0;
 
@@ -306,7 +321,7 @@ export const CarouselNext = ({
     <IconButton
       variant={variant}
       size={size}
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? messages.carousel.next}
       disabled={disabled === true || index >= count - 1}
       onClick={(event) => {
         onClick?.(event);
@@ -319,8 +334,6 @@ export const CarouselNext = ({
   );
 };
 
-const dotLabel = (slide: number) => `Go to slide ${slide}`;
-
 export type CarouselDotsProps = ComponentProps<"div"> & {
   /** The accessible name of each dot. It gets the slide number from 1. */
   getDotLabel?: (slide: number) => string;
@@ -332,10 +345,11 @@ export type CarouselDotsProps = ComponentProps<"div"> & {
  */
 export const CarouselDots = ({
   className,
-  getDotLabel = dotLabel,
+  getDotLabel,
   ...props
 }: CarouselDotsProps) => {
   const context = use(CarouselContext);
+  const { messages } = useLocale();
   const count = context?.count ?? 0;
   const current = context?.index ?? 0;
 
@@ -349,7 +363,7 @@ export const CarouselDots = ({
           // The dots are a fixed list of positions, so the index is a stable key.
           key={index}
           type="button"
-          aria-label={getDotLabel(index + 1)}
+          aria-label={(getDotLabel ?? messages.carousel.goTo)(index + 1)}
           aria-current={index === current ? "true" : undefined}
           onClick={() => context?.scrollTo(index)}
           className={cn(

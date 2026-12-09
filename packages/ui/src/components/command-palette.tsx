@@ -6,6 +6,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { useSheetQuery } from "../lib/use-sheet-query.ts";
 import { Kbd, KbdGroup } from "./kbd.tsx";
@@ -159,11 +160,13 @@ const isGrouped = <ItemValue,>(
 export const CommandPaletteContent = <ItemValue,>({
   children,
   className,
-  "aria-label": ariaLabel = "Command palette",
+  "aria-label": ariaLabelProp,
   items,
   ...props
 }: CommandPaletteContentProps<ItemValue>) => {
   const { sheet } = use(CommandPaletteContext);
+  const { messages } = useLocale();
+  const ariaLabel = ariaLabelProp ?? messages.commandPalette.label;
 
   const rootProps = {
     ...props,
@@ -189,7 +192,7 @@ export const CommandPaletteContent = <ItemValue,>({
         className={cn("h-[85dvh]", className)}
       >
         <div className="-mx-5 -mt-1 flex min-h-0 flex-col">{search}</div>
-        <SheetClose className="sr-only">Close</SheetClose>
+        <SheetClose className="sr-only">{messages.sheet.close}</SheetClose>
       </SheetContent>
     );
   }
@@ -211,7 +214,9 @@ export const CommandPaletteContent = <ItemValue,>({
         >
           {search}
           {/* Esc and the backdrop are hard to reach with a screen reader on a touch screen. */}
-          <BaseDialog.Close className="sr-only">Close</BaseDialog.Close>
+          <BaseDialog.Close className="sr-only">
+            {messages.dialog.close}
+          </BaseDialog.Close>
         </BaseDialog.Popup>
       </BaseDialog.Viewport>
     </BaseDialog.Portal>
@@ -228,35 +233,39 @@ export type CommandPaletteInputProps = WithClassName<
  */
 export const CommandPaletteInput = ({
   className,
-  "aria-label": ariaLabel = "Search commands",
+  "aria-label": ariaLabel,
   ...props
-}: CommandPaletteInputProps) => (
-  <BaseAutocomplete.InputGroup
-    className={cn(
-      "border-border bg-popover sticky top-0 z-10 flex h-14 shrink-0 items-center gap-3 border-b-2 px-4",
-      className
-    )}
-  >
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={3}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="text-muted-foreground size-5 shrink-0"
+}: CommandPaletteInputProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <BaseAutocomplete.InputGroup
+      className={cn(
+        "border-border bg-popover sticky top-0 z-10 flex h-14 shrink-0 items-center gap-3 border-b-2 px-4",
+        className
+      )}
     >
-      <circle cx="10.5" cy="10.5" r="6.5" />
-      <path d="m15.5 15.5 4.5 4.5" />
-    </svg>
-    <BaseAutocomplete.Input
-      aria-label={ariaLabel}
-      className="placeholder:text-muted-foreground h-full min-w-0 flex-1 bg-transparent text-base font-semibold outline-none placeholder:font-semibold"
-      {...props}
-    />
-  </BaseAutocomplete.InputGroup>
-);
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={3}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="text-muted-foreground size-5 shrink-0"
+      >
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m15.5 15.5 4.5 4.5" />
+      </svg>
+      <BaseAutocomplete.Input
+        aria-label={ariaLabel ?? messages.commandPalette.search}
+        className="placeholder:text-muted-foreground h-full min-w-0 flex-1 bg-transparent text-base font-semibold outline-none placeholder:font-semibold"
+        {...props}
+      />
+    </BaseAutocomplete.InputGroup>
+  );
+};
 
 export type CommandPaletteListProps = WithClassName<
   ComponentProps<typeof BaseAutocomplete.List>
@@ -295,19 +304,23 @@ export type CommandPaletteEmptyProps = WithClassName<
  */
 export const CommandPaletteEmpty = ({
   className,
-  children = "No commands match that. Try another word.",
+  children,
   ...props
-}: CommandPaletteEmptyProps) => (
-  <BaseAutocomplete.Empty
-    className={cn(
-      "text-muted-foreground px-4 text-center text-base font-bold text-pretty not-empty:py-10",
-      className
-    )}
-    {...props}
-  >
-    {children}
-  </BaseAutocomplete.Empty>
-);
+}: CommandPaletteEmptyProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <BaseAutocomplete.Empty
+      className={cn(
+        "text-muted-foreground px-4 text-center text-base font-bold text-pretty not-empty:py-10",
+        className
+      )}
+      {...props}
+    >
+      {children === undefined ? messages.commandPalette.empty : children}
+    </BaseAutocomplete.Empty>
+  );
+};
 
 export type CommandPaletteGroupProps = WithClassName<
   ComponentProps<typeof BaseAutocomplete.Group>
@@ -410,38 +423,46 @@ export const CommandPaletteFooter = ({
   className,
   children,
   ...props
-}: CommandPaletteFooterProps) => (
-  <div
-    className={cn(
-      "border-border text-muted-foreground flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-t-2 px-4 py-3 text-xs font-bold pointer-coarse:hidden",
-      className
-    )}
-    {...props}
-  >
-    {children ?? (
-      <>
-        <span className="flex items-center gap-1.5">
-          <KbdGroup>
-            <Kbd>
-              <span aria-hidden="true">↑</span>
-              <span className="sr-only">Up arrow</span>
-            </Kbd>
-            <Kbd>
-              <span aria-hidden="true">↓</span>
-              <span className="sr-only">Down arrow</span>
-            </Kbd>
-          </KbdGroup>
-          Move
-        </span>
-        <span className="flex items-center gap-1.5">
-          <Kbd>Enter</Kbd>
-          Pick
-        </span>
-        <span className="flex items-center gap-1.5">
-          <Kbd>Esc</Kbd>
-          Close
-        </span>
-      </>
-    )}
-  </div>
-);
+}: CommandPaletteFooterProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <div
+      className={cn(
+        "border-border text-muted-foreground flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-t-2 px-4 py-3 text-xs font-bold pointer-coarse:hidden",
+        className
+      )}
+      {...props}
+    >
+      {children ?? (
+        <>
+          <span className="flex items-center gap-1.5">
+            <KbdGroup>
+              <Kbd>
+                <span aria-hidden="true">↑</span>
+                <span className="sr-only">
+                  {messages.commandPalette.upArrow}
+                </span>
+              </Kbd>
+              <Kbd>
+                <span aria-hidden="true">↓</span>
+                <span className="sr-only">
+                  {messages.commandPalette.downArrow}
+                </span>
+              </Kbd>
+            </KbdGroup>
+            {messages.commandPalette.move}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Kbd>{messages.commandPalette.enterKey}</Kbd>
+            {messages.commandPalette.pick}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Kbd>{messages.commandPalette.escapeKey}</Kbd>
+            {messages.commandPalette.close}
+          </span>
+        </>
+      )}
+    </div>
+  );
+};

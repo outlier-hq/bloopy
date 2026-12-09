@@ -517,7 +517,7 @@ const docs = {
             type: "string",
             default: '"Correct" or "Incorrect"',
             description:
-              "What screen readers hear before the title. Translate it with your app.",
+              "What screen readers hear before the title. By default it comes from `LocaleProvider`.",
           },
           {
             name: "cue",
@@ -3628,7 +3628,7 @@ const docs = {
             name: "getAnnouncement",
             type: "(seconds: number) => string",
             description:
-              'What screen readers hear. By default, "10 seconds left", and "Time\'s up" at zero. Pass it to translate the words.',
+              'What screen readers hear. By default, "10 seconds left", and "Time\'s up" at zero, in the language of `LocaleProvider`.',
           },
           {
             name: "label",
@@ -3954,7 +3954,7 @@ const docs = {
             name: "locale",
             type: "string",
             description:
-              'The language of the date in the field, such as `"en-GB"`. It defaults to the browser\'s.',
+              'The language of the date in the field, such as `"en-GB"`. It defaults to the `locale` of `LocaleProvider`, then the browser\'s.',
           },
           {
             name: "formatOptions",
@@ -4764,7 +4764,7 @@ const docs = {
             name: "getAriaValueText",
             type: "(formattedValue: string, value: number) => string",
             description:
-              'The value that screen readers read. By default, "3 of 5 lives". Pass it to translate the words.',
+              'The value that screen readers read. By default, "3 of 5 lives", in the language of `LocaleProvider`.',
           },
         ],
       },
@@ -5076,7 +5076,7 @@ const docs = {
             type: "string",
             default: '"XP"',
             description:
-              "The word after the number. Translate it with your app.",
+              "The word after the number. By default it comes from `LocaleProvider`.",
           },
         ],
       },
@@ -6245,7 +6245,7 @@ const docs = {
             name: "locale",
             type: "string",
             description:
-              "The locale for `Intl.NumberFormat`. The default is the browser's.",
+              "The locale for `Intl.NumberFormat`. The default is the `locale` of `LocaleProvider`, then the browser's.",
           },
           {
             name: "format",
@@ -7252,7 +7252,7 @@ const docs = {
             name: "getItemLabel",
             type: "(value: number, max: number) => string",
             description:
-              'The name of each star. By default, "1 star" and "3 stars". Pass it to translate the words.',
+              'The name of each star. By default, "1 star" and "3 stars", in the language of `LocaleProvider`.',
           },
           {
             name: "getValueLabel",

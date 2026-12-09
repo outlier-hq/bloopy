@@ -2,6 +2,7 @@ import { Meter as BaseMeter } from "@base-ui/react/meter";
 import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 
 const tones = {
   primary: "bg-primary",
@@ -45,6 +46,8 @@ export const Meter = ({
   max = 100,
   ...props
 }: MeterProps) => {
+  const { locale } = useLocale();
+
   const filled =
     max <= min ? 1 : Math.min(Math.max((value - min) / (max - min), 0), 1);
 
@@ -54,6 +57,7 @@ export const Meter = ({
       value={value}
       min={min}
       max={max}
+      locale={locale}
       {...props}
     >
       {label === undefined && showValue === false ? null : (

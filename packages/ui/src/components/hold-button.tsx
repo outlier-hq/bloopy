@@ -4,6 +4,7 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { buttonStyles } from "./button.tsx";
 import type { ButtonStyleOptions } from "./button.tsx";
 
@@ -80,7 +81,7 @@ export const HoldButton = ({
   duration = defaultDuration,
   onConfirm,
   done: doneProp,
-  holdLabel = "Press and hold",
+  holdLabel: holdLabelProp,
   cue = true,
   disabled,
   children,
@@ -96,6 +97,8 @@ export const HoldButton = ({
   ...props
 }: HoldButtonProps) => {
   const { play } = useFeedback();
+  const { messages } = useLocale();
+  const holdLabel = holdLabelProp ?? messages.holdButton.hold;
   const [holding, setHolding] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const done = doneProp ?? confirmed;

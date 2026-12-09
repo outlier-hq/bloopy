@@ -5,6 +5,7 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 
 type WithClassName<T> = Omit<T, "className"> & { className?: string };
@@ -16,9 +17,13 @@ export type BreadcrumbProps = ComponentProps<"nav">;
  * named "Breadcrumb". Put a `BreadcrumbList` in it.
  */
 export const Breadcrumb = ({
-  "aria-label": ariaLabel = "Breadcrumb",
+  "aria-label": ariaLabel,
   ...props
-}: BreadcrumbProps) => <nav aria-label={ariaLabel} {...props} />;
+}: BreadcrumbProps) => {
+  const { messages } = useLocale();
+
+  return <nav aria-label={ariaLabel ?? messages.breadcrumb.label} {...props} />;
+};
 
 export type BreadcrumbListProps = ComponentProps<"ol">;
 
@@ -154,15 +159,16 @@ export type BreadcrumbEllipsisProps = WithClassName<
 export const BreadcrumbEllipsis = ({
   className,
   cue,
-  "aria-label": ariaLabel = "Show more pages",
+  "aria-label": ariaLabel,
   ...props
 }: BreadcrumbEllipsisProps) => {
+  const { messages } = useLocale();
   // A menu trigger sets `data-pressed` while its menu is open, so the press uses `data-held`.
   const pressProps = usePress(cue, "held");
 
   return (
     <BaseButton
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? messages.breadcrumb.more}
       className={cn(
         pillStyles,
         "data-held:scale-[0.95] data-held:duration-(--duration-press) data-held:ease-out",

@@ -2,6 +2,7 @@ import { Progress as BaseProgress } from "@base-ui/react/progress";
 import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 
 const tones = {
   primary: "bg-primary",
@@ -39,6 +40,8 @@ export const Progress = ({
   max = 100,
   ...props
 }: ProgressProps) => {
+  const { locale } = useLocale();
+
   // Without a value, the progress is unknown, and the bar shows full.
   const filled =
     value === null || max <= min
@@ -51,6 +54,7 @@ export const Progress = ({
       value={value}
       min={min}
       max={max}
+      locale={locale}
       {...props}
     >
       {label === undefined && !showValue ? null : (

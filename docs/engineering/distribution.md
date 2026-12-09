@@ -16,7 +16,8 @@ updated: 2026-12-09
 | Source | [`packages/ui/registry.ts`](../../packages/ui/registry.ts) lists each item and its files. A test fails when a component is missing from it. |
 | Build | [`apps/www/scripts/build-registry.ts`](../../apps/www/scripts/build-registry.ts) runs before every site build and dev server. The output in `apps/www/public/r/` is not committed. |
 | Links | Items link to each other by absolute URL. The build reads `BLOOPY_URL`. The default is the production site. |
-| Install everything | `bloopy.json` is a `registry:style` item that depends on every item except blocks. |
+| Install everything | `bloopy.json` is a `registry:style` item that depends on every item except blocks, theme presets, and language packs. |
+| Languages | `locale` is a `registry:lib` with `LocaleProvider` and the English words, and every component that shows or says words depends on it. Each other language is its own `registry:lib` item, such as `locale-id`, with one file in `src/locales/`. People add the languages they want. See [ADR-0010](decision-records/0010-translate-with-a-locale-provider-and-language-packs.md). |
 | Blocks | A block is a whole screen built only from Bloopy components, such as `lesson-complete`. Its source lives in `packages/ui/src/blocks/`, and it is not exported from `src/index.ts`, because it is an example screen that people copy and change, not part of the component API. It ships as a `registry:block` item. People add blocks one at a time, so `bloopy.json` leaves them out. `lesson-complete` is free, to show what blocks are before paid blocks ship. |
 | Hosting | GitHub Pages at https://outlier-hq.github.io/bloopy, deployed by [`deploy-www.yml`](../../.github/workflows/deploy-www.yml) on each push to `main`. It needs no secrets. Bloopy moves to Cloudflare with Alchemy and Infisical, like other Outlier apps, at v1, together with a custom domain (founder, 2026-12-09). The move needs a Cloudflare account token in Infisical and a Secret Sync for this repository. |
 | Agents | The site serves `llms.txt` and `components.json` (the same docs data as JSON: parts, props, keyboard keys, accessibility notes, and example source), both built by [`apps/www/scripts/build-llms.ts`](../../apps/www/scripts/build-llms.ts) from the docs content. The style rules are in [`DESIGN.md`](../../DESIGN.md). The `bloopy` agent skill is in [`skills/bloopy/SKILL.md`](../../skills/bloopy/SKILL.md), and people install it with `npx skills add outlier-hq/bloopy`. It points to `llms.txt` and `DESIGN.md` instead of copying them. |
@@ -30,7 +31,7 @@ GitHub Pages serves files only. The site build copies `index.html` to a folder f
 
 ## How the build changes the source
 
-- Relative imports become shadcn aliases: components to `@/components/ui/<name>`, `src/lib/feedback.tsx` to `@/lib/feedback`, `src/lib/use-press.ts` to `@/hooks/use-press`, and `src/lib/cn.ts` to `@/lib/utils`. The shadcn CLI creates `lib/utils.ts` with the same `cn`.
+- Relative imports become shadcn aliases: components to `@/components/ui/<name>`, `src/lib/feedback.tsx` to `@/lib/feedback`, `src/lib/use-press.ts` to `@/hooks/use-press`, `src/locales/<code>.ts` to `@/lib/locales/<code>`, and `src/lib/cn.ts` to `@/lib/utils`. The shadcn CLI creates `lib/utils.ts` with the same `cn`.
 - npm dependencies come from the imports. React is a peer and is not listed.
 - Every item depends on `theme.json`.
 - A block's files ship as `registry:component` with a path in `components/`, such as `components/lesson-complete.tsx`. The shadcn CLI puts them in the `components` alias, next to `components/ui/`, so they need no `target`. A `target` is required only for `registry:file` and `registry:page` files. The components a block imports become its `registryDependencies`, so one command installs the screen and everything it uses.
@@ -58,7 +59,7 @@ The [registry smoke test](#registry-smoke-test) checks these with the shadcn ver
 
 | Case | What it adds |
 | --- | --- |
-| `everything` | `bloopy.json`, then each block and each theme preset, by URL, as the README says. |
+| `everything` | `bloopy.json`, then each block, each theme preset, and each language pack, by URL, as the README says. |
 | Each block alone | `@bloopy/<block>`, so one command must bring everything that the block needs. |
 | Each item alone | `@bloopy/<item>`, with `--each` only, because it takes 10 to 15 minutes. |
 

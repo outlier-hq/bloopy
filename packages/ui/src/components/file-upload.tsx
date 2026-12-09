@@ -20,6 +20,8 @@ import type {
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
+import type { Messages } from "../lib/locale.tsx";
 import { Button } from "./button.tsx";
 import type { ButtonProps } from "./button.tsx";
 import { FieldError } from "./field.tsx";
@@ -102,7 +104,9 @@ const sameFile = (a: File, b: File) =>
 
 const defaultErrorMessage = (
   rejections: FileUploadRejection[],
-  { maxFiles, maxSize }: FileUploadLimits
+  { maxFiles, maxSize }: FileUploadLimits,
+  words: Messages["fileUpload"],
+  locale: string | undefined
 ) => {
   const byReason = (reason: FileUploadRejectionReason) =>
     rejections.filter((rejection) => rejection.reason === reason);
@@ -114,27 +118,23 @@ const defaultErrorMessage = (
   if (type.length > 0) {
     messages.push(
       type.length === 1
-        ? `${type[0]?.file.name} is not a type of file you can add here.`
-        : `${type.length} files are not a type you can add here.`
+        ? words.typeOne(type[0]?.file.name ?? "")
+        : words.typeMany(type.length)
     );
   }
 
   if (size.length > 0 && maxSize !== undefined) {
-    const limit = formatFileSize(maxSize);
+    const limit = formatFileSize(maxSize, locale);
 
     messages.push(
       size.length === 1
-        ? `${size[0]?.file.name} is too big. Pick a file up to ${limit}.`
-        : `${size.length} files are too big. Pick files up to ${limit}.`
+        ? words.sizeOne(size[0]?.file.name ?? "", limit)
+        : words.sizeMany(size.length, limit)
     );
   }
 
   if (byReason("count").length > 0) {
-    messages.push(
-      maxFiles === 1
-        ? "You can add one file."
-        : `You can add up to ${maxFiles} files.`
-    );
+    messages.push(maxFiles === 1 ? words.countOne : words.countMany(maxFiles));
   }
 
   return messages.join(" ");
@@ -176,17 +176,18 @@ const sortPick = (
   return { added, kept, rejected };
 };
 
-const defaultAnnouncement = (change: FileUploadChange) => {
+const defaultAnnouncement = (
+  change: FileUploadChange,
+  words: Messages["fileUpload"]
+) => {
   if (change.type === "remove") {
-    return `Removed ${change.file.name}.`;
+    return words.removed(change.file.name);
   }
 
   return change.files.length === 1
-    ? `Added ${change.files[0]?.name}.`
-    : `Added ${change.files.length} files.`;
+    ? words.added(change.files[0]?.name ?? "")
+    : words.addedMany(change.files.length);
 };
-
-const defaultRemoveLabel = (file: File) => `Remove ${file.name}`;
 
 /* A key for each file, so list items keep their state when files before them are removed. */
 const fileKeys = new WeakMap<File, number>();
@@ -299,14 +300,35 @@ export const FileUpload = ({
   capture,
   disabled = false,
   cue = true,
-  getErrorMessage = defaultErrorMessage,
-  getAnnouncement = defaultAnnouncement,
-  getRemoveLabel = defaultRemoveLabel,
+  getErrorMessage: getErrorMessageProp,
+  getAnnouncement: getAnnouncementProp,
+  getRemoveLabel: getRemoveLabelProp,
   className,
   children,
   ...props
 }: FileUploadProps) => {
   const { play } = useFeedback();
+  const { locale, messages } = useLocale();
+  const words = messages.fileUpload;
+
+  const getErrorMessage = useCallback(
+    (rejected: FileUploadRejection[], limits: FileUploadLimits) =>
+      getErrorMessageProp?.(rejected, limits) ??
+      defaultErrorMessage(rejected, limits, words, locale),
+    [getErrorMessageProp, words, locale]
+  );
+
+  const getAnnouncement = useCallback(
+    (change: FileUploadChange) =>
+      getAnnouncementProp?.(change) ?? defaultAnnouncement(change, words),
+    [getAnnouncementProp, words]
+  );
+
+  const getRemoveLabel = useCallback(
+    (file: File) => getRemoveLabelProp?.(file) ?? words.remove(file.name),
+    [getRemoveLabelProp, words]
+  );
+
   const inputRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLElement>(null);
   const [own, setOwn] = useState<File[]>(defaultValue ?? []);
@@ -746,6 +768,8 @@ export const FileUploadItem = ({
   const { disabled, getRemoveLabel, remove, triggerRef } =
     useFileUploadContext("FileUploadItem");
 
+  const { locale } = useLocale();
+
   const imageRef = useImagePreview(file);
   const hasError = error !== undefined && error !== null && error !== false;
 
@@ -777,7 +801,7 @@ export const FileUploadItem = ({
           </span>
         ) : (
           <span className="text-muted-foreground text-sm font-semibold tabular-nums">
-            {formatFileSize(file.size)}
+            {formatFileSize(file.size, locale)}
           </span>
         )}
         {progress === undefined || hasError ? null : (
