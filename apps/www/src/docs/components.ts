@@ -3,6 +3,34 @@
  * page lists its demos by file name.
  */
 
+/** One prop in the API reference. */
+interface PropDoc {
+  name: string;
+  /** The TypeScript type, as people write it, for example `"sm" | "md" | "lg"`. */
+  type: string;
+  /** The default value as code, for example `"md"` or `true`. Leave it out when there is none. */
+  default?: string;
+  description: string;
+}
+
+/** One part that people import, such as `Button` or `SheetContent`. */
+export interface PartDoc {
+  name: string;
+  /** What the part is for. Use it for compound components. */
+  description?: string;
+  /** The Base UI part it wraps, for example `Switch.Root`. Its props pass through. */
+  baseUi?: string;
+  /** The props that Bloopy adds or changes, and the props people need most. */
+  props: PropDoc[];
+}
+
+/** One row of the keyboard table. */
+export interface KeyDoc {
+  /** The keys, for example `Space` or `ArrowUp ArrowDown`. Separate alternatives with a space. */
+  keys: string;
+  action: string;
+}
+
 export interface ComponentDoc {
   /** One or two sentences under the title. */
   lede: string;
@@ -12,6 +40,14 @@ export interface ComponentDoc {
   demos: string[];
   /** Short rules for using the component well. */
   notes: string[];
+  /** The Base UI docs page that the passthrough props come from, for example `switch`. */
+  baseUi?: string;
+  /** The API reference: one entry for each part people import. */
+  api: PartDoc[];
+  /** The keys that work on the component. Leave it empty when the component does not take focus. */
+  keyboard: KeyDoc[];
+  /** What screen reader and keyboard users get, and what the app must provide. */
+  accessibility: string[];
 }
 
 const docs = {
@@ -24,6 +60,86 @@ const docs = {
       "Pass `progress` from 0 to 1 to show how close a locked achievement is.",
       "A badge that changes from locked to unlocked pops in with a shine.",
     ],
+    api: [
+      {
+        name: "Achievement",
+        description:
+          "A row with the medal, a title, a description, and a progress bar while it is locked.",
+        props: [
+          {
+            name: "title",
+            type: "ReactNode",
+            description: "Required. The name of the achievement.",
+          },
+          {
+            name: "description",
+            type: "ReactNode",
+            description: "What the achievement is for.",
+          },
+          {
+            name: "icon",
+            type: "ReactNode",
+            description: "Required. The icon on the medal.",
+          },
+          {
+            name: "tone",
+            type: '"grape" | "bubblegum" | "tangerine" | "lemon" | "mint" | "sky"',
+            default: '"grape"',
+            description: "The candy color of an unlocked medal.",
+          },
+          {
+            name: "unlocked",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the person has earned it. A locked medal is gray and shows a lock.",
+          },
+          {
+            name: "progress",
+            type: "number",
+            description:
+              "Progress toward a locked achievement, from 0 to 1. The bar shows only while the achievement is locked.",
+          },
+        ],
+      },
+      {
+        name: "AchievementBadge",
+        description: "The medal alone, without the text. It renders a `span`.",
+        props: [
+          {
+            name: "icon",
+            type: "ReactNode",
+            description: "Required. The icon on the medal.",
+          },
+          {
+            name: "tone",
+            type: '"grape" | "bubblegum" | "tangerine" | "lemon" | "mint" | "sky"',
+            default: '"grape"',
+            description: "The candy color of an unlocked medal.",
+          },
+          {
+            name: "unlocked",
+            type: "boolean",
+            default: "true",
+            description:
+              "Whether the medal is earned. Note that the default differs from `Achievement`.",
+          },
+          {
+            name: "size",
+            type: '"md" | "lg"',
+            default: '"md"',
+            description: "The size: 64 or 96 pixels.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      '`Achievement` adds "unlocked" or "locked" after the title for screen readers, so the state does not rely on color.',
+      "The progress bar has the `progressbar` role, so screen readers read how close the achievement is.",
+      '`AchievementBadge` hides its icon from screen readers. Put its name in text next to it, or pass `role="img"` and an `aria-label`.',
+      "With reduced motion, the medal appears without the pop, and the shine does not show.",
+    ],
   },
   avatar: {
     demos: ["avatar"],
@@ -33,6 +149,39 @@ const docs = {
       "Pass `name` always. Screen readers read it, and it picks the fallback color.",
       "Pass `src` for a picture. The initials show while it loads or when it fails.",
     ],
+    baseUi: "avatar",
+    api: [
+      {
+        name: "Avatar",
+        baseUi: "Avatar.Root",
+        props: [
+          {
+            name: "name",
+            type: "string",
+            description:
+              "Required. The person's name. It gives the picture its alternative text, and the fallback its initials and color.",
+          },
+          {
+            name: "src",
+            type: "string",
+            description:
+              "The picture URL. The initials show while it loads or when it fails.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg" | "xl"',
+            default: '"md"',
+            description: "The diameter: 32, 44, 64, or 96 pixels.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "The picture uses `name` as its alternative text.",
+      "Without a picture, screen readers read the full name, not the initials.",
+      "When the name already shows next to the avatar, pass `aria-hidden` so screen readers do not read it twice.",
+    ],
   },
   badge: {
     demos: ["badge"],
@@ -41,6 +190,33 @@ const docs = {
     notes: [
       "Use `soft` for most labels and `solid` for counts and rewards that need to stand out.",
       "Use the `xp` and `streak` tones only for XP and streaks, so they keep their meaning.",
+    ],
+    api: [
+      {
+        name: "Badge",
+        description: "It renders a `span` and takes its props.",
+        props: [
+          {
+            name: "tone",
+            type: '"primary" | "neutral" | "success" | "warning" | "info" | "destructive" | "xp" | "streak"',
+            default: '"primary"',
+            description: "The color, and so what the badge means.",
+          },
+          {
+            name: "variant",
+            type: '"soft" | "solid"',
+            default: '"soft"',
+            description:
+              "`soft` is a pastel tint. `solid` is a full candy fill for counts and alerts.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "Renders a plain `span` with no role. Screen readers read its text.",
+      'Do not rely on color alone. The text must say what the badge means, such as "New" or "Done".',
+      'For a bare count, add hidden text, such as `<span className="sr-only">unread</span>`.',
     ],
   },
   button: {
@@ -54,6 +230,91 @@ const docs = {
       "Use `buttonStyles()` to style a link as a button.",
       "The press works with touch, mouse, and keyboard (Space and Enter).",
     ],
+    baseUi: "button",
+    api: [
+      {
+        name: "Button",
+        baseUi: "Button",
+        props: [
+          {
+            name: "variant",
+            type: '"primary" | "secondary" | "soft" | "success" | "warning" | "info" | "destructive" | "ghost"',
+            default: '"primary"',
+            description: "The color and weight of the button.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"',
+            default: '"md"',
+            description:
+              "The height, padding, and press depth. The icon sizes are round.",
+          },
+          {
+            name: "block",
+            type: "boolean",
+            default: "false",
+            description:
+              "Stretches the button to the full width of its container.",
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Turns the button gray and stops presses.",
+          },
+        ],
+      },
+      {
+        name: "IconButton",
+        description:
+          "A round button that holds only an icon. It takes every `Button` prop except `size` and `block`.",
+        props: [
+          {
+            name: "aria-label",
+            type: "string",
+            description:
+              "Required. The accessible name, because an icon alone does not say what the button does.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg"',
+            default: '"md"',
+            description: "The diameter: 40, 48, or 56 pixels.",
+          },
+        ],
+      },
+      {
+        name: "buttonStyles",
+        description:
+          "A function that returns the button classes, for an element that is not a `Button`, such as a link.",
+        props: [
+          {
+            name: "options",
+            type: "{ variant?, size?, block? }",
+            description: "The same options as the `Button` props.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Space Enter",
+        action: "Presses the button. It sinks while the key is down.",
+      },
+      { keys: "Tab", action: "Moves focus to the next control." },
+    ],
+    accessibility: [
+      "Renders a native `button` element, so screen readers announce it as a button.",
+      "A disabled button stays in the tab order with `aria-disabled` when you pass `focusableWhenDisabled`.",
+      "Give an `IconButton` an `aria-label`. TypeScript requires it.",
+    ],
   },
   card: {
     demos: ["card"],
@@ -62,6 +323,45 @@ const docs = {
     notes: [
       "Cards do not press. For a card people tap, put a `Button` inside it or use `Choice`.",
       "Compose with `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter`.",
+    ],
+    api: [
+      {
+        name: "Card",
+        description:
+          "The raised surface. It renders a `div`. Every card part takes the props of the element it renders.",
+        props: [],
+      },
+      {
+        name: "CardHeader",
+        description: "Holds the title and the description. It renders a `div`.",
+        props: [],
+      },
+      {
+        name: "CardTitle",
+        description: "The title. It renders an `h3`.",
+        props: [],
+      },
+      {
+        name: "CardDescription",
+        description: "Muted text under the title. It renders a `p`.",
+        props: [],
+      },
+      {
+        name: "CardContent",
+        description: "The main content, in a column. It renders a `div`.",
+        props: [],
+      },
+      {
+        name: "CardFooter",
+        description: "A row for actions at the bottom. It renders a `div`.",
+        props: [],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "A card has no role. Screen readers read the content inside it.",
+      "`CardTitle` is an `h3`. Check that it fits the heading levels of the page.",
+      "A card does not take focus. Put a `Button` or a link inside it for an action, so keyboard users can reach it.",
     ],
   },
   celebration: {
@@ -73,6 +373,77 @@ const docs = {
       "Pass `art` to replace the cheering mascot, and children for stats.",
       "With reduced motion, it opens without confetti or bounce.",
     ],
+    api: [
+      {
+        name: "Celebration",
+        description:
+          "A full-screen dialog. It always opens under your control, so `open` and `onOpenChange` are required.",
+        props: [
+          {
+            name: "open",
+            type: "boolean",
+            description: "Required. Whether the celebration shows.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean) => void",
+            description:
+              "Required. Called when the celebration opens or closes, for example when the person presses the button or Esc.",
+          },
+          {
+            name: "title",
+            type: "ReactNode",
+            description: 'Required. The big headline, such as "Level 5!".',
+          },
+          {
+            name: "description",
+            type: "ReactNode",
+            description: "A line under the title.",
+          },
+          {
+            name: "art",
+            type: "ReactNode",
+            default: '<Mascot mood="cheer" animated />',
+            description: "The art at the top. Confetti bursts from its center.",
+          },
+          {
+            name: "children",
+            type: "ReactNode",
+            description:
+              "Extra content, such as stats, between the description and the button.",
+          },
+          {
+            name: "actionLabel",
+            type: "ReactNode",
+            default: '"Continue"',
+            description: "The label of the button that closes the celebration.",
+          },
+          {
+            name: "className",
+            type: "string",
+            description: "Classes for the column that holds the content.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter Space",
+        action:
+          "Presses the focused button. The close button has focus when the celebration opens.",
+      },
+      { keys: "Esc", action: "Closes the celebration." },
+      {
+        keys: "Tab Shift+Tab",
+        action:
+          "Moves focus between the controls inside. Focus stays in the celebration while it is open.",
+      },
+    ],
+    accessibility: [
+      "Has the `dialog` role. Screen readers read the title as its name, and the description with it.",
+      "Focus moves into the celebration when it opens, and goes back to where it was when it closes.",
+      "With reduced motion, it opens without confetti, without the pop, and without a floating mascot.",
+    ],
   },
   checkbox: {
     demos: ["checkbox"],
@@ -81,6 +452,70 @@ const docs = {
     notes: [
       "Wrap it in a `label` with its text, so the whole row is a large target.",
       "It plays the toggle cues when feedback is on.",
+    ],
+    baseUi: "checkbox",
+    api: [
+      {
+        name: "Checkbox",
+        baseUi: "Checkbox.Root",
+        props: [
+          {
+            name: "checked",
+            type: "boolean",
+            description: "Whether the checkbox is ticked, when you control it.",
+          },
+          {
+            name: "defaultChecked",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the checkbox starts ticked, when it controls itself.",
+          },
+          {
+            name: "onCheckedChange",
+            type: "(checked: boolean, details) => void",
+            description: "Called when the checkbox is ticked or unticked.",
+          },
+          {
+            name: "indeterminate",
+            type: "boolean",
+            default: "false",
+            description:
+              'Shows a dash for a mixed state, such as a "Select all" box when only some items are ticked.',
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays the toggle sound when the checkbox changes. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the checkbox and stops changes.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description: "The field name, when the checkbox is part of a form.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Space",
+        action:
+          "Ticks or unticks the checkbox. Enter does not, the same as a native checkbox.",
+      },
+      { keys: "Tab", action: "Moves focus to the next control." },
+    ],
+    accessibility: [
+      "Has the `checkbox` role, and screen readers announce whether it is ticked, unticked, or mixed.",
+      "Give it a name: wrap it in a `label` with its text, or pass `aria-label`.",
+      "With reduced motion, the check mark appears without the spring.",
     ],
   },
   "choice-group": {
@@ -92,6 +527,99 @@ const docs = {
       "Use `marker` for a number or a letter in front of each choice.",
       "Label the group with `aria-labelledby` that points at the question.",
     ],
+    baseUi: "radio-group",
+    api: [
+      {
+        name: "ChoiceGroup",
+        baseUi: "RadioGroup",
+        description:
+          "Holds the choices in a grid. It is a `RadioGroup` with a different layout.",
+        props: [
+          {
+            name: "value",
+            type: "Value",
+            description: "The chosen value, when you control it.",
+          },
+          {
+            name: "defaultValue",
+            type: "Value",
+            description:
+              "The value chosen at the start, when the group controls itself.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: Value, details) => void",
+            description: "Called when the person picks a choice.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a pop when the choice changes. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description:
+              "Stops changes, for example after the answer is checked.",
+          },
+        ],
+      },
+      {
+        name: "Choice",
+        baseUi: "Radio.Root",
+        description: "One answer tile.",
+        props: [
+          {
+            name: "value",
+            type: "Value",
+            description: "Required. The value that this choice stands for.",
+          },
+          {
+            name: "status",
+            type: '"correct" | "incorrect"',
+            description:
+              "Marks the choice after the answer is checked. It turns green or red, and an incorrect choice shakes.",
+          },
+          {
+            name: "marker",
+            type: "ReactNode",
+            description:
+              'A small key or number at the start, such as "A" or "1". Screen readers skip it.',
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            description: "Stops this choice from being picked.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowDown ArrowRight",
+        action:
+          "Moves to the next choice and picks it. From the last choice, it wraps to the first.",
+      },
+      {
+        keys: "ArrowUp ArrowLeft",
+        action:
+          "Moves to the previous choice and picks it. From the first choice, it wraps to the last.",
+      },
+      { keys: "Space", action: "Picks the focused choice." },
+      {
+        keys: "Tab",
+        action:
+          "Moves focus into the group, to the picked choice, and then out of the group.",
+      },
+    ],
+    accessibility: [
+      "The group has the `radiogroup` role, and each choice has the `radio` role.",
+      "Label the group with `aria-labelledby` that points at the question.",
+      '`status` changes only the color and the motion. Tell screen reader users the result in text too, such as a "Correct!" message in a live region.',
+    ],
   },
   confetti: {
     demos: ["confetti"],
@@ -100,6 +628,51 @@ const docs = {
     notes: [
       "Pass `from` with an element to burst from its center, or `origin` with fractions of the viewport.",
       "It uses the theme colors by default and does nothing when the person prefers reduced motion.",
+    ],
+    api: [
+      {
+        name: "confetti",
+        description:
+          "A function. Call `confetti(options)` from any event. Every option is optional.",
+        props: [
+          {
+            name: "origin",
+            type: "{ x: number; y: number }",
+            default: "{ x: 0.5, y: 0.5 }",
+            description:
+              "Where the burst starts, as fractions of the viewport.",
+          },
+          {
+            name: "from",
+            type: "Element | null",
+            description:
+              "Starts the burst from the center of this element instead of `origin`.",
+          },
+          {
+            name: "count",
+            type: "number",
+            default: "90",
+            description: "How many pieces.",
+          },
+          {
+            name: "spread",
+            type: "number",
+            default: "70",
+            description: "The spread of the burst, in degrees.",
+          },
+          {
+            name: "colors",
+            type: "string[]",
+            description:
+              "CSS colors. The default is the candy colors of the theme.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "The confetti draws on a canvas that is hidden from screen readers and lets clicks pass through.",
+      "It does nothing when the person prefers reduced motion, so do not put information only in the confetti.",
     ],
   },
   dialog: {
@@ -111,6 +684,96 @@ const docs = {
       "Put the safe choice first in `DialogFooter`.",
       "On phones, think about a `Sheet` instead. It is easier to reach.",
     ],
+    baseUi: "dialog",
+    api: [
+      {
+        name: "Dialog",
+        baseUi: "Dialog.Root",
+        description: "Holds the state of the dialog. It renders nothing.",
+        props: [
+          {
+            name: "open",
+            type: "boolean",
+            description: "Whether the dialog is open, when you control it.",
+          },
+          {
+            name: "defaultOpen",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the dialog starts open, when it controls itself.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean, details) => void",
+            description: "Called when the dialog opens or closes.",
+          },
+        ],
+      },
+      {
+        name: "DialogTrigger",
+        baseUi: "Dialog.Trigger",
+        description:
+          "The button that opens the dialog. Pass `render={<Button />}` to make it a Bloopy button.",
+        props: [],
+      },
+      {
+        name: "DialogContent",
+        baseUi: "Dialog.Popup",
+        description:
+          "The dialog card, with its backdrop. It pops in with a spring.",
+        props: [
+          {
+            name: "showClose",
+            type: "boolean",
+            default: "true",
+            description: "Shows a round close button in the top corner.",
+          },
+        ],
+      },
+      {
+        name: "DialogTitle",
+        baseUi: "Dialog.Title",
+        description:
+          "The title. Screen readers read it as the name of the dialog.",
+        props: [],
+      },
+      {
+        name: "DialogDescription",
+        baseUi: "Dialog.Description",
+        description:
+          "Muted text under the title. Screen readers read it with the title.",
+        props: [],
+      },
+      {
+        name: "DialogFooter",
+        description:
+          "A row for the action buttons. On narrow screens, the buttons stack and the last one sits on top. It renders a `div`.",
+        props: [],
+      },
+      {
+        name: "DialogClose",
+        baseUi: "Dialog.Close",
+        description:
+          "A button that closes the dialog. Pass `render={<Button />}` to make it a Bloopy button.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      { keys: "Enter Space", action: "On the trigger, opens the dialog." },
+      { keys: "Esc", action: "Closes the dialog." },
+      {
+        keys: "Tab Shift+Tab",
+        action:
+          "Moves focus to the next or previous control. Focus stays in the dialog while it is open.",
+      },
+    ],
+    accessibility: [
+      "Has the `dialog` role. `DialogTitle` gives it its name, and `DialogDescription` its description.",
+      "Focus moves into the dialog when it opens, and goes back to the trigger when it closes.",
+      'The close button has the name "Close". With `showClose={false}`, keep a `DialogClose` in the dialog, so screen reader users on touch screens can leave it.',
+      "With reduced motion, the dialog appears and goes away without the pop.",
+    ],
   },
   field: {
     demos: ["field"],
@@ -120,6 +783,90 @@ const docs = {
       "Wrap each input in a `Field`. It connects the label, description, and errors for screen readers.",
       "`FieldError` takes `match`, such as `valueMissing`, to show a message for one kind of error.",
       "Inputs use 16 pixel text, so phones do not zoom in when you tap them.",
+    ],
+    baseUi: "field",
+    api: [
+      {
+        name: "Field",
+        baseUi: "Field.Root",
+        description:
+          "Groups a label, an input, a description, and errors, and connects them for screen readers.",
+        props: [
+          {
+            name: "name",
+            type: "string",
+            description: "The field name, when it is part of a form.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Disables the input and dims the label.",
+          },
+          {
+            name: "invalid",
+            type: "boolean",
+            description:
+              "Marks the field as invalid, for example after the server rejects the value.",
+          },
+        ],
+      },
+      {
+        name: "FieldLabel",
+        baseUi: "Field.Label",
+        description: "The label. It names the input.",
+        props: [],
+      },
+      {
+        name: "FieldDescription",
+        baseUi: "Field.Description",
+        description:
+          "Help text for the input. Screen readers read it with the input.",
+        props: [],
+      },
+      {
+        name: "FieldError",
+        baseUi: "Field.Error",
+        description:
+          "A validation message. It shows when the field is invalid, and shakes once.",
+        props: [
+          {
+            name: "match",
+            type: 'boolean | "valid" | "badInput" | "customError" | "patternMismatch" | "rangeOverflow" | "rangeUnderflow" | "stepMismatch" | "tooLong" | "tooShort" | "typeMismatch" | "valueMissing"',
+            description:
+              "Shows the message only for one kind of error, such as `valueMissing`. Pass `true` to always show it.",
+          },
+        ],
+      },
+      {
+        name: "Input",
+        description:
+          "A text input in a soft well. It wraps Base UI `Input`, so it takes the props of a native `input` and the ones below.",
+        props: [
+          {
+            name: "value",
+            type: "string | number | string[]",
+            description: "The text, when you control it.",
+          },
+          {
+            name: "defaultValue",
+            type: "string | number | string[]",
+            description:
+              "The text at the start, when the input controls itself.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: string, details) => void",
+            description: "Called when the text changes.",
+          },
+        ],
+      },
+    ],
+    keyboard: [{ keys: "Tab", action: "Moves focus to the next control." }],
+    accessibility: [
+      "`Field` links the label to the input, and links the description and the error to the input with `aria-describedby`.",
+      "When the field is invalid, the input gets `aria-invalid`, so screen readers announce it.",
+      "Inputs use 16 pixel text, so phones do not zoom in when the input gets focus.",
     ],
   },
   mascot: {
@@ -131,6 +878,44 @@ const docs = {
       "Pass `label` when Bloop means something. Leave it out when Bloop is decoration.",
       "`animated` makes Bloop float and blink. It stops with reduced motion.",
     ],
+    api: [
+      {
+        name: "Mascot",
+        description: "It renders an `svg` and takes its props.",
+        props: [
+          {
+            name: "mood",
+            type: '"happy" | "cheer" | "wow" | "sad" | "sleepy"',
+            default: '"happy"',
+            description: "The face Bloop makes.",
+          },
+          {
+            name: "color",
+            type: '"grape" | "bubblegum" | "tangerine" | "lemon" | "mint" | "sky"',
+            default: '"grape"',
+            description: "The candy color of Bloop's body.",
+          },
+          {
+            name: "animated",
+            type: "boolean",
+            default: "false",
+            description: "Makes Bloop float and blink.",
+          },
+          {
+            name: "label",
+            type: "string",
+            description:
+              "Describes Bloop for screen readers. Leave it out when Bloop is decoration.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "With `label`, Bloop has the `img` role and the label as its name.",
+      "Without `label`, Bloop is hidden from screen readers.",
+      "With reduced motion, Bloop does not float or blink.",
+    ],
   },
   popover: {
     demos: ["popover"],
@@ -138,6 +923,102 @@ const docs = {
     lede: "A bubble with a tail for extra detail next to its trigger.",
     notes: [
       "Use a popover for content people read or interact with. For a short label, use a tooltip.",
+    ],
+    baseUi: "popover",
+    api: [
+      {
+        name: "Popover",
+        baseUi: "Popover.Root",
+        description: "Holds the state of the popover. It renders nothing.",
+        props: [
+          {
+            name: "open",
+            type: "boolean",
+            description: "Whether the popover is open, when you control it.",
+          },
+          {
+            name: "defaultOpen",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the popover starts open, when it controls itself.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean, details) => void",
+            description: "Called when the popover opens or closes.",
+          },
+        ],
+      },
+      {
+        name: "PopoverTrigger",
+        baseUi: "Popover.Trigger",
+        description:
+          "The button that opens and closes the popover. Pass `render={<Button />}` to make it a Bloopy button.",
+        props: [],
+      },
+      {
+        name: "PopoverContent",
+        baseUi: "Popover.Popup",
+        description: "The bubble, with its tail. It pops in from the trigger.",
+        props: [
+          {
+            name: "side",
+            type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end"',
+            default: '"bottom"',
+            description: "The side of the trigger that the bubble shows on.",
+          },
+          {
+            name: "align",
+            type: '"start" | "center" | "end"',
+            default: '"center"',
+            description: "How the bubble lines up with the trigger.",
+          },
+          {
+            name: "sideOffset",
+            type: "number",
+            default: "12",
+            description:
+              "The gap between the trigger and the bubble, in pixels.",
+          },
+        ],
+      },
+      {
+        name: "PopoverTitle",
+        baseUi: "Popover.Title",
+        description:
+          "A bold title. Screen readers read it as the name of the popover.",
+        props: [],
+      },
+      {
+        name: "PopoverDescription",
+        baseUi: "Popover.Description",
+        description: "Muted text. Screen readers read it with the title.",
+        props: [],
+      },
+      {
+        name: "PopoverClose",
+        baseUi: "Popover.Close",
+        description: "A button that closes the popover.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter Space",
+        action: "On the trigger, opens or closes the popover.",
+      },
+      {
+        keys: "Esc",
+        action: "Closes the popover. Focus goes back to the trigger.",
+      },
+      { keys: "Tab", action: "Moves focus to the next control." },
+    ],
+    accessibility: [
+      "The bubble has the `dialog` role. `PopoverTitle` gives it its name.",
+      "The trigger has `aria-expanded`, so screen readers announce whether the popover is open.",
+      "Focus moves into the popover when it opens, and goes back to the trigger when it closes.",
+      "With reduced motion, the popover appears and goes away without the pop.",
     ],
   },
   progress: {
@@ -148,6 +1029,51 @@ const docs = {
       "Pass `label` for a visible label, or `aria-label` when there is none.",
       "Pick a `tone` that matches what the bar counts.",
     ],
+    baseUi: "progress",
+    api: [
+      {
+        name: "Progress",
+        baseUi: "Progress.Root",
+        props: [
+          {
+            name: "value",
+            type: "number | null",
+            description:
+              "Required. The current value. Pass `null` when the progress is unknown.",
+          },
+          {
+            name: "max",
+            type: "number",
+            default: "100",
+            description: "The value of a full bar.",
+          },
+          {
+            name: "tone",
+            type: '"primary" | "success" | "warning" | "info" | "xp" | "streak"',
+            default: '"primary"',
+            description: "The color of the fill.",
+          },
+          {
+            name: "label",
+            type: "ReactNode",
+            description:
+              "A visible label above the bar. Without it, pass `aria-label`.",
+          },
+          {
+            name: "showValue",
+            type: "boolean",
+            default: "false",
+            description: "Shows the value as a percent next to the label.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "Has the `progressbar` role, with its value, minimum, and maximum.",
+      "Give it a name: pass `label` for a visible label, or pass `aria-label`.",
+      "With reduced motion, the fill moves without the spring.",
+    ],
   },
   "radio-group": {
     demos: ["radio-group"],
@@ -156,6 +1082,89 @@ const docs = {
     notes: [
       "Label the group with `aria-labelledby` and wrap each `Radio` in a `label`.",
       "For big answer tiles, use the choice group instead.",
+    ],
+    baseUi: "radio-group",
+    api: [
+      {
+        name: "RadioGroup",
+        baseUi: "RadioGroup",
+        props: [
+          {
+            name: "value",
+            type: "Value",
+            description: "The chosen value, when you control it.",
+          },
+          {
+            name: "defaultValue",
+            type: "Value",
+            description:
+              "The value chosen at the start, when the group controls itself.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: Value, details) => void",
+            description: "Called when the person picks an option.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a pop when the choice changes. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims every option and stops changes.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description: "The field name, when the group is part of a form.",
+          },
+        ],
+      },
+      {
+        name: "Radio",
+        baseUi: "Radio.Root",
+        description: "One round option.",
+        props: [
+          {
+            name: "value",
+            type: "Value",
+            description: "Required. The value that this option stands for.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            description: "Stops this option from being picked.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowDown ArrowRight",
+        action:
+          "Moves to the next option and picks it. From the last option, it wraps to the first.",
+      },
+      {
+        keys: "ArrowUp ArrowLeft",
+        action:
+          "Moves to the previous option and picks it. From the first option, it wraps to the last.",
+      },
+      { keys: "Space", action: "Picks the focused option." },
+      {
+        keys: "Tab",
+        action:
+          "Moves focus into the group, to the picked option, and then out of the group.",
+      },
+    ],
+    accessibility: [
+      "The group has the `radiogroup` role, and each option has the `radio` role.",
+      "Label the group with `aria-labelledby`, and wrap each `Radio` in a `label` with its text.",
+      "With reduced motion, the dot appears without the spring.",
     ],
   },
   sheet: {
@@ -166,12 +1175,177 @@ const docs = {
       "Sheets are the best overlay on phones, because thumbs can reach them.",
       "The sheet keeps clear of the home indicator on phones with no home button.",
     ],
+    baseUi: "drawer",
+    api: [
+      {
+        name: "Sheet",
+        baseUi: "Drawer.Root",
+        description: "Holds the state of the sheet. It renders nothing.",
+        props: [
+          {
+            name: "open",
+            type: "boolean",
+            description: "Whether the sheet is open, when you control it.",
+          },
+          {
+            name: "defaultOpen",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the sheet starts open, when it controls itself.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean, details) => void",
+            description: "Called when the sheet opens or closes.",
+          },
+        ],
+      },
+      {
+        name: "SheetTrigger",
+        baseUi: "Drawer.Trigger",
+        description:
+          "The button that opens the sheet. Pass `render={<Button />}` to make it a Bloopy button.",
+        props: [],
+      },
+      {
+        name: "SheetContent",
+        baseUi: "Drawer.Popup",
+        description:
+          "The panel, with its backdrop and a grab handle. It keeps clear of the home indicator.",
+        props: [],
+      },
+      {
+        name: "SheetTitle",
+        baseUi: "Drawer.Title",
+        description:
+          "The title. Screen readers read it as the name of the sheet.",
+        props: [],
+      },
+      {
+        name: "SheetDescription",
+        baseUi: "Drawer.Description",
+        description:
+          "Muted text under the title. Screen readers read it with the title.",
+        props: [],
+      },
+      {
+        name: "SheetClose",
+        baseUi: "Drawer.Close",
+        description:
+          "A button that closes the sheet. Pass `render={<Button />}` to make it a Bloopy button.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      { keys: "Enter Space", action: "On the trigger, opens the sheet." },
+      { keys: "Esc", action: "Closes the sheet." },
+      {
+        keys: "Tab Shift+Tab",
+        action:
+          "Moves focus to the next or previous control. Focus stays in the sheet while it is open.",
+      },
+    ],
+    accessibility: [
+      "Has the `dialog` role. `SheetTitle` gives it its name.",
+      "Focus moves into the sheet when it opens, and goes back to the trigger when it closes.",
+      "A swipe is not the only way out. Esc and a tap on the backdrop also close it. Put a `SheetClose` in the sheet for screen reader users on touch screens.",
+      "With reduced motion, the sheet slides without the spring bounce.",
+    ],
   },
   slider: {
     demos: ["slider"],
     item: "slider",
     lede: "A thick track with a big round thumb. It ticks as you drag when feedback is on.",
     notes: ["Pass `thumbLabel` when the slider has no visible label."],
+    baseUi: "slider",
+    api: [
+      {
+        name: "Slider",
+        baseUi: "Slider.Root",
+        props: [
+          {
+            name: "value",
+            type: "number | readonly number[]",
+            description:
+              "The value, when you control it. Pass an array for a range with one thumb per value.",
+          },
+          {
+            name: "defaultValue",
+            type: "number | readonly number[]",
+            description:
+              "The value at the start, when the slider controls itself.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: Value, details) => void",
+            description: "Called while the value changes.",
+          },
+          {
+            name: "min",
+            type: "number",
+            default: "0",
+            description: "The smallest value.",
+          },
+          {
+            name: "max",
+            type: "number",
+            default: "100",
+            description: "The largest value.",
+          },
+          {
+            name: "step",
+            type: "number",
+            default: "1",
+            description: "The amount the value changes by at each step.",
+          },
+          {
+            name: "thumbLabel",
+            type: "string",
+            description:
+              "Labels each thumb for screen readers when there is no visible label.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a tick at each step, at most once every 40 milliseconds. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims the slider and stops changes.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowRight ArrowUp",
+        action: "Increases the value by one `step`.",
+      },
+      {
+        keys: "ArrowLeft ArrowDown",
+        action: "Decreases the value by one `step`.",
+      },
+      {
+        keys: "PageUp PageDown",
+        action:
+          "Increases or decreases the value by `largeStep`, which is 10 by default. Shift with an arrow key does the same.",
+      },
+      {
+        keys: "Home End",
+        action: "Sets the value to the minimum or the maximum.",
+      },
+      { keys: "Tab", action: "Moves focus to the next thumb or control." },
+    ],
+    accessibility: [
+      "Each thumb has the `slider` role, with its value, minimum, and maximum.",
+      "Give each thumb a name: pass `thumbLabel`, pass `aria-labelledby` with the ID of a visible label, or put the slider in a `Field` with a `FieldLabel`.",
+      "With reduced motion, the thumb grows without the spring.",
+    ],
   },
   streak: {
     demos: ["streak"],
@@ -181,6 +1355,68 @@ const docs = {
       "Set `active` to false while today still needs a lesson. The flame turns gray.",
       "`StreakWeek` takes one entry per day, oldest first, and the index of today.",
     ],
+    api: [
+      {
+        name: "StreakCounter",
+        description: "A flame and a day count. It renders an `output`.",
+        props: [
+          {
+            name: "count",
+            type: "number",
+            description: "Required. Days in a row.",
+          },
+          {
+            name: "active",
+            type: "boolean",
+            default: "true",
+            description:
+              "Whether today's goal is done. A streak that still needs today shows a gray flame.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg"',
+            default: '"md"',
+            description: "The size of the flame and the number.",
+          },
+        ],
+      },
+      {
+        name: "StreakWeek",
+        description:
+          "A row of days, with a lit flame on each day the goal was met. It renders an `ol`.",
+        props: [
+          {
+            name: "days",
+            type: "{ label: string; done: boolean }[]",
+            description: "Required. One entry per day, oldest first.",
+          },
+          {
+            name: "today",
+            type: "number",
+            description: "The index of today in `days`. Today gets a ring.",
+          },
+        ],
+      },
+      {
+        name: "Flame",
+        description:
+          "The flame icon alone. It renders an `svg` that is hidden from screen readers.",
+        props: [
+          {
+            name: "lit",
+            type: "boolean",
+            default: "true",
+            description: "A lit flame is candy orange. An unlit flame is gray.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      '`StreakCounter` has a name such as "12 day streak". When `active` is false, it adds "not done today".',
+      '`StreakWeek` is a list. Each day says "Goal met" or "Goal not met" to screen readers.',
+      'Screen readers do not hear which day is today, because only a ring marks it. If it matters, use a label such as "Today".',
+    ],
   },
   switch: {
     demos: ["switch"],
@@ -188,6 +1424,59 @@ const docs = {
     lede: "A pill with a knob that squishes as it slides.",
     notes: [
       "Use a switch for a setting that takes effect right away. In a form that people submit, use a checkbox.",
+    ],
+    baseUi: "switch",
+    api: [
+      {
+        name: "Switch",
+        baseUi: "Switch.Root",
+        props: [
+          {
+            name: "checked",
+            type: "boolean",
+            description: "Whether the switch is on, when you control it.",
+          },
+          {
+            name: "defaultChecked",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the switch starts on, when it controls itself.",
+          },
+          {
+            name: "onCheckedChange",
+            type: "(checked: boolean, details) => void",
+            description: "Called when the switch turns on or off.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays the toggle sound when the switch changes. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims the switch and stops changes.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description: "The field name, when the switch is part of a form.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Space Enter", action: "Turns the switch on or off." },
+      { keys: "Tab", action: "Moves focus to the next control." },
+    ],
+    accessibility: [
+      "Has the `switch` role, and screen readers announce whether it is on.",
+      "Give it a name: wrap it in a `label` with its text, or pass `aria-label`.",
+      "With reduced motion, the knob slides without the spring.",
     ],
   },
   "tab-bar": {
@@ -199,6 +1488,58 @@ const docs = {
       'Give the bar an `aria-label`, such as "Main". The active item gets `aria-current`.',
       "Place it at the bottom of the screen. It keeps clear of the home indicator.",
     ],
+    baseUi: "button",
+    api: [
+      {
+        name: "TabBar",
+        description: "The bar. It renders a `nav` and takes its props.",
+        props: [
+          {
+            name: "aria-label",
+            type: "string",
+            description: 'The name of the navigation, such as "Main".',
+          },
+        ],
+      },
+      {
+        name: "TabBarItem",
+        baseUi: "Button",
+        description:
+          'One destination. It renders a button. For a link, pass `render={<a href="/learn" />}` and `nativeButton={false}`.',
+        props: [
+          {
+            name: "icon",
+            type: "ReactNode",
+            description: "Required. The icon. Screen readers skip it.",
+          },
+          {
+            name: "label",
+            type: "ReactNode",
+            description:
+              "Required. The text under the icon. It names the item.",
+          },
+          {
+            name: "active",
+            type: "boolean",
+            default: "false",
+            description:
+              'Marks the current page with a soft bubble and `aria-current="page"`.',
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter Space",
+        action: "Activates the focused item. It sinks while the key is down.",
+      },
+      { keys: "Tab", action: "Moves focus to the next item." },
+    ],
+    accessibility: [
+      'The bar is a `nav` landmark. Give it an `aria-label`, such as "Main".',
+      'The active item has `aria-current="page"`, so screen readers announce the current page.',
+      "The icon is hidden from screen readers. The `label` names each item.",
+    ],
   },
   tabs: {
     demos: ["tabs"],
@@ -206,6 +1547,101 @@ const docs = {
     lede: "A pill of tabs with a bubble that springs to the active tab.",
     notes: [
       "Use tabs to switch between views of the same thing, such as time ranges.",
+    ],
+    baseUi: "tabs",
+    api: [
+      {
+        name: "Tabs",
+        baseUi: "Tabs.Root",
+        props: [
+          {
+            name: "value",
+            type: "Tabs.Tab.Value",
+            description: "The value of the active tab, when you control it.",
+          },
+          {
+            name: "defaultValue",
+            type: "Tabs.Tab.Value",
+            default: "0",
+            description:
+              "The value of the tab that starts active, when the tabs control themselves.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value, details) => void",
+            description: "Called when the active tab changes.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a pop when the person changes the tab. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "TabsList",
+        baseUi: "Tabs.List",
+        description:
+          "The soft well that holds the tabs. A raised pill slides to the active tab.",
+        props: [
+          {
+            name: "activateOnFocus",
+            type: "boolean",
+            default: "false",
+            description:
+              "Changes the tab as soon as an arrow key moves focus to it. Otherwise, Enter or Space changes it.",
+          },
+        ],
+      },
+      {
+        name: "TabsTab",
+        baseUi: "Tabs.Tab",
+        description: "One tab.",
+        props: [
+          {
+            name: "value",
+            type: "Tabs.Tab.Value",
+            description: "The value that links the tab to its panel.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            description: "Dims the tab and stops people from picking it.",
+          },
+        ],
+      },
+      {
+        name: "TabsPanel",
+        baseUi: "Tabs.Panel",
+        description: "The content of one tab.",
+        props: [
+          {
+            name: "value",
+            type: "Tabs.Tab.Value",
+            description: "The value of the tab that shows this panel.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowRight ArrowLeft",
+        action:
+          "Moves focus to the next or previous tab. At the end, it wraps around.",
+      },
+      { keys: "Home End", action: "Moves focus to the first or last tab." },
+      { keys: "Enter Space", action: "Shows the panel of the focused tab." },
+      {
+        keys: "Tab",
+        action: "Moves focus from the tab list to the active panel.",
+      },
+    ],
+    accessibility: [
+      "The list has the `tablist` role, each tab has the `tab` role, and each panel has the `tabpanel` role.",
+      "Each tab is linked to its panel, and screen readers announce which tab is selected.",
+      "With reduced motion, the pill moves to the active tab without the spring.",
     ],
   },
   toast: {
@@ -217,6 +1653,92 @@ const docs = {
       "Types: default, success, error, info, and reward.",
       "Swipe a toast up to close it.",
     ],
+    api: [
+      {
+        name: "Toaster",
+        description:
+          "Shows the toasts at the top of the screen, below the safe area. Render one near the root of the app.",
+        props: [
+          {
+            name: "limit",
+            type: "number",
+            default: "3",
+            description: "How many toasts show at once.",
+          },
+          {
+            name: "className",
+            type: "string",
+            description: "Classes for the area that holds the toasts.",
+          },
+        ],
+      },
+      {
+        name: "toast",
+        description:
+          "A function that shows a toast. Call `toast(options)` from anywhere. It returns the ID of the toast.",
+        props: [
+          {
+            name: "title",
+            type: "ReactNode",
+            description: "Required. The message.",
+          },
+          {
+            name: "description",
+            type: "ReactNode",
+            description: "A line under the title.",
+          },
+          {
+            name: "type",
+            type: '"default" | "success" | "error" | "info" | "reward"',
+            default: '"default"',
+            description:
+              "The icon and its color. `success`, `error`, and `reward` also play a cue.",
+          },
+          {
+            name: "icon",
+            type: "ReactNode",
+            description: "Replaces the default icon in the bubble.",
+          },
+          {
+            name: "timeout",
+            type: "number",
+            default: "5000",
+            description:
+              "Milliseconds before the toast closes. `0` keeps it open.",
+          },
+        ],
+      },
+      {
+        name: "dismissToast",
+        description:
+          "A function that closes one toast by its ID, or every toast without one.",
+        props: [
+          {
+            name: "id",
+            type: "string",
+            description: "The ID that `toast()` returned.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "F6",
+        action:
+          "Moves focus to the toasts. Their timers pause while focus is there.",
+      },
+      {
+        keys: "Tab Shift+Tab",
+        action: "Moves focus between the toasts and their close buttons.",
+      },
+      { keys: "Esc", action: "Closes the focused toast." },
+    ],
+    accessibility: [
+      'The toasts sit in a `region` landmark named "Notifications". It is a polite live region, so screen readers read each new toast.',
+      'Each close button has the name "Dismiss".',
+      "A toast closes on its own after 5 seconds. For a message people must not miss, pass `timeout: 0` or show it on the page.",
+      "With reduced motion, toasts slide in without the bounce.",
+    ],
   },
   tooltip: {
     demos: ["tooltip"],
@@ -226,6 +1748,95 @@ const docs = {
       "Wrap the app, or a part of it, in a `TooltipProvider`.",
       "Touch screens have no hover, so do not hide important information in a tooltip.",
     ],
+    baseUi: "tooltip",
+    api: [
+      {
+        name: "TooltipProvider",
+        baseUi: "Tooltip.Provider",
+        description:
+          "Lets tooltips share a delay, so moving from one to the next is quick. Render it once near the root.",
+        props: [
+          {
+            name: "delay",
+            type: "number",
+            description:
+              "How long to wait before a tooltip opens on hover, in milliseconds.",
+          },
+        ],
+      },
+      {
+        name: "Tooltip",
+        baseUi: "Tooltip.Root",
+        description: "Holds the state of one tooltip. It renders nothing.",
+        props: [
+          {
+            name: "open",
+            type: "boolean",
+            description: "Whether the tooltip is open, when you control it.",
+          },
+          {
+            name: "defaultOpen",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the tooltip starts open, when it controls itself.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean, details) => void",
+            description: "Called when the tooltip opens or closes.",
+          },
+        ],
+      },
+      {
+        name: "TooltipTrigger",
+        baseUi: "Tooltip.Trigger",
+        description:
+          "The element that the tooltip names. Pass `render={<IconButton />}` for an icon button.",
+        props: [
+          {
+            name: "delay",
+            type: "number",
+            default: "600",
+            description:
+              "How long to wait before the tooltip opens on hover, in milliseconds.",
+          },
+        ],
+      },
+      {
+        name: "TooltipContent",
+        baseUi: "Tooltip.Popup",
+        description:
+          "The dark bubble, with its tail. It pops in from the trigger.",
+        props: [
+          {
+            name: "side",
+            type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end"',
+            default: '"top"',
+            description: "The side of the trigger that the bubble shows on.",
+          },
+          {
+            name: "sideOffset",
+            type: "number",
+            default: "10",
+            description:
+              "The gap between the trigger and the bubble, in pixels.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action: "Moves focus to the trigger, and the tooltip opens.",
+      },
+      { keys: "Esc", action: "Closes the tooltip." },
+    ],
+    accessibility: [
+      "Screen readers do not read the tooltip. Give the trigger an `aria-label` with the same words.",
+      "Tooltips do not open on touch screens, so do not hide important information in one.",
+      "With reduced motion, the tooltip appears and goes away without the pop.",
+    ],
   },
   "xp-bar": {
     demos: ["xp-bar"],
@@ -233,7 +1844,43 @@ const docs = {
     lede: "An experience bar. When XP goes up, the fill springs forward, a shine sweeps across, and a +XP chip floats up.",
     notes: [
       "Pass `level` to show it in a star at the start.",
-      "Pass `cue` to play the reward cue when XP goes up.",
+      "It plays the reward cue when XP goes up. Pass `cue={false}` to turn it off.",
+    ],
+    api: [
+      {
+        name: "XpBar",
+        description: "It renders a `div` and takes its props.",
+        props: [
+          {
+            name: "value",
+            type: "number",
+            description: "Required. XP earned in the current level.",
+          },
+          {
+            name: "max",
+            type: "number",
+            description: "Required. XP needed to finish the current level.",
+          },
+          {
+            name: "level",
+            type: "number",
+            description: "The current level, shown in a star at the start.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays the reward cue when XP goes up. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      'Has the `progressbar` role, with a name such as "Level 5 experience" and a value such as "40 of 100 XP".',
+      "The +XP chip is in a polite live region, so screen readers announce each gain.",
+      "With reduced motion, the shine does not show and the fill moves without the spring.",
     ],
   },
 } satisfies Record<string, ComponentDoc>;

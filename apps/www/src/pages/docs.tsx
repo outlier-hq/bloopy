@@ -15,6 +15,7 @@ import { CodeBlock, installCommand } from "../components/code-block.tsx";
 import { DemoFrame } from "../components/demo-frame.tsx";
 import { BookIcon } from "../components/icons.tsx";
 import { H1, H2, Inline, Lede, List } from "../components/prose.tsx";
+import { ApiReference, KeyboardTable } from "../components/reference.tsx";
 import { componentDocs } from "../docs/components.ts";
 import { docGroups, docLinks } from "../docs/nav.ts";
 import { Link } from "../lib/router.tsx";
@@ -134,6 +135,12 @@ const ComponentPage = ({ slug }: { slug: string }) => {
         <Lede>
           <Inline text={doc.lede} />
         </Lede>
+        <a
+          href={`${import.meta.env.BASE_URL}docs/${slug}.md`}
+          className="focus-ring text-primary-ink w-fit rounded text-sm font-bold underline underline-offset-2"
+        >
+          View this page as Markdown
+        </a>
       </header>
       {doc.demos.map((name) => (
         <DemoFrame key={name} name={name} />
@@ -142,6 +149,16 @@ const ComponentPage = ({ slug }: { slug: string }) => {
       <CodeBlock language="shell" code={installCommand(doc.item)} />
       <H2>Use it well</H2>
       <List items={doc.notes} />
+      <H2 id="api">API reference</H2>
+      <ApiReference parts={doc.api} baseUi={doc.baseUi} />
+      {doc.keyboard.length === 0 ? null : (
+        <>
+          <H2 id="keyboard">Keyboard</H2>
+          <KeyboardTable keys={doc.keyboard} />
+        </>
+      )}
+      <H2 id="accessibility">Accessibility</H2>
+      <List items={doc.accessibility} />
     </>
   );
 };
