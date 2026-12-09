@@ -1,5 +1,28 @@
 # @bloopy/ui
 
+## 0.2.0
+
+### Minor Changes
+
+- [#18](https://github.com/outlier-hq/bloopy/pull/18) [`bb0ed5e`](https://github.com/outlier-hq/bloopy/commit/bb0ed5e4768f0c933ed4c34c5dc04f7228654ae4) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add Accordion, Empty state, and Number ticker, and add snap points to Sheet.
+
+  - **Accordion**: chunky headers that sink when pressed, a chevron that flips with a spring, and panels that animate their height. Built on Base UI Accordion.
+  - **Empty state**: Bloop, a title, a description, and an actions slot for a screen with nothing in it yet. Pass children to `EmptyStateArt` to replace the mascot.
+  - **Number ticker**: a number that counts up or down to its value and bumps, for XP, coins, and streaks. It formats with `Intl.NumberFormat`, ticks when feedback is on, jumps with reduced motion, and gives screen readers only the final value.
+  - **Sheet snap points**: pass `snapPoints`, `snapPoint`, and `onSnapPointChange` to `Sheet`. `SheetContent` now composes the snap offset with the swipe and its overshoot bleed. Its content scrolls under the grab handle, so people can always drag the sheet by its top. With snap points, the content scrolls only at the top snap point (`1`).
+  - **Sheet backdrop**: while people swipe, the backdrop now fades only to 40%, and it stays dimmed at a lower snap point, because the sheet is still modal there. Closing still fades it out fully.
+
+- [#15](https://github.com/outlier-hq/bloopy/pull/15) [`c087f32`](https://github.com/outlier-hq/bloopy/commit/c087f32290886a85bacfbe1195f589485cb917cc) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add four form controls:
+
+  - `Select`: a soft well with a chunky chevron that opens a raised list of big options. A check mark pops in next to the chosen one.
+  - `Textarea`: a text box for longer answers in the same well as `Input`. It ships in the `field` item and grows as you type.
+  - `NumberStepper`: a number with big round minus and plus buttons that sink when pressed and tick at each step. The buttons turn gray at `min` and `max`.
+  - `SegmentedControl` and `Segment`: a pill of segments where one is always chosen, with a bubble that springs to it.
+
+### Patch Changes
+
+- [#16](https://github.com/outlier-hq/bloopy/pull/16) [`226a354`](https://github.com/outlier-hq/bloopy/commit/226a3544d83071399b4acfc0bcdc2cdc4d3b0886) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Respect reduced motion in every animation. With reduced motion, field errors and wrong choices no longer shake, the streak flame no longer wiggles or bumps, and the +XP chip fades in place instead of floating up.
+
 ## 0.1.0
 
 ### Minor Changes
