@@ -131,7 +131,7 @@ The theme editor stays on the "Later" list. Bloopy has one theme, so the value i
 
 ## v0.8 scope
 
-Proposed. Waiting for the founder.
+Approved by the founder on 2026-12-09.
 
 A second audit compared Bloopy 0.7.0 with shadcn/ui, Base UI, Kumo, coss ui, and the Supabase Library. See section 6 of the [UI library landscape](ui-library-landscape.md). Every library built on Base UI has parts that Bloopy lacks, the best lesson patterns live only in the demo quiz, and the desktop parts are now in scope. v0.8 covers all three. No item adds a dependency.
 
