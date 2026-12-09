@@ -9,6 +9,7 @@
     "build": "vp run -r build",
     "knip": "knip",
     "typecheck": "vp run -r typecheck",
+    "size": "vpx packages/ui/scripts/bundle-size.ts",
     "changeset": "changeset",
     "prepare": "vp config --no-agent"
   },

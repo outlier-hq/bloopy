@@ -74,8 +74,9 @@ The site, the docs page, and `llms.txt` all read the same data.
 
 1. Run `vp run changeset` and pick a minor change for `@bloopy/ui`.
 2. Run `vp run ready` and `vp run build`.
-3. Run `vp run dev` and review the docs page with the checklist below.
-4. Open a pull request with a Conventional Commits title, for example `feat(ui): add swipe action`. Add a screenshot or a recording of the component.
+3. Run `vp run size --update` to give the component a size budget, and commit `packages/ui/bundle-size.json`. See [Bundle size](bundle-size.md).
+4. Run `vp run dev` and review the docs page with the checklist below.
+5. Open a pull request with a Conventional Commits title, for example `feat(ui): add swipe action`. Add a screenshot or a recording of the component.
 
 ## Review checklist
 
@@ -100,3 +101,4 @@ A block is a whole screen built only from Bloopy components, such as `lesson-com
 3. Add tests in `packages/ui/tests/blocks.test.tsx`.
 4. Add a demo in `apps/www/src/demos/<name>.tsx` that imports the block from `@/components/<name>`, an entry in `apps/www/src/docs/blocks.ts`, and a link in the "Blocks" group of `apps/www/src/docs/nav.ts`. The page shows the demo in a phone frame.
 5. Check it at 390px and on desktop, in light and dark mode, and right to left.
+6. Run `vp run size --update` to give the block a size budget.

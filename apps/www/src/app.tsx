@@ -6,12 +6,25 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteHeader } from "./components/site-header.tsx";
 import { usePath } from "./lib/router.tsx";
 import { SettingsProvider } from "./lib/settings.tsx";
-import { ChangelogPage } from "./pages/changelog.tsx";
 import { DemoPage } from "./pages/demo.tsx";
-import { DocsPage } from "./pages/docs.tsx";
 import { HomePage } from "./pages/home.tsx";
 
-// The theme editor is the only page that needs the registry data, so it loads on its own.
+/*
+ * These pages load on their own, so the main bundle stays small: the docs carry the text of every
+ * component page, and the theme editor the registry data.
+ */
+const ChangelogPage = lazy(async () => {
+  const { ChangelogPage: Page } = await import("./pages/changelog.tsx");
+
+  return { default: Page };
+});
+
+const DocsPage = lazy(async () => {
+  const { DocsPage: Page } = await import("./pages/docs.tsx");
+
+  return { default: Page };
+});
+
 const ThemesPage = lazy(async () => await import("./pages/themes.tsx"));
 
 const Page = () => {
@@ -22,11 +35,7 @@ const Page = () => {
   }
 
   if (path === "/themes") {
-    return (
-      <Suspense>
-        <ThemesPage />
-      </Suspense>
-    );
+    return <ThemesPage />;
   }
 
   if (path === "/changelog") {
@@ -55,7 +64,9 @@ export const App = () => (
         Skip to content
       </a>
       <SiteHeader />
-      <Page />
+      <Suspense>
+        <Page />
+      </Suspense>
       <Toaster />
     </TooltipProvider>
   </SettingsProvider>

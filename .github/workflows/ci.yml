@@ -33,6 +33,24 @@ jobs:
       - name: Build
         run: vp run build
 
+  bundle-size:
+    name: Bundle size
+    runs-on: ${{ vars.RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version-file: .node-version
+          cache: true
+          run-install: false
+      - run: vp install --frozen-lockfile
+      - name: Build the site
+        run: vp run build
+      # See docs/engineering/bundle-size.md to raise a budget.
+      - name: Check each component and the site's main chunk against its budget
+        run: vp run size --site
+
   secret-scan:
     name: Secret scan
     runs-on: ${{ vars.RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
