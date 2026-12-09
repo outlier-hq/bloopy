@@ -1,0 +1,67 @@
+/*
+ * Licorice: a Bloopy theme preset. A black and white primary on neutral gray surfaces,
+ * crisp corners, and a shallow press. Calm enough for desktop and dashboard apps.
+ *
+ * Load it after the Bloopy theme. It changes only the tokens below. The candy palette, the
+ * feedback roles, and the motion stay the same. A color it sets in `:root` it also sets in
+ * `.dark`, so the dark values of the base theme never show through.
+ */
+
+:root {
+  --radius: 0.5rem;
+  --press-depth: 3px;
+  --press-depth-sm: 2px;
+  --press-depth-lg: 5px;
+
+  --candy-foreground: oklch(0.22 0.015 280);
+
+  --background: oklch(0.975 0.003 280);
+  --foreground: oklch(0.22 0.015 280);
+  --card: oklch(1 0 0);
+  --card-edge: oklch(0.88 0.006 280);
+  --popover: oklch(1 0 0);
+  --muted: oklch(0.94 0.005 280);
+  --muted-foreground: oklch(0.5 0.015 280);
+  --border: oklch(0.88 0.006 280);
+  --input: oklch(0.63 0.01 280);
+  --ring: oklch(0.45 0.02 280);
+  --overlay: oklch(0.2 0.01 280 / 0.4);
+  --knob: oklch(1 0 0);
+  --knob-edge: oklch(0.82 0.008 280);
+
+  --primary: oklch(0.27 0.02 280);
+  --primary-foreground: oklch(1 0 0);
+  --primary-edge: oklch(0.14 0.015 280);
+  --primary-soft: oklch(0.93 0.008 280);
+  --primary-ink: oklch(0.3 0.02 280);
+
+  --accent: oklch(0.93 0.008 280);
+  --accent-foreground: oklch(0.3 0.02 280);
+}
+
+.dark {
+  --candy-foreground: oklch(0.2 0.015 280);
+
+  --background: oklch(0.18 0.005 280);
+  --foreground: oklch(0.97 0.003 280);
+  --card: oklch(0.245 0.007 280);
+  --card-edge: oklch(0.12 0.005 280);
+  --popover: oklch(0.255 0.007 280);
+  --muted: oklch(0.28 0.008 280);
+  --muted-foreground: oklch(0.75 0.01 280);
+  --border: oklch(0.34 0.01 280);
+  --input: oklch(0.56 0.012 280);
+  --ring: oklch(0.8 0.01 280);
+  --overlay: oklch(0.08 0.005 280 / 0.6);
+  --knob: oklch(0.97 0.003 280);
+  --knob-edge: oklch(0.7 0.01 280);
+
+  --primary: oklch(0.86 0.008 280);
+  --primary-foreground: oklch(0.2 0.015 280);
+  --primary-edge: oklch(0.6 0.012 280);
+  --primary-soft: oklch(0.31 0.01 280);
+  --primary-ink: oklch(0.93 0.006 280);
+
+  --accent: oklch(0.31 0.01 280);
+  --accent-foreground: oklch(0.93 0.006 280);
+}

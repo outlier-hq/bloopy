@@ -27,6 +27,14 @@
             matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.classList.toggle("dark", dark);
         document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        // The theme preset and editor tweaks, so the colors do not flash. See src/lib/settings.tsx.
+        const themeCss = localStorage.getItem("bloopy:theme-css");
+        if (themeCss) {
+          const style = document.createElement("style");
+          style.id = "bloopy-theme";
+          style.textContent = themeCss;
+          document.head.append(style);
+        }
         // The same for the reading direction, so the layout does not jump.
         if (localStorage.getItem("bloopy:direction") === "rtl") {
           document.documentElement.dir = "rtl";

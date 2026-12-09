@@ -32,6 +32,19 @@ How this differs from Duolingo: Duolingo draws a gray border on secondary button
 - **Edges of controls.** The focus ring (`--ring`) is solid and has at least 3:1 contrast with every surface: 3.6:1 in light mode and 5.1:1 in dark mode. The edge of a text box, checkbox, radio, or switch that is off (`--input`) has 3:1 or more, so people can see where to type and tap. Card edges (`--border`) are decoration and stay soft.
 - **Color space.** All values are OKLCH, so lightness steps are even across hues.
 - **Names.** The surface and role names match shadcn/ui (`background`, `primary`, `card`, `muted`, `border`, `ring`, and others). Other shadcn components pick up the Bloopy look when Bloopy is installed. Bloopy adds `-edge`, `-soft`, and `-ink` names.
+- **Presets.** Five presets live in `packages/ui/src/themes/`:
+
+  | Preset | Primary and surfaces | Night | Corners | Press |
+  | --- | --- | --- | --- | --- |
+  | Blueberry | Royal blue on cool surfaces | Deep indigo | 24px | 6px |
+  | Lagoon | Teal on sea-glass | Navy | 12px | 4px |
+  | Licorice | Black and white on neutral gray | Charcoal, with a light gray primary | 8px | 3px |
+  | Sorbet | Berry on cream | Cocoa | 20px | 5px |
+  | Toffee | Caramel on oat | Espresso | 14px | 5px |
+
+  There is no green preset: green would read as success (mint) and sits too close to Duolingo's brand. A preset changes the surfaces, the primary color, the ring, and the shape. It keeps the candy palette, the feedback and reward roles, and the motion, so feedback looks the same in every theme. A preset that sets a color in `:root` also sets it in `.dark`.
+- **Theme editor.** The site's `/themes` page lets people pick a preset, make any candy the primary color, and tune the radius and press depth. A deep candy (grape, cherry) takes white text; a bright one takes `--candy-foreground`.
+- **Checked by a test.** `packages/ui/tests/themes.test.ts` measures every pair above, in light and dark mode, for the default theme, each preset, and each candy as the primary color.
 - **Dark mode.** A deep grape night background, not black. Fills stay bright. Edges get darker, and soft tints become dark tinted surfaces with light ink.
 
 ## Motion

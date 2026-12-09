@@ -1,0 +1,67 @@
+/*
+ * Sorbet: a Bloopy theme preset. A berry primary on warm cream surfaces, a cocoa night, rounder
+ * corners, and a deeper press.
+ *
+ * Load it after the Bloopy theme. It changes only the tokens below. The candy palette, the
+ * feedback roles, and the motion stay the same. A color it sets in `:root` it also sets in
+ * `.dark`, so the dark values of the base theme never show through.
+ */
+
+:root {
+  --radius: 1.25rem;
+  --press-depth: 5px;
+  --press-depth-sm: 4px;
+  --press-depth-lg: 7px;
+
+  --candy-foreground: oklch(0.3 0.06 345);
+
+  --background: oklch(0.975 0.014 70);
+  --foreground: oklch(0.3 0.06 345);
+  --card: oklch(1 0 0);
+  --card-edge: oklch(0.88 0.035 55);
+  --popover: oklch(1 0 0);
+  --muted: oklch(0.945 0.02 65);
+  --muted-foreground: oklch(0.5 0.05 20);
+  --border: oklch(0.88 0.035 55);
+  --input: oklch(0.64 0.045 35);
+  --ring: oklch(0.6 0.19 345);
+  --overlay: oklch(0.25 0.05 345 / 0.4);
+  --knob: oklch(1 0 0);
+  --knob-edge: oklch(0.84 0.04 55);
+
+  --primary: oklch(0.57 0.2 345);
+  --primary-foreground: oklch(1 0 0);
+  --primary-edge: oklch(0.45 0.17 345);
+  --primary-soft: oklch(0.945 0.035 345);
+  --primary-ink: oklch(0.46 0.17 345);
+
+  --accent: oklch(0.945 0.035 345);
+  --accent-foreground: oklch(0.46 0.17 345);
+}
+
+.dark {
+  --candy-foreground: oklch(0.25 0.05 345);
+
+  --background: oklch(0.215 0.035 15);
+  --foreground: oklch(0.96 0.012 60);
+  --card: oklch(0.28 0.045 15);
+  --card-edge: oklch(0.165 0.03 15);
+  --popover: oklch(0.29 0.04 15);
+  --muted: oklch(0.31 0.035 15);
+  --muted-foreground: oklch(0.77 0.035 35);
+  --border: oklch(0.37 0.04 15);
+  --input: oklch(0.6 0.045 25);
+  --ring: oklch(0.74 0.15 345);
+  --overlay: oklch(0.1 0.03 15 / 0.6);
+  --knob: oklch(0.97 0.012 60);
+  --knob-edge: oklch(0.72 0.04 40);
+
+  --primary: oklch(0.57 0.19 345);
+  --primary-foreground: oklch(1 0 0);
+  --primary-edge: oklch(0.42 0.16 345);
+  --primary-soft: oklch(0.34 0.08 345);
+  --primary-ink: oklch(0.86 0.09 345);
+
+  --accent: oklch(0.34 0.08 345);
+  --accent-foreground: oklch(0.86 0.09 345);
+}

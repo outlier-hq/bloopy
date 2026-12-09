@@ -30,6 +30,7 @@ import { SiteSearch } from "./site-search.tsx";
 const links = [
   { title: "Docs", to: "/docs" },
   { title: "Components", to: "/docs/button" },
+  { title: "Themes", to: "/themes" },
   { title: "Demo", to: "/demo" },
   { title: "Changelog", to: "/changelog" },
 ];

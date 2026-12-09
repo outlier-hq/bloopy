@@ -5,6 +5,9 @@
  */
 
 /**
+ * `registry:theme` is the Bloopy theme (`theme`) or a preset that changes some of its tokens.
+ * A preset's source lives in `src/themes/`, and it installs on top of the Bloopy theme.
+ *
  * `registry:block` is a whole screen built from Bloopy components, such as `lesson-complete`.
  * Its source lives in `src/blocks/`, and it installs into `components/`, next to `components/ui/`.
  */
@@ -35,6 +38,46 @@ export const registry = {
       description:
         "The Bloopy design tokens: the candy palette, light and dark mode, radii, press depth, springs, and the chunky utilities.",
       files: ["src/styles.css"],
+    },
+    {
+      name: "theme-lagoon",
+      type: "registry:theme",
+      title: "Lagoon theme",
+      description:
+        "A theme preset: teal on cool sea-glass surfaces, a deep navy night, and smaller corners. Add it after the Bloopy theme.",
+      files: ["src/themes/lagoon.css"],
+    },
+    {
+      name: "theme-sorbet",
+      type: "registry:theme",
+      title: "Sorbet theme",
+      description:
+        "A theme preset: berry on warm cream surfaces, a cocoa night, rounder corners, and a deeper press. Add it after the Bloopy theme.",
+      files: ["src/themes/sorbet.css"],
+    },
+    {
+      name: "theme-blueberry",
+      type: "registry:theme",
+      title: "Blueberry theme",
+      description:
+        "A theme preset: royal blue on cool surfaces, a deep indigo night, very round corners, and the deepest press. Add it after the Bloopy theme.",
+      files: ["src/themes/blueberry.css"],
+    },
+    {
+      name: "theme-licorice",
+      type: "registry:theme",
+      title: "Licorice theme",
+      description:
+        "A theme preset: black and white on neutral gray surfaces, crisp corners, and a shallow press, calm enough for dashboards. Add it after the Bloopy theme.",
+      files: ["src/themes/licorice.css"],
+    },
+    {
+      name: "theme-toffee",
+      type: "registry:theme",
+      title: "Toffee theme",
+      description:
+        "A theme preset: caramel on oat surfaces, an espresso night, and a slightly deeper press. Add it after the Bloopy theme.",
+      files: ["src/themes/toffee.css"],
     },
     {
       name: "feedback",
