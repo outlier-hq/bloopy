@@ -40,7 +40,7 @@ const routePages = (): Plugin => ({
 });
 
 export default defineConfig(({ command }) => ({
-  // The site is one small app, so one bundle (about 190 kB gzipped) is fine.
+  // Demos load with their page (see demo-frame.tsx). Warn if the main bundle grows past this.
   build: { chunkSizeWarningLimit: 800 },
   base: command === "build" ? `${siteUrl.pathname.replace(/\/$/u, "")}/` : "/",
   define: {

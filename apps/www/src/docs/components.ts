@@ -282,6 +282,16 @@ const docs = {
     ],
   },
   "alert-dialog": {
+    anatomy: `<AlertDialog>
+  <AlertDialogTrigger />
+  <AlertDialogContent>
+    <AlertDialogTitle />
+    <AlertDialogDescription />
+    <AlertDialogFooter>
+      <AlertDialogClose />
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>`,
     demos: ["alert-dialog"],
     item: "alert-dialog",
     lede: "A card that asks people to confirm something they cannot undo, such as quitting a lesson. People must pick an answer to close it.",
@@ -765,6 +775,10 @@ const docs = {
     ],
   },
   chip: {
+    anatomy: `<ChipGroup>
+  <Chip />
+  <Chip />
+</ChipGroup>`,
     demos: ["chip"],
     item: "chip",
     lede: "Pills that people press to pick, such as topics to learn. Each chip sinks when you press it, and its plus turns into a check mark when it is on.",
@@ -1453,6 +1467,17 @@ const docs = {
     ],
   },
   menu: {
+    anatomy: `<Menu>
+  <MenuTrigger />
+  <MenuContent>
+    <MenuGroup>
+      <MenuGroupLabel />
+      <MenuItem />
+    </MenuGroup>
+    <MenuSeparator />
+    <MenuItem />
+  </MenuContent>
+</Menu>`,
     demos: ["menu", "menu-sheet"],
     item: "menu",
     lede: "A list of actions behind a button. It drops down on a desktop and slides up as a bottom sheet on a phone, from the same code.",
@@ -1799,6 +1824,15 @@ const docs = {
     ],
   },
   "otp-field": {
+    anatomy: `<Field>
+  <FieldLabel />
+  <OtpField>
+    <OtpFieldSlot />
+    <OtpFieldSeparator />
+    <OtpFieldSlot />
+  </OtpField>
+  <FieldError />
+</Field>`,
     demos: ["otp-field", "otp-field-grouped"],
     item: "otp-field",
     lede: "Big slots for a one-time code, such as a sign-in code from an email. The focused slot lifts, and the whole row shakes when the code is wrong.",
