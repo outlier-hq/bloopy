@@ -159,6 +159,28 @@ After v0.8:
 - **v0.9:** two theme presets and the theme editor, so the editor has more than one theme to edit.
 - **v0.10:** data table, chart, code block, and resizable panels. Each adds a dependency, so each starts with an ADR.
 
+## v0.12 scope
+
+Approved by the founder on 2026-12-09 and released as 0.12.0. It is the last release of new components before v1: after v1 the founder wants to add components rarely, so the set must cover the common cases. It takes every "fits, but later" item from section 6 of the [UI library landscape](ui-library-landscape.md) and the items the first audit found but never decided:
+
+- **Controls:** Autocomplete, Native select, Toggle group, Button group, Copy button, File upload, Color picker, and Poll.
+- **Gestures:** Hold button (hold to confirm), Slide to confirm, and Wheel picker.
+- **Content:** Typography (Heading, Text, Prose), Aspect ratio, Table of contents, Tree view, and Infinite scroll.
+- **Global:** built-in translated strings through `LocaleProvider`, with packs for nine languages. See [ADR-0010](../engineering/decision-records/0010-translate-with-a-locale-provider-and-language-packs.md).
+- **For agents:** `components.json`, every component as data.
+
+Trace, shadcn's view of an agent's steps, waits for a chat kit in 1.x.
+
+## v0.13 scope
+
+Approved by the founder on 2026-12-10. It is the "Add before v1" list from the third audit, in section 7 of the [UI library landscape](ui-library-landscape.md):
+
+- **Foundations:** `"use client"` in every client file, so Bloopy works in a Next.js server component; `render` on every part; one `BloopyProvider` for direction, language, feedback, and a CSP nonce; and a loading state on `Button`.
+- **Forms and dates:** a character count on `Field`, a Time picker, a date range on `DatePicker`, and a Date field for a known date such as a birthday.
+- **Display:** Link, Indicator, Skip link, safe-area utilities, Timeline, Stat, and a points counter for gems and coins.
+
+The card swiper for flashcards and the tags input stay on the "later" list for 1.x.
+
 ## v1 scope
 
 These wait for v1 (founder, 2026-12-09):
