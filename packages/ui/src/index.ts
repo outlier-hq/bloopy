@@ -852,3 +852,30 @@ export type {
   ResizablePanelGroupProps,
   ResizablePanelProps,
 } from "./components/resizable.tsx";
+
+export {
+  ChartArea,
+  ChartBar,
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartLine,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartXAxis,
+  ChartYAxis,
+} from "./components/chart.tsx";
+
+export type {
+  ChartAreaProps,
+  ChartBarProps,
+  ChartConfig,
+  ChartContainerProps,
+  ChartLegendContentProps,
+  ChartLegendProps,
+  ChartLineProps,
+  ChartTooltipContentProps,
+  ChartTooltipProps,
+  ChartXAxisProps,
+  ChartYAxisProps,
+} from "./components/chart.tsx";

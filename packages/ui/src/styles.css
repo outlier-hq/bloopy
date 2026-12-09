@@ -212,6 +212,17 @@
 
   /* The glossy highlight at the top of a raised fill. */
   --shine: oklch(1 0 0 / 0.3);
+
+  /*
+   * Chart series, in the order a chart uses them: grape, sky, mint, tangerine, bubblegum. Deeper
+   * than the candies, so each mark has 3:1 on the background and the card, and neighbors stay
+   * apart for color-blind readers.
+   */
+  --chart-1: oklch(0.56 0.2 292);
+  --chart-2: oklch(0.6 0.13 238);
+  --chart-3: oklch(0.62 0.13 164);
+  --chart-4: oklch(0.65 0.16 50);
+  --chart-5: oklch(0.62 0.19 355);
 }
 
 .dark {
@@ -268,6 +279,12 @@
   --knob-edge: oklch(0.72 0.04 295);
 
   --shine: oklch(1 0 0 / 0.2);
+
+  --chart-1: oklch(0.6 0.19 292);
+  --chart-2: oklch(0.69 0.13 236);
+  --chart-3: oklch(0.67 0.14 162);
+  --chart-4: oklch(0.69 0.16 52);
+  --chart-5: oklch(0.64 0.18 355);
 }
 
 @theme inline {
@@ -374,6 +391,11 @@
   --color-heart-edge: var(--heart-edge);
   --color-heart-soft: var(--heart-soft);
   --color-heart-ink: var(--heart-ink);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
 
   --ease-spring: var(--spring);
   --ease-spring-soft: var(--spring-soft);

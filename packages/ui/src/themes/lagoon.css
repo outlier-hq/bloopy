@@ -34,6 +34,13 @@
 
   --accent: oklch(0.94 0.035 200);
   --accent-foreground: oklch(0.43 0.1 212);
+
+  /* Chart series: teal, tangerine, grape, bubblegum, navy blue. */
+  --chart-1: oklch(0.55 0.11 205);
+  --chart-2: oklch(0.64 0.15 45);
+  --chart-3: oklch(0.55 0.18 295);
+  --chart-4: oklch(0.6 0.18 355);
+  --chart-5: oklch(0.5 0.14 258);
 }
 
 .dark {
@@ -61,4 +68,10 @@
 
   --accent: oklch(0.33 0.06 212);
   --accent-foreground: oklch(0.86 0.08 200);
+
+  --chart-1: oklch(0.68 0.11 200);
+  --chart-2: oklch(0.7 0.15 48);
+  --chart-3: oklch(0.65 0.16 295);
+  --chart-4: oklch(0.67 0.17 355);
+  --chart-5: oklch(0.64 0.13 258);
 }

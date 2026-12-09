@@ -125,6 +125,13 @@ const packageName = (specifier: string) => {
 
 const peerPackages = new Set(["react", "react-dom"]);
 
+/*
+ * Peer dependencies that a package needs at the same version as React. Recharts reads React
+ * elements with `react-is`, and a package manager may give it an old copy that misreads React 19
+ * elements. See ADR-0006.
+ */
+const companions = new Map([["recharts", ["react-is"]]]);
+
 const buildFile = (item: RegistrySourceItem, file: string) => {
   const source = path.join(ui, file);
   const dependencies = new Set<string>();
@@ -138,6 +145,10 @@ const buildFile = (item: RegistrySourceItem, file: string) => {
 
         if (!peerPackages.has(name)) {
           dependencies.add(name);
+        }
+
+        for (const companion of companions.get(name) ?? []) {
+          dependencies.add(companion);
         }
 
         return match;

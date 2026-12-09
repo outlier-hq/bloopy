@@ -1279,6 +1279,299 @@ const docs = {
       "With reduced motion, it opens without confetti, without the pop, and without a floating mascot.",
     ],
   },
+  chart: {
+    anatomy: `<ChartContainer>
+  <BarChart>
+    <CartesianGrid />
+    <ChartXAxis />
+    <ChartYAxis />
+    <ChartTooltip />
+    <ChartLegend />
+    <ChartBar />
+  </BarChart>
+</ChartContainer>`,
+    demos: ["chart", "chart-area", "chart-bar-horizontal"],
+    item: "chart",
+    lede: "Bar, line, and area charts on Recharts. Bars are chunky candy with a shine, lines are thick and round, and the tooltip is a popover bubble.",
+    notes: [
+      "Chart is built on Recharts 3. Import the chart itself (`BarChart`, `LineChart`, `AreaChart`) and `CartesianGrid` from `recharts`, and the Bloopy parts from `@/components/ui/chart`. Any other Recharts part works inside too.",
+      'Name and color each series in `config`, by its data key: `{ xp: { label: "XP", color: "var(--chart-1)" } }`. The container sets `--color-xp`, so a mark takes `fill="var(--color-xp)"` or `stroke="var(--color-xp)"`.',
+      "Use the chart colors `--chart-1` to `--chart-5` in order. They have 3:1 contrast on the background and the card in light and dark mode, and neighbors stay apart for color-blind readers. Each theme preset sets its own chart colors, led by its primary color. For one series that should follow a primary color changed in the theme editor, use `var(--primary)`.",
+      "`ChartBar`, `ChartLine`, `ChartArea`, `ChartXAxis`, and `ChartYAxis` are the Recharts parts with Bloopy defaults, and take all of their props. Plain Recharts parts work too, as in shadcn/ui, but they do not mirror right to left.",
+      "With two or more series, add a `ChartLegend`, so the colors are never the only way to tell the series apart.",
+      "The container is 4:3 on a phone and 16:9 from 640px wide. Change it with an `aspect-*` or `h-*` class.",
+      "On a touch screen, a tap shows the tooltip and a sideways drag moves it. Scrolling the page still works.",
+      "Right to left, the categories run from the right and the value axis sits on the right. Bars and values still grow upward.",
+      "Every chart needs a text alternative: a sentence that says what it shows, or a table of the same numbers. See Accessibility.",
+      "Coming from shadcn/ui? `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent`, and `ChartConfig` work the same way.",
+    ],
+    api: [
+      {
+        name: "ChartContainer",
+        description:
+          "Sizes one Recharts chart to fit, sets a color variable for each series, and styles the axes, the grid, and the cursor. It renders a `div` with the `figure` role and takes its props.",
+        props: [
+          {
+            name: "config",
+            type: "ChartConfig",
+            description:
+              "Required. Each series by data key: its `label`, and a `color` or a `theme` with a `light` and a `dark` color. An `icon` replaces its dot.",
+          },
+          {
+            name: "aria-label",
+            type: "string",
+            description:
+              "Names the chart. Or pass `aria-labelledby` with the id of a visible title.",
+          },
+          {
+            name: "aria-describedby",
+            type: "string",
+            description:
+              "The id of the sentence or table that says what the chart shows.",
+          },
+          {
+            name: "initialDimension",
+            type: "{ width: number; height: number }",
+            default: "{ width: 320, height: 200 }",
+            description:
+              "The size the chart draws at before the browser measures it, such as on the server.",
+          },
+        ],
+      },
+      {
+        name: "ChartTooltip",
+        description:
+          "The Recharts `Tooltip`. It shows `ChartTooltipContent` by default, and opens toward the start of the line in a right-to-left layout.",
+        props: [
+          {
+            name: "content",
+            type: "ReactElement | (props) => ReactNode",
+            default: "<ChartTooltipContent />",
+            description:
+              "What the tooltip shows. Pass `<ChartTooltipContent />` with props to change it.",
+          },
+        ],
+      },
+      {
+        name: "ChartTooltipContent",
+        description:
+          "A popover bubble with the label and a row for each series: its mark, its name, and its value in tabular figures.",
+        props: [
+          {
+            name: "indicator",
+            type: '"dot" | "line" | "dashed"',
+            default: '"dot"',
+            description: "The mark next to each series.",
+          },
+          {
+            name: "hideLabel",
+            type: "boolean",
+            default: "false",
+            description: "Hides the label, such as the day.",
+          },
+          {
+            name: "hideIndicator",
+            type: "boolean",
+            default: "false",
+            description: "Hides the mark next to each series.",
+          },
+          {
+            name: "labelFormatter",
+            type: "(label, payload) => ReactNode",
+            description: "Words the label yourself, such as a full date.",
+          },
+          {
+            name: "formatter",
+            type: "(value, name, item, index, payload) => ReactNode",
+            description: "Renders a whole row yourself.",
+          },
+          {
+            name: "nameKey",
+            type: "string",
+            description:
+              "The data key that names each row, when the name is in the data, as in a chart with one bar for each course.",
+          },
+          {
+            name: "labelKey",
+            type: "string",
+            description: "The data key or config key that holds the label.",
+          },
+        ],
+      },
+      {
+        name: "ChartLegend",
+        description:
+          "The Recharts `Legend`. It shows `ChartLegendContent` by default.",
+        props: [
+          {
+            name: "verticalAlign",
+            type: '"top" | "middle" | "bottom"',
+            default: '"bottom"',
+            description: "Puts the legend above or below the chart.",
+          },
+        ],
+      },
+      {
+        name: "ChartLegendContent",
+        description:
+          "A row of soft pills, one for each series, with its color and its name from the config.",
+        props: [
+          {
+            name: "nameKey",
+            type: "string",
+            description:
+              "The data key that names each series, when the name is in the data.",
+          },
+          {
+            name: "hideIcon",
+            type: "boolean",
+            default: "false",
+            description: "Hides the colored dot.",
+          },
+        ],
+      },
+      {
+        name: "ChartBar",
+        description:
+          "The Recharts `Bar`, drawn as candy bars: a rounded fill on a darker edge, with a shine. The bars spring up when the chart loads.",
+        props: [
+          {
+            name: "dataKey",
+            type: "string",
+            description: "Required. The data key of the series.",
+          },
+          {
+            name: "fill",
+            type: "string",
+            description:
+              'The color, such as `"var(--color-xp)"`. Leave it out when each data point has a `fill`.',
+          },
+          {
+            name: "radius",
+            type: "number",
+            default: "10",
+            description: "How round the corners are, in pixels.",
+          },
+          {
+            name: "maxBarSize",
+            type: "number",
+            default: "44",
+            description: "The widest a bar gets, in pixels.",
+          },
+        ],
+      },
+      {
+        name: "ChartLine",
+        description:
+          "The Recharts `Line`, 4px thick with round ends. The active point gets a dot with a ring.",
+        props: [
+          {
+            name: "dataKey",
+            type: "string",
+            description: "Required. The data key of the series.",
+          },
+          {
+            name: "stroke",
+            type: "string",
+            description: 'The color, such as `"var(--color-xp)"`.',
+          },
+          {
+            name: "dot",
+            type: "boolean | object",
+            default: "false",
+            description: "Shows a dot on each point.",
+          },
+        ],
+      },
+      {
+        name: "ChartArea",
+        description:
+          "The Recharts `Area`: a thick, round edge over a soft wash of its color.",
+        props: [
+          {
+            name: "dataKey",
+            type: "string",
+            description: "Required. The data key of the series.",
+          },
+          {
+            name: "stroke",
+            type: "string",
+            description: "The color of the edge.",
+          },
+          {
+            name: "fill",
+            type: "string",
+            description: "The color of the wash, at 20% opacity.",
+          },
+          {
+            name: "stackId",
+            type: "string",
+            description: "Stacks the areas that share it.",
+          },
+        ],
+      },
+      {
+        name: "ChartXAxis",
+        description:
+          "The Recharts `XAxis`, with labels and no lines. Right to left, it runs from the right.",
+        props: [
+          {
+            name: "dataKey",
+            type: "string",
+            description: "The data key of the categories, such as `day`.",
+          },
+          {
+            name: "reversed",
+            type: "boolean",
+            default: "true right to left",
+            description: "Runs the axis from the right.",
+          },
+        ],
+      },
+      {
+        name: "ChartYAxis",
+        description:
+          "The Recharts `YAxis`, with labels and no lines, as wide as its longest label. It sits at the start.",
+        props: [
+          {
+            name: "orientation",
+            type: '"left" | "right"',
+            default: '"left", or "right" right to left',
+            description: "The side the axis sits on.",
+          },
+          {
+            name: "width",
+            type: 'number | "auto"',
+            default: '"auto"',
+            description: "The width of the axis.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action: "Moves focus to the chart.",
+      },
+      {
+        keys: "ArrowLeft ArrowRight",
+        action:
+          "Shows the tooltip for the data point before or after. Right to left, the keys follow the reading direction.",
+      },
+      {
+        keys: "Enter",
+        action: "Hides or shows the tooltip of the focused point.",
+      },
+    ],
+    accessibility: [
+      "The container has the `figure` role. Name it with `aria-label`, or with `aria-labelledby` and the id of a visible title.",
+      "A chart is a picture: screen readers do not read its bars or lines. Always add a text alternative. Write a sentence that says what it shows, such as the total and the best day, and link it with `aria-describedby`. For exact values, add a `Table` of the same numbers.",
+      'The chart takes focus with Tab, through the Recharts accessibility layer, and the arrow keys move the tooltip. Pass `title` to the Recharts chart to name that focus stop, as in `<BarChart title="Weekly XP">`.',
+      "The focus ring shows on the chart when it has keyboard focus.",
+      "The series colors have 3:1 contrast with the background and the card. With two or more series, a legend names them, so color is never the only cue.",
+      "With reduced motion, the bars, lines, and tooltip appear without animation.",
+    ],
+  },
   checkbox: {
     demos: ["checkbox"],
     item: "checkbox",
