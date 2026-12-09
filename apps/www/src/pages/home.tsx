@@ -290,7 +290,10 @@ export const HomePage = () => {
     <main id="main">
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-16 sm:pt-20 lg:grid-cols-[1.2fr_1fr]">
         <div className="flex flex-col items-start gap-6">
-          <Badge tone="primary">v0.1 · Free and open source</Badge>
+          <Badge tone="primary">
+            v{__BLOOPY_VERSION__.split(".").slice(0, 2).join(".")} · Free and
+            open source
+          </Badge>
           <h1 className="font-display text-5xl leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-7xl">
             UI that feels good to{" "}
             <span className="text-primary-ink">press</span>.
