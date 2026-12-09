@@ -32,7 +32,8 @@ export const Switch = ({
     <BaseSwitch.Root
       className={cn(
         "group/switch focus-ring hit-area bg-muted relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full p-1",
-        "shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)] transition-colors duration-200",
+        // When off, the `--input` edge shows where the track is. The muted fill alone is too faint (1.1:1).
+        "shadow-[inset_0_0_0_2px_var(--input),inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)] transition-colors duration-200",
         "data-checked:bg-primary data-checked:shadow-[inset_0_3px_0_0_var(--primary-edge)]",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
