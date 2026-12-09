@@ -34,6 +34,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Enter a longer answer, such as a note | `Field`, `FieldLabel`, and `Textarea` | An `Input` |
 | Enter a one-time code, such as a sign-in code | `Field`, `FieldLabel`, and `OtpField` | Six separate `Input`s, or one `Input` |
 | Pick one option from five or more in a form | `Select` | `RadioGroup` with a long list |
+| Pick one option from a long list people search, such as a country | `Combobox` | A `Select` with 100 options |
 | Pick one of two to four short options that apply right away | `SegmentedControl` and `Segment` | `Tabs` or a row of `Button`s |
 | Pick any number of short options, such as topics | `ChipGroup` and `Chip` | A list of `Checkbox`es, or `Badge`s with `onClick` |
 | Turn one thing on or off, such as a favorite | `ToggleButton` | A `Button` that swaps its variant, or a `Switch` |

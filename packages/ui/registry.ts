@@ -77,6 +77,14 @@ export const registry = {
       files: ["src/components/select.tsx"],
     },
     {
+      name: "combobox",
+      type: "registry:ui",
+      title: "Combobox",
+      description:
+        "An input in a soft well that filters a raised list of big options as you type, with chips for picking several.",
+      files: ["src/components/combobox.tsx"],
+    },
+    {
       name: "otp-field",
       type: "registry:ui",
       title: "OTP field",
