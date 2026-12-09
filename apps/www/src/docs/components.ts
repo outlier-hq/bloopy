@@ -3890,15 +3890,125 @@ const docs = {
       "Shift and a click on a row checkbox selects every row between it and the one clicked before. Keyboard users select rows one at a time.",
     ],
   },
+  "date-field": {
+    anatomy: `<Field>
+  <FieldLabel />
+  <DateField />
+  <FieldError />
+</Field>`,
+    demos: ["date-field"],
+    item: "date-field",
+    lede: "Three number boxes for a date that people know by heart, such as a birthday. They follow the order of the reader's language, and move on to the next box when one is full.",
+    notes: [
+      "Use it for a known date, such as a birthday or the date on a card. People type it faster than they page back through years in a calendar. For a day near today, such as a booking, use `DatePicker`.",
+      "The boxes follow the language: day, month, year in `en-GB` and `id`, month, day, year in `en-US`, and year, month, day in `ja`. Set the language with `locale` or `LocaleProvider`.",
+      "Each box opens the number keyboard on phones. A full box moves on to the next one, and Backspace in an empty box moves back. A slash, a dot, or a dash also moves on, so people can type 9/3/1990.",
+      "Pasting a whole date, such as 09/03/1990 or 1990-03-09, fills every box.",
+      'Pass `autoComplete="bday"` for a birthday, so browsers can fill it in.',
+      "It works like an input in a `Field` and a `Form`: `name`, `required`, and `FieldError`. The form gets the date as `YYYY-MM-DD`.",
+      'It checks for a real date (no February 30) and for `min` and `max`. Show those errors with `<FieldError match="customError" />`, and the empty error with `<FieldError match="valueMissing">`.',
+    ],
+    baseUi: "field",
+    api: [
+      {
+        name: "DateField",
+        description:
+          "A group of three boxes, and a hidden input that carries the date for the field. It renders a `div` with the `group` role. Change the element with `render`.",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            description:
+              "The date as `YYYY-MM-DD`, when you control it. An empty string means no date.",
+          },
+          {
+            name: "defaultValue",
+            type: "string",
+            description:
+              "The date it starts with, as `YYYY-MM-DD`, when it controls itself.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: string) => void",
+            description:
+              "Called with the date as `YYYY-MM-DD` when the boxes make a real date, and with an empty string when they stop making one.",
+          },
+          {
+            name: "min",
+            type: "string",
+            description: "The first date people may enter, as `YYYY-MM-DD`.",
+          },
+          {
+            name: "max",
+            type: "string",
+            description: "The last date people may enter, as `YYYY-MM-DD`.",
+          },
+          {
+            name: "required",
+            type: "boolean",
+            default: "false",
+            description: "Asks for a date before the form submits.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description:
+              "Submits the date as `YYYY-MM-DD` under this name. A `Field`'s `name` wins.",
+          },
+          {
+            name: "autoComplete",
+            type: '"bday" | "off"',
+            description:
+              'Pass `"bday"` for a birthday. Each box gets `bday-day`, `bday-month`, or `bday-year`.',
+          },
+          {
+            name: "locale",
+            type: "string",
+            description:
+              "Sets the order of the boxes and the format of dates in errors. It defaults to the `locale` of `LocaleProvider`, then the browser's.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the boxes and stops typing.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves to the next box." },
+      {
+        keys: "0 1 2 3 4 5 6 7 8 9",
+        action: "Types a digit. A full box moves on to the next one.",
+      },
+      {
+        keys: "/ . -",
+        action: "Moves on to the next box, when the box has a digit.",
+      },
+      {
+        keys: "Backspace",
+        action:
+          "Deletes a digit. In an empty box, moves back to the box before.",
+      },
+    ],
+    accessibility: [
+      'The boxes sit in a `group` named by the `FieldLabel`, and each box has its own visible label, so screen readers read "Date of birth, group", then "Day, edit text".',
+      "It is three native inputs, not a spin button, so every screen reader and voice control reads and types into it as usual.",
+      'The boxes use `inputMode="numeric"`, so phones show the number keyboard, and 16px text, so iOS does not zoom.',
+      "A click on the label, or a form that finds an error, moves focus to the first empty box.",
+      "When the field is invalid, each box gets `aria-invalid`, and the error is linked to the group.",
+    ],
+  },
   "date-picker": {
     anatomy: `<Field>
   <FieldLabel />
   <DatePicker />
   <FieldDescription />
 </Field>`,
-    demos: ["date-picker", "date-picker-sheet"],
+    demos: ["date-picker", "date-picker-sheet", "date-picker-range"],
     item: "date-picker",
-    lede: "A field for picking a day. It sits in a soft well with a chunky calendar button, and opens a calendar that pops a bubble on the day you pick.",
+    lede: "A field for picking a day or a range of days. It sits in a soft well with a chunky calendar button, and opens a calendar that pops a bubble on the day you pick.",
     notes: [
       "On a phone (a screen narrower than 640px, or a touch screen shorter than 500px) the calendar slides up in a sheet with a title. Elsewhere it opens in a popover under the field. Pass `sheet` or `sheet={false}` to choose the look yourself.",
       'Picking a day closes the calendar. The field shows the date in the reader\'s language, such as "Dec 9, 2026". Change it with `locale` and `formatOptions`.',
@@ -3906,7 +4016,11 @@ const docs = {
       "Pass `title` to name the calendar. It is the title of the sheet on phones.",
       "Pass `calendarProps` for the calendar, for example `{ disabled: { before: new Date() } }` to block days in the past.",
       "Pass `name` to submit the date with a form as `YYYY-MM-DD`.",
-      'Use it for one day, such as a start date or an exam day. For a range, put a `Calendar` with `mode="range"` on the page.',
+      'Pass `mode="range"` to pick a first and a last day, such as a report filter. The value is `{ from, to }`. The first press starts the range, the second ends it and closes the calendar. The field shows the range in the reader\'s language, such as "Dec 3 – 9, 2026".',
+      "A range shows two months side by side on screens 768px wide and up, and one month on smaller screens and in the sheet.",
+      'Pass `presets` to a range for one-press ranges, such as "Last 7 days" and "This month". They sit beside the calendar on a desktop and in a row above it on a phone.',
+      "A range submits with a form as `YYYY-MM-DD/YYYY-MM-DD`.",
+      "Use it for a day near today, such as a booking or an exam day. For a date that people know by heart, such as a birthday, use `DateField`: typing it is faster than paging back through years.",
     ],
     api: [
       {
@@ -3914,6 +4028,13 @@ const docs = {
         description:
           "The field and its calendar. It renders a button that opens a `Popover` or a `Sheet`.",
         props: [
+          {
+            name: "mode",
+            type: '"single" | "range"',
+            default: '"single"',
+            description:
+              'Picks one day, or a first and a last day. With `"range"`, `value`, `defaultValue`, and `onValueChange` take `{ from: Date; to: Date }`.',
+          },
           {
             name: "value",
             type: "Date | null",
@@ -3975,6 +4096,12 @@ const docs = {
               "Props for the calendar, such as `disabled` days, `startMonth`, `endMonth`, and a DayPicker `locale`.",
           },
           {
+            name: "presets",
+            type: "{ label: ReactNode; value: { from: Date; to: Date } }[]",
+            description:
+              'With `mode="range"`, ranges that people pick with one press, such as "Last 7 days".',
+          },
+          {
             name: "name",
             type: "string",
             description:
@@ -4031,6 +4158,7 @@ const docs = {
       "The popover and the sheet are dialogs named by `title`. Focus moves into the calendar when it opens, and back to the field when it closes.",
       "The calendar is a `grid` with a full name for each day. See the Calendar page.",
       "The sheet has a hidden Close button, so screen reader users on touch screens can leave without picking.",
+      'In a range, a polite status above the calendar says which day the next press picks: "Pick the first day", then "Now pick the last day". The presets are a group of toggle buttons, and the one that matches the range is pressed.',
       "With reduced motion, the popover and the sheet appear without the spring, and the picked day without the pop.",
     ],
   },
@@ -4279,15 +4407,19 @@ const docs = {
   <FieldLabel />
   <Input />
   <FieldDescription />
+  <FieldCount />
   <FieldError />
 </Field>`,
-    demos: ["field"],
+    demos: ["field", "field-count"],
     item: "field",
     lede: "A text input with its label, a description, and errors. Errors shake once to get attention.",
     notes: [
       "Wrap each input in a `Field`. It connects the label, description, and errors for screen readers.",
       "`FieldError` takes `match`, such as `valueMissing`, to show a message for one kind of error.",
       "Inputs use 16 pixel text, so phones do not zoom in when you tap them.",
+      'Put a `FieldCount` after an `Input` or a `Textarea` with a `maxLength` to show "12/140". It turns the warning color near the limit and the destructive color past it.',
+      "With `maxLength`, the browser stops people at the limit. To let them type past it, for example to paste and then trim, leave out `maxLength`, pass `max` to `FieldCount`, and give the `Field` a `validate` function that returns an error past the limit.",
+      "Pass `count` to `FieldCount` to count something else, such as words.",
     ],
     baseUi: "field",
     api: [
@@ -4366,10 +4498,43 @@ const docs = {
           },
         ],
       },
+      {
+        name: "FieldCount",
+        description:
+          'Shows the count of characters out of the limit, such as "12/140". It renders a `div`. Change the element with `render`.',
+        props: [
+          {
+            name: "max",
+            type: "number",
+            description:
+              "The limit. It defaults to the `maxLength` of the `Input` or `Textarea` in the field.",
+          },
+          {
+            name: "count",
+            type: "number",
+            description:
+              "The count, when you count something else, such as words. It defaults to the length of the text.",
+          },
+          {
+            name: "warningAt",
+            type: "number",
+            description:
+              "The count where it turns the warning color and starts to tell screen readers. It defaults to 20 before `max`, or 20% before a short `max`.",
+          },
+          {
+            name: "locale",
+            type: "string",
+            description:
+              "The number format. It defaults to the `locale` of `LocaleProvider`.",
+          },
+        ],
+      },
     ],
     keyboard: [{ keys: "Tab", action: "Moves focus to the next control." }],
     accessibility: [
       "`Field` links the label to the input, and links the description and the error to the input with `aria-describedby`.",
+      'With a `FieldCount`, screen readers hear the limit with the input, such as "You can enter up to 140 characters". They hear the count only near the limit, and only after typing pauses for a second, such as "12 characters left", so they do not hear every key.',
+      "The count changes color near and past the limit, and its number says the same, so the state does not rely on color alone.",
       "When the field is invalid, the input gets `aria-invalid`, so screen readers announce it.",
       "Inputs use 16 pixel text, so phones do not zoom in when the input gets focus.",
       "With reduced motion, errors appear without the shake.",
@@ -9487,6 +9652,7 @@ const docs = {
       "Wrap it in a `Field` with a `FieldLabel`. Errors and descriptions work as they do for `Input`.",
       "It starts three rows tall and grows up to 320 pixels, then scrolls. Browsers without `field-sizing` show a resize handle instead.",
       "Text is 16 pixels, so phones do not zoom in when you tap it.",
+      "Add a `FieldCount` after it to show how many characters are left. See the Field page.",
     ],
     baseUi: "field",
     api: [
@@ -9533,6 +9699,141 @@ const docs = {
     accessibility: [
       "Renders a native `textarea`, so screen readers announce it as a multi-line text box.",
       "Inside a `Field`, the label, description, and errors connect to it for screen readers.",
+    ],
+  },
+  "time-picker": {
+    anatomy: `<Field>
+  <FieldLabel />
+  <TimePicker />
+  <FieldDescription />
+</Field>`,
+    demos: ["time-picker", "time-picker-sheet"],
+    item: "time-picker",
+    lede: "A field for picking a time of day, such as a daily reminder. It opens hour and minute wheels that tick as they spin, in a popover on a desktop and a bottom sheet on a phone.",
+    notes: [
+      'The value is a 24-hour `HH:mm` string, such as `"19:30"`, in every language. The field shows it in the reader\'s format, such as "7:30 PM" or "19:30".',
+      "Languages with a 12-hour clock get an AM and PM wheel, in the place the language puts it: after the minutes in English, before the hours in Korean. Pass `hour12` to choose the clock yourself.",
+      "Pass `minuteStep`, such as `5` or `15`, for fewer rows. A time off the step, such as 08:32, keeps its own row.",
+      "The time changes as each wheel comes to rest. Done closes the wheels, and keeps the time they show, so a person who likes 9:00 only has to press Done.",
+      "The wheels read left to right in every language, so a right-to-left layout does not swap the hours and the minutes.",
+      'In a `Field`, render the label as a `div`: `<FieldLabel nativeLabel={false} render={<div />}>`. The field then reads as the label and the time, such as "Daily reminder, 8:30 AM".',
+      "Pass `name` to submit the time with a form as `HH:mm`.",
+    ],
+    api: [
+      {
+        name: "TimePicker",
+        description:
+          "The field and its wheels. It renders a button that opens a `Popover` or a `Sheet`, with a `WheelPickerGroup` inside.",
+        props: [
+          {
+            name: "value",
+            type: "string | null",
+            description:
+              "The time as `HH:mm`, when you control it. `null` means none yet.",
+          },
+          {
+            name: "defaultValue",
+            type: "string | null",
+            default: "null",
+            description: "The time it starts with, when it controls itself.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: string) => void",
+            description:
+              "Called with the new `HH:mm` when a wheel comes to rest on another row.",
+          },
+          {
+            name: "minuteStep",
+            type: "number",
+            default: "1",
+            description: "The minutes between two rows of the minute wheel.",
+          },
+          {
+            name: "hour12",
+            type: "boolean",
+            description:
+              "Shows a 12-hour clock with an AM and PM wheel, or a 24-hour clock. By default it follows the language.",
+          },
+          {
+            name: "placeholder",
+            type: "ReactNode",
+            default: '"Pick a time"',
+            description: "What the field shows before a time is picked.",
+          },
+          {
+            name: "title",
+            type: "string",
+            default: '"Pick a time"',
+            description:
+              "Names the wheels for screen readers, and titles the sheet on phones.",
+          },
+          {
+            name: "sheet",
+            type: "boolean",
+            description:
+              "Shows the wheels in a bottom sheet (`true`) or a popover (`false`). By default it is a sheet on phones and a popover elsewhere.",
+          },
+          {
+            name: "locale",
+            type: "string",
+            description:
+              "The language of the clock and the format. It defaults to the `locale` of `LocaleProvider`, then the browser's.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description: "Submits the time with a form as `HH:mm`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims the field, so people cannot open it.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a soft tick as each row passes the band. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "open",
+            type: "boolean",
+            description: "Whether the wheels are open, when you control it.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean) => void",
+            description: "Called when the wheels open or close.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter Space",
+        action: "On the field, opens the wheels and moves focus to the hour.",
+      },
+      { keys: "Tab", action: "Moves to the next wheel, then to Done." },
+      {
+        keys: "ArrowUp ArrowDown",
+        action: "Picks the row before or after on the focused wheel.",
+      },
+      { keys: "PageUp PageDown", action: "Moves five rows up or down." },
+      { keys: "Home End", action: "Picks the first or the last row." },
+      {
+        keys: "Esc",
+        action: "Closes the wheels. Focus goes back to the field.",
+      },
+    ],
+    accessibility: [
+      'The field is a button. In a `Field`, its name is the label and the time, such as "Daily reminder 8:30 AM".',
+      'Each wheel is a radio group named "Hours", "Minutes", or "AM or PM", inside a group named by `title`. See the Wheel picker page.',
+      "The popover and the sheet are dialogs named by `title`. Focus moves to the hour when they open, and back to the field when they close.",
+      "The sheet has a Done button and a hidden Close button, so screen reader users on touch screens can leave.",
+      "With reduced motion, a key or a press jumps to the row instead of gliding.",
     ],
   },
   timeline: {

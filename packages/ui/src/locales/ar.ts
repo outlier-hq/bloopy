@@ -77,6 +77,14 @@ const files: Forms = {
   two: "ملفان",
 };
 
+const characters: Forms = {
+  few: "أحرف",
+  many: "حرفًا",
+  one: "حرف واحد",
+  other: "حرف",
+  two: "حرفان",
+};
+
 const votes: Forms = {
   few: "أصوات",
   many: "صوتًا",
@@ -169,8 +177,30 @@ export const arMessages: Messages = {
     selected: (selected, total) => `الصفوف المحدّدة: ${selected} من ${total}`,
     showColumns: "عرض الأعمدة",
   },
-  datePicker: { placeholder: "اختر تاريخًا", title: "اختر تاريخًا" },
+  dateField: {
+    day: "اليوم",
+    incomplete: "أدخل اليوم والشهر والسنة.",
+    invalid: "أدخل تاريخًا صحيحًا.",
+    month: "الشهر",
+    tooEarly: (date) => `أدخل تاريخًا في ${date} أو بعده.`,
+    tooLate: (date) => `أدخل تاريخًا في ${date} أو قبله.`,
+    year: "السنة",
+  },
+  datePicker: {
+    placeholder: "اختر تاريخًا",
+    presets: "اختيارات سريعة",
+    rangeEnd: "الآن اختر اليوم الأخير",
+    rangePlaceholder: "اختر الفترة",
+    rangeStart: "اختر اليوم الأول",
+    rangeTitle: "اختر الفترة",
+    title: "اختر تاريخًا",
+  },
   dialog: { close: "إغلاق" },
+  fieldCount: {
+    limit: (max) => `يمكنك كتابة ${count(max, characters)} على الأكثر.`,
+    over: (value) => `${count(value, characters)} زيادة عن الحد`,
+    remaining: (value) => `بقي ${count(value, characters)}`,
+  },
   fileUpload: {
     added: (name) => `تمت إضافة ${name}.`,
     addedMany: (value) => `تمت إضافة ${count(value, files)}.`,
@@ -259,6 +289,14 @@ export const arMessages: Messages = {
     current: "الآن",
     done: "تمّ",
     upcoming: "قادم",
+  },
+  timePicker: {
+    done: "تم",
+    hours: "الساعات",
+    minutes: "الدقائق",
+    period: "صباحًا أو مساءً",
+    placeholder: "اختر وقتًا",
+    title: "اختر وقتًا",
   },
   toast: { dismiss: "إغلاق", region: "الإشعارات" },
   xpBar: {

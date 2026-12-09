@@ -181,7 +181,7 @@ export const registry = {
       type: "registry:ui",
       title: "Field, Input, and Textarea",
       description:
-        "A labeled field with a description and an error, and a text input and a textarea in a soft well.",
+        "A labeled field with a description, an error, and a character count, and a text input and a textarea in a soft well.",
       files: ["src/components/field.tsx"],
     },
     {
@@ -236,8 +236,24 @@ export const registry = {
       type: "registry:ui",
       title: "Date picker",
       description:
-        "A field in a soft well that opens a calendar in a popover on a desktop and in a bottom sheet on a phone.",
+        "A field in a soft well that opens a calendar for one day or a range, in a popover on a desktop and in a bottom sheet on a phone.",
       files: ["src/components/date-picker.tsx"],
+    },
+    {
+      name: "date-field",
+      type: "registry:ui",
+      title: "Date field",
+      description:
+        "Three number boxes for a date people know, such as a birthday, in the order of their language. They move on when full and check for a real date.",
+      files: ["src/components/date-field.tsx"],
+    },
+    {
+      name: "time-picker",
+      type: "registry:ui",
+      title: "Time picker",
+      description:
+        "A field that opens hour and minute wheels, with AM and PM where the language uses a 12-hour clock, in a popover on a desktop and in a bottom sheet on a phone.",
+      files: ["src/components/time-picker.tsx"],
     },
     {
       name: "otp-field",

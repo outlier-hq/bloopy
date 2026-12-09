@@ -36,11 +36,16 @@ import {
   PollTotal,
   SlideToConfirm,
   TableOfContents,
+  DateField,
   DatePicker,
   Dialog,
   DialogContent,
   DialogTitle,
+  Field,
+  FieldCount,
+  FieldLabel,
   Hearts,
+  Input,
   LocaleProvider,
   NumberTicker,
   Pagination,
@@ -53,6 +58,7 @@ import {
   Spinner,
   Steps,
   StreakCounter,
+  TimePicker,
   arMessages,
   deMessages,
   enMessages,
@@ -284,6 +290,43 @@ describe(LocaleProvider, () => {
     ).toStrictEqual(["Selesai", "Akan datang"]);
   });
 
+  it("names the time picker in Indonesian", () => {
+    render(
+      <Indonesian>
+        <TimePicker sheet={false} defaultOpen />
+      </Indonesian>
+    );
+
+    expect(screen.getByRole("radiogroup", { name: "Jam" })).toBeTruthy();
+    expect(screen.getByRole("radiogroup", { name: "Menit" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Selesai" })).toBeTruthy();
+  });
+
+  it("names the date field, the range, and the count in Indonesian", () => {
+    render(
+      <Indonesian>
+        <DateField aria-label="Tanggal lahir" />
+        <DatePicker mode="range" sheet={false} />
+        <Field>
+          <FieldLabel>Bio</FieldLabel>
+          <Input maxLength={140} />
+          <FieldCount />
+        </Field>
+      </Indonesian>
+    );
+
+    // Indonesian writes the day first.
+    expect(
+      screen.getByRole("group", { name: "Tanggal lahir" }).textContent
+    ).toBe("TanggalBulanTahun");
+    expect(screen.getByText("Pilih rentang tanggal")).toBeTruthy();
+    expect(
+      screen.getByRole("textbox", {
+        description: "Kamu bisa menulis hingga 140 karakter.",
+      })
+    ).toBeTruthy();
+  });
+
   it("names the close button of a dialog", () => {
     render(
       <Indonesian>
@@ -381,6 +424,15 @@ describe("language packs", () => {
     "%s has every English key and no other",
     (_code, pack) => {
       expect(keysOf(pack)).toStrictEqual(keysOf(enMessages));
+    }
+  );
+
+  it.each(Object.entries(packs))(
+    "%s puts the count and the date into the new form words",
+    (_code, pack) => {
+      expect(pack.fieldCount.remaining(7)).toContain("7");
+      expect(pack.fieldCount.over(3)).toContain("3");
+      expect(pack.dateField.tooEarly("1 Jan 1900")).toContain("1 Jan 1900");
     }
   );
 

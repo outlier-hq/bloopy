@@ -441,7 +441,18 @@ export { DatePicker } from "./components/date-picker.tsx";
 export type {
   DatePickerCalendarProps,
   DatePickerProps,
+  DatePickerPreset,
+  DatePickerRange,
+  DatePickerRangeProps,
 } from "./components/date-picker.tsx";
+
+export { DateField } from "./components/date-field.tsx";
+
+export type { DateFieldProps } from "./components/date-field.tsx";
+
+export { TimePicker } from "./components/time-picker.tsx";
+
+export type { TimePickerProps } from "./components/time-picker.tsx";
 
 export { Checkbox } from "./components/checkbox.tsx";
 
@@ -449,6 +460,7 @@ export type { CheckboxProps } from "./components/checkbox.tsx";
 
 export {
   Field,
+  FieldCount,
   FieldDescription,
   FieldError,
   FieldLabel,
@@ -457,6 +469,7 @@ export {
 } from "./components/field.tsx";
 
 export type {
+  FieldCountProps,
   FieldDescriptionProps,
   FieldErrorProps,
   FieldLabelProps,

@@ -44,12 +44,16 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Submit a form and show server errors on its fields | `Form` with `errors`, and a `Field` with a `name` for each control | A `form` with your own error state |
 | Group related fields under a title, such as an address | `Fieldset` and `FieldsetLegend` | A heading above a `div` |
 | Enter a longer answer, such as a note | `Field`, `FieldLabel`, and `Textarea` | An `Input` |
+| Show how many characters are left, such as in a bio or a username | `FieldCount` after an `Input` or `Textarea` with `maxLength` | Your own counter under the input, or a live region that speaks on every key |
 | Enter a one-time code, such as a sign-in code | `Field`, `FieldLabel`, and `OtpField` | Six separate `Input`s, or one `Input` |
 | Pick one option from five or more in a form | `Select` | `RadioGroup` with a long list |
 | Pick one option on a phone where the platform picker works better, or from a very long list such as time zones | `NativeSelect` in a `Field` | A `select` styled by hand, or a `Select` with 400 options |
 | Pick one option from a long list people search, such as a country | `Combobox` | A `Select` with 100 options |
 | Enter free text with suggestions, such as a city or a username | `Autocomplete` | A `Combobox`, which makes people pick from the list |
 | Pick one day in a form, such as a start date | `Field`, `FieldLabel`, and `DatePicker` | An `Input` with `type="date"`, or a `Calendar` in your own `Popover` |
+| Pick a range of days, such as a report filter | `DatePicker` with `mode="range"`, and `presets` for "Last 7 days" | Two `DatePicker`s, or a `Calendar` with `mode="range"` in your own `Popover` |
+| Enter a date that people know by heart, such as a birthday | `Field`, `FieldLabel`, and `DateField` | A `DatePicker`, which makes people page back through years, or one `Input` with a date pattern |
+| Pick a time of day in a form, such as a daily reminder | `Field`, `FieldLabel`, and `TimePicker` | An `Input` with `type="time"`, or `WheelPicker`s in your own `Sheet` |
 | Show a month on the page to pick a day or a range of days | `Calendar` | A grid of `Button`s |
 | Let people add a file, such as a profile photo or homework | `Field`, `FieldLabel`, and `FileUpload` with `FileUploadTrigger` | A bare `<input type="file">`, or a drop zone that only works with a drag |
 | Pick a color, such as an avatar or a team color | `ColorPicker` | `<input type="color">`, or a row of colored `Button`s |

@@ -132,6 +132,10 @@
       "initial": 87200,
       "lazy": 0
     },
+    "date-field": {
+      "initial": 17900,
+      "lazy": 0
+    },
     "date-picker": {
       "initial": 86300,
       "lazy": 0
@@ -153,7 +157,7 @@
       "lazy": 0
     },
     "field": {
-      "initial": 19000,
+      "initial": 21900,
       "lazy": 0
     },
     "fieldset": {
@@ -366,6 +370,10 @@
     },
     "tabs": {
       "initial": 22600,
+      "lazy": 0
+    },
+    "time-picker": {
+      "initial": 73600,
       "lazy": 0
     },
     "timeline": {

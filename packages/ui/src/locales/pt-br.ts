@@ -100,8 +100,32 @@ export const ptBRMessages: Messages = {
       `${selected} de ${count(total, "linha selecionada", "linhas selecionadas")}`,
     showColumns: "Mostrar colunas",
   },
-  datePicker: { placeholder: "Escolha uma data", title: "Escolha uma data" },
+  dateField: {
+    day: "Dia",
+    incomplete: "Preencha o dia, o mês e o ano.",
+    invalid: "Digite uma data válida.",
+    month: "Mês",
+    tooEarly: (date) => `Digite uma data a partir de ${date}.`,
+    tooLate: (date) => `Digite uma data até ${date}.`,
+    year: "Ano",
+  },
+  datePicker: {
+    placeholder: "Escolha uma data",
+    presets: "Atalhos",
+    rangeEnd: "Agora escolha o último dia",
+    rangePlaceholder: "Escolha as datas",
+    rangeStart: "Escolha o primeiro dia",
+    rangeTitle: "Escolha as datas",
+    title: "Escolha uma data",
+  },
   dialog: { close: "Fechar" },
+  fieldCount: {
+    limit: (max) =>
+      `Você pode escrever até ${count(max, "caractere", "caracteres")}.`,
+    over: (value) => `${count(value, "caractere", "caracteres")} a mais`,
+    remaining: (value) =>
+      `${rules.select(value) === "one" ? "Resta" : "Restam"} ${count(value, "caractere", "caracteres")}`,
+  },
   fileUpload: {
     added: (name) => `${name} adicionado.`,
     addedMany: (value) =>
@@ -201,6 +225,14 @@ export const ptBRMessages: Messages = {
     current: "Agora",
     done: "Concluído",
     upcoming: "Em breve",
+  },
+  timePicker: {
+    done: "Pronto",
+    hours: "Horas",
+    minutes: "Minutos",
+    period: "AM ou PM",
+    placeholder: "Escolha um horário",
+    title: "Escolha um horário",
   },
   toast: { dismiss: "Fechar", region: "Notificações" },
   xpBar: {
