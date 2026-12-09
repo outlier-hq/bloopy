@@ -24,7 +24,7 @@ Bloopy is a chunky, bubbly React component library with a reward kit built in: s
 - **Made for thumbs.** Large targets, bottom sheets, a tab bar, and safe areas by default.
 - **Right to left.** Every component mirrors for Arabic, Hebrew, Persian, and Urdu.
 - **Sound and haptics, if you want them.** Tiny synthesized sounds and short vibrations, off by default.
-- **Easy for AI agents.** A shadcn registry with a `@bloopy` namespace, an [`llms.txt`](https://outlier-hq.github.io/bloopy/llms.txt), [`DESIGN.md`](DESIGN.md) style rules, and an agent skill: `npx skills add outlier-hq/bloopy`.
+- **Easy for AI agents.** A shadcn registry with a `@bloopy` namespace, an [`llms.txt`](https://outlier-hq.github.io/bloopy/llms.txt), a [`components.json`](https://outlier-hq.github.io/bloopy/components.json) with every prop and example, [`DESIGN.md`](DESIGN.md) style rules, and an agent skill: `npx skills add outlier-hq/bloopy`.
 
 <p align="center">
   <img src="docs/assets/demo.gif" width="320" alt="The demo quiz app: a lesson with a right answer, a wrong answer that shakes, and a celebration with confetti" />

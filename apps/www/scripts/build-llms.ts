@@ -7,11 +7,15 @@
  * reference, keyboard table, and accessibility notes, and each block page with its example and
  * the components it uses. `llms.txt` links to these files.
  *
+ * It also writes `public/components.json`: the same component and block data as JSON, for agents
+ * and tools that want props, parts, and examples without parsing Markdown.
+ *
  * It also copies the changelog of `@bloopy/ui` to `public/changelog.md`.
  */
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
+import uiPackage from "../../../packages/ui/package.json" with { type: "json" };
 import { blockDocs } from "../src/docs/blocks.ts";
 import type { BlockDoc } from "../src/docs/blocks.ts";
 import { componentDocs } from "../src/docs/components.ts";
@@ -262,6 +266,7 @@ const text = [
   `- [DESIGN.md](${repo}/blob/main/DESIGN.md): the full style rules. Read it before you build UI with Bloopy.`,
   ...guides.map((link) => `- [${link.title}](${siteUrl}/docs/${link.slug})`),
   `- [Registry index](${siteUrl}/r/registry.json): every registry item, for the shadcn CLI and MCP server.`,
+  `- [Component data](${siteUrl}/components.json): every component as JSON, with its parts, props, keyboard keys, accessibility notes, and example source. Use it when you need the API without reading Markdown.`,
   `- [Agent skill](${repo}/blob/main/skills/bloopy/SKILL.md): the \`bloopy\` skill in the Agent Skills format. Install it with \`npx skills add outlier-hq/bloopy\`.`,
   `- [Changelog](${siteUrl}/changelog.md): what changed in each release, newest first.`,
   "",
@@ -281,11 +286,95 @@ const text = [
 
 writeFileSync(path.join(publicDir, "llms.txt"), text);
 
+/** The source of each demo, so an agent can copy a working example. */
+const examples = (demos: string[]) =>
+  demos.map((demo) => ({
+    name: demo,
+    source: readFileSync(path.join(demosDir, `${demo}.tsx`), "utf-8").trim(),
+  }));
+
+const manifest = {
+  name: "bloopy",
+  version: uiPackage.version,
+  homepage: siteUrl,
+  registry: `${siteUrl}/r/registry.json`,
+  components: componentGroups.flatMap((group) =>
+    group.links.flatMap((link) => {
+      const doc = componentDocs.get(link.slug);
+
+      if (doc === undefined) {
+        return [];
+      }
+
+      return [
+        {
+          slug: link.slug,
+          title: link.title,
+          group: group.title,
+          description: doc.lede,
+          docs: `${siteUrl}/docs/${link.slug}.md`,
+          registryItem: `${siteUrl}/r/${doc.item}.json`,
+          install: install(doc.item),
+          anatomy: doc.anatomy ?? null,
+          baseUi:
+            doc.baseUi === undefined
+              ? null
+              : `https://base-ui.com/react/components/${doc.baseUi}`,
+          notes: doc.notes,
+          parts: doc.api.map((part) => ({
+            name: part.name,
+            description: part.description ?? null,
+            baseUi: part.baseUi ?? null,
+            props: part.props.map((prop) => ({
+              name: prop.name,
+              type: prop.type,
+              default: prop.default ?? null,
+              description: prop.description,
+            })),
+          })),
+          keyboard: doc.keyboard,
+          accessibility: doc.accessibility,
+          examples: examples(doc.demos),
+        },
+      ];
+    })
+  ),
+  blocks: docGroups
+    .flatMap((group) => group.links)
+    .flatMap((link) => {
+      const doc = blockDocs.get(link.slug);
+
+      if (doc === undefined) {
+        return [];
+      }
+
+      return [
+        {
+          slug: link.slug,
+          title: link.title,
+          description: doc.lede,
+          docs: `${siteUrl}/docs/${link.slug}.md`,
+          registryItem: `${siteUrl}/r/${doc.item}.json`,
+          install: install(doc.item),
+          uses: doc.uses,
+          notes: doc.notes,
+          accessibility: doc.accessibility,
+          examples: examples([doc.demo]),
+        },
+      ];
+    }),
+};
+
+writeFileSync(
+  path.join(publicDir, "components.json"),
+  `${JSON.stringify(manifest, null, 2)}\n`
+);
+
 copyFileSync(
   path.resolve(import.meta.dirname, "../../../packages/ui/CHANGELOG.md"),
   path.join(publicDir, "changelog.md")
 );
 
 console.log(
-  `Wrote llms.txt, the Markdown pages, and changelog.md for ${siteUrl}.`
+  `Wrote llms.txt, components.json, the Markdown pages, and changelog.md for ${siteUrl}.`
 );
