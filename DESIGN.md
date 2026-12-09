@@ -54,6 +54,9 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Pick any number of short options, such as topics | `ChipGroup` and `Chip` | A list of `Checkbox`es, or `Badge`s with `onClick` |
 | Turn one thing on or off, such as a favorite | `ToggleButton` | A `Button` that swaps its variant, or a `Switch` |
 | Change a small count one step at a time | `NumberStepper` | `Slider` or an `Input` with `type="number"` |
+| Confirm an action that is hard to undo but needs no dialog, such as "Hold to delete" | `HoldButton` | A `Button` that acts on the first tap, or an `AlertDialog` for a small action |
+| Confirm one deliberate action at the bottom of a phone screen, such as paying or starting a test | `SlideToConfirm` | A `Slider` that you watch for 100, or a second "Are you sure?" screen |
+| Pick a time, an age, or a quantity from a long ordered list on a phone | `WheelPicker` in a `Sheet`, with `WheelPickerGroup` for hours and minutes | A `Select` with 60 options, or an `Input` with `type="time"` |
 | Ask a question that needs an answer | `Dialog` | A `Sheet` on desktop |
 | Confirm an action that loses something, such as quitting a lesson | `AlertDialog` | A `Dialog` with a close button |
 | Show options or detail on a phone | `Sheet` | `Dialog` or `Popover` |

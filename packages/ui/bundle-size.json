@@ -160,6 +160,10 @@
       "initial": 13600,
       "lazy": 0
     },
+    "hold-button": {
+      "initial": 14900,
+      "lazy": 0
+    },
     "input-group": {
       "initial": 17500,
       "lazy": 0
@@ -276,6 +280,10 @@
       "initial": 10400,
       "lazy": 0
     },
+    "slide-to-confirm": {
+      "initial": 23500,
+      "lazy": 0
+    },
     "slider": {
       "initial": 22600,
       "lazy": 0
@@ -338,6 +346,10 @@
     },
     "top-app-bar": {
       "initial": 12300,
+      "lazy": 0
+    },
+    "wheel-picker": {
+      "initial": 21500,
       "lazy": 0
     },
     "xp-bar": {
