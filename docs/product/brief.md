@@ -116,6 +116,19 @@ Items from two rows of the "Later" list in section 5 of the [UI library landscap
 
 The founder dropped versioned docs and "open in a sandbox" (2026-12-09). Carousel, coach marks, countdown, rating, and the theme editor stay on the "Later" list.
 
+## v0.7 scope
+
+Proposed on 2026-12-09. It waits for the founder.
+
+v0.7 takes the last component row of the "Later" list in section 5 of the [UI library landscape](ui-library-landscape.md): carousel, coach marks, countdown, and rating. These four serve onboarding and quizzes, the flows that the paid blocks will need. Base UI has none of them, so each one builds on parts Bloopy already has. None adds a dependency.
+
+- **Carousel:** slides that people swipe, such as welcome screens or a row of lesson cards. It uses native scroll snap, so a swipe feels like the platform and mirrors right to left. Dots show the current slide, and next and previous buttons work with the keyboard. It follows the WAI-ARIA carousel pattern and never moves by itself.
+- **Coach marks:** a short tour that points at parts of a screen, one step at a time, with "Next" and "Skip". Each step is a popover anchored to its target, with a cutout that lights the target. It reuses the step count from `Steps`, returns focus when the tour ends, and lets the app decide whether a person has seen it.
+- **Countdown:** a timer for a timed quiz or a limited offer, as a ring that drains or as text. It reuses `ProgressRing`, changes color as time runs out, and can play a tick in the last seconds through the feedback provider. Screen readers hear the time at set points, not every second. The app owns the clock, so pausing and resuming are simple.
+- **Rating:** stars, or any icon, that people press to rate a lesson. It builds on Base UI Radio group, so arrow keys and screen readers work, and each star presses with the same depth as a button. It has a read-only mode to show an average.
+
+The theme editor stays on the "Later" list. Bloopy has one theme, so the value is still low.
+
 ## v1 scope
 
 These wait for v1 (founder, 2026-12-09):
