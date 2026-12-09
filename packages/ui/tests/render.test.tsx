@@ -45,6 +45,9 @@ const responsive =
 const recharts =
   "Recharts renders it with its own props, so it takes no DOM props.";
 
+const wholeControl =
+  "It is a whole control with its own props: a trigger and a popup, or a sheet on a phone. Its parts are not exported, so there is no one element to swap.";
+
 const resizable =
   "react-resizable-panels renders the element and takes its own props.";
 
@@ -83,7 +86,7 @@ const withoutRender: Record<PartsWithoutRender, string> = {
   CommandPaletteCollection: collection,
   CommandPaletteContent: responsive,
   ContextMenu: noElement,
-  DatePicker: otherPullRequest,
+  DatePicker: wholeControl,
   Dialog: noElement,
   DirectionProvider: noElement,
   FeedbackProvider: noElement,
@@ -110,6 +113,7 @@ const withoutRender: Record<PartsWithoutRender, string> = {
   StreakCounter: otherPullRequest,
   StreakWeek: otherPullRequest,
   Textarea: otherPullRequest,
+  TimePicker: wholeControl,
   Toaster: noElement,
   ToolbarToggle:
     "It uses its own `render` to make a toolbar button that is also a toggle.",

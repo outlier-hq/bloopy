@@ -17,7 +17,7 @@
       "lazy": 0
     },
     "answer-feedback": {
-      "initial": 16400,
+      "initial": 17600,
       "lazy": 0
     },
     "aspect-ratio": {
@@ -61,7 +61,7 @@
       "lazy": 0
     },
     "carousel": {
-      "initial": 16900,
+      "initial": 18200,
       "lazy": 0
     },
     "celebration": {
@@ -189,7 +189,7 @@
       "lazy": 0
     },
     "input-group": {
-      "initial": 18800,
+      "initial": 20100,
       "lazy": 0
     },
     "kbd": {
@@ -277,7 +277,7 @@
       "lazy": 0
     },
     "pull-to-refresh": {
-      "initial": 17300,
+      "initial": 18400,
       "lazy": 0
     },
     "radio-group": {
@@ -425,7 +425,7 @@
       "lazy": 0
     },
     "lesson-complete": {
-      "initial": 21900,
+      "initial": 23300,
       "lazy": 0
     }
   },

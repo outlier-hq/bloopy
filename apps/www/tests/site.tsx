@@ -92,6 +92,20 @@ export const visit = async ({ path, mode, direction, preset }: Visit) => {
     .toBe(0);
   await document.fonts.ready;
   await settle();
+  await nextFrames();
+};
+
+/*
+ * Waits two frames, so ResizeObserver callbacks run and React commits what they set. A scroll
+ * area, for one, makes its viewport focusable only after it measures that the content overflows.
+ */
+const nextFrames = async () => {
+  for (let frame = 0; frame < 2; frame += 1) {
+    // oxlint-disable-next-line no-await-in-loop, promise/avoid-new -- Each frame waits for the one before it, and requestAnimationFrame has no promise API.
+    await new Promise((resolve) => {
+      requestAnimationFrame(resolve);
+    });
+  }
 };
 
 /** Waits for the transitions and animations that end, such as a dialog opening. */

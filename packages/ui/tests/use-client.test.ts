@@ -35,12 +35,7 @@ const clientOnly = [
 const isLanguagePack = (file: string) => file.startsWith("locales/");
 
 /* Other v0.13 pull requests own these files. Each one adds the directive there. */
-const ownedElsewhere = new Set([
-  "components/calendar.tsx",
-  "components/date-picker.tsx",
-  "components/field.tsx",
-  "components/streak.tsx",
-]);
+const ownedElsewhere = new Set(["components/streak.tsx"]);
 
 const needsDirective = (file: string) =>
   isLanguagePack(file) ||
