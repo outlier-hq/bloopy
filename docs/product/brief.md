@@ -1,6 +1,6 @@
 ---
 title: Product brief
-status: draft
+status: approved
 owner: Founder
 updated: 2026-12-09
 ---
