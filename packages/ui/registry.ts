@@ -707,6 +707,14 @@ export const registry = {
       files: ["src/components/separator.tsx"],
     },
     {
+      name: "code-block",
+      type: "registry:ui",
+      title: "Code block",
+      description:
+        "Code in a raised card, highlighted by Shiki with the candy inks, with a file name, a language pill, line numbers, marked lines, and a copy button that presses.",
+      files: ["src/components/code-block.tsx"],
+    },
+    {
       name: "lesson-complete",
       type: "registry:block",
       title: "Lesson complete",

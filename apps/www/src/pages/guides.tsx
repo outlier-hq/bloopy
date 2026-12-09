@@ -783,7 +783,7 @@ const ForAgents = () => (
       <Code>components.json</Code>. Then you and your agent can add components
       by name, and the shadcn MCP server can search Bloopy.
     </P>
-    <CodeBlock code={registriesConfig} />
+    <CodeBlock language="json" code={registriesConfig} />
     <CodeBlock
       language="shell"
       code={`npx shadcn@latest add @bloopy/bloopy -o
@@ -806,7 +806,8 @@ npx shadcn@latest search @bloopy -q streak`}
     </P>
     <H2>A prompt to start with</H2>
     <CodeBlock
-      language="shell"
+      language="text"
+      title="Prompt"
       code={`Use Bloopy for the UI. Read ${__SITE_URL__}/llms.txt first.
 Install components with the shadcn CLI and follow the rules in DESIGN.md.`}
     />

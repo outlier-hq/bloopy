@@ -821,3 +821,22 @@ export type {
 export { Separator } from "./components/separator.tsx";
 
 export type { SeparatorProps } from "./components/separator.tsx";
+
+export {
+  CodeBlock,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockLanguage,
+  CodeBlockTitle,
+} from "./components/code-block.tsx";
+
+export type {
+  CodeBlockContentProps,
+  CodeBlockCopyButtonProps,
+  CodeBlockHeaderProps,
+  CodeBlockLanguageProps,
+  CodeBlockProps,
+  CodeBlockTitleProps,
+  CodeLanguage,
+} from "./components/code-block.tsx";

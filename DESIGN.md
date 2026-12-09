@@ -63,6 +63,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Show where a page sits in a deep tree, such as a lesson in a unit | `Breadcrumb` | A row of links divided by slashes |
 | Let people search for any action or page in a desktop app | `CommandPalette` | A `Combobox` that runs commands, or a search `Input` in a `Dialog` |
 | Show a keyboard shortcut | `Kbd` and `KbdGroup` | A `Badge`, or text in a `code` element |
+| Show code that people read or copy, such as a step in a coding lesson | `CodeBlock`, with a `CodeBlockCopyButton` | A `pre` you color by hand, or a `Card` with monospace text |
 | Show a list of things people open, such as messages or lessons | `List` with `ListItemButton` or `ListItemLink` | A stack of `Card`s or `Button`s |
 | Offer quick actions on a list row, such as Archive and Delete | `SwipeItem` and `SwipeAction` in a `List` | A row of small icon buttons on every row |
 | Let people load new content at the top of a feed | `PullToRefresh` | A Refresh button alone, or the browser's own pull to refresh |

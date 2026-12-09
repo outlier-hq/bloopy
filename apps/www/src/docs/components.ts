@@ -1753,6 +1753,150 @@ const docs = {
       "With reduced motion, the bubble appears without the pop, and targets jump into view instead of scrolling.",
     ],
   },
+  "code-block": {
+    anatomy: `<CodeBlock>
+  <CodeBlockHeader>
+    <CodeBlockTitle />
+    <CodeBlockLanguage />
+    <CodeBlockCopyButton />
+  </CodeBlockHeader>
+  <CodeBlockContent />
+</CodeBlock>`,
+    demos: ["code-block", "code-block-lines", "code-block-terminal"],
+    item: "code-block",
+    lede: "Code in a raised card, colored with the candy inks. It has a file name, a language pill, and a copy button that presses.",
+    notes: [
+      "Use it for code people read or copy, such as a step in a coding lesson or an install command. For a short name in a sentence, use a `code` element.",
+      "Pass the code and its `language` to `CodeBlock`. It highlights Python, JavaScript, TypeScript, JSX, TSX, HTML, CSS, SQL, shell, JSON, YAML, Markdown, C, C#, Go, Java, Kotlin, Rust, Swift, and diffs. `text` shows the code without colors.",
+      "The code shows at once in plain text. Shiki and the grammar load the first time a language is used, then the colors appear without moving anything.",
+      "To add a language, such as Ruby or C++, add one line to the `grammars` list at the top of `code-block.tsx`.",
+      "The colors are the candy inks, so they follow light and dark mode and every theme preset.",
+      "Long lines scroll sideways inside the block, so the page never does. Keep lines short in lessons, so people on phones do not have to scroll.",
+      "Pass `lineNumbers` to number the lines, and `highlightLines` to mark the lines a lesson talks about. Say which lines in the text too, because the mark is only visual.",
+      "Name a shell command `Terminal` with a `CodeBlockTitle`, and pass `value` to `CodeBlockCopyButton` to copy something other than the code, such as the command without its output.",
+    ],
+    api: [
+      {
+        name: "CodeBlock",
+        description:
+          "The card. It holds the code that the other parts show and copy. It renders a `div`.",
+        props: [
+          {
+            name: "code",
+            type: "string",
+            description: "Required. The code. A newline at the end is dropped.",
+          },
+          {
+            name: "language",
+            type: "CodeLanguage",
+            default: '"text"',
+            description:
+              'The language to highlight, such as `"python"` or `"tsx"`. Short names such as `"py"`, `"js"`, and `"sh"` work too. A name it does not know shows as plain text.',
+          },
+        ],
+      },
+      {
+        name: "CodeBlockHeader",
+        description:
+          "The bar above the code, for the title, the language, and the copy button. It renders a `div`.",
+        props: [],
+      },
+      {
+        name: "CodeBlockTitle",
+        description:
+          "The name of the code, such as a file name. A long name ends with an ellipsis.",
+        props: [],
+      },
+      {
+        name: "CodeBlockLanguage",
+        description:
+          'A pill with the name of the language, such as "Python". Pass children to name it yourself.',
+        props: [],
+      },
+      {
+        name: "CodeBlockCopyButton",
+        description:
+          "A chunky button that copies the code. It shows Copied for two seconds. It takes the `Button` props.",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            description:
+              "The text to copy. It is the code of the block by default.",
+          },
+          {
+            name: "label",
+            type: "ReactNode",
+            default: '"Copy"',
+            description: "The button text.",
+          },
+          {
+            name: "copiedLabel",
+            type: "string",
+            default: '"Copied"',
+            description:
+              "The button text after copying, which screen readers also announce.",
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"pop"',
+            description:
+              "The cue to play once the code is copied. Pass `false` for none. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "CodeBlockContent",
+        description:
+          "The code. It renders a `pre` in a scroll area and always reads left to right.",
+        props: [
+          {
+            name: "lineNumbers",
+            type: "boolean",
+            default: "false",
+            description: "Shows a number in front of each line.",
+          },
+          {
+            name: "startLine",
+            type: "number",
+            default: "1",
+            description:
+              "The number of the first line, for a snippet from the middle of a file.",
+          },
+          {
+            name: "highlightLines",
+            type: "number[]",
+            description:
+              "The lines to mark, such as `[2, 3]`, counted from `startLine`.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action:
+          "Moves to the copy button, and to the code when its lines are too long to fit.",
+      },
+      {
+        keys: "ArrowLeft ArrowRight",
+        action: "Scrolls long lines when the code has focus.",
+      },
+      {
+        keys: "Space Enter",
+        action: "Copies the code when the copy button has focus.",
+      },
+    ],
+    accessibility: [
+      "The code is real text in a `pre`, so screen readers read it and people can select it.",
+      'The copy button says "Copied" after copying, and a polite live region announces it.',
+      "Line numbers are hidden from screen readers and from text selection, so copied code has no numbers in it.",
+      "Marked lines are only visual. Say in the text which lines matter.",
+      "The code reads left to right on a right-to-left page. The header mirrors.",
+      "With reduced motion, the check mark on the copy button shows without popping in.",
+    ],
+  },
   collapsible: {
     anatomy: `<Collapsible>
   <CollapsibleTrigger />

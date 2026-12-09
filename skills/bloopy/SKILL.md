@@ -61,6 +61,7 @@ Use the table in `DESIGN.md`. The choices that agents get wrong most:
 - An amount in a range, such as storage, is a `Meter`, not a `Progress`. One "Show more" section is a `Collapsible`; a set of sections is an `Accordion`.
 - Desktop data that only shows is a `Table` with `Pagination`. Data that people sort, search, or select is a `DataTable` from `useDataTable`. On a phone, a table scrolls sideways inside its card, so prefer a `List` when it has more than three columns.
 - A desktop app navigates with a `Sidebar`, which becomes a sheet on phones. Search for any action is a `CommandPalette`. Show shortcuts with `Kbd`.
+- Code that people read or copy, such as a step in a coding lesson, is a `CodeBlock` with a `CodeBlockCopyButton`. Pass its `language`, such as `"python"`, so it gets colors.
 
 ## Rules
 
