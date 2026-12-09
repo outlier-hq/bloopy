@@ -206,6 +206,128 @@ export type {
 } from "./components/menu.tsx";
 
 export {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuTrigger,
+} from "./components/context-menu.tsx";
+
+export type {
+  ContextMenuContentProps,
+  ContextMenuProps,
+  ContextMenuTriggerProps,
+} from "./components/context-menu.tsx";
+
+export {
+  Menubar,
+  MenubarContent,
+  MenubarMenu,
+  MenubarTrigger,
+} from "./components/menubar.tsx";
+
+export type {
+  MenubarContentProps,
+  MenubarMenuProps,
+  MenubarProps,
+  MenubarTriggerProps,
+} from "./components/menubar.tsx";
+
+export {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "./components/navigation-menu.tsx";
+
+export type {
+  NavigationMenuContentProps,
+  NavigationMenuItemProps,
+  NavigationMenuLinkProps,
+  NavigationMenuLinkVariant,
+  NavigationMenuListProps,
+  NavigationMenuProps,
+  NavigationMenuTriggerProps,
+} from "./components/navigation-menu.tsx";
+
+export {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "./components/breadcrumb.tsx";
+
+export type {
+  BreadcrumbEllipsisProps,
+  BreadcrumbItemProps,
+  BreadcrumbLinkProps,
+  BreadcrumbListProps,
+  BreadcrumbPageProps,
+  BreadcrumbProps,
+  BreadcrumbSeparatorProps,
+} from "./components/breadcrumb.tsx";
+
+export { Kbd, KbdGroup } from "./components/kbd.tsx";
+
+export type { KbdGroupProps, KbdProps } from "./components/kbd.tsx";
+
+export {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarItem,
+  SidebarProvider,
+  SidebarTrigger,
+  useSidebar,
+} from "./components/sidebar.tsx";
+
+export type {
+  SidebarContentProps,
+  SidebarFooterProps,
+  SidebarGroupProps,
+  SidebarHeaderProps,
+  SidebarItemProps,
+  SidebarProps,
+  SidebarProviderProps,
+  SidebarState,
+  SidebarTriggerProps,
+} from "./components/sidebar.tsx";
+
+export {
+  CommandPalette,
+  CommandPaletteCollection,
+  CommandPaletteContent,
+  CommandPaletteEmpty,
+  CommandPaletteFooter,
+  CommandPaletteGroup,
+  CommandPaletteGroupLabel,
+  CommandPaletteInput,
+  CommandPaletteItem,
+  CommandPaletteList,
+  CommandPaletteTrigger,
+} from "./components/command-palette.tsx";
+
+export type {
+  CommandPaletteCollectionProps,
+  CommandPaletteContentProps,
+  CommandPaletteEmptyProps,
+  CommandPaletteFooterProps,
+  CommandPaletteGroupLabelProps,
+  CommandPaletteGroupProps,
+  CommandPaletteInputProps,
+  CommandPaletteItemGroup,
+  CommandPaletteItemProps,
+  CommandPaletteListProps,
+  CommandPaletteProps,
+  CommandPaletteTriggerProps,
+} from "./components/command-palette.tsx";
+
+export {
   Popover,
   PopoverClose,
   PopoverContent,

@@ -56,6 +56,13 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Show detail people read or use | `Popover` | `Tooltip` |
 | Offer extra actions behind a button, such as Share and Report | `Menu` | A `Popover` of buttons, or a `Sheet` you open only on phones |
 | Offer a few actions on one thing as an action sheet, on every screen | `Menu` with `sheet` | A `Sheet` full of `Button`s |
+| Offer the actions of one thing on right-click or long press, as a shortcut | `ContextMenu`, with the same actions in a visible `Menu` | A `ContextMenu` as the only way to an action |
+| Offer many commands at the top of a desktop app, such as File and Edit | `Menubar` | A row of `Menu`s, or `Tabs` |
+| Navigate a desktop app with many sections | `Sidebar` (a sheet on phones) | A `TabBar` on desktop, or a `Sheet` you open only on phones |
+| Show the main links of a site header, with panels of links | `NavigationMenu` | A row of `Menu`s, or `Tabs` |
+| Show where a page sits in a deep tree, such as a lesson in a unit | `Breadcrumb` | A row of links divided by slashes |
+| Let people search for any action or page in a desktop app | `CommandPalette` | A `Combobox` that runs commands, or a search `Input` in a `Dialog` |
+| Show a keyboard shortcut | `Kbd` and `KbdGroup` | A `Badge`, or text in a `code` element |
 | Show a list of things people open, such as messages or lessons | `List` with `ListItemButton` or `ListItemLink` | A stack of `Card`s or `Button`s |
 | Offer quick actions on a list row, such as Archive and Delete | `SwipeItem` and `SwipeAction` in a `List` | A row of small icon buttons on every row |
 | Let people load new content at the top of a feed | `PullToRefresh` | A Refresh button alone, or the browser's own pull to refresh |

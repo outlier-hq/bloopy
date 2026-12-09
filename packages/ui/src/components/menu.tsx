@@ -21,10 +21,26 @@ interface MenuContextValue {
   triggerId: string;
 }
 
-const MenuContext = createContext<MenuContextValue>({
-  sheet: false,
-  triggerId: "",
-});
+const dropdownContext: MenuContextValue = { sheet: false, triggerId: "" };
+
+const MenuContext = createContext<MenuContextValue>(dropdownContext);
+
+/**
+ * Shows the menu parts inside it as dropdown items, never as sheet buttons. `ContextMenu` and
+ * `Menubar` use it, because their menus open at the pointer or under a bar, on every screen.
+ */
+export const MenuDropdown = ({ children }: { children?: ReactNode }) => (
+  <MenuContext value={dropdownContext}>{children}</MenuContext>
+);
+
+/**
+ * The look of a dropdown menu: a raised card that springs open from where it was opened.
+ * `ContextMenuContent` shares it.
+ */
+export const menuPopupStyles = cn(
+  "chunky-static border-border bg-popover text-popover-foreground flex max-h-(--available-height) max-w-(--available-width) min-w-52 origin-(--transform-origin) flex-col gap-1 overflow-y-auto overscroll-contain rounded-xl border-2 p-1.5 outline-none",
+  "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-ending-style:ease-out data-starting-style:scale-90 data-starting-style:opacity-0"
+);
 
 export interface MenuProps {
   children?: ReactNode;
@@ -151,14 +167,7 @@ export const MenuContent = ({
         collisionPadding={12}
         className="z-50 outline-none"
       >
-        <BaseMenu.Popup
-          className={cn(
-            "chunky-static border-border bg-popover text-popover-foreground flex max-h-(--available-height) max-w-(--available-width) min-w-52 origin-(--transform-origin) flex-col gap-1 overflow-y-auto overscroll-contain rounded-xl border-2 p-1.5 outline-none",
-            "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-ending-style:ease-out data-starting-style:scale-90 data-starting-style:opacity-0",
-            className
-          )}
-          {...props}
-        >
+        <BaseMenu.Popup className={cn(menuPopupStyles, className)} {...props}>
           {children}
         </BaseMenu.Popup>
       </BaseMenu.Positioner>
