@@ -7,7 +7,7 @@ updated: 2026-12-09
 
 # UI library landscape
 
-This document compares Bloopy v0.1 with other React UI libraries. It covers which components they have, their features, and how complete their docs are. Section 5 is the proposal for v0.2. Section 6 is a second audit, against Bloopy 0.7.0, with a proposal for v0.8.
+This document compares Bloopy v0.1 with other React UI libraries. It covers which components they have, their features, and how complete their docs are. Section 5 is the proposal for v0.2. Section 6 is a second audit, against Bloopy 0.7.0, with a proposal for v0.8. Section 7 is a third audit, against 59 libraries, with a recommendation for v1.
 
 ## Method
 
@@ -420,6 +420,404 @@ After v0.8:
 - **v0.9:** two theme presets as `registry:theme` items, and the theme editor that switches and tunes them. New palettes are design work that the founder should see first, so they get their own release.
 - **v0.10:** data table, chart, code block, and resizable panels. Each adds a dependency, so each starts with an ADR.
 
+## 7. Third audit, for v1
+
+The founder wants v1 to be complete, so that Bloopy adds components rarely after v1. Sections 1 and 6 compared Bloopy with libraries that look like it. This audit is much wider. It covers 59 libraries, and many of them look nothing like Bloopy: headless primitive layers, enterprise design systems, Vue and Svelte libraries, mobile kits, and retro and game kits. It looks hardest at primitives: inputs, overlays, layout, utilities, and hooks.
+
+### Method
+
+- Research date: 2026-12-09, from the primary sources listed under "Third audit" in [sources](#sources).
+- We read each library's component index: its `llms.txt`, docs index, registry, or source tree. Some docs sites render only in the browser. For those, we read the GitHub source tree or the site's data files.
+- We matched each index against one checklist of 160 items. A library counts once for an item if it has the item or a close equivalent. The count is a lower bound, because we read indexes, not every page.
+- Bits UI and Melt UI count as one library. So do Angular CDK and Angular Aria, and 98.css and XP.css.
+- Bloopy facts come from `packages/ui/src/index.ts` on `main` (81 component files and one block), plus the v0.12 work in progress: Autocomplete, Native select, Toggle group, Button group, Copy button, File upload, Color picker, Poll, Hold button, Slide to confirm, Wheel picker, Typography (Heading, Text, Prose), Aspect ratio, Table of contents, Tree view, and Infinite scroll.
+
+Library codes:
+
+| Group | Code | Library | Source |
+| --- | --- | --- | --- |
+| Headless | RP | Radix Primitives | [docs][radix-prim] |
+| Headless | BU | Base UI 1.9 | [llms.txt][baseui-llms] |
+| Headless | RAC | React Aria Components 1.23 | [llms.txt][rac-llms] |
+| Headless | Ark | Ark UI 5.40 and Zag.js | [Ark llms.txt][ark-react-llms], [Zag llms.txt][zag-llms] |
+| Headless | HUI | Headless UI 2.2 | [docs][headlessui] |
+| Headless | AK | Ariakit 0.4 | [components][ariakit] |
+| Headless | Reka | Reka UI 2.12 (Vue) | [llms.txt][reka-llms] |
+| Headless | Bits | Bits UI 2.24 and Melt UI (Svelte) | [Bits llms.txt][bits-llms], [Melt docs][melt] |
+| Headless | Kob | Kobalte 2.1 (Solid) | [llms.txt][kobalte-llms] |
+| Headless | Ng | Angular CDK 22 and Angular Aria | [CDK source][angular-cdk], [Aria guide][angular-aria] |
+| Enterprise | MUI | Material UI and the free MUI X parts | [llms.txt][mui-llms], [MUI X llms.txt][muix-llms], [licensing][muix-licensing] |
+| Enterprise | AntD | Ant Design 6 | [llms.txt][antd-llms] |
+| Enterprise | Flu | Fluent UI React v9 | [Storybook index][fluent-index] |
+| Enterprise | Carbon | IBM Carbon | [components][carbon] |
+| Enterprise | Atl | Atlassian Design System | [components][atlassian] |
+| Enterprise | Pol | Shopify Polaris (web components, and the archived React repo) | [web components][polaris-wc], [React repo][polaris-repo] |
+| Enterprise | Pri | GitHub Primer React | [components][primer] |
+| Enterprise | S2 | Adobe React Spectrum S2 | [llms.txt][s2-llms] |
+| Enterprise | EUI | Elastic EUI | [source][eui-repo] |
+| Enterprise | BP | Blueprint | [source][blueprint-repo] |
+| Enterprise | Ges | Pinterest Gestalt | [overview][gestalt] |
+| Enterprise | Geist | Vercel Geist | [docs][geist] |
+| Enterprise | BW | Uber Base Web | [source][baseweb-repo] |
+| Enterprise | GOV | GOV.UK Design System | [components][govuk] |
+| Enterprise | USWDS | U.S. Web Design System | [components][uswds] |
+| Styled | Man | Mantine 9 | [llms.txt][mantine-llms] |
+| Styled | Ch | Chakra UI v3 | [llms-components.txt][chakra-llms] |
+| Styled | Hero | HeroUI v3 (free and Pro) | [llms.txt][hero-llms] |
+| Styled | Park | Park UI | [source][park-repo] |
+| Styled | Prime | PrimeReact 11 (and 10) | [llms.txt][prime-llms] |
+| Styled | Semi | Semi Design | [source][semi-repo] |
+| Styled | Arco | Arco Design React | [source][arco-repo] |
+| Styled | TD | TDesign React | [llms.txt][tdesign-llms] |
+| Styled | EP | Element Plus (Vue) | [llms.txt][element-llms] |
+| Styled | Naive | Naive UI (Vue) | [source][naive-repo] |
+| Styled | Nuxt | Nuxt UI 4 (Vue) | [llms.txt][nuxtui-llms] |
+| Styled | Vfy | Vuetify (Vue) | [llms.txt][vuetify-llms] |
+| Styled | Qsr | Quasar (Vue) | [components][quasar] |
+| Styled | Daisy | DaisyUI 5 | [llms.txt][daisy-llms] |
+| Styled | Flow | Flowbite and Flowbite React | [Flowbite source][flowbite-repo], [Flowbite React source][flowbite-react-repo] |
+| Mobile | Io | Ionic | [components][ionic] |
+| Mobile | Ko | Konsta UI | [docs][konsta] |
+| Mobile | F7 | Framework7 | [React docs][f7] |
+| Mobile | Vant | Vant 4 | [source][vant-repo] |
+| Mobile | ADM | Ant Design Mobile | [source][adm-repo] |
+| Mobile | Nut | NutUI React | [source][nutui-repo] |
+| Mobile | Tam | Tamagui | [UI docs][tamagui] |
+| Mobile | Glu | gluestack-ui | [components][gluestack] |
+| Mobile | RNP | React Native Paper | [docs][rnp] |
+| Mobile | RNR | react-native-reusables | [source][rnr-repo] |
+| Mobile | M3 | Material 3 component list | [sitemap][m3-sitemap] |
+| Mobile | HIG | Apple Human Interface Guidelines components | [components][hig] |
+| Mobile | TG | Telegram UI for mini apps | [source][tgui-repo] |
+| Playful | NES | NES.css | [source][nes-repo] |
+| Playful | RPGUI | RPGUI | [docs][rpgui] |
+| Playful | 8bit | 8bitcn | [registry][8bit-registry] |
+| Playful | 98 | 98.css and XP.css | [98.css][css98], [XP.css][cssxp] |
+| Playful | WB | Khan Academy Wonder Blocks | [packages][wonder-blocks] |
+| Playful | Trophy | Trophy Gamification UI (a shadcn registry) | [source][trophy-ui] |
+
+Sources we could not reach:
+
+- `llms.txt` returned 404 for Radix, Headless UI, Ariakit, Melt UI, Primer, EUI, Park UI, Flowbite, and react-native-reusables. We used each library's docs pages or source tree instead.
+- These sites render only in the browser, so we read the source tree or data files instead: Angular CDK docs, EUI, Blueprint, Base Web, Arco, TDesign, Vuetify's component list, Vant, Ant Design Mobile, Material 3, Apple HIG, Wonder Blocks' Storybook, and NES.css.
+- `polaris-react.shopify.com` now redirects to shopify.dev. The Polaris React repo is archived.
+- `semi.design/llms.txt` returned the site's HTML, not an index.
+- Naive UI's English component URL returned 404.
+- `flowbite-react.com` returned 429 (rate limited).
+- `angular.dev/llms.txt` returned the app's HTML, not text.
+- Geist: we found no public npm package. It looks like a docs and reference system (unverified).
+- We found no open-source Duolingo-style React kit. Wonder Blocks (Khan Academy) has no game or reward parts. Trophy Gamification UI is the only reward kit we found.
+
+### Components
+
+Legend: ✓ = Bloopy has it. "In progress" = a v0.12 pull request adds it. ~ = a close equivalent (the note says which). · = not found. "Count" = libraries out of 59.
+
+#### Inputs
+
+| Item | Count | Seen in (examples) | Bloopy |
+| --- | --- | --- | --- |
+| Autocomplete (free text with suggestions) | 34 | BU, RAC, MUI, AntD, Man, HIG | In progress |
+| File upload or dropzone | 31 | RAC, Ark, AntD, Man, Vant, TG | In progress |
+| Date range picker | 30 | RAC, Ark, MUI (Pro), AntD, Man, Vant | ~ `Calendar` takes `mode="range"`. `DatePicker` is single only. |
+| Time picker or time field | 29 | RAC, Reka, MUI, AntD, Man, Io, M3 | · |
+| Toggle group | 29 | RP, BU, RAC, Ark, MUI, Man | In progress |
+| Button group | 27 | MUI, AntD, Flu, Carbon, Man, M3 | In progress |
+| Tags input (free-typed tags) | 26 | RAC, Ark, AntD, Pri, BP, Man, HIG | ~ `Combobox` with chips picks from a list. It does not create tags. |
+| Multi-select | 26 | BU, RAC, MUI, AntD, Man, TG | ✓ `Combobox` with `multiple` |
+| Color picker | 25 | RAC, Ark, AntD, Man, Ch, HIG | In progress |
+| Toggle (pressed button) | 21 | RP, BU, RAC, Ark, MUI, RNP | ✓ `ToggleButton` |
+| Typed date field (day, month, year) | 17 | RAC, Ark, Reka, MUI, GOV, USWDS | · |
+| Date and time picker | 17 | RAC, MUI, AntD, Atl, Io, Glu | · |
+| Search field | 17 | RAC, AntD, Flu, Carbon, Io, WB | ✓ `SearchInput` |
+| Range calendar | 17 | RAC, Ark, Reka, MUI, Man, Vant | ✓ `Calendar` with `mode="range"` |
+| Native select | 16 | HUI, MUI, Flu, Carbon, GOV, Daisy | In progress |
+| Listbox (a list that is not in a popup) | 15 | RAC, Ark, Reka, Flu, S2, Man | ~ `ChoiceGroup`, `List` |
+| Cascader (nested select) | 13 | Ark, AntD, Man, Semi, Vant, ADM | · |
+| Checkbox card or radio card | 13 | Carbon, S2, EUI, BP, Man, Ch | ~ `ChoiceGroup` for one answer, `ChipGroup` for many |
+| Copy button or clipboard | 12 | RAC, Ark, AntD, Carbon, Man, Ch | In progress |
+| Color parts (swatch, field, slider, area) | 12 | RAC, Ark, Reka, Kob, S2, Man | In progress, with the color picker |
+| Month or year picker | 12 | Ark, Reka, MUI, AntD, Man, Io | · |
+| Character count | 10 | GOV, USWDS, AntD, Carbon, Ges, Vant | · |
+| Tree select | 10 | AntD, Man, Prime, Semi, EP, ADM | · |
+| Editable (inline edit) | 10 | Ark, Reka, AntD, Atl, EUI, BP | · |
+| Rich text editor | 9 | EUI, Man, Ch, Hero (Pro), Nuxt, F7 | · |
+| Transfer list (two lists) | 9 | MUI, AntD, Ch, Prime, Semi, EP | · |
+| Mention input (@) | 8 | RAC, AntD, Man, Prime, Arco, Nuxt | · |
+| Floating label | 7 | MUI, Carbon, Prime, Vfy, Daisy, Flow | · |
+| Input mask | 6 | BW, USWDS, Man, Prime, Vfy, Qsr | · |
+| Password strength | 4 | Ark, Kob, USWDS, Prime | ~ `Meter` next to `PasswordInput` |
+| Angle slider or knob | 4 | Ark, Man, Prime, Qsr | · |
+| Money input | 4 | Pol, USWDS, Man, Prime | ~ `NumberStepper` with an `Intl` currency format |
+| Number keypad (on screen) | 4 | Vant, ADM, Nut, HIG | · |
+| Emoji picker | 4 | RAC (example), Man, Hero (Pro), Nuxt | · |
+| Signature pad | 3 | Ark, Vant, Nut | · |
+| Phone number input | 3 | BW, Man, Flow | · |
+| Image cropper | 3 | Ark, Semi, Nut | · |
+
+#### Overlays and feedback
+
+| Item | Count | Seen in (examples) | Bloopy |
+| --- | --- | --- | --- |
+| Page banner (a message across the top) | 20 | Flu, Carbon, Atl, Pri, GOV, RNP | ~ `Alert` at the top of a page |
+| Non-modal dialog or floating panel | 18 | BU, RAC, Ark, MUI, Flu, HIG | ~ `Popover` |
+| Indicator (a dot or count on an avatar, icon, or tab) | 16 | MUI, AntD, Flu, S2, Man, Daisy | · `Badge` is a pill on its own. `Avatar` and `TabBarItem` take no indicator. |
+| Lightbox or image viewer | 15 | AntD, S2, Man, Semi, F7, Vant | · |
+| Loading overlay | 14 | MUI, AntD, Carbon, Man, Io, Vant | ~ `Spinner` on a scrim |
+| Hover card | 14 | RP, BU, RAC, Ark, Man, Ch | ✓ `PreviewCard` |
+| Notification card (not a toast) | 13 | AntD, Carbon, Atl, Man, Ko, F7 | ~ `Alert`, `Toast` |
+| Mobile popup | 13 | Man, TD, Vfy, Io, Vant, M3 | ✓ `Sheet`, `Dialog` |
+| Chat messages and a prompt input | 12 | MUI (X Chat), S2 (AI), Semi, TD, Nuxt, F7 | ~ `SpeechBubble` |
+| Button loading state | 6 | [MUI][mui-button], [AntD][antd-button], [Man][mantine-button], [Ch][chakra-button], [RAC][rac-button], [Hero][hero-button] | · shadcn puts a `Spinner` in the button, and Base UI documents `focusableWhenDisabled` for it ([shadcn][shadcn-button], [BU][baseui-button]). |
+| Result screen (success, error, 404) | 9 | AntD, GOV, Man, Arco, ADM, Nut | ~ `EmptyState`, `Celebration` |
+| Popconfirm (confirm in a popover) | 7 | AntD, Prime, Semi, Arco, TD, EP | ~ `Popover` with two buttons |
+| Command search (spotlight) | 7 | Bits, BP, Geist, Man, Ch, Nuxt | ✓ `CommandPalette` |
+| Toggletip or contextual help | 5 | Carbon, Ch, Flu (InfoLabel), S2 (ContextualHelp), Ges (HelpButton) | ~ `Popover` on an info `IconButton` |
+| Bulk action bar | 5 | Man, Ch, Hero (Pro), S2, Pol | ~ `DataTableToolbar` with `DataTableSelectionCount` |
+| Top loading bar | 4 | Man (NavigationProgress), Naive, Qsr, Pol | ~ `Progress` |
+| Nested drawers | 4 | BU, AntD, BP, Man | ~ `Sheet` is a Base UI Drawer, which nests |
+| Error summary (a list of form errors) | 2 | GOV, USWDS | ~ `Form` and `FieldError` |
+
+#### Display
+
+| Item | Count | Seen in (examples) | Bloopy |
+| --- | --- | --- | --- |
+| Typography (heading, text) | 32 | MUI, AntD, Atl, Man, Io, TG | In progress |
+| Tree view | 30 | RAC, Ark, MUI, AntD, HIG, 98 | In progress |
+| Tag (a label that can be removed) | 27 | RAC, MUI, AntD, Pri, Man, GOV | ✓ `Badge`, `Chip`, `ComboboxChip` |
+| Timeline | 21 | MUI, AntD, Pri, EUI, Man, TG | · `Steps` shows progress dots, not dated events |
+| Descriptions (label and value pairs) | 14 | AntD, Carbon, Pol, GOV, Man, Ch | ~ `List` with `ListItemEnd`, `Table` |
+| Stat (label, value, change) | 14 | AntD, Atl, EUI, Ges, Man, Daisy | ~ `NumberTicker` in a `Card` |
+| Inline code | 12 | AntD, Carbon, Atl, EUI, Man, Ch | In progress, in Prose |
+| Text truncation | 12 | AntD, Flu, Pri, EUI, Geist, Man | ~ Tailwind `truncate` and `line-clamp-*` |
+| Formatting (number, bytes, relative time) | 12 | RAC, Ark, Pri, EUI, Geist, Man | ~ `Intl` in the browser |
+| Highlight (marks a search match) | 8 | Ark, AntD, EUI, Man, Ch, Vant | · |
+| Event calendar or scheduler | 8 | MUI, AntD, Man, Semi, EP, Vfy | · |
+| Watermark | 8 | AntD, Arco, TD, EP, Vant, ADM | · |
+| Read more (spoiler) | 8 | AntD, Geist, GOV, Man, Vant, TG | ~ `Collapsible` |
+| Clipboard text (text with a copy button) | 8 | AntD, Carbon, EUI, Geist, Man, Ch | In progress, with the copy button |
+| QR code | 7 | Ark, AntD, Man, Ch, TD, Flow | · |
+| Gauge | 7 | MUI, AntD, S2, Man, F7, HIG | ~ `Meter`, `ProgressRing` |
+| Image gallery | 6 | MUI, AntD, S2, Ges, Daisy, Flow | · |
+| Blockquote | 5 | Man, Ch, Naive, Flow, TG | In progress, in Prose |
+| Marquee | 5 | Ark, Man, Ch, Naive, Nuxt | · |
+| Sparkline | 5 | MUI, Man, Ch, Vfy, 8bit | ~ `ChartLine` |
+| Person (avatar, name, and a line of text) | 4 | Flu (Persona), Man (Persona), Nuxt (User), Geist (Entity) | ~ `ListItem` with `Avatar` |
+| Masonry | 4 | MUI, AntD, Ges, Flow | · |
+| Diff viewer | 2 | EUI, Man | · |
+
+#### Navigation
+
+| Item | Count | Seen in (examples) | Bloopy |
+| --- | --- | --- | --- |
+| Side navigation | 18 | RAC, AntD, Flu, Carbon, Man, RNP | ✓ `Sidebar` |
+| Table of contents (anchor) | 13 | Ark, AntD, Ges, USWDS, Man, Nuxt | In progress |
+| Back to top | 11 | AntD, Man, Semi, EP, Qsr, Vant | ~ `Fab` |
+| Sticky (affix) | 11 | AntD, Pol, Ges, Man, Qsr, Vant | ~ Tailwind `sticky` |
+| Speed dial (a FAB that opens actions) | 10 | MUI, AntD, Prime, Vfy, Io, M3 | ~ `Fab` with `Menu` |
+| Page header (title, description, actions) | 9 | Carbon, Atl, Pri, EUI, Ges, Nuxt | ~ `TopAppBar` on phones |
+| Bottom navigation (dock) | 6 | MUI, BW, Prime, Vfy, Daisy, Flow | ✓ `TabBar` |
+| Skip link | 5 | Carbon, Atl, EUI, GOV, Ch | · |
+| A to Z index bar | 4 | F7, Vant, ADM, Nut | · |
+
+#### Mobile
+
+| Item | Count | Seen in (examples) | Bloopy |
+| --- | --- | --- | --- |
+| Action sheet | 14 | BU, RAC, Io, Ko, Vant, HIG | ✓ `Menu` shows as a sheet on phones |
+| Segmented control in a top bar | 10 | Io, Ko, F7, Vant, M3, HIG | ✓ `SegmentedControl` |
+| Back button and navigation stack | 10 | BP, BW, GOV, Io, F7, RNP | ~ `TopAppBarStart` holds a back button. The stack is the router's job. |
+| Search bar | 9 | Io, Ko, F7, Vant, M3, HIG | ✓ `SearchInput` |
+| Wheel picker | 7 | Semi, Io, F7, Vant, ADM, HIG | In progress |
+| Pull to refresh | 7 | Vfy, Qsr, Io, F7, Vant, ADM | ✓ |
+| Safe-area utilities | 7 | Io, Ko, F7, Vant, ADM, Nut, TG | ~ Bloopy components keep clear of the notch, but Bloopy exports no utility for app screens |
+| Collapsing large title | 7 | BW, Man (useHeadroom), Io, Ko, F7, M3 | ~ `TopAppBar` shows an edge on scroll |
+| Swipe actions | 6 | Qsr, Io, F7, Vant, ADM, Nut | ✓ |
+| Card swiper (a stack to swipe away) | 5 | Daisy, F7, Vant, ADM, Nut | · |
+| Icon grid (shortcuts) | 4 | EUI, Vant, ADM, Nut | ~ Tailwind `grid` with buttons |
+| Notice bar | 3 | Vant, ADM, Nut | ~ `Alert` |
+| Share sheet | 2 | Vant, HIG | · The browser's Web Share API covers it |
+| Barrage (flying comments) and coupons | 1 to 2 | Vant, Nut | · |
+
+#### Game and reward
+
+| Item | Count | Seen in | Bloopy |
+| --- | --- | --- | --- |
+| Window chrome (title bar, frame) | 7 | Geist, Man, Qsr, Daisy, NES, RPGUI, 98 | · |
+| Speech balloon | 4 | Qsr, Daisy, Flow, NES | ✓ `SpeechBubble` |
+| Pixel icons | 3 | NES, RPGUI, 8bit | · |
+| Health, mana, and XP bars | 2 | RPGUI, 8bit | ✓ `Hearts`, `XpBar` |
+| Dialogue box | 2 | NES, 8bit | ~ `SpeechBubble` with `Mascot` |
+| Leaderboard podium (top three) | 1 | Trophy | ~ `Leaderboard` |
+| Streak calendar (a month of streak days) | 1 | Trophy | ~ `StreakWeek` shows one week |
+| Points or currency counter | 1 | Trophy (points-badge) | ~ `StreakCounter` shows only the flame |
+| Unlock reveal | 1 | Trophy (milestone-unlocked) | ✓ `Achievement`, `Celebration` |
+| Quest log, save slots, pause menu, game over | 1 | 8bit (blocks) | ~ `List`, `Progress`, `Dialog`, `Celebration` |
+| Reaction picker | 1 | Hero (Pro EmojiReactionButton) | · |
+| Inventory grid, spin wheel, scratch card, loot box, level map | 0 | None | · |
+
+What this shows:
+
+- Of the components found in 20 or more libraries, Bloopy and the v0.12 work lack only four: a date range on `DatePicker` (30), a time picker (29), Link (27, in the next table), and a timeline (21). Icon and Image are as common, but Bloopy does not need them (see the next table).
+- The long tail below 10 libraries is mostly enterprise data entry (cascader, transfer list, mention, mask) or domain widgets (scheduler, watermark, diff).
+- No library has a level map, a spin wheel, a scratch card, or a loot box. The reward kit stays unique to Bloopy. Trophy, the one reward kit we found, has a podium, a streak calendar, and a points badge that Bloopy lacks.
+
+### Primitives, utilities, and hooks
+
+Base UI already gives Bloopy portals, focus traps, dismiss on outside press, roving focus, scroll lock, presence, and the `render` prop, inside each component. Tailwind gives it layout. So most of these are not needed as components.
+
+| Item | Count | Bloopy today | Does Bloopy need it? |
+| --- | --- | --- | --- |
+| Divider | 36 | ✓ `Separator` | Done. |
+| Icon | 30 | · Components size any SVG they hold | No. Any icon set works. The docs should state the rule: decorative icons get `aria-hidden`, and icon-only buttons need a label, which `IconButton` already requires. |
+| Link | 27 | · | **Yes.** "Forgot password?" and links in text need a focus ring, an underline, and a router `render`. `buttonStyles` has no link look. |
+| Locale provider | 26 | · | **Yes.** It is planned with built-in translated strings. One provider should set locale, direction, and labels. |
+| Virtualized list | 26 | · | Not as a component. Base UI, Mantine, and Chakra show TanStack Virtual recipes. Bloopy should do the same for `List`, `Combobox`, and `DataTable`. |
+| Image (fallback, lazy) | 24 | ~ `Avatar` falls back | No. `<img loading="lazy">` and the aspect ratio in progress cover it. |
+| Portal | 23 | ~ Each overlay uses Base UI's `Portal` part | No. |
+| Presence and transitions | 22 | ~ Base UI's `data-starting-style` and `data-ending-style`, with Bloopy's springs | No. |
+| Grid | 18 | ~ Tailwind `grid` | No. |
+| App shell (header, side, footer) | 17 | ~ `Sidebar`, `TopAppBar`, `TabBar` | No. Blocks show whole screens. |
+| Theme provider | 17 | ~ CSS variables, the `.dark` class, and theme presets | No. |
+| Config or defaults provider | 16 | ~ `FeedbackProvider`, `DirectionProvider`, `TooltipProvider` | Fold into the locale provider above, so an app wraps one provider, not four. |
+| `render` prop (slot, `asChild`) | 15 | ~ Parts on Base UI and `List` take `render`. Fifteen component files built without Base UI do not, such as `Card`, `Badge`, `Alert`, and `Fab`. | **Yes.** A lesson card that is a link needs `render={<a />}`. Every part should take it before the API freezes. |
+| Stack or flex | 14 | ~ Tailwind `flex` and `gap-*` | No. |
+| Focus trap | 14 | ~ Base UI | No. |
+| Label | 14 | ~ `FieldLabel` | No. |
+| Visually hidden | 13 | ~ Tailwind `sr-only` | No. |
+| Group, wrap, cluster | 12 | ~ Tailwind `flex-wrap` | No. |
+| Infinite scroll | 12 | In progress | Done with v0.12. |
+| Aspect ratio | 11 | In progress | Done with v0.12. |
+| Drag and drop, sortable | 11 | · | Later. It needs a dependency and an ADR. |
+| Box | 9 | ~ A `div` with Tailwind classes | No. |
+| Show or hide at a breakpoint | 8 | ~ Tailwind `max-sm:hidden` | No. |
+| Spacer | 8 | ~ Tailwind `grow` | No. |
+| Hotkeys | 8 | ~ `Kbd`, `CommandPalette` | Later, as a small hook. |
+| Safe-area utilities | 7 | ~ Inside components only | **Yes.** The brief promises safe areas. App screens need the same `pb-safe` style utilities that the components use. |
+| Dismiss on outside press, roving focus | 7 each | ~ Base UI | No. |
+| Container | 6 | ~ Tailwind `container`, `max-w-*` | No. |
+| CSP provider | 6 | · | **Yes, small.** Base UI's `CSPProvider` adds a `nonce` to the inline styles that `ScrollArea` and `Select` render. Bloopy should re-export it and document it. |
+| Collection helpers, focus ring | 6 each | ~ Base UI, the `focus-ring` utility | No. |
+| Center | 5 | ~ Tailwind `grid place-items-center` | No. |
+| Client only, environment (shadow DOM) | 5 each | · | No. |
+| Live region (announcer) | 5 | ~ `Toast` and each component's own live region | No. |
+| Section, bleed, inset | 4 | ~ Tailwind margins | No. |
+| Scroll lock | 4 | ~ Base UI | No. |
+| Download trigger, iframe | 1 to 3 | · | No. |
+
+Hooks:
+
+| Hook | Count | Bloopy today | Does Bloopy need it? |
+| --- | --- | --- | --- |
+| Breakpoint or media query | 9 and 7 | ~ `useSheetQuery`, for the phone query only | No. Tailwind variants cover layout. Base UI has only an unstable one. |
+| `useId` | 8 | ~ React `useId` | No. |
+| Element size (resize observer) | 7 | · | No. |
+| Timer or interval | 6 | ~ `Countdown` leaves the clock to the app | No. |
+| Hotkeys | 6 | · | Later. |
+| Locale-aware filter | 6 | ~ Base UI `Combobox.useFilter` | No. Document it on the `Combobox` page. |
+| Controllable state | 5 | ~ Internal | No. |
+| Clipboard | 4 | In progress inside the copy button | Export the hook that the copy button uses. It costs nothing. |
+| Local storage, window size | 4 each | · | No. |
+| Debounce, intersection, color scheme, long press, hover | 3 each | ~ `usePress` | No. |
+| Disclosure, click outside, reduced motion, focus trap | 2 each | ~ Base UI, and CSS `motion-safe` | No. |
+
+### Features beyond components
+
+| Feature | Libraries with it | Bloopy | Verdict |
+| --- | --- | --- | --- |
+| Built-in translated strings | Naive (79 locale files), Qsr (75), EP (68), Nuxt (66), Semi (57), Vfy (46), Vant (39), ADM (28), Arco (19), RAC (30+ languages), AntD, MUI, BW, EUI | · Labels such as "Close" and "Show" are in English | Before v1. Already planned. |
+| Locale-aware dates, numbers, and calendar systems | RAC, Ark, Reka, Bits (`@internationalized/date`), MUI X, Man | ~ `Calendar` through react-day-picker | Before v1, with the locale provider. |
+| Server Components support | Man (FAQ), Ch (page), RAC (`SSRProvider`, Next.js App Router), Nuxt, EP | · No component file has a `"use client"` directive | **Before v1.** A Next.js App Router page that imports a Bloopy component from a server component fails, because the components use hooks. |
+| CSP nonce | BU, RAC, Reka, AntD, Man, Nuxt, MUI | · | Before v1. Re-export `CSPProvider` and document it. |
+| RTL | RP, BU, MUI, AntD, Flu, S2, Man, Ch, Io, F7 | ✓ | Done. |
+| Form library guides | BU, RAC, Ark, AntD, Man, Ch, Nuxt | ✓ React Hook Form and TanStack Form guide | Done. |
+| Density or compact mode | MUI, AntD, Flu, Carbon, EUI, S2, BP, Vfy, Qsr | ~ Per-component `size` | Does not fit. Chunky shapes and large touch targets are the product. |
+| Virtualization | RAC, MUI X, AntD, S2, EUI, EP, Naive, Vfy, Qsr, Nuxt | · | Later, as a docs recipe. |
+| Shadow DOM and iframe support | Ark, MUI, Flu, Man, Ch | · | Does not fit for now. |
+| Test utilities | RAC and S2 (testers), Ng (harnesses), Ch and Man (guides) | ~ Tests in the repo | Later, as a guide. |
+| iOS and Material modes | Io, F7, Ko, TG | · | Does not fit. Bloopy has one look. |
+| Page transitions and a navigation stack | Io, F7 | · | Does not fit. That is the router's job. |
+| Keyboard avoidance | Io, BU Drawer | ~ `Sheet` is a Base UI Drawer, which is aware of the virtual keyboard | Done through Base UI. |
+| Agent bridge (WebMCP) | Reka, Bits | ~ The site publishes `components.json` for agents | Later. A bridge can build on `components.json`. |
+| Unstyled mode | Prime, Man | · | Does not fit. Base UI is the unstyled layer. |
+| Theme editor | Semi, Arco, Naive, Prime, sh, Hero, Man | ✓ | Done. |
+
+### shadcn's Trace
+
+Trace is an AI component that shadcn added in October 2026 ([page][shadcn-trace], [changelog][shadcn-changelog]). Its page calls it "the building block for reasoning, tool calls, sources and more". It shows the steps an agent takes, such as calling a tool, running a subagent, or editing a file.
+
+- It is a list of lines. Each line has an icon, a title, an optional description, and a status: running, error, or pending. A running line shimmers, except under reduced motion.
+- A line can expand, link out, or open a dialog or sheet. Lines can nest.
+- Its parts are `Trace`, `TraceLine`, `TraceIcon`, `TraceTitle`, `TraceDescription`, and `TraceCollapsible` with a trigger and content. It depends only on `Collapsible`.
+- The demo uses the AI SDK with Message, Bubble, and Code Block. It is the base of shadcn's AI patterns: chain of thought, plan, reasoning, sources, tool, and task.
+
+Does it fit? Not for v1. Trace serves agent and chat apps, and Bloopy has no chat kit yet. Twelve libraries now have chat parts (see the table above), so an AI tutor kit is a fair 1.x idea: chat messages on `SpeechBubble`, a prompt input on `InputGroup`, and a playful Trace that shows "Bloop is thinking" steps. Trace should come with that kit, not alone.
+
+### Recommendation for v1
+
+Be strict: an item goes before v1 only if a real product would hit it and no Bloopy component covers it.
+
+#### Add before v1
+
+| Item | Type | Reason |
+| --- | --- | --- |
+| `"use client"` directives | Feature | No Bloopy file has one, so Next.js App Router apps fail when a server component imports Bloopy. |
+| Built-in translated strings, in one provider with locale and direction | Feature | Planned. A non-English app cannot change "Close" today. One provider replaces four. |
+| `render` on every part | API | 15 component files built without Base UI lack it. A card that is a link needs it, and it is easier to add before the API freezes. |
+| Time picker | Component | 29 libraries. A daily reminder time is core to a streak app. Build it on the Wheel picker in a `Sheet` on phones and in a `Popover` on a desktop. |
+| Date range on `DatePicker` | Feature | 30 libraries. `Calendar` already has `mode="range"`. Dashboards need range filters. |
+| Date field (day, month, year) | Component | 17 libraries. Sign-up asks for a birthday, and a calendar is the wrong tool for that. Build three numeric `Input` fields in a `Fieldset`, as in the GOV.UK date input. |
+| Link | Component | 27 libraries. Every form and text has links. Ship it with Typography. |
+| Indicator (dot or count) | Component | 16 libraries. Unread counts on a tab and "online" on an avatar. `Badge` cannot sit on another element. |
+| Timeline | Component | 21 libraries. Activity feeds, order status, and streak history. `Steps` shows progress, not dated events. |
+| Stat | Component | 14 libraries. The stats grid on a profile ("Total XP", "Best streak") and dashboard KPIs. Build it on `NumberTicker`. |
+| Button loading state | Feature | 6 libraries have a prop. Every submit button needs one, and Base UI's `focusableWhenDisabled` guidance is easy to get wrong. |
+| Character count | Feature | 10 libraries. A bio or a username has a limit. Add it as a `Field` part with a polite live region. |
+| Safe-area utilities | Feature | 7 mobile libraries. The brief promises safe areas, and app screens need the same insets the components use. |
+| Points counter (generalize `StreakCounter`) | Component | Gamified top bars often show gems or coins next to the streak. `StreakCounter` shows only the flame. |
+| `CSPProvider` re-export and docs | Feature | Strict CSP sites break on the inline styles in `ScrollArea` and `Select`. |
+| Skip link | Component | 5 libraries. Pages with a `Sidebar` need it for WCAG 2.4.1. It is tiny. |
+
+#### Fits, later (1.x)
+
+| Item | Reason |
+| --- | --- |
+| Tags input | A `Combobox` example that creates a chip covers most uses. |
+| Date and time, month, and year pickers | Examples that compose `DatePicker` and the time picker cover most uses. |
+| Card swiper | Flashcards fit the brand, but it needs a gesture design like swipe actions. |
+| Level map (lesson path) | No library has one. It is a block, not a component. |
+| Leaderboard podium and streak calendar | Small reward kit additions. Only Trophy has them. |
+| Chat kit with a playful Trace | An AI tutor. 12 libraries have chat parts. See the Trace section. |
+| Drag and drop, sortable | Needs a dependency and an ADR. |
+| Rich text editor and mentions | Needs a dependency, such as Tiptap, and an ADR. |
+| Lightbox or image viewer | Photo apps need it. Bloopy's first verticals do not. |
+| Speed dial | `Fab` with `Menu` covers it. |
+| Number keypad | Math quizzes. The native numeric keyboard covers most cases. |
+| Reaction picker and emoji picker | Social features. Wait for demand. |
+| Toggletip | `Tooltip` does not open on touch. A `Popover` example covers it now. |
+| Bulk action bar and top loading bar | Dashboard and route polish. `DataTableToolbar` and `Progress` cover the basics. |
+| Collapsing large title | An iOS pattern for `TopAppBar`. |
+| Highlight, QR code, inline edit, input mask, phone input | Each is real but rare. QR and phone need data or a dependency. |
+| Password strength, error summary, popconfirm | Examples with `Meter`, `Form`, and `Popover`. |
+| Virtualization recipe, test guide, hotkeys hook, agent bridge | Docs and helpers, not components. |
+
+#### Does not fit
+
+| Item | Reason |
+| --- | --- |
+| Box, Stack, Grid, Container, Center, Spacer, Show or hide, Visually hidden | Tailwind covers them. shadcn-style libraries do not wrap them. |
+| Portal, focus trap, presence, dismissable layer, roving focus, scroll lock | Base UI handles them inside each component. |
+| Theme provider and density mode | CSS variables do theming. A compact mode works against chunky, large targets. |
+| iOS and Material modes, navigation stack, page transitions | One look. Routing belongs to the router. |
+| Cascader, transfer list, tree select | Enterprise data entry. `Combobox` and the tree view cover the rest. |
+| Event calendar, scheduler, Kanban, org chart, JSON viewer, diff viewer, terminal, video player, map | Large domain widgets with their own libraries. |
+| Floating label | A Material look. Bloopy puts labels above fields. |
+| Watermark, marquee, barrage | Motion noise or a niche need. |
+| Signature pad, image cropper, angle slider | Niche. |
+| Coupons, address forms, product action bars | Commerce blocks, not components. |
+| Window chrome, pixel icons, retro frames | A retro look that is not Bloopy's. |
+| Spin wheel, scratch card, loot box | Chance-based rewards. Bloopy's rewards are earned, and loot boxes are regulated in some countries. |
+| Icon component, notification center, unstyled mode | Any icon set works. An inbox is an app feature. Base UI is the unstyled layer. |
+
 ## Sources
 
 Component indexes:
@@ -586,3 +984,139 @@ Second audit (section 6):
 [kumo-registry]: https://kumo-ui.com/registry.md
 [coss-llms]: https://coss.com/ui/llms.txt
 [supa-ui]: https://supabase.com/ui
+
+Third audit (section 7):
+
+- `ark-react-llms`: <https://ark-ui.com/llms-react.txt>
+- `zag-llms`: <https://zagjs.com/llms.txt>
+- `headlessui`: <https://headlessui.com>
+- `ariakit`: <https://ariakit.org/components>
+- `reka-llms`: <https://reka-ui.com/llms.txt>
+- `bits-llms`: <https://bits-ui.com/llms.txt>
+- `melt`: <https://www.melt-ui.com/docs/introduction>
+- `kobalte-llms`: <https://kobalte.dev/llms.txt>
+- `angular-cdk`: <https://github.com/angular/components/tree/main/src/cdk>
+- `angular-aria`: <https://angular.dev/guide/aria/overview>
+- `mui-llms`: <https://mui.com/material-ui/llms.txt>
+- `muix-llms`: <https://mui.com/x/llms.txt>
+- `muix-licensing`: <https://mui.com/x/introduction/licensing/>
+- `antd-llms`: <https://ant.design/llms.txt>
+- `fluent-index`: <https://react.fluentui.dev/index.json>
+- `carbon`: <https://carbondesignsystem.com/components/overview/components/>
+- `atlassian`: <https://atlassian.design/components>
+- `polaris-wc`: <https://shopify.dev/docs/api/app-home/polaris-web-components>
+- `polaris-repo`: <https://github.com/Shopify/polaris>
+- `primer`: <https://primer.style/product/components/>
+- `eui-repo`: <https://github.com/elastic/eui>
+- `blueprint-repo`: <https://github.com/palantir/blueprint>
+- `gestalt`: <https://gestalt.pinterest.systems/web/overview>
+- `geist`: <https://vercel.com/geist/introduction>
+- `baseweb-repo`: <https://github.com/uber/baseweb>
+- `govuk`: <https://design-system.service.gov.uk/components/>
+- `uswds`: <https://designsystem.digital.gov/components/overview/>
+- `park-repo`: <https://github.com/chakra-ui/park-ui>
+- `prime-llms`: <https://primereact.org/llms.txt>
+- `semi-repo`: <https://github.com/DouyinFE/semi-design>
+- `arco-repo`: <https://github.com/arco-design/arco-design>
+- `tdesign-llms`: <https://static.tdesign.tencent.com/react/llms.txt>
+- `element-llms`: <https://element-plus.org/llms.txt>
+- `naive-repo`: <https://github.com/tusen-ai/naive-ui>
+- `nuxtui-llms`: <https://ui.nuxt.com/llms.txt>
+- `vuetify-llms`: <https://vuetifyjs.com/llms.txt>
+- `quasar`: <https://quasar.dev/vue-components>
+- `daisy-llms`: <https://daisyui.com/llms.txt>
+- `flowbite-repo`: <https://github.com/themesberg/flowbite>
+- `flowbite-react-repo`: <https://github.com/themesberg/flowbite-react>
+- `f7`: <https://framework7.io/react/>
+- `vant-repo`: <https://github.com/youzan/vant>
+- `adm-repo`: <https://github.com/ant-design/ant-design-mobile>
+- `nutui-repo`: <https://github.com/jdf2e/nutui-react>
+- `tamagui`: <https://tamagui.dev/ui/intro>
+- `gluestack`: <https://gluestack.io/ui/docs/components/all-components>
+- `rnp`: <https://oss.callstack.com/react-native-paper/>
+- `rnr-repo`: <https://github.com/founded-labs/react-native-reusables>
+- `m3-sitemap`: <https://m3.material.io/sitemap.xml>
+- `hig`: <https://developer.apple.com/design/human-interface-guidelines/components>
+- `tgui-repo`: <https://github.com/Telegram-Mini-Apps/TelegramUI>
+- `nes-repo`: <https://github.com/nostalgic-css/NES.css>
+- `rpgui`: <https://ronenness.github.io/RPGUI/>
+- `css98`: <https://jdan.github.io/98.css/>
+- `cssxp`: <https://botoxparty.github.io/XP.css/>
+- `wonder-blocks`: <https://github.com/Khan/wonder-blocks>
+- `trophy-ui`: <https://github.com/trophyso/ui>
+- `shadcn-trace`: <https://ui.shadcn.com/docs/components/trace>
+- `shadcn-button`: <https://ui.shadcn.com/docs/components/button>
+- `baseui-button`: <https://base-ui.com/react/components/button.md>
+- `mui-button`: <https://mui.com/material-ui/react-button/>
+- `antd-button`: <https://ant.design/components/button>
+- `mantine-button`: <https://mantine.dev/core/button/>
+- `chakra-button`: <https://chakra-ui.com/docs/components/button>
+- `rac-button`: <https://react-aria.adobe.com/Button>
+- `hero-button`: <https://heroui.com/docs/react/components/button>
+
+[ark-react-llms]: https://ark-ui.com/llms-react.txt
+[zag-llms]: https://zagjs.com/llms.txt
+[headlessui]: https://headlessui.com
+[ariakit]: https://ariakit.org/components
+[reka-llms]: https://reka-ui.com/llms.txt
+[bits-llms]: https://bits-ui.com/llms.txt
+[melt]: https://www.melt-ui.com/docs/introduction
+[kobalte-llms]: https://kobalte.dev/llms.txt
+[angular-cdk]: https://github.com/angular/components/tree/main/src/cdk
+[angular-aria]: https://angular.dev/guide/aria/overview
+[mui-llms]: https://mui.com/material-ui/llms.txt
+[muix-llms]: https://mui.com/x/llms.txt
+[muix-licensing]: https://mui.com/x/introduction/licensing/
+[antd-llms]: https://ant.design/llms.txt
+[fluent-index]: https://react.fluentui.dev/index.json
+[carbon]: https://carbondesignsystem.com/components/overview/components/
+[atlassian]: https://atlassian.design/components
+[polaris-wc]: https://shopify.dev/docs/api/app-home/polaris-web-components
+[polaris-repo]: https://github.com/Shopify/polaris
+[primer]: https://primer.style/product/components/
+[eui-repo]: https://github.com/elastic/eui
+[blueprint-repo]: https://github.com/palantir/blueprint
+[gestalt]: https://gestalt.pinterest.systems/web/overview
+[geist]: https://vercel.com/geist/introduction
+[baseweb-repo]: https://github.com/uber/baseweb
+[govuk]: https://design-system.service.gov.uk/components/
+[uswds]: https://designsystem.digital.gov/components/overview/
+[park-repo]: https://github.com/chakra-ui/park-ui
+[prime-llms]: https://primereact.org/llms.txt
+[semi-repo]: https://github.com/DouyinFE/semi-design
+[arco-repo]: https://github.com/arco-design/arco-design
+[tdesign-llms]: https://static.tdesign.tencent.com/react/llms.txt
+[element-llms]: https://element-plus.org/llms.txt
+[naive-repo]: https://github.com/tusen-ai/naive-ui
+[nuxtui-llms]: https://ui.nuxt.com/llms.txt
+[vuetify-llms]: https://vuetifyjs.com/llms.txt
+[quasar]: https://quasar.dev/vue-components
+[daisy-llms]: https://daisyui.com/llms.txt
+[flowbite-repo]: https://github.com/themesberg/flowbite
+[flowbite-react-repo]: https://github.com/themesberg/flowbite-react
+[f7]: https://framework7.io/react/
+[vant-repo]: https://github.com/youzan/vant
+[adm-repo]: https://github.com/ant-design/ant-design-mobile
+[nutui-repo]: https://github.com/jdf2e/nutui-react
+[tamagui]: https://tamagui.dev/ui/intro
+[gluestack]: https://gluestack.io/ui/docs/components/all-components
+[rnp]: https://oss.callstack.com/react-native-paper/
+[rnr-repo]: https://github.com/founded-labs/react-native-reusables
+[m3-sitemap]: https://m3.material.io/sitemap.xml
+[hig]: https://developer.apple.com/design/human-interface-guidelines/components
+[tgui-repo]: https://github.com/Telegram-Mini-Apps/TelegramUI
+[nes-repo]: https://github.com/nostalgic-css/NES.css
+[rpgui]: https://ronenness.github.io/RPGUI/
+[css98]: https://jdan.github.io/98.css/
+[cssxp]: https://botoxparty.github.io/XP.css/
+[wonder-blocks]: https://github.com/Khan/wonder-blocks
+[trophy-ui]: https://github.com/trophyso/ui
+[shadcn-trace]: https://ui.shadcn.com/docs/components/trace
+[shadcn-button]: https://ui.shadcn.com/docs/components/button
+[baseui-button]: https://base-ui.com/react/components/button.md
+[mui-button]: https://mui.com/material-ui/react-button/
+[antd-button]: https://ant.design/components/button
+[mantine-button]: https://mantine.dev/core/button/
+[chakra-button]: https://chakra-ui.com/docs/components/button
+[rac-button]: https://react-aria.adobe.com/Button
+[hero-button]: https://heroui.com/docs/react/components/button
