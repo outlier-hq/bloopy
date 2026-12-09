@@ -7,9 +7,9 @@ updated: 2026-12-09
 
 # Gestures
 
-Swipe actions and pull to refresh are the first gestures in Bloopy. This page records how they behave, so later gestures feel the same. The numbers live at the top of `swipe-actions.tsx` and `pull-to-refresh.tsx`.
+This page records how the gestures in Bloopy behave, so new gestures feel the same: swipe actions, pull to refresh, the hold button, slide to confirm, and the wheel picker. The numbers live at the top of each component's file.
 
-Base UI has no primitive for these gestures. Bloopy writes the pointer handling itself, and keeps Base UI for everything people focus and press: each action is a Base UI `Button`.
+Base UI has no primitive for these gestures. Bloopy writes the pointer handling itself, and keeps Base UI for everything people focus and press: each swipe action and the hold button are a Base UI `Button`, slide to confirm is a Base UI `Slider`, and the wheel picker is a Base UI `RadioGroup`.
 
 ## Rules for every gesture
 
@@ -58,3 +58,51 @@ Not in v0.5: a full swipe that runs the outermost action, as in some mail apps. 
 | Mouse | A mouse can pull too, so the docs demo works on a desktop. |
 | Reduced motion | The content does not move. The indicator appears in place at the top, its ring fills, and the spinner fades instead of hopping. |
 | Errors | If `onRefresh` rejects, the content springs back with no cue. Show the error in your app, for example with a toast. |
+
+## Hold button
+
+| Topic | Decision |
+| --- | --- |
+| Start | A primary pointer press, or Space or Enter, starts the hold at once. The button sinks, as a pressed `Button` does. |
+| Duration | 1.5 seconds by default (`duration`). That is three times the 500ms that phones wait for a long press, so a tap or a long press never confirms by mistake. It is short enough that the fill moves steadily and people do not wonder if it works. Use a shorter duration, such as 800ms, for a mild action. |
+| Fill | A layer sweeps from the start edge to the end edge at a steady speed (linear), so the fill shows how much time is left. It is a deeper shade of the button: the button's edge color at 60%. It mirrors right to left. |
+| Ticks | A `tick` plays at a quarter, a half, and three quarters. The `success` cue plays when it confirms. Nothing plays when the hold starts, so a touch that turns into a scroll stays silent. |
+| Release early | The fill springs back with `ease-spring-soft` and `--duration-release`. Nothing runs. |
+| Cancel | `pointercancel` (a touch that turns into a scroll), a pointer that leaves the button, Escape, or focus that leaves the button. The key repeat does not restart the hold. |
+| Done | The fill stays full, a check pops in before the label, and the button stays done. Holding again does nothing. A controlled `done` that turns back to `false` lets people hold again. |
+| Phones | The button cancels `contextmenu` and sets `-webkit-touch-callout: none`, so a long hold does not open a menu or a callout. |
+| Keyboard and screen readers | It is a button. Its description is "Press and hold" (`holdLabel`). Space and Enter hold it. With VoiceOver and TalkBack, people double-tap and hold. |
+| Reduced motion | The fill still sweeps at the same steady speed, because it shows the progress. Letting go fades it back without a bounce, and the check does not pop. |
+
+## Slide to confirm
+
+| Topic | Decision |
+| --- | --- |
+| Primitive | A Base UI `Slider` from 0 to 100 in steps of 1, so the thumb follows a finger smoothly. Base UI gives the drag, the keys, the direction, and the `slider` role. |
+| Start | Only the thumb takes a pointer. Pressing the track does nothing, so a tap can never jump the thumb to the end. |
+| Axis | The thumb has `touch-action: pan-y`. A vertical move scrolls the page, and the browser cancels the drag. |
+| Range | The thumb stays inside the track (`thumbAlignment="edge"`). It moves with `translate`, not `inset-inline-start`, so the spring back stays on the compositor. The fill slides in behind it, and the words in the track fade out over the first 40%. |
+| Confirm | The moment the thumb reaches the end, even before the finger lifts. The `success` cue plays, and the thumb locks at the end with a check, or a spinner while `loading`. |
+| Release early | A drag that ends before the end springs the thumb back to the start with `ease-spring-soft` and `--duration-release`. |
+| Keys | Arrow keys move a quarter of the track, so four presses confirm. End confirms at once, and Home goes back. Keys leave the thumb where it is. Screen reader swipes move the same way. A step of 1 would take 100 presses. |
+| Reset | It stays done. A controlled `done` that turns back to `false` returns the thumb to the start, for example after a payment fails. |
+| Right to left | Base UI reads the direction, and the thumb starts at the right edge. The chevron flips. |
+| Reduced motion | The thumb and the fill go back with a short ease-out, without a bounce. |
+
+## Wheel picker
+
+| Topic | Decision |
+| --- | --- |
+| Primitive | A Base UI `RadioGroup`. Each row is a `Radio`, so the arrow keys, roving focus, the form value, and the screen reader roles come from Base UI. Bloopy adds Home, End, Page Up, and Page Down (five rows), which Base UI radio groups do not have. |
+| Scroll | Native scroll snap (`scroll-snap-type: y mandatory`, `scroll-snap-align: center`). A finger flings it with the platform's own momentum, and a mouse wheel and a trackpad spin it. Bloopy writes no pointer handling for the wheel. |
+| Rows | Five rows show, each 44px tall. The scroller has half its height less half a row of padding at the top and the bottom, so the first and the last row can reach the band. |
+| Band | A soft tint behind the middle row. A `WheelPickerGroup` draws one band across all its wheels. Rows fade toward the top and the bottom with a mask, so only `opacity` changes. |
+| Scroll to value | The row in the band gets `data-centered` at once, on each scroll frame. The value changes when the scroll rests: on `scrollend`, or 120ms after the last `scroll` event where `scrollend` is missing. Bloopy then clicks that row, so Base UI calls `onValueChange`. |
+| Value to scroll | When the value changes from a key, a press on a row, or the app, the wheel glides the chosen row into the band with `scrollTo`. The first time, it jumps without a glide. |
+| Ticks | A `tick` plays each time a row passes the band, at most once every 40ms. Ticks and value changes wait for the person to touch, scroll, or press a key on the wheel, so nothing plays or changes when the page loads. |
+| Disabled rows | A wheel that comes to rest on a disabled row glides back to the chosen row. |
+| Page scroll | The scroller keeps the default `overscroll-behavior`. At the first or the last row, the next wheel or swipe scrolls the page, so the wheel never traps it. Bloopy never cancels `wheel` or `touchmove`. |
+| In a sheet | Base UI's drawer leaves a touch on a scroller to the scroller, so a swipe spins the wheel and does not drag the sheet. |
+| Right to left | Wheels in a group follow the reading direction. A time reads hours first in every language, so the docs give a time group `dir="ltr"`. |
+| Not in v0.12 | A wheel that loops, as some phone clocks do, from 59 back to 00. Native scroll snap has an end, and a loop needs copies of the rows that screen readers would read twice. |
+| Reduced motion | `scroll-behavior` turns to `auto`, so a key or a press jumps to the row instead of gliding. A fling keeps the platform's own momentum, because the finger drives it. |

@@ -4390,6 +4390,99 @@ const docs = {
       "With reduced motion, the row does not shake, and a lost heart turns gray without popping off.",
     ],
   },
+  "hold-button": {
+    demos: ["hold-button", "hold-button-variants"],
+    item: "hold-button",
+    lede: "A button that people press and hold to confirm. A fill sweeps across while they hold, and springs back if they let go early.",
+    notes: [
+      'Use it for an action that is hard to undo but does not need a dialog, such as "Hold to delete" or "Hold to reset your streak". For an action that loses a lot, use an alert dialog.',
+      'Write the label as the instruction: "Hold to delete course". When it is done, change the label to what happened, such as "Course deleted".',
+      "It confirms after `duration`, 1.5 seconds by default: three times as long as a long press, so a tap never confirms by mistake.",
+      "It stays done after it confirms. Pass `done` to control it, and set it back to `false` to let people hold again, for example after an error.",
+      "A tick plays at each quarter while people hold, and the success cue when it is done, with a `FeedbackProvider`.",
+      "It takes the `variant`, `size`, and `block` of a `Button`. The gesture design is in docs/design/gestures.md in the repository.",
+    ],
+    baseUi: "button",
+    api: [
+      {
+        name: "HoldButton",
+        baseUi: "Button",
+        props: [
+          {
+            name: "onConfirm",
+            type: "() => void",
+            description:
+              "Called once, when people have held the button for the whole `duration`.",
+          },
+          {
+            name: "duration",
+            type: "number",
+            default: "1500",
+            description: "How long people hold, in milliseconds.",
+          },
+          {
+            name: "done",
+            type: "boolean",
+            description:
+              "Whether the button is done, when you control it. Without it, the button stays done after it confirms.",
+          },
+          {
+            name: "variant",
+            type: '"primary" | "secondary" | "soft" | "success" | "warning" | "info" | "destructive" | "ghost"',
+            default: '"primary"',
+            description: "The color, as on a `Button`.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg"',
+            default: '"md"',
+            description: "The height and text size.",
+          },
+          {
+            name: "block",
+            type: "boolean",
+            default: "false",
+            description: "Stretches the button to the full width.",
+          },
+          {
+            name: "holdLabel",
+            type: "string",
+            default: '"Press and hold"',
+            description:
+              "The description that screen readers read after the name. Translate it with your app.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays ticks while people hold and the success cue when it is done. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims the button and stops the hold.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Space Enter",
+        action:
+          "Hold the key to fill the button. Let go early to cancel. The key repeat does not restart it.",
+      },
+      { keys: "Escape", action: "Cancels a hold in progress." },
+    ],
+    accessibility: [
+      'It is a button. Its name is the label, and its description is "Press and hold". Change the words with `holdLabel`.',
+      "Holding Space or Enter fills it, as a finger or a mouse does. Moving focus away cancels the hold.",
+      "With VoiceOver and TalkBack, double-tap and hold. For people who cannot hold, keep another way to do the same thing, such as a setting with an alert dialog, or keep the action easy to undo.",
+      "A touch that turns into a scroll cancels the hold, and so does a pointer that slides off the button.",
+      "With reduced motion, the fill still sweeps at a steady speed, because it shows the progress. Letting go fades it back without a bounce, and the check does not pop.",
+    ],
+  },
   kbd: {
     anatomy: `<KbdGroup>
   <Kbd />
@@ -7566,6 +7659,106 @@ const docs = {
       "With reduced motion, the thumb grows without the spring.",
     ],
   },
+  "slide-to-confirm": {
+    demos: ["slide-to-confirm", "slide-to-confirm-tones"],
+    item: "slide-to-confirm",
+    lede: 'A chunky thumb that people drag across a track to confirm, such as "Slide to pay". Reaching the end confirms. Letting go early springs the thumb back.',
+    notes: [
+      "Use it for one deliberate action at the bottom of a screen, such as paying or starting a timed test. For a quieter confirm in a list or a dialog, use a hold button.",
+      "The thumb confirms when it reaches the end, and stays done. Pass `loading` while your app works, and change `doneLabel` to what happened.",
+      "Pass `done` to control it. Set it back to `false` to let people slide again, for example after a payment fails.",
+      "Only the thumb moves. Pressing the track does nothing, so a tap never confirms.",
+      "The success cue plays when it confirms, with a `FeedbackProvider`.",
+      "It mirrors right to left. The gesture design is in docs/design/gestures.md in the repository.",
+    ],
+    baseUi: "slider",
+    api: [
+      {
+        name: "SlideToConfirm",
+        baseUi: "Slider.Root",
+        props: [
+          {
+            name: "label",
+            type: "string",
+            description:
+              'Required. The words in the track, such as "Slide to pay". They also name the thumb for screen readers.',
+          },
+          {
+            name: "doneLabel",
+            type: "string",
+            default: "label",
+            description:
+              'The words in the track when it is done, such as "Paid".',
+          },
+          {
+            name: "onConfirm",
+            type: "() => void",
+            description: "Called once, when the thumb reaches the end.",
+          },
+          {
+            name: "done",
+            type: "boolean",
+            description:
+              "Whether it is done, when you control it. Without it, it stays done after it confirms.",
+          },
+          {
+            name: "loading",
+            type: "boolean",
+            default: "false",
+            description:
+              "Shows a spinner on the thumb after it confirms, while your app works.",
+          },
+          {
+            name: "loadingLabel",
+            type: "string",
+            default: '"Loading"',
+            description: "What screen readers hear while `loading`.",
+          },
+          {
+            name: "tone",
+            type: '"primary" | "success" | "info" | "warning" | "destructive"',
+            default: '"primary"',
+            description: "The color of the thumb and the fill.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays the success cue when it confirms. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Turns it gray and stops the slide.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowRight ArrowUp",
+        action:
+          "Moves the thumb a quarter of the way toward the end. In a right-to-left layout, ArrowLeft moves toward the end.",
+      },
+      {
+        keys: "ArrowLeft ArrowDown",
+        action: "Moves the thumb a quarter of the way back.",
+      },
+      { keys: "End", action: "Moves the thumb to the end, which confirms." },
+      { keys: "Home", action: "Moves the thumb back to the start." },
+    ],
+    accessibility: [
+      "The thumb has the `slider` role. Its name is the `label`, and its value is a percentage, then the `doneLabel` when it is done, or the `loadingLabel` while it loads.",
+      "The keys move a quarter of the track at a time, and End jumps to the end, so four presses or one confirm. Screen reader swipes move the same way.",
+      "The keys leave the thumb where it is. Only a drag that ends early springs back.",
+      "The words in the track are hidden from screen readers, because they are the thumb's name.",
+      "It has `aria-busy` while `loading`.",
+      "A vertical move on the thumb scrolls the page, so the slider never traps a scroll.",
+      "With reduced motion, the thumb and the fill go back without a bounce.",
+    ],
+  },
   "speech-bubble": {
     demos: ["speech-bubble", "speech-bubble-below"],
     item: "speech-bubble",
@@ -8912,6 +9105,118 @@ const docs = {
       "The title is a heading, so screen reader users can jump to it.",
       "Icon buttons in the bar need an `aria-label`, such as Back or Search.",
       "The edge fades in without movement, so it is the same with reduced motion.",
+    ],
+  },
+  "wheel-picker": {
+    anatomy: `<WheelPickerGroup>
+  <WheelPicker>
+    <WheelPickerItem />
+  </WheelPicker>
+</WheelPickerGroup>`,
+    demos: ["wheel-picker", "wheel-picker-sheet"],
+    item: "wheel-picker",
+    lede: "A phone-style wheel that people spin to pick one value, such as a time, an age, or a quantity. A band in the middle shows the chosen row, and each step ticks.",
+    notes: [
+      "Use it on a phone for a value from a long, ordered list, often in a sheet. For a short list, use a select or a radio group. For a small count, use a number stepper.",
+      "Put several wheels in a `WheelPickerGroup` for hours and minutes, or a day, a month, and a year. The group draws one band across them. Put a separator, such as a colon, between wheels as a `span` with `aria-hidden`.",
+      "Pass `value` or `defaultValue`, so the wheel starts on a row. The value changes when the wheel comes to rest, not while it spins.",
+      "It scrolls with the platform's own scroll snap, so a finger, a mouse wheel, and a trackpad all spin it. At the first or last row, the scroll moves on to the page, so the wheel never traps it.",
+      "Press a row to spin to it. A soft tick plays as each row passes the band, with a `FeedbackProvider`. It does not tick when the page loads.",
+      'A time reads hours first, from left to right, in every language. Give a time group `dir="ltr"`, so a right-to-left layout does not swap the hours and the minutes. Let a date follow the reading direction.',
+      "The wheel does not loop: after 59 comes the end, not 00.",
+    ],
+    baseUi: "radio-group",
+    api: [
+      {
+        name: "WheelPicker",
+        baseUi: "RadioGroup",
+        description: "One wheel. It renders a Base UI radio group.",
+        props: [
+          {
+            name: "value",
+            type: "Value",
+            description: "The chosen value, when you control it.",
+          },
+          {
+            name: "defaultValue",
+            type: "Value",
+            description:
+              "The value chosen at the start, when the wheel controls itself.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: Value, details) => void",
+            description:
+              "Called when the wheel comes to rest on another row, or a key or a press picks one.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a soft tick as each row passes the band. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims the wheel and stops it.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description: "The field name, when the wheel is part of a form.",
+          },
+        ],
+      },
+      {
+        name: "WheelPickerItem",
+        baseUi: "Radio.Root",
+        description: "One row. Give it a `value` and the words people see.",
+        props: [
+          {
+            name: "value",
+            type: "Value",
+            description: "Required. The value the row stands for.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description:
+              "Dims the row. A wheel that stops on it glides back to the chosen row.",
+          },
+        ],
+      },
+      {
+        name: "WheelPickerGroup",
+        description:
+          "Wheels side by side, with one band across them. It renders a `div` with the `group` role.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action: "Moves to the chosen row of each wheel in turn.",
+      },
+      {
+        keys: "ArrowDown ArrowRight",
+        action: "Picks the next row.",
+      },
+      {
+        keys: "ArrowUp ArrowLeft",
+        action: "Picks the row before.",
+      },
+      { keys: "PageDown PageUp", action: "Moves five rows down or up." },
+      { keys: "Home End", action: "Picks the first or the last row." },
+    ],
+    accessibility: [
+      'Each wheel is a radio group, and each row is a radio, so screen readers read "Minutes, radio group, 30, 7 of 12". Name each wheel with `aria-label` or `aria-labelledby`, and name a `WheelPickerGroup` too.',
+      "Base UI gives the arrow keys and roving focus. Bloopy adds Home, End, Page Up, and Page Down, which Base UI radio groups do not have.",
+      "Screen readers can also move with their own swipes or arrow keys, which pick the next radio, and the wheel spins to it.",
+      "Rows fade toward the top and the bottom, but every row stays in the accessibility tree.",
+      "With reduced motion, a key or a press jumps to the row instead of gliding.",
     ],
   },
   "xp-bar": {

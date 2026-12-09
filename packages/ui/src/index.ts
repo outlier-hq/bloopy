@@ -701,6 +701,29 @@ export { PullToRefresh } from "./components/pull-to-refresh.tsx";
 
 export type { PullToRefreshProps } from "./components/pull-to-refresh.tsx";
 
+export { HoldButton } from "./components/hold-button.tsx";
+
+export type { HoldButtonProps } from "./components/hold-button.tsx";
+
+export { SlideToConfirm } from "./components/slide-to-confirm.tsx";
+
+export type {
+  SlideToConfirmProps,
+  SlideToConfirmTone,
+} from "./components/slide-to-confirm.tsx";
+
+export {
+  WheelPicker,
+  WheelPickerGroup,
+  WheelPickerItem,
+} from "./components/wheel-picker.tsx";
+
+export type {
+  WheelPickerGroupProps,
+  WheelPickerItemProps,
+  WheelPickerProps,
+} from "./components/wheel-picker.tsx";
+
 export {
   Table,
   TableBody,

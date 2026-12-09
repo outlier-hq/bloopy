@@ -299,6 +299,30 @@ export const registry = {
       files: ["src/components/pull-to-refresh.tsx"],
     },
     {
+      name: "hold-button",
+      type: "registry:ui",
+      title: "Hold button",
+      description:
+        'A button that people press and hold to confirm, such as "Hold to delete". A fill sweeps across while they hold, and springs back if they let go early.',
+      files: ["src/components/hold-button.tsx"],
+    },
+    {
+      name: "slide-to-confirm",
+      type: "registry:ui",
+      title: "Slide to confirm",
+      description:
+        'A chunky thumb that people drag across a track to confirm, such as "Slide to pay". It springs back if they let go early, and works with the arrow keys.',
+      files: ["src/components/slide-to-confirm.tsx"],
+    },
+    {
+      name: "wheel-picker",
+      type: "registry:ui",
+      title: "Wheel picker",
+      description:
+        "A phone-style wheel that people spin to pick a time, an age, or a quantity, with a soft tick at each step. It uses native scroll snap and works with the keyboard.",
+      files: ["src/components/wheel-picker.tsx"],
+    },
+    {
       name: "accordion",
       type: "registry:ui",
       title: "Accordion",
