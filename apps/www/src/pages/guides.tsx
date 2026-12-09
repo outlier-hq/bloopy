@@ -529,6 +529,7 @@ export const App = () => (
         "Flip icons that point, such as arrows, with `rtl:-scale-x-100`. Leave icons of real things, such as a clock, as they are.",
         'Pass `side="inline-start"` or `side="inline-end"` to a tooltip or popover to place it by reading direction.',
         'Set `dir="ltr"` on code and other text that always reads left to right.',
+        "In a chart, use `ChartXAxis` and `ChartYAxis`. Right to left, the categories run from the right, the value axis sits on the right, and the arrow keys follow. Numbers on the value axis still grow upward.",
         "To switch direction while the app runs, change `dir` on `html` first, then the provider, so the tab and segment pills measure the mirrored layout.",
         'Set the direction once, on `html`. Tailwind\'s `rtl:` variant matches anything inside a right-to-left element, so a `dir="ltr"` box inside a right-to-left page still gets `rtl:` styles.',
       ]}

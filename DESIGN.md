@@ -108,6 +108,8 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Preview a profile or a lesson behind a link, on hover | `PreviewCard` | A `Tooltip` with rich content, or a `Popover` that opens on hover |
 | Scroll a list inside a fixed space, with styled scrollbars | `ScrollArea` | A `div` with `overflow-auto` and browser scrollbars |
 | Let people resize a split view on a desktop or tablet, such as a list next to its detail | `ResizablePanelGroup`, `ResizablePanel`, and `ResizableHandle` (one panel or a `Sheet` on phones) | A `div` you resize with your own pointer code, or panels people must drag on a phone |
+| Show a trend or compare amounts, such as XP each day this week | `ChartContainer` with `ChartBar`, `ChartLine`, or `ChartArea`, and a sentence or `Table` that says the same | A grid of `div`s as bars, or a chart with no text alternative |
+| Show one amount in a known range | `Meter` or `ProgressRing` | A chart with one bar |
 
 ## Buttons
 
@@ -123,6 +125,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 - Put text on a soft tint with its `-ink` token: `bg-success-soft text-success-ink`.
 - Put text on a fill with its `-foreground` token: `bg-primary text-primary-foreground`.
 - Use the candy hues (`grape`, `bubblegum`, `tangerine`, `lemon`, `mint`, `sky`, `cherry`) for decoration, such as medals and mascot colors. Use roles for meaning.
+- Color chart series with `--chart-1` to `--chart-5`, in order, through a chart `config`. Do not color a series with a candy fill such as `--lemon`: the fills are too light to read as a mark.
 - Keep `xp` (lemon) for XP, `streak` (tangerine) for streaks, and `heart` (cherry) for lives, so they mean the same thing everywhere.
 - Do not add colors. To rebrand, pick a theme preset (`theme-blueberry`, `theme-lagoon`, `theme-licorice`, `theme-sorbet`, or `theme-toffee`), or tune one in the theme editor at https://outlier-hq.github.io/bloopy/themes and paste its CSS. Change role tokens by hand only for what the editor does not cover.
 - Keep contrast: 4.5:1 for text, and 3:1 for the focus ring (`--ring`) and the edges of controls (`--input`). Card edges (`--border`) are decoration and may stay soft. Check a new token pair before you use it.

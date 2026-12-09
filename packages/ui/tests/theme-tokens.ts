@@ -133,8 +133,8 @@ const roles = [
 ];
 
 /**
- * The pairs every theme must pass. Text needs 4.5:1. The focus ring and the edges of controls
- * need 3:1 (WCAG 1.4.11). See docs/design/foundations.md.
+ * The pairs every theme must pass. Text needs 4.5:1. The focus ring, the edges of controls, and
+ * the chart series colors need 3:1 (WCAG 1.4.11). See docs/design/foundations.md.
  */
 export const contrastPairs: Pair[] = [
   ...["background", "card", "popover", "muted"].map((on) => ({
@@ -158,4 +158,8 @@ export const contrastPairs: Pair[] = [
     { min: 3, on, text: "ring" },
     { min: 3, on, text: "input" },
   ]),
+  // Chart marks are graphics that people need to read, so they need 3:1 too.
+  ...["background", "card"].flatMap((on) =>
+    [1, 2, 3, 4, 5].map((series) => ({ min: 3, on, text: `chart-${series}` }))
+  ),
 ];

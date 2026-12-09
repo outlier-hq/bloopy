@@ -122,6 +122,16 @@ describe("themes", () => {
     ).toStrictEqual([]);
   });
 
+  // A preset sets its own chart colors, led by its primary color, in light and dark mode.
+  it.each(presets)("%s sets its own chart colors", (file) => {
+    const { light, dark } = tokenBlocks(readStylesheet(file));
+    const series = [1, 2, 3, 4, 5].map((index) => `--chart-${index}`);
+
+    expect(
+      series.filter((name) => !(name in light && name in dark))
+    ).toStrictEqual([]);
+  });
+
   // The site names a preset's registry item after its file (apps/www/src/lib/theme.ts).
   it("ships every preset as a registry:theme item named after its file", () => {
     const shipped = registry.items

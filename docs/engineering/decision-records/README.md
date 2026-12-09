@@ -38,6 +38,7 @@ Do not change the decision in an approved ADR. Write a new ADR, set the old one 
 | [ADR-0003](0003-host-on-github-pages-for-v0-1.md) | Host on GitHub Pages for v0.1 | `proposed` | 2026-12-09 |
 | [ADR-0004](0004-build-the-calendar-on-react-day-picker.md) | Build the calendar on react-day-picker | `approved` | 2026-12-09 |
 | [ADR-0005](0005-build-the-data-table-on-tanstack-table-v9.md) | Build the data table on TanStack Table v9 | `approved` | 2026-12-09 |
+| [ADR-0006](0006-build-the-chart-on-recharts.md) | Build the chart on Recharts | `approved` | 2026-12-09 |
 | [ADR-0007](0007-highlight-code-with-shiki.md) | Highlight code with Shiki | `approved` | 2026-12-09 |
 | [ADR-0008](0008-build-resizable-panels-on-react-resizable-panels.md) | Build resizable panels on react-resizable-panels | `approved` | 2026-12-09 |
 

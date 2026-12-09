@@ -128,6 +128,7 @@ export const docGroups: DocGroup[] = [
       { slug: "scroll-area", title: "Scroll area" },
       { slug: "resizable", title: "Resizable" },
       { slug: "meter", title: "Meter" },
+      { slug: "chart", title: "Chart" },
     ],
     title: "Desktop",
   },

@@ -30,7 +30,9 @@
     "@tanstack/react-table": "catalog:",
     "clsx": "catalog:",
     "react-day-picker": "catalog:",
+    "react-is": "catalog:",
     "react-resizable-panels": "catalog:",
+    "recharts": "catalog:",
     "shiki": "catalog:",
     "tailwind-merge": "catalog:"
   },

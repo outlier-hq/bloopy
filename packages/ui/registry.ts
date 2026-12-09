@@ -692,6 +692,14 @@ export const registry = {
       files: ["src/components/meter.tsx"],
     },
     {
+      name: "chart",
+      type: "registry:ui",
+      title: "Chart",
+      description:
+        "Bar, line, and area charts on Recharts, with chunky candy bars, thick round lines, a popover tooltip, and legend pills. Each series takes a Bloopy color from a config.",
+      files: ["src/components/chart.tsx"],
+    },
+    {
       name: "collapsible",
       type: "registry:ui",
       title: "Collapsible",
