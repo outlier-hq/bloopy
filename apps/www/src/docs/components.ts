@@ -2638,6 +2638,147 @@ const docs = {
       "With reduced motion, the panel opens and closes at once, and the chevron flips without the spring.",
     ],
   },
+  "color-picker": {
+    anatomy: `<ColorPicker />
+<ColorSwatch />`,
+    demos: ["color-picker", "color-picker-custom", "color-picker-popover"],
+    item: "color-picker",
+    lede: "Lets people pick a color, such as an avatar or a team color. Big round swatches press like candy, and the picked one gets a check. Sliders and a hex field mix any color.",
+    notes: [
+      'Name it with `aria-labelledby` that points at a visible title, such as "Team color", or with `aria-label`.',
+      'The value is a lowercase hex code, such as `"#815ae4"`, so you can store it and send it anywhere. `null` means no color yet.',
+      "The default swatches are the six palette colors. They follow the theme: a swatch gives the hex code of its color in the current theme and mode. Pass `swatches` with your own `label` and `color` for other colors. A color can be a palette name, a hex code, or any CSS color, such as `var(--brand)`.",
+      "Pass `custom` for sliders and a hex field. The sliders are hue, saturation, and lightness (HSL), not OKLCH. A hex code holds exactly the sRGB colors, and HSL covers exactly those, so every slider position is a real color and the sliders never get stuck at the edge of what a screen can show. Lightness and chroma would feel more even, but many OKLCH positions have no hex code.",
+      "There is no square saturation area. It needs a two-dimensional keyboard control that Base UI does not have, and Bloopy does not write one by hand. The three sliders do the same job with the keyboard and screen readers.",
+      "Put it in a `Popover` for a compact trigger, as the last demo does. On a phone, a `Sheet` works too.",
+      "Show a picked color with `ColorSwatch`, such as next to a team name. Give it a `label` when no text says the color.",
+      "Pass `name` to submit the hex code with a form.",
+    ],
+    baseUi: "radio-group",
+    api: [
+      {
+        name: "ColorPicker",
+        description:
+          "Swatches in a `RadioGroup`, and an optional custom section of Base UI `Slider`s and a hex field. All the props of a `div` pass through.",
+        props: [
+          {
+            name: "value",
+            type: "string | null",
+            description:
+              "The picked color as a hex code, when you control it. `null` is no color.",
+          },
+          {
+            name: "defaultValue",
+            type: "string | null",
+            default: "null",
+            description:
+              "The color at the start, when the picker controls itself.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: string) => void",
+            description:
+              'Called with the new color as a lowercase hex code, such as `"#815ae4"`.',
+          },
+          {
+            name: "swatches",
+            type: "{ label: string; color: string }[]",
+            default: "colorPickerSwatches",
+            description:
+              "The colors to pick from. `color` is a palette name, a hex code, or any CSS color. `label` is the name screen readers hear.",
+          },
+          {
+            name: "custom",
+            type: "boolean",
+            default: "false",
+            description:
+              "Shows the hue, saturation, and lightness sliders and the hex field.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims the picker and stops changes.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description: "Submits the hex code with a form, under this name.",
+          },
+          {
+            name: "labels",
+            type: "{ swatches, hue, saturation, lightness, hex }",
+            description:
+              'The words for screen readers and the hex field. By default, "Colors", "Hue", "Saturation", "Lightness", and "Hex code". Pass them to translate.',
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a pop when people pick a swatch, and ticks while they slide. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "ColorSwatch",
+        description:
+          "A round blob of one color on a solid edge. It is not pressable.",
+        props: [
+          {
+            name: "color",
+            type: "string",
+            description:
+              'Required. A palette name, such as `"grape"`, or any CSS color, such as `"#ff8800"`.',
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg"',
+            default: '"md"',
+            description: "24px, 32px, or 48px.",
+          },
+          {
+            name: "label",
+            type: "string",
+            description:
+              "The name of the color for screen readers. Without it, the swatch is hidden from them.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action:
+          "Moves to the picked swatch, or the first one, then to each slider, then to the hex field.",
+      },
+      {
+        keys: "ArrowRight ArrowDown ArrowLeft ArrowUp",
+        action:
+          "On a swatch, moves to the next or previous swatch and picks it. On a slider, changes the value by 1. Left and right swap in right-to-left text.",
+      },
+      {
+        keys: "PageUp PageDown",
+        action: "On a slider, changes the value by 10.",
+      },
+      {
+        keys: "Home End",
+        action: "On a slider, moves to the lowest or highest value.",
+      },
+      {
+        keys: "Enter",
+        action:
+          "In the hex field, applies the code. A full six-digit code applies as you type, and a three-digit one, such as `#f80`, on Enter or when you leave the field.",
+      },
+    ],
+    accessibility: [
+      'The picker is a group with your name. The swatches are a radio group named "Colors", and each swatch is a radio named by its `label`, such as "Grape".',
+      "The picked swatch shows a check in a white bubble, so the choice does not rely on color alone.",
+      'Each slider has the `slider` role, a name such as "Hue", and a value such as "200 degrees" or "60%". The gradient on each track shows what each position gives.',
+      'The hex field has a visible label, "Hex code". A code that is not valid goes back to the picked color when you leave the field.',
+      "With reduced motion, the check appears without the spring and the slider knob does not grow.",
+    ],
+  },
   combobox: {
     anatomy: `<Combobox>
   <ComboboxInput />
@@ -4272,6 +4413,235 @@ const docs = {
     keyboard: [],
     accessibility: [
       "The fieldset is a group, named by its legend. Screen readers read the legend when focus enters the group.",
+    ],
+  },
+  "file-upload": {
+    anatomy: `<Field>
+  <FieldLabel />
+  <FileUpload>
+    <FileUploadDropzone>
+      <FileUploadTrigger />
+    </FileUploadDropzone>
+    <FileUploadError />
+    <FileUploadList>
+      <FileUploadItem />
+    </FileUploadList>
+  </FileUpload>
+  <FieldDescription />
+</Field>`,
+    demos: ["file-upload", "file-upload-multiple"],
+    item: "file-upload",
+    lede: "Lets people add files, such as a profile photo or homework. A big button opens the file dialog, and on a desktop people can drop files on the dashed zone too.",
+    notes: [
+      'Put it in a `Field` with a `FieldLabel`. The trigger is a button, so give the label `nativeLabel={false} render={<div />}`, as for `DatePicker`. The label and the button text name it together, such as "Profile photo, Choose a photo".',
+      'On a phone, the whole zone is one big target and the button says what happens, such as "Choose a photo". Drag and drop is only an extra, so hide words such as "or drop it here" on touch screens with `pointer-coarse:hidden`.',
+      'Pass `accept`, `maxSize` in bytes, and `maxFiles` with `multiple`. Files that break a rule are not added, and `FileUploadError` says why, such as "photo.heic is not a type of file you can add here." Read them with `onFileReject`.',
+      "Without `multiple`, a new pick replaces the file. With `multiple`, each pick adds to the files already there, and the same file is not added twice.",
+      "It does not upload. Send the files from `onValueChange`, and pass each file's `progress` from 0 to 100 to its `FileUploadItem`, through the `renderItem` prop of `FileUploadList`. Pass `error` when an upload fails.",
+      'Pass `capture="user"` or `capture="environment"` to open the camera on a phone. People can then only take a new photo, so leave it out when they may want one from their gallery.',
+      "Pass `name` to submit the files with a native form, or read them with `new FormData(form)`. Base UI `Form` gives `onFormSubmit` the file names only, so keep the files in state, as the second demo does.",
+      "It plays a pop when files are added and the error cue when some are not. Pass `cue={false}` to turn them off.",
+    ],
+    api: [
+      {
+        name: "FileUpload",
+        description:
+          'Holds the files and a hidden `<input type="file">`. All the props of a `div` pass through.',
+        props: [
+          {
+            name: "value",
+            type: "File[]",
+            description: "The files, when you control them.",
+          },
+          {
+            name: "defaultValue",
+            type: "File[]",
+            description:
+              "The files at the start, when the upload controls itself.",
+          },
+          {
+            name: "onValueChange",
+            type: "(files: File[]) => void",
+            description:
+              "Called with all the files after people add or remove some.",
+          },
+          {
+            name: "accept",
+            type: "string",
+            description:
+              'The file types people can pick, as in `<input accept>`, such as `"image/*"` or `".pdf,.docx"`. Dropped files are checked too.',
+          },
+          {
+            name: "multiple",
+            type: "boolean",
+            default: "false",
+            description:
+              "Lets people pick more than one file. Each pick adds to the files already there.",
+          },
+          {
+            name: "maxFiles",
+            type: "number",
+            description:
+              "The most files people can add. It is 1 without `multiple`.",
+          },
+          {
+            name: "maxSize",
+            type: "number",
+            description:
+              "The biggest file in bytes. For 5 MB, pass `5_000_000`.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description:
+              "Submits the files with a native form, under this name.",
+          },
+          {
+            name: "capture",
+            type: '"user" | "environment"',
+            description:
+              "Opens the front or the back camera on a phone, instead of the file list.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description:
+              "Grays out the zone and stops picks, drops, and removes.",
+          },
+          {
+            name: "onFileReject",
+            type: '(rejections: { file: File; reason: "type" | "size" | "count" }[]) => void',
+            description: "Called with the files that were not added, and why.",
+          },
+          {
+            name: "getErrorMessage",
+            type: "(rejections, limits) => string",
+            description:
+              "The message for files that were not added. Pass it to translate the words.",
+          },
+          {
+            name: "getAnnouncement",
+            type: '(change: { type: "add"; files } | { type: "remove"; file }) => string',
+            description:
+              'What screen readers hear when files are added or removed, such as "Added photo.png." Pass it to translate the words.',
+          },
+          {
+            name: "getRemoveLabel",
+            type: "(file: File) => string",
+            description:
+              'The name of each remove button. By default, "Remove photo.png".',
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a pop when files are added, and the error cue when some are not. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "FileUploadDropzone",
+        description:
+          "The dashed zone people drop files on. A click anywhere in it opens the file dialog. It lights up while files are dragged over it, and turns red after a rejected pick.",
+        props: [],
+      },
+      {
+        name: "FileUploadTrigger",
+        description:
+          "The button that opens the file dialog. It is a `Button` and the control of its `Field`, so it takes `variant`, `size`, and `block`.",
+        props: [
+          {
+            name: "variant",
+            type: "ButtonVariant",
+            default: '"soft"',
+            description: "The look of the button.",
+          },
+        ],
+      },
+      {
+        name: "FileUploadError",
+        baseUi: "Field.Error",
+        description:
+          "Says why the last files were not added. It shakes in and describes the trigger. Pass `children` to replace the message.",
+        props: [],
+      },
+      {
+        name: "FileUploadList",
+        description:
+          "A list of the files, with a `FileUploadItem` for each. It shows nothing when there are no files.",
+        props: [
+          {
+            name: "renderItem",
+            type: "(file: File, index: number) => ReactNode",
+            description:
+              "Returns the item for a file, to add `progress` or an `error`, such as `(file) => <FileUploadItem file={file} progress={progress} />`.",
+          },
+        ],
+      },
+      {
+        name: "FileUploadItem",
+        description:
+          "One file: a thumbnail, the name, the size, an optional progress bar, and a remove button.",
+        props: [
+          {
+            name: "file",
+            type: "File",
+            description: "Required. The file to show.",
+          },
+          {
+            name: "progress",
+            type: "number",
+            description:
+              "The upload progress from 0 to 100. Leave it out when nothing is uploading. The bar turns green at 100.",
+          },
+          {
+            name: "preview",
+            type: "boolean",
+            default: "true",
+            description:
+              "Shows a thumbnail of an image. Other files show a file icon.",
+          },
+          {
+            name: "error",
+            type: "ReactNode",
+            description:
+              'A message in place of the size, such as "Upload failed". It turns the item red.',
+          },
+          {
+            name: "removable",
+            type: "boolean",
+            default: "true",
+            description: "Shows the remove button.",
+          },
+          {
+            name: "children",
+            type: "ReactNode",
+            description:
+              "Extra content before the remove button, such as a Retry button.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action: "Moves to the trigger, then to each remove button.",
+      },
+      {
+        keys: "Enter Space",
+        action:
+          "On the trigger, opens the file dialog. On a remove button, removes the file.",
+      },
+    ],
+    accessibility: [
+      'The file input is a real `<input type="file">`, hidden, and the trigger button opens it. Keyboard and screen reader users never need to drag.',
+      'In a `Field`, the trigger\'s name is the label and its text, such as "Profile photo, Choose a photo". `FieldDescription` and `FileUploadError` describe it.',
+      'A polite live region says what changed, such as "Added 2 files.", "Removed photo.png.", or why files were not added.',
+      'Each remove button is named after its file, such as "Remove photo.png". After a remove, focus moves to the next remove button, or to the trigger.',
+      "Each progress bar has the `progressbar` role, named after its file.",
+      "With reduced motion, the zone does not grow while files are dragged over it, and the error does not shake.",
     ],
   },
   form: {
@@ -6158,6 +6528,134 @@ const docs = {
       'The current page has `aria-current="page"`, so screen readers announce it.',
       "A turned-off link keeps the `link` role and has `aria-disabled`, so screen readers read it as dimmed. It has no `href`, so it does not take focus.",
       "The arrows mirror in a right-to-left layout.",
+    ],
+  },
+  poll: {
+    anatomy: `<Poll>
+  <PollQuestion />
+  <PollOption />
+  <PollTotal />
+</Poll>`,
+    demos: ["poll", "poll-revealed"],
+    item: "poll",
+    lede: "A question people vote on with one tap. Then each option becomes a bar that fills to its share with a spring, with the percentage, the count, and a check on their own vote.",
+    notes: [
+      "Your app owns the counts. Pass them as `results`, keyed by each option's `value`. In `onVote`, add the vote to `results` and send it to your server.",
+      "One tap votes, so there is no Submit button. Use it for quick, low-stakes questions. For a quiz answer, use `ChoiceGroup` and a Check button.",
+      "Pass `value` when the person voted before, so the poll opens on the results. Pass `revealed` to show the results without a vote, such as after the poll closes.",
+      "The percentages are whole numbers that add up to 100. The bars fill when the results appear, and move when `results` change.",
+      'Add a `PollTotal` for the total line, such as "128 votes". Pass `children` to say more, such as "1,284 votes · Poll closed".',
+      'Pass `getCountLabel` and `yourVoteLabel` to translate the words, such as "128 votes" and "Your vote".',
+      "People pick one option. A poll with many answers needs a Submit step, so it is not built in. Use a `CheckboxGroup` and a `Button`.",
+      "It plays a pop on the vote. Pass `cue={false}` to turn it off.",
+    ],
+    api: [
+      {
+        name: "Poll",
+        description:
+          "Holds the question, the options, and the results. All the props of a `div` pass through.",
+        props: [
+          {
+            name: "results",
+            type: "Record<string, number>",
+            description:
+              "Required. The count of votes for each option, keyed by its `value`.",
+          },
+          {
+            name: "value",
+            type: "string | null",
+            description:
+              "The option the person voted for, when you control it. Pass it for a vote cast before.",
+          },
+          {
+            name: "defaultValue",
+            type: "string | null",
+            default: "null",
+            description:
+              "The vote at the start, when the poll controls itself.",
+          },
+          {
+            name: "onVote",
+            type: "(value: string) => void",
+            description:
+              "Called when the person votes. Add the vote to `results` here.",
+          },
+          {
+            name: "revealed",
+            type: "boolean",
+            default: "false",
+            description:
+              "Shows the results without a vote. People cannot vote.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description:
+              "Dims the options and stops votes, such as before people sign in.",
+          },
+          {
+            name: "getCountLabel",
+            type: "(count: number) => string",
+            description:
+              'How a count reads. By default, "1 vote" and "128 votes".',
+          },
+          {
+            name: "yourVoteLabel",
+            type: "string",
+            default: '"Your vote"',
+            description:
+              "The words that mark the person's own choice for screen readers.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description: "Plays a pop on the vote. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "PollQuestion",
+        description:
+          "The question. It names the poll. It is a `p`. Pass `render={<h2 />}` to make it a heading.",
+        props: [],
+      },
+      {
+        name: "PollOption",
+        description:
+          "One option. Before the vote it is a big button. After the vote it shows its bar, percentage, and count.",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            description: "Required. The key of this option in `results`.",
+          },
+        ],
+      },
+      {
+        name: "PollTotal",
+        description:
+          'The total line, such as "128 votes". Pass `children` to replace the words.',
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action: "Moves between the options.",
+      },
+      {
+        keys: "Enter Space",
+        action: "Votes for the focused option.",
+      },
+    ],
+    accessibility: [
+      "The poll is a group named by `PollQuestion`. Before the vote, each option is a button.",
+      'Right after the vote, focus stays on the poll, and a status region reads the results once, such as "Before school or work, 31%, 45 votes, Your vote".',
+      'Each result also reads as one line in browse mode, with its percentage, count, and "Your vote" on the person\'s choice. The bars are hidden from screen readers.',
+      "The person's own choice has a check and a colored edge, so it does not rely on color alone.",
+      "With reduced motion, the bars appear at their share without the spring.",
     ],
   },
   popover: {
