@@ -36,7 +36,7 @@ Do not change the decision in an approved ADR. Write a new ADR, set the old one 
 | [ADR-0001](0001-build-on-base-ui-and-tailwind.md) | Build on Base UI and Tailwind CSS v4 | `proposed` | 2026-12-09 |
 | [ADR-0002](0002-ship-as-a-shadcn-registry.md) | Ship as a shadcn registry first | `proposed` | 2026-12-09 |
 | [ADR-0003](0003-host-on-github-pages-for-v0-1.md) | Host on GitHub Pages for v0.1 | `proposed` | 2026-12-09 |
-| [ADR-0004](0004-build-the-calendar-on-react-day-picker.md) | Build the calendar on react-day-picker | `proposed` | 2026-12-09 |
+| [ADR-0004](0004-build-the-calendar-on-react-day-picker.md) | Build the calendar on react-day-picker | `approved` | 2026-12-09 |
 
 ADR-0001 to ADR-0003 were written on 2026-12-09, after the decisions. They record what the [product brief](../../product/brief.md) and [Distribution](../distribution.md) already say.
 

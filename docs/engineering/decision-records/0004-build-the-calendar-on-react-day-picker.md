@@ -1,6 +1,6 @@
 ---
 title: "ADR-0004: Build the calendar on react-day-picker"
-status: proposed
+status: approved
 owner: Founder
 updated: 2026-12-09
 ---
@@ -9,7 +9,7 @@ updated: 2026-12-09
 
 | Field | Value |
 | --- | --- |
-| Status | `proposed` |
+| Status | `approved` |
 | Date | 2026-12-09 |
 | Owner | Founder |
 | Scope | Bloopy: `Calendar` and `DatePicker` |
