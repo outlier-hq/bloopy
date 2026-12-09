@@ -32,6 +32,9 @@ References:
 
 - Mobile apps and playful consumer web products.
 - Not formal dashboards or admin tools.
+- Market: global.
+
+Outlier records Bloopy in its company product registry: lifecycle stage `development`, strategic priority `medium` (founder, 2026-12-09).
 
 ## The gap
 
@@ -49,7 +52,7 @@ Research on 2026-12-09 found many playful shadcn-style libraries, each with a lo
 | Primitives | Base UI (`@base-ui/react`) |
 | Styling | Tailwind CSS v4 with design tokens |
 | Platform | React first. React Native and other targets are possible later. Keep tokens independent of the platform. |
-| Distribution | A shadcn registry, served from the site. No npm package for v0.1. See [distribution](../engineering/distribution.md). |
+| Distribution | A shadcn registry, served from the site. An npm package comes after v0.1 (founder, 2026-12-09). See [distribution](../engineering/distribution.md). |
 | AI agents | The shadcn MCP server, `llms.txt`, and [`DESIGN.md`](../../DESIGN.md) so agents keep the style. |
 | Hosting | GitHub Pages for v0.1. Cloudflare with Alchemy and Infisical later. |
 
@@ -71,7 +74,7 @@ Not in v0.1: swipe actions, a select or combobox, a date picker, React Native, a
 ## Business model
 
 - **Free (MIT):** components and the reward kit.
-- **Paid, later:** app screens and templates, for example onboarding flows, paywalls, streak and progress screens, and mobile web app starters.
+- **Paid, later:** blocks and templates, for example onboarding flows, paywalls, streak and progress screens, and mobile web app starters.
 - **Not sold:** a Figma kit.
 
 Prices and launch dates: TBD.
