@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Celebration } from "@/components/ui/celebration";
 import { Mascot } from "@/components/ui/mascot";
+import { NumberTicker } from "@/components/ui/number-ticker";
 import { Segment, SegmentedControl } from "@/components/ui/segmented-control";
 import { StreakCounter, StreakWeek } from "@/components/ui/streak";
 import { Switch } from "@/components/ui/switch";
@@ -456,7 +457,7 @@ export const QuizApp = ({ className }: { className?: string }) => {
       >
         <div className="flex justify-center gap-3 font-extrabold">
           <span className="bg-xp-soft text-xp-ink rounded-full px-4 py-2">
-            +{win?.xp ?? 0} XP
+            +<NumberTicker from={0} value={win?.xp ?? 0} duration={1200} /> XP
           </span>
           <span className="bg-streak-soft text-streak-ink rounded-full px-4 py-2">
             {progress.streak} days
