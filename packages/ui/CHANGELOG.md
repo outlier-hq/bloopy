@@ -1,5 +1,29 @@
 # @bloopy/ui
 
+## 0.12.0
+
+### Minor Changes
+
+- [#71](https://github.com/outlier-hq/bloopy/pull/71) [`4816d0a`](https://github.com/outlier-hq/bloopy/commit/4816d0a86964b1886bb8580151e7e27c503c4a3d) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add `FileUpload`, `ColorPicker`, `ColorSwatch`, and `Poll`.
+
+  - `FileUpload` is a real file input opened by a big button, with drag and drop on a desktop as an extra. It checks the type, the size, and the count, says why a file was not added through the field, and lists the files with thumbnails, a progress bar that your app drives, and remove buttons.
+  - `ColorPicker` shows the palette colors as chunky round swatches that follow the theme, with optional hue, saturation, and lightness sliders and a hex field. Its value is a hex code. `ColorSwatch` shows a picked color.
+  - `Poll` lets people vote with one tap, then fills a bar for each option to its share with a spring, with the percentage, the count, and a check on their own vote. Screen readers hear the results once.
+
+- [#66](https://github.com/outlier-hq/bloopy/pull/66) [`41268c4`](https://github.com/outlier-hq/bloopy/commit/41268c427a103d04d750ee05f06e49fa40193f35) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add `HoldButton`, a button that people press and hold to confirm; `SlideToConfirm`, a thumb that people drag across a track to confirm; and `WheelPicker`, with `WheelPickerItem` and `WheelPickerGroup`, a phone-style wheel for a time, an age, or a quantity.
+
+- [#67](https://github.com/outlier-hq/bloopy/pull/67) [`89556f1`](https://github.com/outlier-hq/bloopy/commit/89556f1504ded4094a125511d8d55b9ae88e45d1) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add five components for content pages:
+
+  - `Heading`, `Text`, and `Prose` in `typography`. `Heading` sets its element from `level` and its look from `size`. `Text` takes a size and a tone. `Prose` styles rendered Markdown or CMS HTML in the Bloopy look, without `@tailwindcss/typography`.
+  - `AspectRatio`, a box that keeps its shape, for pictures, video, and lesson thumbnails.
+  - `TableOfContents`, links to the headings of a page with the current section marked as people scroll, and `useHeadings` to read the headings from rendered content. It is a list on a desktop and a collapsed "On this page" on a phone.
+  - `TreeView`, a nested list of disclosures built on Base UI Collapsible, for course outlines, file lists, and docs navigation.
+  - `InfiniteScroll`, which loads the next page as people scroll near the end of a list, with a Load more button for the keyboard and screen readers.
+
+- [#69](https://github.com/outlier-hq/bloopy/pull/69) [`e9f4e07`](https://github.com/outlier-hq/bloopy/commit/e9f4e0739f1b28852423ce0209c1aeda851eac53) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add `LocaleProvider`, `useLocale`, and language packs for Indonesian, Spanish, Brazilian Portuguese, French, German, Japanese, Simplified Chinese, and Arabic. Every word that a component shows or says now comes from `Messages`, and `locale` sets the number and date formats. Without a provider, components speak English as before, and props still win over the pack.
+
+- [#68](https://github.com/outlier-hq/bloopy/pull/68) [`5c32879`](https://github.com/outlier-hq/bloopy/commit/5c32879f73c6586b79dd57d143ac463a33fb02cf) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add Autocomplete, Native select, Toggle group, Button group, and Copy button. Autocomplete suggests values for free text, such as a city or a username, and reuses the Combobox parts. Native select styles the browser's own `select` like the Select trigger and works with `Field` and `Form`. Toggle group holds chunky toggle buttons with one or many on, in a row or a column. Button group joins buttons into one bar, such as Previous and Next or a split button with a menu. Copy button copies a value, says "Copied" to screen readers, plays the success cue, and shows a clear state when the browser blocks the clipboard. `useCopyToClipboard` is exported for your own controls. `CodeBlockCopyButton` is now a Copy button, so it also says when a copy fails.
+
 ## 0.11.0
 
 ### Minor Changes
