@@ -1,7 +1,7 @@
 ---
 title: Releases and deploys
 status: draft
-owner: Outlier
+owner: Founder
 updated: 2026-12-09
 ---
 

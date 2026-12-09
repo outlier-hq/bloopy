@@ -36,7 +36,10 @@ Do not create empty directories for future work. Add a package or app only when 
 ## Decisions and issues
 
 - Record an important decision as an ADR in `docs/engineering/decision-records/`. Write it as `proposed`. Only the founder sets `approved`.
-- Bug reports and proposals from the public live in GitHub Issues. Outlier plans internal work in Linear.
+- Bug reports and proposals from the public live in GitHub Issues. Outlier plans internal work in Linear. See [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md).
+- Triage each issue with the five triage labels in [docs/agents/triage-labels.md](docs/agents/triage-labels.md).
+- Write the pull request description with `.github/pull_request_template.md`.
+- Do not add AI-tool attribution to commits or pull requests: no `Co-Authored-By` trailer for an AI tool, and no "Generated with" line.
 - When a user corrects how you built something, apply the fix and add the reusable rule to this file in the same task.
 
 ## Writing

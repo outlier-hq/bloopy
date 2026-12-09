@@ -1,7 +1,7 @@
 ---
 title: Distribution
-status: accepted
-owner: Outlier
+status: approved
+owner: Founder
 updated: 2026-12-09
 ---
 

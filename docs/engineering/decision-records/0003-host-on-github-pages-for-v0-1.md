@@ -1,7 +1,7 @@
 ---
 title: "ADR-0003: Host on GitHub Pages for v0.1"
 status: proposed
-owner: Outlier
+owner: Founder
 updated: 2026-12-09
 ---
 
@@ -11,7 +11,7 @@ updated: 2026-12-09
 | --- | --- |
 | Status | `proposed`. It records a decision in the [product brief](../../product/brief.md) and [Distribution](../distribution.md). |
 | Date | 2026-12-09 |
-| Owner | Outlier |
+| Owner | Founder |
 | Scope | Bloopy |
 | Replaces | None |
 | Replaced by | None |

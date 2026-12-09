@@ -1,7 +1,7 @@
 ---
 title: Architecture decision records
 status: draft
-owner: Outlier
+owner: Founder
 updated: 2026-12-09
 ---
 
@@ -23,7 +23,7 @@ Do not write an ADR for a small, reversible decision.
 
 1. Copy an existing ADR in this directory.
 2. Name the file `NNNN-short-title.md`. `NNNN` is the next number with four digits.
-3. Fill in the field table (Status, Date, Owner, Scope, Replaces, Replaced by) and the sections Context, Decision, Alternatives considered, and Consequences.
+3. Fill in the field table (Status, Date, Owner, Scope, Replaces, Replaced by, Revisit when) and the sections Context, Decision, Alternatives considered, and Consequences.
 4. Set the status to `proposed`. Only the founder sets an ADR to `approved`.
 5. Add the ADR to the index below.
 
@@ -48,4 +48,4 @@ Outlier records company-wide decisions in its company repository. These apply to
 | TypeScript tooling | Vite+ (Outlier ADR-0003) |
 | Secrets | Infisical is the only secret source (Outlier ADR-0004) |
 | Releases | Changesets in every repository (CD-0044) |
-| CI runners | GitHub Actions on Blacksmith runners, with the `RUNNER` repository variable as an override (CD-0054) |
+| CI runners | GitHub Actions on Blacksmith runners (CD-0039, CD-0054). The `RUNNER` repository variable can select another runner. |
