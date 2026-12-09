@@ -741,6 +741,122 @@ const docs = {
       "A card does not take focus. Put a `Button` or a link inside it for an action, so keyboard users can reach it.",
     ],
   },
+  carousel: {
+    anatomy: `<Carousel>
+  <CarouselContent>
+    <CarouselItem />
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselDots />
+  <CarouselNext />
+</Carousel>`,
+    demos: ["carousel", "carousel-cards"],
+    item: "carousel",
+    lede: "Slides that people swipe, such as welcome screens or a row of lesson cards. It scrolls with the platform's own snap, so a swipe feels native.",
+    notes: [
+      "Use it for a few slides that belong together, such as three welcome screens. Do not hide content that everyone needs on a later slide.",
+      "Lay out the controls as you like. `CarouselPrevious`, `CarouselDots`, and `CarouselNext` can go anywhere inside `Carousel`.",
+      "A slide fills the row by default. Give `CarouselItem` a basis, such as `basis-4/5`, to let the next slide peek in, as in the second example.",
+      "Read the current slide with `useCarousel`, for example to turn Next into Get started on the last slide.",
+      "It never moves by itself. Bloopy has no autoplay, because moving content is hard to read and to stop.",
+      "It mirrors right to left: the first slide is on the right, and a swipe to the right goes back.",
+    ],
+    api: [
+      {
+        name: "Carousel",
+        description:
+          'The carousel. It renders a `section` with `aria-roledescription="carousel"` and takes its props.',
+        props: [
+          {
+            name: "aria-label",
+            type: "string",
+            description: 'The name of the carousel, such as "Welcome".',
+          },
+          {
+            name: "onIndexChange",
+            type: "(index: number) => void",
+            description:
+              "Called when another slide becomes the current one, with its index from 0.",
+          },
+        ],
+      },
+      {
+        name: "CarouselContent",
+        description:
+          "The row of slides. It scrolls sideways and snaps to each slide. It takes the props of a `div`.",
+        props: [],
+      },
+      {
+        name: "CarouselItem",
+        description:
+          'One slide. It is a group named by its place, such as "1 of 3", and takes the props of a `div`. Pass `aria-label` to name it yourself.',
+        props: [],
+      },
+      {
+        name: "CarouselPrevious",
+        description:
+          "An icon button that scrolls back one slide. It is disabled on the first slide. It takes the props of `IconButton`.",
+        props: [
+          {
+            name: "aria-label",
+            type: "string",
+            default: '"Previous slide"',
+            description: "The accessible name.",
+          },
+        ],
+      },
+      {
+        name: "CarouselNext",
+        description:
+          "An icon button that scrolls on one slide. It is disabled on the last slide. It takes the props of `IconButton`.",
+        props: [
+          {
+            name: "aria-label",
+            type: "string",
+            default: '"Next slide"',
+            description: "The accessible name.",
+          },
+        ],
+      },
+      {
+        name: "CarouselDots",
+        description:
+          "A dot per slide. The current one fills and grows. Each dot is a button that scrolls to its slide.",
+        props: [
+          {
+            name: "getDotLabel",
+            type: "(slide: number) => string",
+            description:
+              'The accessible name of each dot, from the slide number counted from 1. By default it is "Go to slide 2".',
+          },
+        ],
+      },
+      {
+        name: "useCarousel",
+        description:
+          "Returns `index` (from 0), `count`, and `scrollTo(index)` for the nearest `Carousel`.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action:
+          "Moves to the buttons and the dots. A link or button on a slide scrolls its slide into view when it gets focus.",
+      },
+      {
+        keys: "Enter Space",
+        action: "Presses Previous, Next, or a dot.",
+      },
+    ],
+    accessibility: [
+      'The carousel and each slide follow the WAI-ARIA carousel pattern, with `aria-roledescription` of "carousel" and "slide".',
+      'Each slide is named by its place, such as "2 of 3", so screen readers say where people are.',
+      'The current dot has `aria-current="true"`.',
+      "A swipe is a shortcut. Previous, Next, and the dots do the same with a keyboard or a screen reader, so render at least one of them.",
+      "With reduced motion, the buttons and dots jump to a slide instead of scrolling to it.",
+    ],
+  },
   celebration: {
     demos: ["celebration"],
     item: "celebration",
@@ -1117,6 +1233,86 @@ const docs = {
       "Label the group with `aria-labelledby` that points at the question.",
       '`status` changes only the color and the motion. Tell screen reader users the result in text too, such as a "Correct!" message in a live region.',
       "With reduced motion, a wrong answer does not shake. The red color still marks it.",
+    ],
+  },
+  "coach-marks": {
+    demos: ["coach-marks"],
+    item: "coach-marks",
+    lede: "A short tour that points at parts of a screen, one step at a time. The screen dims around a light on each part, and a bubble explains it.",
+    notes: [
+      "Use it once, the first time someone sees a screen with something new. Keep it to three or four steps.",
+      "The app decides when to show it. Keep whether the person has seen the tour, for example in local storage, and set `open` from that.",
+      'Point each step at an element with a ref, or with a function that returns it, such as `() => document.querySelector("#streak")`.',
+      "The tour scrolls each target into view. A target that is missing puts the bubble in the middle of the screen.",
+      "Next and Back move through the steps. Skip, Escape, or Done end the tour. Only Done calls `onComplete`.",
+      "A tap outside the bubble does not end the tour, so a stray tap does not lose it.",
+    ],
+    baseUi: "popover",
+    api: [
+      {
+        name: "CoachMarks",
+        description: "The tour. It renders nothing while it is closed.",
+        props: [
+          {
+            name: "steps",
+            type: "CoachMarkStep[]",
+            description:
+              "Required. The steps, in order. Each has a `target`, a `title`, an optional `description`, and an optional `side` for the bubble.",
+          },
+          {
+            name: "open",
+            type: "boolean",
+            description:
+              "Required. Whether the tour shows. It starts from the first step each time it opens.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean) => void",
+            description:
+              "Required. Called with `false` when the person finishes or skips the tour, or presses Escape.",
+          },
+          {
+            name: "onComplete",
+            type: "() => void",
+            description:
+              "Called when the person presses Done on the last step, but not when they skip.",
+          },
+          {
+            name: "onStepChange",
+            type: "(step: number) => void",
+            description: "Called when the step changes, with its index from 0.",
+          },
+          {
+            name: "nextLabel",
+            type: "string",
+            default: '"Next"',
+            description:
+              "The text of the Next button. `backLabel`, `skipLabel`, and `doneLabel` change the others.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab Shift+Tab",
+        action:
+          "Moves between Skip, Back, and Next. Focus stays in the bubble.",
+      },
+      {
+        keys: "Enter Space",
+        action: "Presses the focused button.",
+      },
+      {
+        keys: "Esc",
+        action: "Ends the tour.",
+      },
+    ],
+    accessibility: [
+      "Each step is a dialog named by its title and described by its text.",
+      "When the tour opens, focus moves to Next, and it returns to where it was when the tour ends.",
+      'The step count is a list of dots that screen readers read as "Step 2 of 3".',
+      "The dim layer and the light are decoration. Screen readers skip them.",
+      "With reduced motion, the bubble appears without the pop, and targets jump into view instead of scrolling.",
     ],
   },
   combobox: {

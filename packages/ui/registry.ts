@@ -262,6 +262,22 @@ export const registry = {
       files: ["src/components/steps.tsx"],
     },
     {
+      name: "carousel",
+      type: "registry:ui",
+      title: "Carousel",
+      description:
+        "Slides that people swipe, such as welcome screens, with dots and next and previous buttons. It uses native scroll snap.",
+      files: ["src/components/carousel.tsx"],
+    },
+    {
+      name: "coach-marks",
+      type: "registry:ui",
+      title: "Coach marks",
+      description:
+        "A short tour that points at parts of a screen, one step at a time, with Next and Skip.",
+      files: ["src/components/coach-marks.tsx"],
+    },
+    {
       name: "skeleton",
       type: "registry:ui",
       title: "Skeleton",
