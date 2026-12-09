@@ -36,9 +36,11 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Pick one of two to four short options that apply right away | `SegmentedControl` and `Segment` | `Tabs` or a row of `Button`s |
 | Change a small count one step at a time | `NumberStepper` | `Slider` or an `Input` with `type="number"` |
 | Ask a question that needs an answer | `Dialog` | A `Sheet` on desktop |
+| Confirm an action that loses something, such as quitting a lesson | `AlertDialog` | A `Dialog` with a close button |
 | Show options or detail on a phone | `Sheet` | `Dialog` or `Popover` |
 | Name an icon control | `Tooltip` | `Popover` |
 | Show detail people read or use | `Popover` | `Tooltip` |
+| Offer extra actions behind a button, such as Share and Report | `Menu` | A `Popover` of buttons, or a `Sheet` you open only on phones |
 | Let people open one of many answers or sections | `Accordion` | A list of `Card`s with a show-more button |
 | Show a phone sheet at half height that people can drag to full | `Sheet` with `snapPoints={[0.5, 1]}` | Two sheets of different heights |
 | Confirm that something happened | `toast()` | A `Dialog` |
@@ -133,7 +135,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 
 - Every icon-only control has an `aria-label`.
 - Every `Input` sits in a `Field` with a `FieldLabel`.
-- Every `Dialog` and `Sheet` has a title.
+- Every `Dialog`, `AlertDialog`, and `Sheet` has a title. A `Menu` takes its name from its trigger.
 - Label groups (`RadioGroup`, `ChoiceGroup`) with `aria-labelledby` or `aria-label`.
 - Pass `label` to a `Mascot` that means something, and leave it out when it is decoration.
 - Do not rely on color alone. A wrong answer also shakes and says "Not quite".

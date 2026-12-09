@@ -270,6 +270,104 @@ const docs = {
       "With reduced motion, the medal appears without the pop, and the shine does not show.",
     ],
   },
+  "alert-dialog": {
+    demos: ["alert-dialog"],
+    item: "alert-dialog",
+    lede: "A card that asks people to confirm something they cannot undo, such as quitting a lesson. People must pick an answer to close it.",
+    notes: [
+      "Use it only for an action that loses something, such as progress, a streak, or a saved item. For other questions, use a `Dialog`.",
+      "Ask a question in `AlertDialogTitle`, and say what people lose in `AlertDialogDescription`.",
+      'Give it two answers with verbs, such as "Keep going" and "Quit". Put the safe answer first in `AlertDialogFooter`, so it gets focus. Make the risky one `destructive`.',
+      "It has no close button, and a tap on the backdrop does not close it. Esc closes it without an answer.",
+      "It shares its card, backdrop, and spring with `Dialog`, so it installs the `dialog` item too.",
+    ],
+    baseUi: "alert-dialog",
+    api: [
+      {
+        name: "AlertDialog",
+        baseUi: "AlertDialog.Root",
+        description: "Holds the state of the alert dialog. It renders nothing.",
+        props: [
+          {
+            name: "open",
+            type: "boolean",
+            description:
+              "Whether the alert dialog is open, when you control it.",
+          },
+          {
+            name: "defaultOpen",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the alert dialog starts open, when it controls itself.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean, details) => void",
+            description: "Called when the alert dialog opens or closes.",
+          },
+        ],
+      },
+      {
+        name: "AlertDialogTrigger",
+        baseUi: "AlertDialog.Trigger",
+        description:
+          "The button that opens the alert dialog. Pass `render={<Button />}` to make it a Bloopy button.",
+        props: [],
+      },
+      {
+        name: "AlertDialogContent",
+        baseUi: "AlertDialog.Popup",
+        description:
+          "The card, with its backdrop. It pops in with a spring, like `DialogContent`, and has no close button.",
+        props: [],
+      },
+      {
+        name: "AlertDialogTitle",
+        baseUi: "AlertDialog.Title",
+        description:
+          "The question. Screen readers read it as the name of the alert dialog.",
+        props: [],
+      },
+      {
+        name: "AlertDialogDescription",
+        baseUi: "AlertDialog.Description",
+        description:
+          "What people lose if they go ahead. Screen readers read it with the title.",
+        props: [],
+      },
+      {
+        name: "AlertDialogFooter",
+        description:
+          "A row for the two answers. On narrow screens, they stack and the last one sits on top. It renders a `div`.",
+        props: [],
+      },
+      {
+        name: "AlertDialogClose",
+        baseUi: "AlertDialog.Close",
+        description:
+          "A button that closes the alert dialog. Pass `render={<Button />}` to make it a Bloopy button, and `onClick` to run the action.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter Space",
+        action: "On the trigger, opens the alert dialog.",
+      },
+      { keys: "Esc", action: "Closes the alert dialog without an answer." },
+      {
+        keys: "Tab Shift+Tab",
+        action:
+          "Moves between the answers. Focus stays in the alert dialog while it is open.",
+      },
+    ],
+    accessibility: [
+      "Has the `alertdialog` role, so screen readers announce it at once. `AlertDialogTitle` gives it its name, and `AlertDialogDescription` its description.",
+      "Focus moves to the first answer when it opens, and goes back to the trigger when it closes.",
+      "With reduced motion, the alert dialog appears and goes away without the pop.",
+    ],
+  },
   avatar: {
     demos: ["avatar"],
     item: "avatar",
@@ -1112,6 +1210,183 @@ const docs = {
       "With `label`, Bloop has the `img` role and the label as its name.",
       "Without `label`, Bloop is hidden from screen readers.",
       "With reduced motion, Bloop does not float or blink.",
+    ],
+  },
+  menu: {
+    demos: ["menu", "menu-sheet"],
+    item: "menu",
+    lede: "A list of actions behind a button. It drops down on a desktop and slides up as a bottom sheet on a phone, from the same code.",
+    notes: [
+      "Use it for the extra actions of a screen or a card, such as Share and Report. Keep the main action on the screen as a `Button`.",
+      "On a phone (a screen narrower than 640px, or a touch screen shorter than 500px) the menu is a sheet with taller items, and people swipe it down to close it. Pass `sheet` or `sheet={false}` to choose the look yourself.",
+      "Picking an item closes the menu. Pass `closeOnClick={false}` to keep it open.",
+      'Mark an item that removes or ends something with `variant="destructive"`, and put it last, after a `MenuSeparator`.',
+      "Group related items in a `MenuGroup` with a `MenuGroupLabel`.",
+      "To open a dialog from an item, control the dialog with `open`, and open it from the item's `onClick`.",
+    ],
+    baseUi: "menu",
+    api: [
+      {
+        name: "Menu",
+        baseUi: "Menu.Root",
+        description:
+          "Holds the state of the menu, and picks the dropdown or the sheet. It renders nothing.",
+        props: [
+          {
+            name: "sheet",
+            type: "boolean",
+            description:
+              "Shows the menu as a bottom sheet (`true`) or a dropdown (`false`). By default it is a sheet on phones and a dropdown elsewhere.",
+          },
+          {
+            name: "open",
+            type: "boolean",
+            description: "Whether the menu is open, when you control it.",
+          },
+          {
+            name: "defaultOpen",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the menu starts open, when it controls itself.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean) => void",
+            description: "Called when the menu opens or closes.",
+          },
+        ],
+      },
+      {
+        name: "MenuTrigger",
+        baseUi: "Menu.Trigger",
+        description:
+          "The button that opens the menu. Pass `render={<IconButton />}` or `render={<Button />}` to make it a Bloopy button. In a sheet, its name is the name of the sheet.",
+        props: [],
+      },
+      {
+        name: "MenuContent",
+        baseUi: "Menu.Popup",
+        description:
+          "The list. On a desktop, a raised card that springs open from the trigger. On a phone, a bottom sheet with a grab handle.",
+        props: [
+          {
+            name: "side",
+            type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end"',
+            default: '"bottom"',
+            description:
+              "The side of the trigger that the dropdown shows on. A sheet ignores it.",
+          },
+          {
+            name: "align",
+            type: '"start" | "center" | "end"',
+            default: '"start"',
+            description:
+              "How the dropdown lines up with the trigger. Use `end` for a trigger at the end of a row. A sheet ignores it.",
+          },
+          {
+            name: "sideOffset",
+            type: "number",
+            default: "10",
+            description:
+              "The gap between the trigger and the dropdown, in pixels.",
+          },
+        ],
+      },
+      {
+        name: "MenuItem",
+        baseUi: "Menu.Item",
+        description:
+          "One action: a big row that sinks a little when pressed. Put an icon before the text if you like.",
+        props: [
+          {
+            name: "variant",
+            type: '"default" | "destructive"',
+            default: '"default"',
+            description:
+              "`destructive` colors an item that removes or ends something.",
+          },
+          {
+            name: "onClick",
+            type: "(event) => void",
+            description: "Runs the action.",
+          },
+          {
+            name: "closeOnClick",
+            type: "boolean",
+            default: "true",
+            description: "Closes the menu when the item is picked.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims the item, so people cannot pick it.",
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "MenuSeparator",
+        baseUi: "Separator",
+        description: "A line between groups of items.",
+        props: [],
+      },
+      {
+        name: "MenuGroup",
+        baseUi: "Menu.Group",
+        description: "Groups related items under a `MenuGroupLabel`.",
+        props: [],
+      },
+      {
+        name: "MenuGroupLabel",
+        baseUi: "Menu.GroupLabel",
+        description:
+          "A small muted heading over a group. Screen readers read it as the name of the group.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter Space ArrowDown",
+        action: "On the trigger, opens the menu and moves to the first item.",
+      },
+      {
+        keys: "ArrowDown ArrowUp",
+        action: "In the dropdown, moves to the next or previous item.",
+      },
+      {
+        keys: "Home End",
+        action: "In the dropdown, moves to the first or last item.",
+      },
+      { keys: "Enter Space", action: "Picks the item and closes the menu." },
+      {
+        keys: "A–Z",
+        action:
+          "In the dropdown, jumps to the next item that starts with the typed letters.",
+      },
+      {
+        keys: "Tab Shift+Tab",
+        action:
+          "In the sheet, moves between the items. Focus stays in the sheet while it is open.",
+      },
+      {
+        keys: "Esc",
+        action: "Closes the menu. Focus goes back to the trigger.",
+      },
+    ],
+    accessibility: [
+      "The dropdown has the `menu` role, and each item the `menuitem` role. The trigger has `aria-haspopup` and `aria-expanded`.",
+      "The sheet has the `dialog` role, and each item is a button, as in a native action sheet. The trigger's name is the sheet's name. A hidden Close button lets screen reader users on touch screens leave without picking.",
+      'Give an icon trigger an `aria-label`, such as "Lesson options". It names the menu too.',
+      "A group's label names the group for screen readers.",
+      "With reduced motion, the dropdown appears without the pop, and the sheet slides without the spring bounce.",
     ],
   },
   "number-stepper": {
