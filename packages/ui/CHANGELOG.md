@@ -1,5 +1,36 @@
 # @bloopy/ui
 
+## 0.4.0
+
+### Minor Changes
+
+- [#28](https://github.com/outlier-hq/bloopy/pull/28) [`c98201d`](https://github.com/outlier-hq/bloopy/commit/c98201dccda4322fac8521f773fc231322ea7fbd) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add the first block, `lesson-complete`, and right-to-left support.
+
+  - **Lesson complete block**: a whole screen for the end of a lesson, built only from Bloopy components. Bloop cheers, confetti bursts, XP, accuracy, and time count up, the XP bar fills, the streak grows by a day, and a big Continue button waits at the bottom. It fills the screen and keeps clear of the notch and the home indicator. Install it with `npx shadcn@latest add https://outlier-hq.github.io/bloopy/r/lesson-complete.json`. It lands in `components/lesson-complete.tsx`. It is the first `registry:block` item, and it is free. `bloopy.json` does not include blocks.
+  - **Right to left**: a new `DirectionProvider` and `useDirection` (registry item `direction`) tell Base UI the reading direction, so arrow keys move sliders, tabs, and radios the right way. Set `dir="rtl"` on the `html` element as well.
+  - **Mirrored components**: Progress and XpBar fill from the right, the Switch thumb turns on to the left, and the Dialog close button, Select, Accordion, Choice, Toast, and the locked AchievementBadge use logical sides. Tooltip and Popover arrows support `side="inline-start"` and `side="inline-end"`. The "+10 XP" chip keeps its order. Tabs and SegmentedControl move their pill again when the direction changes.
+
+- [#26](https://github.com/outlier-hq/bloopy/pull/26) [`8e4f344`](https://github.com/outlier-hq/bloopy/commit/8e4f34401efac6d51dab44b8669ea9171be928d3) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add OTP field, Chip, Toggle button, Skeleton, and Spinner.
+
+  - **OTP field**: `OtpField`, `OtpFieldSlot`, and `OtpFieldSeparator`. Big slots for a one-time sign-in code, built on Base UI OTP Field. It fills from a paste or from the code the phone suggests (`autocomplete="one-time-code"`). Slots use 24px text, so iOS does not zoom in. The focused slot lifts, and the row shakes when its `Field` is invalid. With reduced motion, it does not shake or lift. Slots after the first are named "Character 2 of 6" and so on.
+  - **Chip**: `Chip` and `ChipGroup`. Pressable pills for picking any number of options, such as topics, built on Base UI Toggle and Toggle Group. Each chip sinks when pressed. When it is on, it turns the primary tint and its plus turns into a check mark.
+  - **Toggle button**: `ToggleButton`. A chunky button that stays on or off, such as a favorite, built on Base UI Toggle. It takes the `Button` sizes and a `tone` for its on fill, and an outline icon inside it fills in when it is on.
+  - **Skeleton**: `Skeleton`. A soft block that stands in for content while it loads. It breathes with opacity only and stays still with reduced motion.
+  - **Spinner**: `Spinner`. Three candy dots that hop in turn, in an `output` with the `status` role and a visually hidden label. With reduced motion, the dots fade in turn instead of hopping.
+  - **Tokens**: new `animate-hop` and `animate-breathe` loops. Set `--animate-delay` on an element to start one later.
+
+- [#27](https://github.com/outlier-hq/bloopy/pull/27) [`84a663c`](https://github.com/outlier-hq/bloopy/commit/84a663ca60f84f4db8472612196087ca3e6c3200) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add Alert dialog and Menu.
+
+  - **Alert dialog**: asks people to confirm an action they cannot undo, such as "Quit the lesson? You'll lose your progress." It reuses the card, backdrop, and spring of `Dialog`, has no close button, and does not close on a backdrop tap. Built on Base UI Alert Dialog.
+  - **Menu**: a list of big pressable actions behind a button. It drops down from its trigger on a desktop and slides up as a bottom sheet on a phone, from the same parts: `Menu`, `MenuTrigger`, `MenuContent`, `MenuItem`, `MenuSeparator`, `MenuGroup`, and `MenuGroupLabel`. Pass `sheet` to choose the look yourself. Items sink when pressed, play the press cue, and take a `destructive` variant. Built on Base UI Menu and, on phones, on `Sheet`.
+
+- [#25](https://github.com/outlier-hq/bloopy/pull/25) [`4fd7243`](https://github.com/outlier-hq/bloopy/commit/4fd72435f0d1cb7c5b37f7ec800838a8824cddc1) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add Progress ring, Hearts, and Steps.
+
+  - **Progress ring**: a chunky ring for a daily goal, with an icon or a count in the middle. The fill springs around the ring. When the ring fills on screen, the middle bumps, the success cue plays, and screen readers hear "Goal complete". It has the `progressbar` role.
+  - **Hearts**: lives as plump candy hearts, in a row or as one heart and a count for a top bar. A lost heart pops off, the row shakes, and the error cue plays. A life that comes back pops in. It has the `meter` role, with a value such as "3 of 5 lives". `Heart` is the icon alone.
+  - **Steps**: progress through a short flow, such as onboarding, as segments that fill or dots that grow. It is a list, and the current step has `aria-current="step"`. It runs and fills from the right in right-to-left text.
+  - **Tokens**: a new `heart` reward role (cherry) with `-foreground`, `-edge`, `-soft`, and `-ink` steps, and a `pop-out` animation for a lost heart.
+
 ## 0.3.0
 
 ### Minor Changes
