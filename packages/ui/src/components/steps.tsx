@@ -1,9 +1,12 @@
-import type { ComponentProps } from "react";
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
 
-export type StepsProps = Omit<ComponentProps<"ol">, "children"> & {
+export type StepsProps = Omit<useRender.ComponentProps<"ol">, "children"> & {
   /** The number of steps. */
   count: number;
   /** The current step, counted from 1. */
@@ -25,81 +28,90 @@ export const Steps = ({
   variant = "segments",
   labels,
   className,
+  render,
   ...props
 }: StepsProps) => {
   const current = Math.min(Math.max(Math.round(step), 1), count);
   const { messages } = useLocale();
 
-  return (
-    <ol
-      className={cn(
-        "flex items-center",
-        variant === "segments" ? "w-full gap-2" : "gap-3",
-        className
-      )}
-      {...props}
-    >
-      {Array.from({ length: count }, (_, index) => {
-        const number = index + 1;
-        const done = number < current;
-        const isCurrent = number === current;
-        let status = "upcoming";
+  return useRender({
+    defaultTagName: "ol",
+    props: mergeProps<"ol">(
+      {
+        children: (
+          <>
+            {Array.from({ length: count }, (_, index) => {
+              const number = index + 1;
+              const done = number < current;
+              const isCurrent = number === current;
+              let status = "upcoming";
 
-        if (done) {
-          status = "done";
-        } else if (isCurrent) {
-          status = "current";
-        }
+              if (done) {
+                status = "done";
+              } else if (isCurrent) {
+                status = "current";
+              }
 
-        const name = labels?.[index] ?? messages.steps.step(number, count);
+              const name =
+                labels?.[index] ?? messages.steps.step(number, count);
 
-        return (
-          <li
-            key={number}
-            aria-current={isCurrent ? "step" : undefined}
-            data-status={status}
-            className={
-              variant === "segments"
-                ? cn(
-                    "bg-border relative h-3 min-w-0 flex-1 overflow-hidden rounded-full shadow-[inset_0_2px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)]",
-                    "ease-spring transition-[scale] duration-(--duration-release)",
-                    isCurrent && "scale-y-125"
-                  )
-                : cn(
-                    "size-3 shrink-0 rounded-full",
-                    "ease-spring transition-[scale,background-color] duration-(--duration-release)",
-                    done || isCurrent
-                      ? "bg-primary"
-                      : "bg-muted shadow-[inset_0_0_0_2px_var(--input)]",
-                    isCurrent && "ring-primary-soft scale-150 ring-2"
-                  )
-            }
-          >
-            {variant === "segments" ? (
-              /*
-               * The fill is as wide as the segment, plus 1rem hidden at the start. It slides in
-               * with `translate`. The hidden 1rem covers the spring's overshoot. In right-to-left
-               * text it slides in from the right.
-               */
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "bg-primary absolute inset-y-0 -start-4 w-[calc(100%+1rem)] rounded-full",
-                  "ease-spring-soft transition-[translate] duration-(--duration-fill)",
-                  "after:bg-shine after:absolute after:start-6 after:end-2 after:top-[2px] after:h-1 after:rounded-full after:content-['']",
-                  done || isCurrent
-                    ? "translate-x-0"
-                    : "-translate-x-full rtl:translate-x-full"
-                )}
-              />
-            ) : null}
-            <span className="sr-only">
-              {name}
-              {done ? messages.steps.done : ""}
-            </span>
-          </li>
-        );
-      })}
-    </ol>
-  );
+              return (
+                <li
+                  key={number}
+                  aria-current={isCurrent ? "step" : undefined}
+                  data-status={status}
+                  className={
+                    variant === "segments"
+                      ? cn(
+                          "bg-border relative h-3 min-w-0 flex-1 overflow-hidden rounded-full shadow-[inset_0_2px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)]",
+                          "ease-spring transition-[scale] duration-(--duration-release)",
+                          isCurrent && "scale-y-125"
+                        )
+                      : cn(
+                          "size-3 shrink-0 rounded-full",
+                          "ease-spring transition-[scale,background-color] duration-(--duration-release)",
+                          done || isCurrent
+                            ? "bg-primary"
+                            : "bg-muted shadow-[inset_0_0_0_2px_var(--input)]",
+                          isCurrent && "ring-primary-soft scale-150 ring-2"
+                        )
+                  }
+                >
+                  {variant === "segments" ? (
+                    /*
+                     * The fill is as wide as the segment, plus 1rem hidden at the start. It slides in
+                     * with `translate`. The hidden 1rem covers the spring's overshoot. In right-to-left
+                     * text it slides in from the right.
+                     */
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "bg-primary absolute inset-y-0 -start-4 w-[calc(100%+1rem)] rounded-full",
+                        "ease-spring-soft transition-[translate] duration-(--duration-fill)",
+                        "after:bg-shine after:absolute after:start-6 after:end-2 after:top-[2px] after:h-1 after:rounded-full after:content-['']",
+                        done || isCurrent
+                          ? "translate-x-0"
+                          : "-translate-x-full rtl:translate-x-full"
+                      )}
+                    />
+                  ) : null}
+                  <span className="sr-only">
+                    {name}
+                    {done ? messages.steps.done : ""}
+                  </span>
+                </li>
+              );
+            })}
+          </>
+        ),
+        className: cn(
+          "flex items-center",
+          variant === "segments" ? "w-full gap-2" : "gap-3",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 };

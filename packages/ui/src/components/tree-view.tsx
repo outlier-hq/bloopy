@@ -1,3 +1,5 @@
+"use client";
+
 import { Button as BaseButton } from "@base-ui/react/button";
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -17,20 +19,23 @@ import { usePress } from "../lib/use-press.ts";
 
 type WithClassName<T> = Omit<T, "className"> & { className?: string };
 
-export type TreeViewProps = ComponentProps<"ul">;
+export type TreeViewProps = useRender.ComponentProps<"ul">;
 
 /**
  * A nested list that people open one branch at a time, such as a course outline, a file list, or
  * docs navigation. Put `TreeViewBranch`, `TreeViewItem`, and `TreeViewLink` in it. Wrap it in a
  * `nav` with a name when it navigates.
  */
-export const TreeView = ({ className, ...props }: TreeViewProps) => (
-  <ul
-    data-slot="tree-view"
-    className={cn("flex min-w-0 flex-col gap-0.5", className)}
-    {...props}
-  />
-);
+export const TreeView = ({ className, render, ...props }: TreeViewProps) =>
+  useRender({
+    defaultTagName: "ul",
+    props: mergeProps<"ul">(
+      { className: cn("flex min-w-0 flex-col gap-0.5", className) },
+      props
+    ),
+    render,
+    state: { slot: "tree-view" },
+  });
 
 /* A row: a branch's trigger, or a leaf. */
 const rowStyles = cn(

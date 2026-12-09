@@ -1,5 +1,9 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { useEffect, useId, useRef, useState } from "react";
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
@@ -62,7 +66,10 @@ interface Change {
   to: number;
 }
 
-export type CountdownProps = Omit<ComponentProps<"div">, "children"> & {
+export type CountdownProps = Omit<
+  useRender.ComponentProps<"div">,
+  "children"
+> & {
   /**
    * Seconds left. The app owns the clock: lower it as time passes, stop lowering it to pause, and
    * raise it to start again. A fraction shows as the next whole second.
@@ -197,6 +204,7 @@ export const Countdown = ({
   onComplete,
   className,
   "aria-label": ariaLabel,
+  render,
   ...props
 }: CountdownProps) => {
   const labelId = useId();
@@ -230,54 +238,63 @@ export const Countdown = ({
       </span>
     );
 
-  return (
-    <>
-      <div
-        role="timer"
-        aria-label={ariaLabel}
-        aria-labelledby={named ? labelId : undefined}
-        data-warning={warning ? "" : undefined}
-        className={cn(
+  const timer = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        "aria-label": ariaLabel,
+        "aria-labelledby": named ? labelId : undefined,
+        children:
+          variant === "text" ? (
+            <>
+              <Stopwatch />
+              {labelPart}
+              {time}
+            </>
+          ) : (
+            <>
+              <span className="relative">
+                {/* The ring only draws the time. The timer reads it as text. */}
+                <ProgressRing
+                  aria-hidden="true"
+                  value={Math.max(value, 0)}
+                  max={max}
+                  size={size}
+                  tone={warning ? "warning" : tone}
+                  cue={false}
+                  completeLabel=""
+                />
+                <span
+                  className={cn(
+                    "absolute inset-0 flex items-center justify-center pb-[4%]",
+                    warning ? "text-warning-ink" : "text-foreground",
+                    textSizes[size]
+                  )}
+                >
+                  {time}
+                </span>
+              </span>
+              {labelPart}
+            </>
+          ),
+        className: cn(
           variant === "text"
             ? "bg-muted text-foreground data-warning:bg-warning-soft data-warning:text-warning-ink inline-flex h-10 shrink-0 items-center gap-2 rounded-full ps-3 pe-4 text-lg font-extrabold transition-colors duration-(--duration-release)"
             : "inline-flex shrink-0 flex-col items-center gap-2",
           className
-        )}
-        {...props}
-      >
-        {variant === "text" ? (
-          <>
-            <Stopwatch />
-            {labelPart}
-            {time}
-          </>
-        ) : (
-          <>
-            <span className="relative">
-              {/* The ring only draws the time. The timer reads it as text. */}
-              <ProgressRing
-                aria-hidden="true"
-                value={Math.max(value, 0)}
-                max={max}
-                size={size}
-                tone={warning ? "warning" : tone}
-                cue={false}
-                completeLabel=""
-              />
-              <span
-                className={cn(
-                  "absolute inset-0 flex items-center justify-center pb-[4%]",
-                  warning ? "text-warning-ink" : "text-foreground",
-                  textSizes[size]
-                )}
-              >
-                {time}
-              </span>
-            </span>
-            {labelPart}
-          </>
-        )}
-      </div>
+        ),
+        role: "timer",
+      },
+      props
+    ),
+    render,
+    // Sets `data-warning` when time runs low.
+    state: { warning },
+  });
+
+  return (
+    <>
+      {timer}
       {/*
         A timer is not live, so screen readers do not hear every second. This polite region, outside
         the timer, says the time at the set points.

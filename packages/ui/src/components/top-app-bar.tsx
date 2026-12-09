@@ -1,7 +1,8 @@
+"use client";
+
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { useEffect, useRef } from "react";
-import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 
@@ -22,7 +23,7 @@ const findScroller = (element: HTMLElement) => {
   return null;
 };
 
-export type TopAppBarProps = ComponentProps<"header">;
+export type TopAppBarProps = useRender.ComponentProps<"header">;
 
 /**
  * The bar at the top of a phone screen, with a back button, a title, and actions. It sticks to the
@@ -32,6 +33,7 @@ export type TopAppBarProps = ComponentProps<"header">;
 export const TopAppBar = ({
   className,
   children,
+  render,
   ...props
 }: TopAppBarProps) => {
   const ref = useRef<HTMLElement>(null);
@@ -55,36 +57,45 @@ export const TopAppBar = ({
     };
   }, []);
 
-  return (
-    <header
-      ref={ref}
-      className={cn(
-        "bg-background sticky top-0 z-40 grid min-h-16 w-full grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2 border-b-2 border-transparent px-2 pt-[env(safe-area-inset-top,0px)]",
-        "ease-smooth data-scrolled:border-border transition-[border-color] duration-(--duration-release)",
-        className
-      )}
-      {...props}
-    >
-      {children}
-    </header>
-  );
+  return useRender({
+    defaultTagName: "header",
+    props: mergeProps<"header">(
+      {
+        children,
+        className: cn(
+          "bg-background sticky top-0 z-40 grid min-h-16 w-full grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2 border-b-2 border-transparent px-2 pt-[env(safe-area-inset-top,0px)]",
+          "ease-smooth data-scrolled:border-border transition-[border-color] duration-(--duration-release)",
+          className
+        ),
+      },
+      props
+    ),
+    ref,
+    render,
+  });
 };
 
-export type TopAppBarStartProps = ComponentProps<"div">;
+export type TopAppBarStartProps = useRender.ComponentProps<"div">;
 
 /** Holds the back button or a menu button, at the start of the bar. */
 export const TopAppBarStart = ({
   className,
+  render,
   ...props
-}: TopAppBarStartProps) => (
-  <div
-    className={cn(
-      "col-start-1 row-start-1 flex items-center gap-1 justify-self-start",
-      className
-    )}
-    {...props}
-  />
-);
+}: TopAppBarStartProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "col-start-1 row-start-1 flex items-center gap-1 justify-self-start",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
 export type TopAppBarTitleProps = useRender.ComponentProps<"h1">;
 
@@ -111,15 +122,24 @@ export const TopAppBarTitle = ({
     render,
   });
 
-export type TopAppBarEndProps = ComponentProps<"div">;
+export type TopAppBarEndProps = useRender.ComponentProps<"div">;
 
 /** Holds one to three actions, such as Search and Settings, at the end of the bar. */
-export const TopAppBarEnd = ({ className, ...props }: TopAppBarEndProps) => (
-  <div
-    className={cn(
-      "col-start-3 row-start-1 flex items-center gap-1 justify-self-end",
-      className
-    )}
-    {...props}
-  />
-);
+export const TopAppBarEnd = ({
+  className,
+  render,
+  ...props
+}: TopAppBarEndProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "col-start-3 row-start-1 flex items-center gap-1 justify-self-end",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });

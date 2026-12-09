@@ -1,4 +1,8 @@
-import type { ComponentProps, ReactNode } from "react";
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
+import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
@@ -12,7 +16,7 @@ import {
   ListItemStart,
   ListItemTitle,
 } from "./list.tsx";
-import type { ListProps } from "./list.tsx";
+import type { ListItemProps, ListProps } from "./list.tsx";
 import { NumberTicker } from "./number-ticker.tsx";
 
 export type LeaderboardProps = Omit<ListProps, "render">;
@@ -34,7 +38,7 @@ const medals = [
   "bg-tangerine text-candy-foreground [--chunky-edge:var(--tangerine-edge)]",
 ] as const;
 
-export type LeaderboardItemProps = Omit<ComponentProps<"li">, "children"> & {
+export type LeaderboardItemProps = Omit<ListItemProps, "children"> & {
   /** The person's place, from 1. The top three get a medal. */
   rank: number;
   /** The person's name. It also picks the avatar's color. */
@@ -136,7 +140,7 @@ const zones: Record<LeaderboardZoneTone, { className: string; arrow: string }> =
     },
   };
 
-export type LeaderboardZoneProps = ComponentProps<"li"> & {
+export type LeaderboardZoneProps = useRender.ComponentProps<"li"> & {
   /** `promotion` sits under the people who move up. `demotion` sits above the people who move down. */
   tone: LeaderboardZoneTone;
 };
@@ -149,34 +153,43 @@ export const LeaderboardZone = ({
   tone,
   className,
   children,
+  render,
   ...props
 }: LeaderboardZoneProps) => {
   const zone = zones[tone];
 
-  return (
-    <li
-      data-tone={tone}
-      className={cn(
-        "flex items-center justify-center gap-2 px-4 py-2 text-sm font-extrabold",
-        "group-data-[variant=separate]/list:rounded-full",
-        zone.className,
-        className
-      )}
-      {...props}
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={3}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        className="size-4 shrink-0"
-      >
-        <path d={zone.arrow} />
-      </svg>
-      <span>{children}</span>
-    </li>
-  );
+  return useRender({
+    defaultTagName: "li",
+    props: mergeProps<"li">(
+      {
+        children: (
+          <>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={3}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="size-4 shrink-0"
+            >
+              <path d={zone.arrow} />
+            </svg>
+            <span>{children}</span>
+          </>
+        ),
+        className: cn(
+          "flex items-center justify-center gap-2 px-4 py-2 text-sm font-extrabold",
+          "group-data-[variant=separate]/list:rounded-full",
+          zone.className,
+          className
+        ),
+      },
+      props
+    ),
+    render,
+    // Sets `data-tone`.
+    state: { tone },
+  });
 };

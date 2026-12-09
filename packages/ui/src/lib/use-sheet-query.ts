@@ -1,3 +1,5 @@
+"use client";
+
 import { useSyncExternalStore } from "react";
 
 /* A phone: a narrow screen, or a touch screen turned on its side. */

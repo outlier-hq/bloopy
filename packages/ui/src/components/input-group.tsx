@@ -1,4 +1,8 @@
+"use client";
+
 import { Input as BaseInput } from "@base-ui/react/input";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { ComponentProps, MouseEvent, SyntheticEvent } from "react";
 
@@ -21,47 +25,46 @@ const setInputValue = (input: HTMLInputElement, value: string) => {
   input.dispatchEvent(new Event("input", { bubbles: true }));
 };
 
-export type InputGroupProps = ComponentProps<"div">;
+export type InputGroupProps = useRender.ComponentProps<"div">;
 
 /**
  * The soft well of `Input`, with room for an icon, text, or a button at the start or the end.
  * Put an `InputGroupInput` inside, and `InputGroupAddon`s before or after it. Inside a `Field`,
  * the `FieldLabel` names the input.
  */
-export const InputGroup = ({
-  className,
-  onClick,
-  ...props
-}: InputGroupProps) => (
-  // A click on an icon or text in the well focuses the input. Keyboard users reach the input
-  // directly, so the well needs no key handler or role.
-  // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
-  <div
-    data-slot="input-group"
-    className={cn(
-      "border-input bg-card text-foreground relative flex h-12 w-full min-w-0 cursor-text items-center gap-2 rounded-lg border-2 px-4",
-      "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150",
-      "has-[input:focus]:border-primary has-[input:focus]:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
-      "has-[input[data-invalid]]:border-destructive has-[input[data-invalid]]:bg-destructive-soft has-[input[data-invalid]:focus]:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
-      "has-[input:disabled]:bg-muted has-[input:disabled]:text-muted-foreground has-[input:disabled]:cursor-not-allowed",
-      className
-    )}
-    onClick={(event) => {
-      onClick?.(event);
+export const InputGroup = ({ className, render, ...props }: InputGroupProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "border-input bg-card text-foreground relative flex h-12 w-full min-w-0 cursor-text items-center gap-2 rounded-lg border-2 px-4",
+          "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150",
+          "has-[input:focus]:border-primary has-[input:focus]:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
+          "has-[input[data-invalid]]:border-destructive has-[input[data-invalid]]:bg-destructive-soft has-[input[data-invalid]:focus]:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
+          "has-[input:disabled]:bg-muted has-[input:disabled]:text-muted-foreground has-[input:disabled]:cursor-not-allowed",
+          className
+        ),
+        // A click on an icon or text in the well focuses the input. Keyboard users reach the
+        // input directly, so the well needs no key handler or role. Your `onClick` runs first.
+        onClick: (event: MouseEvent<HTMLDivElement>) => {
+          const { target } = event;
 
-      const { target } = event;
-
-      if (
-        !event.defaultPrevented &&
-        target instanceof Element &&
-        target.closest("button, a, input, [role=button]") === null
-      ) {
-        findInput(event.currentTarget)?.focus();
-      }
-    }}
-    {...props}
-  />
-);
+          if (
+            !event.defaultPrevented &&
+            target instanceof Element &&
+            target.closest("button, a, input, [role=button]") === null
+          ) {
+            findInput(event.currentTarget)?.focus();
+          }
+        },
+      },
+      props
+    ),
+    render,
+    // Sets `data-slot`.
+    state: { slot: "input-group" },
+  });
 
 export type InputGroupInputProps = WithClassName<
   ComponentProps<typeof BaseInput>
@@ -86,7 +89,7 @@ export const InputGroupInput = ({
   />
 );
 
-export type InputGroupAddonProps = ComponentProps<"div">;
+export type InputGroupAddonProps = useRender.ComponentProps<"div">;
 
 /**
  * An icon, text, or a button at the start or the end of an `InputGroup`. Its place in the markup
@@ -94,18 +97,25 @@ export type InputGroupAddonProps = ComponentProps<"div">;
  */
 export const InputGroupAddon = ({
   className,
+  render,
   ...props
-}: InputGroupAddonProps) => (
-  <div
-    data-slot="input-group-addon"
-    className={cn(
-      "text-muted-foreground flex shrink-0 items-center gap-1.5 text-base font-bold select-none [&>svg]:size-5 [&>svg]:shrink-0",
-      "has-[button]:first:-ms-2 has-[button]:last:-me-2",
-      className
-    )}
-    {...props}
-  />
-);
+}: InputGroupAddonProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "text-muted-foreground flex shrink-0 items-center gap-1.5 text-base font-bold select-none [&>svg]:size-5 [&>svg]:shrink-0",
+          "has-[button]:first:-ms-2 has-[button]:last:-me-2",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+    // Sets `data-slot`.
+    state: { slot: "input-group-addon" },
+  });
 
 export type InputGroupButtonProps = Omit<ButtonProps, "size"> & {
   /** `sm` holds a short word, such as "Show". `icon` holds only an icon, and needs an `aria-label`. */

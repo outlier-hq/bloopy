@@ -1,3 +1,5 @@
+"use client";
+
 export interface ConfettiOptions {
   /** Where the burst starts, as fractions of the viewport. The default is the center. */
   origin?: { x: number; y: number };

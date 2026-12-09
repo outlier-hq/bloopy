@@ -765,6 +765,14 @@ export const registry = {
       files: ["src/components/direction.tsx"],
     },
     {
+      name: "provider",
+      type: "registry:ui",
+      title: "Provider",
+      description:
+        "BloopyProvider, one provider for the reading direction, the language, sound and haptics, and the CSP nonce. It also exports Base UI's CSPProvider.",
+      files: ["src/components/provider.tsx"],
+    },
+    {
       name: "table",
       type: "registry:ui",
       title: "Table",

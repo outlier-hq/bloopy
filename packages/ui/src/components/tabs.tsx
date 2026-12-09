@@ -1,3 +1,5 @@
+"use client";
+
 import { useDirection } from "@base-ui/react/direction-provider";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { ComponentProps } from "react";

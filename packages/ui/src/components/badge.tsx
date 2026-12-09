@@ -1,4 +1,7 @@
-import type { ComponentProps } from "react";
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "../lib/cn.ts";
 
@@ -36,26 +39,32 @@ const tones = {
 
 export type BadgeTone = keyof typeof tones;
 
-export type BadgeProps = ComponentProps<"span"> & {
+export type BadgeProps = useRender.ComponentProps<"span"> & {
   tone?: BadgeTone;
   /** `soft` is a pastel tint. `solid` is a full candy fill for counts and alerts. */
   variant?: "soft" | "solid";
 };
 
-/** A small pill for a status, a count, or a label. It does not press. */
+/** A small pill for a status, a count, or a label. It does not press. It is a `span`. */
 export const Badge = ({
   className,
   tone = "primary",
   variant = "soft",
+  render,
   ...props
-}: BadgeProps) => (
-  <span
-    className={cn(
-      "inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-extrabold whitespace-nowrap [&_svg]:size-4",
-      variant === "solid" && "shadow-[inset_0_2px_0_0_var(--shine)]",
-      tones[tone][variant],
-      className
-    )}
-    {...props}
-  />
-);
+}: BadgeProps) =>
+  useRender({
+    defaultTagName: "span",
+    props: mergeProps<"span">(
+      {
+        className: cn(
+          "inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-extrabold whitespace-nowrap [&_svg]:size-4",
+          variant === "solid" && "shadow-[inset_0_2px_0_0_var(--shine)]",
+          tones[tone][variant],
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });

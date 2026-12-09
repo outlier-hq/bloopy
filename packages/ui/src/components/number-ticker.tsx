@@ -1,3 +1,7 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import {
   useEffect,
   useMemo,
@@ -5,13 +9,15 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 
-export type NumberTickerProps = Omit<ComponentProps<"span">, "children"> & {
+export type NumberTickerProps = Omit<
+  useRender.ComponentProps<"span">,
+  "children"
+> & {
   /** The number to show. When it changes, the ticker counts to it. */
   value: number;
   /**
@@ -72,6 +78,7 @@ export const NumberTicker = ({
   format,
   cue = true,
   className,
+  render,
   ...props
 }: NumberTickerProps) => {
   const { play } = useFeedback();
@@ -157,25 +164,35 @@ export const NumberTicker = ({
   // Reserve the width of the wider number, so the text around it does not jump while it counts up.
   const widest = text.length > final.length ? text : final;
 
-  return (
-    <span
-      className={cn("relative inline-grid tabular-nums", className)}
-      {...props}
-    >
-      <span aria-hidden="true" className="invisible col-start-1 row-start-1">
-        {widest}
-      </span>
-      <span
-        key={landings}
-        aria-hidden="true"
-        className={cn(
-          "col-start-1 row-start-1",
-          landings > 0 && "motion-safe:animate-bump"
-        )}
-      >
-        {text}
-      </span>
-      <span className="sr-only">{final}</span>
-    </span>
-  );
+  return useRender({
+    defaultTagName: "span",
+    props: mergeProps<"span">(
+      {
+        children: (
+          <>
+            <span
+              aria-hidden="true"
+              className="invisible col-start-1 row-start-1"
+            >
+              {widest}
+            </span>
+            <span
+              key={landings}
+              aria-hidden="true"
+              className={cn(
+                "col-start-1 row-start-1",
+                landings > 0 && "motion-safe:animate-bump"
+              )}
+            >
+              {text}
+            </span>
+            <span className="sr-only">{final}</span>
+          </>
+        ),
+        className: cn("relative inline-grid tabular-nums", className),
+      },
+      props
+    ),
+    render,
+  });
 };

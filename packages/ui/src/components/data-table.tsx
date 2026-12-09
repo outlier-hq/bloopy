@@ -1,4 +1,7 @@
+"use client";
+
 import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import {
   FlexRender,
   columnFilteringFeature,
@@ -36,7 +39,7 @@ import type {
   TableOptions,
 } from "@tanstack/react-table";
 import { createContext, use, useId } from "react";
-import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
@@ -186,7 +189,7 @@ export const useDataTableContext = () => {
 };
 
 export type DataTableProps<TData extends RowData = RowData> =
-  ComponentProps<"div"> & {
+  useRender.ComponentProps<"div"> & {
     /** The table from `useDataTable`. */
     table: DataTableInstance<TData>;
   };
@@ -199,33 +202,51 @@ export type DataTableProps<TData extends RowData = RowData> =
 export const DataTable = <TData extends RowData>({
   table,
   className,
+  render,
   ...props
-}: DataTableProps<TData>) => (
-  // SAFETY: The parts only pass rows, columns, and cells back to the table they came from, so the
-  // row type never meets another. TanStack's types are invariant in it, so it needs the cast.
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- See the SAFETY note above.
-  <DataTableContext value={table as AnyDataTable}>
-    <div
-      data-slot="data-table"
-      className={cn("@container flex w-full min-w-0 flex-col gap-4", className)}
-      {...props}
-    />
-  </DataTableContext>
-);
+}: DataTableProps<TData>) => {
+  const element = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "@container flex w-full min-w-0 flex-col gap-4",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+    state: { slot: "data-table" },
+  });
+
+  return (
+    // SAFETY: The parts only pass rows, columns, and cells back to the table they came from, so
+    // the row type never meets another. TanStack's types are invariant in it, so it needs the cast.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- See the SAFETY note above.
+    <DataTableContext value={table as AnyDataTable}>{element}</DataTableContext>
+  );
+};
 
 /** The row of controls over the table, such as a search and the column menu. It stacks on a phone. */
 export const DataTableToolbar = ({
   className,
+  render,
   ...props
-}: ComponentProps<"div">) => (
-  <div
-    className={cn(
-      "flex flex-col gap-3 @xl:flex-row @xl:items-center @xl:[&>[data-slot=input-group]]:max-w-sm",
-      className
-    )}
-    {...props}
-  />
-);
+}: useRender.ComponentProps<"div">) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "flex flex-col gap-3 @xl:flex-row @xl:items-center @xl:[&>[data-slot=input-group]]:max-w-sm",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
 export type DataTableSearchProps = Omit<
   SearchInputProps,
@@ -437,7 +458,7 @@ const SortIcon = ({ direction }: { direction: false | "asc" | "desc" }) => (
 );
 
 export type DataTableSortButtonProps<TData extends RowData = RowData> = Omit<
-  ComponentProps<"button">,
+  useRender.ComponentProps<"button">,
   "type"
 > & {
   /** The column that the button sorts. */
@@ -458,34 +479,45 @@ export const DataTableSortButton = <TData extends RowData>({
   children,
   cue,
   onClick,
+  render,
   ...props
 }: DataTableSortButtonProps<TData>) => {
   const pressProps = usePress(cue);
   const direction = column.getIsSorted();
   const toggle = column.getToggleSortingHandler();
 
-  return (
-    <button
-      type="button"
-      data-sorted={direction === false ? undefined : direction}
-      className={cn(
-        "focus-ring hit-area relative -mx-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2 font-extrabold whitespace-nowrap select-none [-webkit-tap-highlight-color:transparent]",
-        "hover:bg-card hover:text-foreground data-sorted:text-foreground",
-        "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
-        "data-pressed:scale-95 data-pressed:duration-(--duration-press) data-pressed:ease-out",
-        className
-      )}
-      {...mergeProps<"button">(pressProps, props, {
+  return useRender({
+    defaultTagName: "button",
+    props: mergeProps<"button">(
+      {
+        children: (
+          <>
+            {children}
+            <SortIcon direction={direction} />
+          </>
+        ),
+        className: cn(
+          "focus-ring hit-area relative -mx-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2 font-extrabold whitespace-nowrap select-none [-webkit-tap-highlight-color:transparent]",
+          "hover:bg-card hover:text-foreground data-sorted:text-foreground",
+          "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
+          "data-pressed:scale-95 data-pressed:duration-(--duration-press) data-pressed:ease-out",
+          className
+        ),
+        type: "button",
+      },
+      pressProps,
+      props,
+      {
         onClick: (event) => {
           onClick?.(event);
           toggle?.(event);
         },
-      })}
-    >
-      {children}
-      <SortIcon direction={direction} />
-    </button>
-  );
+      }
+    ),
+    render,
+    // Sets `data-sorted` to `asc` or `desc`.
+    state: { sorted: direction === false ? undefined : direction },
+  });
 };
 
 const sortNames = { asc: "ascending", desc: "descending" } as const;
@@ -494,7 +526,7 @@ const alignStyles = (align: DataTableColumnMeta["align"]) =>
   align === "end" ? "text-end" : undefined;
 
 export type DataTableHeadProps<TData extends RowData = RowData> =
-  ComponentProps<"th"> & {
+  useRender.ComponentProps<"th"> & {
     /** The header from `table.getHeaderGroups()`. */
     header: Header<DataTableFeatures, TData>;
   };
@@ -529,7 +561,7 @@ export const DataTableHead = <TData extends RowData>({
 };
 
 export type DataTableCellProps<TData extends RowData = RowData> =
-  ComponentProps<"td"> & {
+  useRender.ComponentProps<"td"> & {
     /** The cell from `row.getVisibleCells()`. */
     cell: Cell<DataTableFeatures, TData>;
   };
@@ -675,7 +707,7 @@ export const DataTableSelectRow = <TData extends RowData>({
 };
 
 export type DataTableSelectionCountProps = Omit<
-  ComponentProps<"p">,
+  useRender.ComponentProps<"p">,
   "children"
 > & {
   /** The words, from the number of selected rows and the number of rows that match. */
@@ -686,42 +718,56 @@ export type DataTableSelectionCountProps = Omit<
 export const DataTableSelectionCount = ({
   className,
   children,
+  render,
   ...props
 }: DataTableSelectionCountProps) => {
   const table = useDataTableContext();
   const { messages } = useLocale();
   const count = children ?? messages.dataTable.selected;
 
-  return (
-    <p
-      aria-live="polite"
-      className={cn(
-        "text-muted-foreground shrink-0 text-sm font-bold tabular-nums",
-        className
-      )}
-      {...props}
-    >
-      {count(
-        table.getFilteredSelectedRowModel().rows.length,
-        table.getFilteredRowModel().rows.length
-      )}
-    </p>
-  );
+  return useRender({
+    defaultTagName: "p",
+    props: mergeProps<"p">(
+      {
+        "aria-live": "polite",
+        children: (
+          <>
+            {count(
+              table.getFilteredSelectedRowModel().rows.length,
+              table.getFilteredRowModel().rows.length
+            )}
+          </>
+        ),
+        className: cn(
+          "text-muted-foreground shrink-0 text-sm font-bold tabular-nums",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 };
 
 /** The row under the table, for the selection count and the pagination. It stacks on a phone. */
 export const DataTableFooter = ({
   className,
+  render,
   ...props
-}: ComponentProps<"div">) => (
-  <div
-    className={cn(
-      "flex flex-col items-center gap-3 @xl:flex-row @xl:justify-between",
-      className
-    )}
-    {...props}
-  />
-);
+}: useRender.ComponentProps<"div">) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "flex flex-col items-center gap-3 @xl:flex-row @xl:justify-between",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
 /** A page button, from 0, or a gap. */
 type PageItem = { page: number } | { gap: "start" | "end" };

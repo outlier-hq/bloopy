@@ -1,5 +1,9 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { createContext, use } from "react";
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { Mascot } from "./mascot.tsx";
@@ -58,7 +62,7 @@ const tones: Record<
 
 const AlertContext = createContext<AlertTone>("info");
 
-export type AlertProps = ComponentProps<"div"> & {
+export type AlertProps = useRender.ComponentProps<"div"> & {
   /** The color, and so what the alert means. */
   tone?: AlertTone;
 };
@@ -72,21 +76,33 @@ export type AlertProps = ComponentProps<"div"> & {
  * such as the connection dropping, pass `role="status"`, or `role="alert"` when people must act
  * at once.
  */
-export const Alert = ({ className, tone = "info", ...props }: AlertProps) => (
-  <AlertContext value={tone}>
-    <div
-      data-tone={tone}
-      className={cn(
-        "chunky-static text-foreground flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-3 rounded-[calc(var(--radius-lg)+0.75rem)] border-2 p-4",
-        tones[tone].surface,
-        className
-      )}
-      {...props}
-    />
-  </AlertContext>
-);
+export const Alert = ({
+  className,
+  tone = "info",
+  render,
+  ...props
+}: AlertProps) => {
+  const element = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "chunky-static text-foreground flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-3 rounded-[calc(var(--radius-lg)+0.75rem)] border-2 p-4",
+          tones[tone].surface,
+          className
+        ),
+      },
+      props
+    ),
+    render,
+    // Sets `data-tone`.
+    state: { tone },
+  });
 
-export type AlertIconProps = ComponentProps<"span">;
+  return <AlertContext value={tone}>{element}</AlertContext>;
+};
+
+export type AlertIconProps = useRender.ComponentProps<"span">;
 
 /**
  * A round candy bubble with an icon in the tone's color. It shows an icon that fits the tone by
@@ -95,34 +111,38 @@ export type AlertIconProps = ComponentProps<"span">;
 export const AlertIcon = ({
   className,
   children,
+  render,
   ...props
 }: AlertIconProps) => {
   const tone = use(AlertContext);
 
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "flex size-10 shrink-0 items-center justify-center self-start rounded-full shadow-[inset_0_2px_0_0_var(--shine)] [&_svg]:size-5",
-        tones[tone].bubble,
-        className
-      )}
-      {...props}
-    >
-      {children ?? (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={3.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          {tones[tone].icon}
-        </svg>
-      )}
-    </span>
-  );
+  return useRender({
+    defaultTagName: "span",
+    props: mergeProps<"span">(
+      {
+        "aria-hidden": true,
+        children: children ?? (
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={3.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            {tones[tone].icon}
+          </svg>
+        ),
+        className: cn(
+          "flex size-10 shrink-0 items-center justify-center self-start rounded-full shadow-[inset_0_2px_0_0_var(--shine)] [&_svg]:size-5",
+          tones[tone].bubble,
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 };
 
 export type AlertMascotProps = MascotProps;
@@ -149,59 +169,87 @@ export const AlertMascot = ({
   );
 };
 
-export type AlertContentProps = ComponentProps<"div">;
+export type AlertContentProps = useRender.ComponentProps<"div">;
 
 /** Holds the title and the description. It takes the space left in the row. */
-export const AlertContent = ({ className, ...props }: AlertContentProps) => (
-  <div
-    className={cn(
-      "flex min-w-[min(12rem,100%)] flex-1 flex-col gap-0.5",
-      className
-    )}
-    {...props}
-  />
-);
+export const AlertContent = ({
+  className,
+  render,
+  ...props
+}: AlertContentProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "flex min-w-[min(12rem,100%)] flex-1 flex-col gap-0.5",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
-export type AlertTitleProps = ComponentProps<"p">;
+export type AlertTitleProps = useRender.ComponentProps<"p">;
 
 /** The short headline, in the tone's ink. */
-export const AlertTitle = ({ className, ...props }: AlertTitleProps) => {
+export const AlertTitle = ({
+  className,
+  render,
+  ...props
+}: AlertTitleProps) => {
   const tone = use(AlertContext);
 
-  return (
-    <p
-      className={cn(
-        "font-display text-lg leading-tight font-semibold text-balance",
-        tones[tone].title,
-        className
-      )}
-      {...props}
-    />
-  );
+  return useRender({
+    defaultTagName: "p",
+    props: mergeProps<"p">(
+      {
+        className: cn(
+          "font-display text-lg leading-tight font-semibold text-balance",
+          tones[tone].title,
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 };
 
-export type AlertDescriptionProps = ComponentProps<"p">;
+export type AlertDescriptionProps = useRender.ComponentProps<"p">;
 
 /** One or two sentences: what happened and what to do next. */
 export const AlertDescription = ({
   className,
+  render,
   ...props
-}: AlertDescriptionProps) => (
-  <p
-    className={cn("text-sm font-semibold text-pretty", className)}
-    {...props}
-  />
-);
+}: AlertDescriptionProps) =>
+  useRender({
+    defaultTagName: "p",
+    props: mergeProps<"p">(
+      { className: cn("text-sm font-semibold text-pretty", className) },
+      props
+    ),
+    render,
+  });
 
-export type AlertActionProps = ComponentProps<"div">;
+export type AlertActionProps = useRender.ComponentProps<"div">;
 
 /**
  * Holds one or two small buttons, such as "Retry". It sits at the end of the row, and wraps
  * under the text when the alert is narrow.
  */
-export const AlertAction = ({ className, ...props }: AlertActionProps) => (
-  <div
-    className={cn("ms-auto flex shrink-0 items-center gap-2", className)}
-    {...props}
-  />
-);
+export const AlertAction = ({
+  className,
+  render,
+  ...props
+}: AlertActionProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      { className: cn("ms-auto flex shrink-0 items-center gap-2", className) },
+      props
+    ),
+    render,
+  });

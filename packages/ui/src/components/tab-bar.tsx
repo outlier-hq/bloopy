@@ -1,27 +1,33 @@
+"use client";
+
 import { Button as BaseButton } from "@base-ui/react/button";
 import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { usePress } from "../lib/use-press.ts";
 
-export type TabBarProps = ComponentProps<"nav">;
+export type TabBarProps = useRender.ComponentProps<"nav">;
 
 /**
  * The bottom navigation bar of a mobile app. It sits above the home indicator. Give it an
  * `aria-label`, such as "Main".
  */
-export const TabBar = ({ className, children, ...props }: TabBarProps) => (
-  <nav
-    className={cn(
-      "border-border bg-card flex w-full items-stretch justify-around gap-1 border-t-2 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]",
-      className
-    )}
-    {...props}
-  >
-    {children}
-  </nav>
-);
+export const TabBar = ({ className, render, ...props }: TabBarProps) =>
+  useRender({
+    defaultTagName: "nav",
+    props: mergeProps<"nav">(
+      {
+        className: cn(
+          "border-border bg-card flex w-full items-stretch justify-around gap-1 border-t-2 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
 export type TabBarItemProps = Omit<
   ComponentProps<typeof BaseButton>,
@@ -43,6 +49,7 @@ export const TabBarItem = ({
   icon,
   label,
   active = false,
+  render,
   ...props
 }: TabBarItemProps) => {
   const pressProps = usePress();

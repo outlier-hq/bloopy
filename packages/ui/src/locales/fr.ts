@@ -1,3 +1,5 @@
+"use client";
+
 import type { Messages } from "../lib/locale.tsx";
 
 const rules = new Intl.PluralRules("fr");
@@ -26,6 +28,7 @@ export const frMessages: Messages = {
     showSuggestions: "Afficher les suggestions",
   },
   breadcrumb: { label: "Fil d’Ariane", more: "Afficher plus de pages" },
+  button: { loading: "Chargement" },
   calendar: {
     selected: (day) => `${day}, sélectionné`,
     today: (day) => `Aujourd’hui, ${day}`,

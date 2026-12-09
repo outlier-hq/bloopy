@@ -1,4 +1,8 @@
+"use client";
+
 import { Field as BaseField } from "@base-ui/react/field";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
@@ -93,7 +97,7 @@ export const NativeSelect = ({
   );
 };
 
-export type NativeSelectOptionProps = ComponentProps<"option">;
+export type NativeSelectOptionProps = useRender.ComponentProps<"option">;
 
 /**
  * One option. An option with `value=""` first in the list works as a placeholder, such as
@@ -101,23 +105,31 @@ export type NativeSelectOptionProps = ComponentProps<"option">;
  */
 export const NativeSelectOption = ({
   className,
+  render,
   ...props
-}: NativeSelectOptionProps) => (
-  <option
-    className={cn("bg-popover text-popover-foreground", className)}
-    {...props}
-  />
-);
+}: NativeSelectOptionProps) =>
+  useRender({
+    defaultTagName: "option",
+    props: mergeProps<"option">(
+      { className: cn("bg-popover text-popover-foreground", className) },
+      props
+    ),
+    render,
+  });
 
-export type NativeSelectOptGroupProps = ComponentProps<"optgroup">;
+export type NativeSelectOptGroupProps = useRender.ComponentProps<"optgroup">;
 
 /** A group of options under a heading, such as a continent. Name it with `label`. */
 export const NativeSelectOptGroup = ({
   className,
+  render,
   ...props
-}: NativeSelectOptGroupProps) => (
-  <optgroup
-    className={cn("bg-popover text-popover-foreground", className)}
-    {...props}
-  />
-);
+}: NativeSelectOptGroupProps) =>
+  useRender({
+    defaultTagName: "optgroup",
+    props: mergeProps<"optgroup">(
+      { className: cn("bg-popover text-popover-foreground", className) },
+      props
+    ),
+    render,
+  });

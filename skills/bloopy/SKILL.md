@@ -44,7 +44,9 @@ npx shadcn@latest add @bloopy/lesson-complete   # a block: a whole screen
 - To change the look, add a theme preset after the theme: `@bloopy/theme-blueberry`, `@bloopy/theme-lagoon`, `@bloopy/theme-licorice`, `@bloopy/theme-sorbet`, or `@bloopy/theme-toffee`. The theme editor at https://outlier-hq.github.io/bloopy/themes tunes the primary color, roundness, and press depth, and gives CSS to paste.
 - `-o` lets Bloopy replace the button that `shadcn init` made.
 - Components land in `@/components/ui`, the feedback provider in `@/lib/feedback`, and the press hook in `@/hooks/use-press`. Blocks land in `@/components`.
-- For an app in another language, add its pack, such as `@bloopy/locale-id`, and wrap the app in `LocaleProvider` from `@/lib/locale`: `<LocaleProvider locale="id" messages={idMessages}>`. Packs are `locale-id`, `locale-es`, `locale-pt-br`, `locale-fr`, `locale-de`, `locale-ja`, `locale-zh-cn`, and `locale-ar`. Arabic also needs `DirectionProvider`.
+- Wrap the app once in `BloopyProvider` from `@/components/ui/provider` (`@bloopy/provider`). It takes `direction`, `locale`, `messages`, `sound`, `haptics`, and the `nonce` of a Content Security Policy. Pass only what the app needs.
+- For an app in another language, add its pack, such as `@bloopy/locale-id`, and pass it: `<BloopyProvider locale="id" messages={idMessages}>`. Packs are `locale-id`, `locale-es`, `locale-pt-br`, `locale-fr`, `locale-de`, `locale-ja`, `locale-zh-cn`, and `locale-ar`. Arabic also needs `direction="rtl"`.
+- In Next.js, Bloopy files that need the browser start with `"use client"`, so server components can render them. Call style helpers such as `buttonStyles` only from client components. On the server, use `render`, such as `<Button render={<Link href="/learn" />}>`.
 - With the shadcn MCP server, search and add items from `@bloopy` instead of running the CLI by hand.
 
 ## Pick the right component
@@ -76,8 +78,10 @@ Use the table in `DESIGN.md`. The choices that agents get wrong most:
 - Only things people press look pressable. They use `Button`, `Choice`, or the `chunky` utility. Things people only read use `Card` or `chunky-static`.
 - Design for a phone first: targets at least 44px tall, the main action at the bottom, and safe areas respected. Bloopy's sheets and bars already keep clear of the notch and the home indicator. For your own screens, set `viewport-fit=cover` and use the safe-area utilities, such as `pt-safe` and `pb-safe-offset-4`.
 - Use logical sides, so the UI mirrors right to left: `ps-4`, `me-2`, `start-0`, `text-start`. Not `pl-4`, `mr-2`, `left-0`, or `text-left`.
-- Do not pass English words to a Bloopy component only to name it, such as `label="Loading"`. `LocaleProvider` names it in the app's language.
-- Keep sound and haptics off unless the person turns them on. They start only inside a `FeedbackProvider`.
+- Do not pass English words to a Bloopy component only to name it, such as `label="Loading"`. `BloopyProvider` names it in the app's language.
+- Keep sound and haptics off unless the person turns them on. They start only when `BloopyProvider` gets `sound` or `haptics`.
+- While a button's action runs, pass `loading` to the `Button`. It keeps its width and focus, shows a spinner, and ignores presses. Do not swap its text for "Loading..." or disable it yourself.
+- To change the element a part renders, pass `render`, such as `<Card render={<a href="/lesson" />}>`. Do not wrap it in another element.
 - Reward real progress, such as a finished lesson, and never a click.
 - Give every icon-only control an `aria-label`, and every `Input` a `Field` with a `FieldLabel`.
 - Do not add drop shadows, gradients, or new keyframe animations. Depth comes from the solid edge, and motion from the tokens.

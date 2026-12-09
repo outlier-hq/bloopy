@@ -1,3 +1,5 @@
+"use client";
+
 import { OTPField as BaseOTPField } from "@base-ui/react/otp-field";
 import type { ComponentProps } from "react";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { mergeProps } from "@base-ui/react/merge-props";
 import type { ComponentProps } from "react";

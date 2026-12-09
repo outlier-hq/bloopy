@@ -1,3 +1,5 @@
+"use client";
+
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import { createContext, use, useMemo } from "react";
 

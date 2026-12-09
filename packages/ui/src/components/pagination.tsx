@@ -1,6 +1,8 @@
+"use client";
+
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
@@ -8,7 +10,7 @@ import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { buttonStyles } from "./button.tsx";
 
-export type PaginationProps = ComponentProps<"nav">;
+export type PaginationProps = useRender.ComponentProps<"nav">;
 
 /**
  * Moves through the pages of a long list, such as a table of results. It renders a `nav`. When it
@@ -18,38 +20,51 @@ export type PaginationProps = ComponentProps<"nav">;
 export const Pagination = ({
   className,
   "aria-label": ariaLabel,
+  render,
   ...props
 }: PaginationProps) => {
   const { messages } = useLocale();
 
-  return (
-    <nav
-      aria-label={ariaLabel ?? messages.pagination.label}
-      className={cn("@container flex w-full justify-center", className)}
-      {...props}
-    />
-  );
+  return useRender({
+    defaultTagName: "nav",
+    props: mergeProps<"nav">(
+      {
+        "aria-label": ariaLabel ?? messages.pagination.label,
+        className: cn("@container flex w-full justify-center", className),
+      },
+      props
+    ),
+    render,
+  });
 };
 
 /** The row of items. It renders a `ul`. */
 export const PaginationContent = ({
   className,
+  render,
   ...props
-}: ComponentProps<"ul">) => (
-  <ul
-    className={cn(
-      // In the compact form, hide the items that hold a page link or an ellipsis.
-      "flex items-center gap-2 @max-lg:[&>li:has([data-page])]:hidden",
-      className
-    )}
-    {...props}
-  />
-);
+}: useRender.ComponentProps<"ul">) =>
+  useRender({
+    defaultTagName: "ul",
+    props: mergeProps<"ul">(
+      {
+        className: cn(
+          // In the compact form, hide the items that hold a page link or an ellipsis.
+          "flex items-center gap-2 @max-lg:[&>li:has([data-page])]:hidden",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
 /** One item of the row. It renders an `li`. */
-export const PaginationItem = (props: ComponentProps<"li">) => (
-  <li {...props} />
-);
+export const PaginationItem = ({
+  render,
+  ...props
+}: useRender.ComponentProps<"li">) =>
+  useRender({ defaultTagName: "li", props, render });
 
 export type PaginationLinkProps = useRender.ComponentProps<"a"> & {
   /** Marks the current page. It fills the link and sets `aria-current="page"`. */
@@ -180,26 +195,35 @@ export const PaginationNext = ({
 /** Stands for the pages that the row skips. Screen readers read "More pages". */
 export const PaginationEllipsis = ({
   className,
+  render,
   ...props
-}: ComponentProps<"span">) => {
+}: useRender.ComponentProps<"span">) => {
   const { messages } = useLocale();
 
-  return (
-    <span
-      data-page=""
-      className={cn(
-        "text-muted-foreground flex size-12 items-center justify-center text-lg font-extrabold",
-        className
-      )}
-      {...props}
-    >
-      <span aria-hidden="true">…</span>
-      <span className="sr-only">{messages.pagination.more}</span>
-    </span>
-  );
+  return useRender({
+    defaultTagName: "span",
+    props: mergeProps<"span">(
+      {
+        children: (
+          <>
+            <span aria-hidden="true">…</span>
+            <span className="sr-only">{messages.pagination.more}</span>
+          </>
+        ),
+        className: cn(
+          "text-muted-foreground flex size-12 items-center justify-center text-lg font-extrabold",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+    // Sets `data-page`, so the compact form hides the ellipsis with the page links.
+    state: { page: true },
+  });
 };
 
-export type PaginationStatusProps = ComponentProps<"li"> & {
+export type PaginationStatusProps = useRender.ComponentProps<"li"> & {
   /** The current page, from 1. */
   page: number;
   /** The number of pages. */
@@ -215,19 +239,23 @@ export const PaginationStatus = ({
   page,
   total,
   children,
+  render,
   ...props
 }: PaginationStatusProps) => {
   const { messages } = useLocale();
 
-  return (
-    <li
-      className={cn(
-        "text-muted-foreground px-2 text-base font-extrabold whitespace-nowrap tabular-nums @lg:hidden",
-        className
-      )}
-      {...props}
-    >
-      {children ?? messages.pagination.status(page, total)}
-    </li>
-  );
+  return useRender({
+    defaultTagName: "li",
+    props: mergeProps<"li">(
+      {
+        children: children ?? messages.pagination.status(page, total),
+        className: cn(
+          "text-muted-foreground px-2 text-base font-extrabold whitespace-nowrap tabular-nums @lg:hidden",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 };

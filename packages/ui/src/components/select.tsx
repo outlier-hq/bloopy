@@ -1,3 +1,5 @@
+"use client";
+
 import { mergeProps } from "@base-ui/react/merge-props";
 import { Select as BaseSelect } from "@base-ui/react/select";
 import type { ComponentProps } from "react";

@@ -211,6 +211,14 @@ const buildFile = (item: RegistrySourceItem, file: string) => {
     }
   );
 
+  // The directive must stay the first line, or Next.js treats the file as a server component.
+  if (
+    content.trimStart().startsWith('"use client"') &&
+    !content.startsWith('"use client";\n')
+  ) {
+    throw new Error(`${file} must start with "use client";.`);
+  }
+
   const { target, type } = placement(file, item.type);
 
   return {

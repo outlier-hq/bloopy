@@ -73,6 +73,19 @@ To change the look, add one of five theme presets (Blueberry, Lagoon, Licorice, 
 npx shadcn@latest add https://outlier-hq.github.io/bloopy/r/theme-lagoon.json
 ```
 
+Wrap your app once in `BloopyProvider`, from the `provider` item, to set the language, the reading direction, and sound and haptics:
+
+```tsx
+import { BloopyProvider } from "@/components/ui/provider";
+import { idMessages } from "@/lib/locales/id";
+
+export const App = () => (
+  <BloopyProvider locale="id" messages={idMessages} sound haptics>
+    {/* your app */}
+  </BloopyProvider>
+);
+```
+
 Read the [getting started guide](https://outlier-hq.github.io/bloopy/docs/getting-started) for sound, haptics, and theming.
 
 ## Components
@@ -86,7 +99,7 @@ Read the [getting started guide](https://outlier-hq.github.io/bloopy/docs/gettin
 | Reward kit | XP bar, Progress ring, Streak, Points counter, Hearts, Answer feedback, Leaderboard, Number ticker, Achievement, Celebration, Confetti, Mascot |
 | Desktop | Sidebar (a sheet on phones), Skip link, Command palette, Navigation menu, Menubar, Context menu, Breadcrumb, Table of contents, Kbd, Table, Data table, Pagination (compact on phones), Toolbar, Preview card, Scroll area, Resizable panels, Meter, Chart (on Recharts) |
 | Blocks | Lesson complete: a whole screen built from the components above |
-| Utilities | Direction provider, for right-to-left layouts; Locale provider and language packs, for translated words |
+| Utilities | Direction provider, for right-to-left layouts; Locale provider and language packs, for translated words; Bloopy provider, one provider for direction, language, sound, and the CSP nonce |
 
 ## Repository
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { mergeProps } from "@base-ui/react/merge-props";
 import type { ComponentProps } from "react";

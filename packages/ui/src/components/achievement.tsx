@@ -1,5 +1,9 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { useState } from "react";
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
@@ -24,7 +28,10 @@ const colors: Record<AchievementColor, string> = {
     "bg-tangerine text-candy-foreground [--chunky-edge:var(--tangerine-edge)]",
 };
 
-export type AchievementBadgeProps = Omit<ComponentProps<"span">, "color"> & {
+export type AchievementBadgeProps = Omit<
+  useRender.ComponentProps<"span">,
+  "color"
+> & {
   icon: ReactNode;
   /** The candy color of an unlocked medal. */
   color?: AchievementColor;
@@ -43,6 +50,7 @@ export const AchievementBadge = ({
   unlocked = true,
   size = "md",
   className,
+  render,
   ...props
 }: AchievementBadgeProps) => {
   // Remember the last state, and whether the medal unlocked since it appeared.
@@ -54,46 +62,53 @@ export const AchievementBadge = ({
     setJustUnlocked(unlocked);
   }
 
-  return (
-    <span
-      className={cn(
-        "chunky-static relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[38%] [--chunky-depth:5px]",
-        size === "md" ? "size-16 [&_svg]:size-8" : "size-24 [&_svg]:size-12",
-        unlocked
-          ? cn(colors[color], justUnlocked && "animate-pop-in")
-          : "bg-muted text-muted-foreground [--chunky-edge:var(--border)] [--chunky-shine:transparent]",
-        className
-      )}
-      {...props}
-    >
-      <span
-        aria-hidden="true"
-        className={cn("flex", !unlocked && "opacity-40")}
-      >
-        {icon}
-      </span>
-      {justUnlocked ? (
-        <span
-          aria-hidden="true"
-          className="animate-shimmer absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-linear-to-r from-transparent via-white/50 to-transparent [animation-delay:300ms] motion-reduce:hidden"
-        />
-      ) : null}
-      {unlocked ? null : (
-        <span
-          aria-hidden="true"
-          className="bg-card text-muted-foreground absolute end-0.5 bottom-0.5 flex size-6 items-center justify-center rounded-full shadow-[0_2px_0_0_var(--border)] [&_svg]:size-3.5"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10Zm2.5 0h5V8a2.5 2.5 0 0 0-5 0Z" />
-          </svg>
-        </span>
-      )}
-    </span>
-  );
+  return useRender({
+    defaultTagName: "span",
+    props: mergeProps<"span">(
+      {
+        children: (
+          <>
+            <span
+              aria-hidden="true"
+              className={cn("flex", !unlocked && "opacity-40")}
+            >
+              {icon}
+            </span>
+            {justUnlocked ? (
+              <span
+                aria-hidden="true"
+                className="animate-shimmer absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-linear-to-r from-transparent via-white/50 to-transparent [animation-delay:300ms] motion-reduce:hidden"
+              />
+            ) : null}
+            {unlocked ? null : (
+              <span
+                aria-hidden="true"
+                className="bg-card text-muted-foreground absolute end-0.5 bottom-0.5 flex size-6 items-center justify-center rounded-full shadow-[0_2px_0_0_var(--border)] [&_svg]:size-3.5"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10Zm2.5 0h5V8a2.5 2.5 0 0 0-5 0Z" />
+                </svg>
+              </span>
+            )}
+          </>
+        ),
+        className: cn(
+          "chunky-static relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[38%] [--chunky-depth:5px]",
+          size === "md" ? "size-16 [&_svg]:size-8" : "size-24 [&_svg]:size-12",
+          unlocked
+            ? cn(colors[color], justUnlocked && "animate-pop-in")
+            : "bg-muted text-muted-foreground [--chunky-edge:var(--border)] [--chunky-shine:transparent]",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 };
 
 export type AchievementProps = Omit<
-  ComponentProps<"div">,
+  useRender.ComponentProps<"div">,
   "title" | "color"
 > & {
   title: ReactNode;
@@ -115,36 +130,47 @@ export const Achievement = ({
   unlocked = false,
   progress,
   className,
+  render,
   ...props
 }: AchievementProps) => {
   const { messages } = useLocale();
 
-  return (
-    <div className={cn("flex items-center gap-4", className)} {...props}>
-      <AchievementBadge icon={icon} color={color} unlocked={unlocked} />
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <p className="font-extrabold">
-          {title}
-          <span className="sr-only">
-            {unlocked
-              ? messages.achievement.unlocked
-              : messages.achievement.locked}
-          </span>
-        </p>
-        {description === undefined ? null : (
-          <p className="text-muted-foreground text-sm font-semibold">
-            {description}
-          </p>
-        )}
-        {!unlocked && progress !== undefined ? (
-          <Progress
-            value={Math.round(Math.min(Math.max(progress, 0), 1) * 100)}
-            tone="xp"
-            aria-label={messages.achievement.progress}
-            className="mt-1"
-          />
-        ) : null}
-      </div>
-    </div>
-  );
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        children: (
+          <>
+            <AchievementBadge icon={icon} color={color} unlocked={unlocked} />
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <p className="font-extrabold">
+                {title}
+                <span className="sr-only">
+                  {unlocked
+                    ? messages.achievement.unlocked
+                    : messages.achievement.locked}
+                </span>
+              </p>
+              {description === undefined ? null : (
+                <p className="text-muted-foreground text-sm font-semibold">
+                  {description}
+                </p>
+              )}
+              {!unlocked && progress !== undefined ? (
+                <Progress
+                  value={Math.round(Math.min(Math.max(progress, 0), 1) * 100)}
+                  tone="xp"
+                  aria-label={messages.achievement.progress}
+                  className="mt-1"
+                />
+              ) : null}
+            </div>
+          </>
+        ),
+        className: cn("flex items-center gap-4", className),
+      },
+      props
+    ),
+    render,
+  });
 };

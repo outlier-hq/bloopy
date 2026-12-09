@@ -1,3 +1,5 @@
+"use client";
+
 import type { Messages } from "../lib/locale.tsx";
 
 /**
@@ -16,6 +18,7 @@ export const zhCNMessages: Messages = {
     showSuggestions: "显示建议",
   },
   breadcrumb: { label: "面包屑导航", more: "显示更多页面" },
+  button: { loading: "加载中" },
   calendar: {
     selected: (day) => `${day}，已选中`,
     today: (day) => `今天，${day}`,

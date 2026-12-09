@@ -1,4 +1,8 @@
+"use client";
+
 import { Field as BaseField } from "@base-ui/react/field";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import {
   Fragment,
   createContext,
@@ -10,13 +14,7 @@ import {
   useRef,
   useState,
 } from "react";
-import type {
-  ComponentProps,
-  DragEvent,
-  MouseEvent,
-  ReactNode,
-  RefObject,
-} from "react";
+import type { DragEvent, MouseEvent, ReactNode, RefObject } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
@@ -241,7 +239,7 @@ export const useFileUpload = () => {
 };
 
 export type FileUploadProps = Omit<
-  ComponentProps<"div">,
+  useRender.ComponentProps<"div">,
   "defaultValue" | "onChange"
 > & {
   /** The file types people can pick, as in `<input accept>`, such as `"image/*"` or `".pdf,.docx"`. */
@@ -305,6 +303,7 @@ export const FileUpload = ({
   getRemoveLabel: getRemoveLabelProp,
   className,
   children,
+  render,
   ...props
 }: FileUploadProps) => {
   const { play } = useFeedback();
@@ -443,40 +442,47 @@ export const FileUpload = ({
     rejections,
   ]);
 
-  return (
-    <FileUploadContext value={context}>
-      <div
-        data-disabled={disabled ? "" : undefined}
-        className={cn("flex w-full flex-col gap-3", className)}
-        {...props}
-      >
-        <input
-          ref={inputRef}
-          type="file"
-          hidden
-          name={name}
-          accept={accept}
-          multiple={multiple}
-          capture={capture}
-          disabled={disabled}
-          onChange={(event) => {
-            context.add([...(event.currentTarget.files ?? [])]);
-          }}
-        />
-        {children}
-        <span aria-live="polite" className="sr-only">
-          {announcement}
-        </span>
-      </div>
-    </FileUploadContext>
-  );
+  const element = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        children: (
+          <>
+            <input
+              ref={inputRef}
+              type="file"
+              hidden
+              name={name}
+              accept={accept}
+              multiple={multiple}
+              capture={capture}
+              disabled={disabled}
+              onChange={(event) => {
+                context.add([...(event.currentTarget.files ?? [])]);
+              }}
+            />
+            {children}
+            <span aria-live="polite" className="sr-only">
+              {announcement}
+            </span>
+          </>
+        ),
+        className: cn("flex w-full flex-col gap-3", className),
+      },
+      props
+    ),
+    render,
+    state: { disabled },
+  });
+
+  return <FileUploadContext value={context}>{element}</FileUploadContext>;
 };
 
 /* Whether a drag carries files, and not text or a link from the page. */
 const hasFiles = (event: DragEvent) =>
   [...event.dataTransfer.types].includes("Files");
 
-export type FileUploadDropzoneProps = ComponentProps<"div">;
+export type FileUploadDropzoneProps = useRender.ComponentProps<"div">;
 
 /**
  * The area people drop files on, with a dashed edge. It holds the `FileUploadTrigger` and your
@@ -490,6 +496,7 @@ export const FileUploadDropzone = ({
   onDragOver,
   onDragLeave,
   onDrop,
+  render,
   ...props
 }: FileUploadDropzoneProps) => {
   const { add, disabled, error, open } =
@@ -499,13 +506,77 @@ export const FileUploadDropzone = ({
   // Entering a child fires dragleave on the parent, so count the depth instead.
   const depth = useRef(0);
 
-  return (
-    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- The click is a shortcut for a pointer. Keys and screen readers use the FileUploadTrigger button inside.
-    <div
-      data-dragging={dragging ? "" : undefined}
-      data-invalid={error === null ? undefined : ""}
-      data-disabled={disabled ? "" : undefined}
-      className={cn(
+  const handleClick = (event: MouseEvent<HTMLDivElement>) => {
+    onClick?.(event);
+
+    // The trigger and any other control inside open or act on their own.
+    const { target } = event;
+
+    if (
+      !event.defaultPrevented &&
+      target instanceof Element &&
+      target.closest("button, a, input, label, select, textarea") === null
+    ) {
+      open();
+    }
+  };
+
+  const handleDragEnter = (event: DragEvent<HTMLDivElement>) => {
+    onDragEnter?.(event);
+
+    if (!hasFiles(event) || disabled) {
+      return;
+    }
+
+    event.preventDefault();
+    depth.current += 1;
+    setDragging(true);
+  };
+
+  const handleDragLeave = (event: DragEvent<HTMLDivElement>) => {
+    onDragLeave?.(event);
+
+    if (!hasFiles(event)) {
+      return;
+    }
+
+    depth.current = Math.max(depth.current - 1, 0);
+
+    if (depth.current === 0) {
+      setDragging(false);
+    }
+  };
+
+  const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
+    onDragOver?.(event);
+
+    if (!hasFiles(event)) {
+      return;
+    }
+
+    event.preventDefault();
+    event.dataTransfer.dropEffect = disabled ? "none" : "copy";
+  };
+
+  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
+    onDrop?.(event);
+
+    if (!hasFiles(event)) {
+      return;
+    }
+
+    event.preventDefault();
+    depth.current = 0;
+    setDragging(false);
+    add([...event.dataTransfer.files]);
+  };
+
+  return useRender({
+    defaultTagName: "div",
+    // A plain object, not `mergeProps`: each handler below calls the one from `props` itself.
+    props: {
+      ...props,
+      className: cn(
         "border-input bg-card text-card-foreground relative flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-[3px] border-dashed px-5 py-6 text-center",
         "ease-spring transition-[scale,border-color,background-color] duration-(--duration-release)",
         "hover:border-[color-mix(in_oklch,var(--input),var(--primary)_45%)]",
@@ -513,70 +584,16 @@ export const FileUploadDropzone = ({
         "data-invalid:border-destructive",
         "data-disabled:bg-muted data-disabled:hover:border-input data-disabled:cursor-not-allowed data-disabled:opacity-60",
         className
-      )}
-      onClick={(event: MouseEvent<HTMLDivElement>) => {
-        onClick?.(event);
-
-        // The trigger and any other control inside open or act on their own.
-        const { target } = event;
-
-        if (
-          !event.defaultPrevented &&
-          target instanceof Element &&
-          target.closest("button, a, input, label, select, textarea") === null
-        ) {
-          open();
-        }
-      }}
-      onDragEnter={(event) => {
-        onDragEnter?.(event);
-
-        if (!hasFiles(event) || disabled) {
-          return;
-        }
-
-        event.preventDefault();
-        depth.current += 1;
-        setDragging(true);
-      }}
-      onDragOver={(event) => {
-        onDragOver?.(event);
-
-        if (!hasFiles(event)) {
-          return;
-        }
-
-        event.preventDefault();
-        event.dataTransfer.dropEffect = disabled ? "none" : "copy";
-      }}
-      onDragLeave={(event) => {
-        onDragLeave?.(event);
-
-        if (!hasFiles(event)) {
-          return;
-        }
-
-        depth.current = Math.max(depth.current - 1, 0);
-
-        if (depth.current === 0) {
-          setDragging(false);
-        }
-      }}
-      onDrop={(event) => {
-        onDrop?.(event);
-
-        if (!hasFiles(event)) {
-          return;
-        }
-
-        event.preventDefault();
-        depth.current = 0;
-        setDragging(false);
-        add([...event.dataTransfer.files]);
-      }}
-      {...props}
-    />
-  );
+      ),
+      onClick: handleClick,
+      onDragEnter: handleDragEnter,
+      onDragLeave: handleDragLeave,
+      onDragOver: handleDragOver,
+      onDrop: handleDrop,
+    },
+    render,
+    state: { disabled, dragging, invalid: error !== null },
+  });
 };
 
 export type FileUploadTriggerProps = Omit<ButtonProps, "value" | "type">;
@@ -657,7 +674,10 @@ export const FileUploadError = ({
   );
 };
 
-export type FileUploadListProps = Omit<ComponentProps<"ul">, "children"> & {
+export type FileUploadListProps = Omit<
+  useRender.ComponentProps<"ul">,
+  "children"
+> & {
   /**
    * Returns the item for a file, to add progress or an error, such as
    * `(file) => <FileUploadItem file={file} progress={progress[file.name]} />`. Leave it out to
@@ -672,21 +692,26 @@ const defaultRenderItem = (file: File) => <FileUploadItem file={file} />;
 export const FileUploadList = ({
   className,
   renderItem = defaultRenderItem,
+  render,
   ...props
 }: FileUploadListProps) => {
   const { files } = useFileUploadContext("FileUploadList");
 
-  if (files.length === 0) {
-    return null;
-  }
-
-  return (
-    <ul className={cn("flex w-full flex-col gap-2", className)} {...props}>
-      {files.map((file, index) => (
-        <Fragment key={keyOf(file)}>{renderItem(file, index)}</Fragment>
-      ))}
-    </ul>
-  );
+  return useRender({
+    defaultTagName: "ul",
+    // Renders nothing until a file is added.
+    enabled: files.length > 0,
+    props: mergeProps<"ul">(
+      {
+        children: files.map((file, index) => (
+          <Fragment key={keyOf(file)}>{renderItem(file, index)}</Fragment>
+        )),
+        className: cn("flex w-full flex-col gap-2", className),
+      },
+      props
+    ),
+    render,
+  });
 };
 
 /*
@@ -734,7 +759,10 @@ const FileIcon = () => (
 const removeButtonOf = (item: Element | null | undefined) =>
   item?.querySelector<HTMLElement>("[data-file-upload-remove]") ?? null;
 
-export type FileUploadItemProps = Omit<ComponentProps<"li">, "children"> & {
+export type FileUploadItemProps = Omit<
+  useRender.ComponentProps<"li">,
+  "children"
+> & {
   file: File;
   /**
    * The upload progress from 0 to 100, which your app passes while it sends the file. Leave it out
@@ -763,6 +791,7 @@ export const FileUploadItem = ({
   removable = true,
   className,
   children,
+  render,
   ...props
 }: FileUploadItemProps) => {
   const { disabled, getRemoveLabel, remove, triggerRef } =
@@ -773,79 +802,89 @@ export const FileUploadItem = ({
   const imageRef = useImagePreview(file);
   const hasError = error !== undefined && error !== null && error !== false;
 
-  return (
-    <li
-      data-invalid={hasError ? "" : undefined}
-      className={cn(
-        "chunky-static border-border bg-card text-card-foreground flex min-h-16 w-full items-center gap-3 rounded-xl border-2 p-2 pe-3 [--chunky-depth:var(--press-depth-sm)]",
-        "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:[--chunky-edge:var(--destructive-edge)]",
-        className
-      )}
-      {...props}
-    >
-      <span className="bg-muted text-muted-foreground flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg">
-        {preview && canPreview(file) ? (
-          <img ref={imageRef} alt="" className="size-full object-cover" />
-        ) : (
-          <FileIcon />
-        )}
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
-        {/* A file name is the person's own text, so it keeps its own direction. */}
-        <span dir="auto" className="truncate text-start text-base font-bold">
-          {file.name}
-        </span>
-        {hasError ? (
-          <span className="text-destructive-ink text-sm font-bold">
-            {error}
-          </span>
-        ) : (
-          <span className="text-muted-foreground text-sm font-semibold tabular-nums">
-            {formatFileSize(file.size, locale)}
-          </span>
-        )}
-        {progress === undefined || hasError ? null : (
-          <Progress
-            value={progress}
-            aria-label={file.name}
-            tone={progress >= 100 ? "success" : "primary"}
-          />
-        )}
-      </span>
-      {children}
-      {removable ? (
-        <button
-          type="button"
-          data-file-upload-remove=""
-          aria-label={getRemoveLabel(file)}
-          disabled={disabled}
-          className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90 disabled:cursor-not-allowed disabled:opacity-60"
-          onClick={(event) => {
-            // Move focus before the item goes, so it does not fall to the page.
-            const item = event.currentTarget.closest("li");
+  return useRender({
+    defaultTagName: "li",
+    props: mergeProps<"li">(
+      {
+        children: (
+          <>
+            <span className="bg-muted text-muted-foreground flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg">
+              {preview && canPreview(file) ? (
+                <img ref={imageRef} alt="" className="size-full object-cover" />
+              ) : (
+                <FileIcon />
+              )}
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col gap-1">
+              {/* A file name is the person's own text, so it keeps its own direction. */}
+              <span
+                dir="auto"
+                className="truncate text-start text-base font-bold"
+              >
+                {file.name}
+              </span>
+              {hasError ? (
+                <span className="text-destructive-ink text-sm font-bold">
+                  {error}
+                </span>
+              ) : (
+                <span className="text-muted-foreground text-sm font-semibold tabular-nums">
+                  {formatFileSize(file.size, locale)}
+                </span>
+              )}
+              {progress === undefined || hasError ? null : (
+                <Progress
+                  value={progress}
+                  aria-label={file.name}
+                  tone={progress >= 100 ? "success" : "primary"}
+                />
+              )}
+            </span>
+            {children}
+            {removable ? (
+              <button
+                type="button"
+                data-file-upload-remove=""
+                aria-label={getRemoveLabel(file)}
+                disabled={disabled}
+                className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90 disabled:cursor-not-allowed disabled:opacity-60"
+                onClick={(event) => {
+                  // Move focus before the item goes, so it does not fall to the page.
+                  const item = event.currentTarget.closest("li");
 
-            const next =
-              removeButtonOf(item?.nextElementSibling) ??
-              removeButtonOf(item?.previousElementSibling) ??
-              triggerRef.current;
+                  const next =
+                    removeButtonOf(item?.nextElementSibling) ??
+                    removeButtonOf(item?.previousElementSibling) ??
+                    triggerRef.current;
 
-            next?.focus();
-            remove(file);
-          }}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={3.5}
-            strokeLinecap="round"
-            className="size-5"
-            aria-hidden="true"
-          >
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
-        </button>
-      ) : null}
-    </li>
-  );
+                  next?.focus();
+                  remove(file);
+                }}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={3.5}
+                  strokeLinecap="round"
+                  className="size-5"
+                  aria-hidden="true"
+                >
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </button>
+            ) : null}
+          </>
+        ),
+        className: cn(
+          "chunky-static border-border bg-card text-card-foreground flex min-h-16 w-full items-center gap-3 rounded-xl border-2 p-2 pe-3 [--chunky-depth:var(--press-depth-sm)]",
+          "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:[--chunky-edge:var(--destructive-edge)]",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+    state: { invalid: hasError },
+  });
 };

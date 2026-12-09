@@ -71,23 +71,45 @@ const GettingStarted = () => (
 export const Continue = () => <Button block>Continue</Button>;`}
     />
 
-    <H2>Turn on sound and haptics</H2>
+    <H2>Set up the provider</H2>
     <P>
-      Bloopy is silent until you ask for more. Wrap your app in a{" "}
-      <Code>FeedbackProvider</Code> to turn on sound effects and vibration. Let
-      people turn them off in your settings.
+      Put one <Code>BloopyProvider</Code> around your app. It sets the reading
+      direction, the language, sound and haptics, and the nonce of your Content
+      Security Policy. Pass only what you need. Without any props, Bloopy is
+      left to right, speaks English, and stays silent.
     </P>
+    <CodeBlock language="shell" code={installCommand("provider")} />
     <CodeBlock
-      code={`import { Toaster } from "@/components/ui/toast";
-import { FeedbackProvider } from "@/lib/feedback";
+      code={`import { BloopyProvider } from "@/components/ui/provider";
+import { Toaster } from "@/components/ui/toast";
 
 export const App = () => (
-  <FeedbackProvider sound haptics>
+  <BloopyProvider sound={settings.sound} haptics={settings.haptics}>
     <Toaster />
     {/* your app */}
-  </FeedbackProvider>
+  </BloopyProvider>
 );`}
     />
+    <List
+      items={[
+        "Sound and haptics are off by default. Turn them on only from a setting the person controls.",
+        "For another language, pass `locale` and `messages`. The Translate Bloopy guide shows how.",
+        'For Arabic, Hebrew, Persian, or Urdu, pass `direction="rtl"`. The Right to left guide shows how.',
+        "If your Content Security Policy blocks inline styles, pass its `nonce`. Base UI puts it on the inline `style` tags that `ScrollArea` and `Select` render.",
+        "`BloopyProvider` wraps `DirectionProvider`, `LocaleProvider`, `FeedbackProvider`, and Base UI's `CSPProvider`. You can still use each one on its own.",
+      ]}
+    />
+
+    <H2>Next.js and server components</H2>
+    <P>
+      Every Bloopy file that uses state, effects, or event handlers starts with{" "}
+      <Code>&quot;use client&quot;</Code>. You can render Bloopy components and{" "}
+      <Code>BloopyProvider</Code> from a server component, such as a page or a
+      layout in the App Router. Style helpers such as <Code>buttonStyles</Code>{" "}
+      live in client files, so call them only from client components. In a
+      server component, use the <Code>render</Code> prop instead:{" "}
+      <Code>{'<Button render={<Link href="/learn" />}>'}</Code>.
+    </P>
 
     <H2>Fonts</H2>
     <P>
@@ -288,15 +310,20 @@ const SoundAndHaptics = () => (
     <CuePlayer />
     <H2>Set it up</H2>
     <P>
-      Wrap your app in a <Code>FeedbackProvider</Code>. Pass <Code>sound</Code>{" "}
-      and <Code>haptics</Code> from your own settings, so people can turn them
-      off.
+      Pass <Code>sound</Code> and <Code>haptics</Code> to the{" "}
+      <Code>BloopyProvider</Code> around your app. Take them from your own
+      settings, so people can turn them off.
     </P>
     <CodeBlock
-      code={`<FeedbackProvider sound={settings.sound} haptics={settings.haptics}>
+      code={`<BloopyProvider sound={settings.sound} haptics={settings.haptics}>
   <App />
-</FeedbackProvider>`}
+</BloopyProvider>`}
     />
+    <P>
+      <Code>BloopyProvider</Code> wraps a <Code>FeedbackProvider</Code>. You can
+      also use <Code>FeedbackProvider</Code> on its own, from{" "}
+      <Code>@/lib/feedback</Code>.
+    </P>
     <H2>Play a cue yourself</H2>
     <P>
       Components play their own cues. To play one from your code, such as when
@@ -509,28 +536,28 @@ const RightToLeft = () => (
     </P>
     <DirectionPreview />
     <H2>Set it up</H2>
-    <P>Add the direction provider:</P>
-    <CodeBlock language="shell" code={installCommand("direction")} />
+    <P>Add the provider:</P>
+    <CodeBlock language="shell" code={installCommand("provider")} />
     <P>
       Then set the direction in two places: <Code>dir</Code> on the{" "}
-      <Code>html</Code> element, and a <Code>DirectionProvider</Code> around
-      your app.
+      <Code>html</Code> element, and <Code>direction</Code> on the{" "}
+      <Code>BloopyProvider</Code> around your app.
     </P>
     <CodeBlock
       code={`// index.html: <html lang="ar" dir="rtl">
 
-import { DirectionProvider } from "@/components/ui/direction";
+import { BloopyProvider } from "@/components/ui/provider";
 
 export const App = () => (
-  <DirectionProvider direction="rtl">
+  <BloopyProvider direction="rtl">
     {/* your app */}
-  </DirectionProvider>
+  </BloopyProvider>
 );`}
     />
     <List
       items={[
         "`dir` mirrors the layout. It sits on the `html` element so that it also reaches dialogs, sheets, toasts, and popovers, which render at the end of the page.",
-        "`DirectionProvider` tells Base UI the direction, so arrow keys move sliders, tabs, and radios the right way, and popups place `inline-start` and `inline-end` sides correctly.",
+        "`direction` tells Base UI the direction, so arrow keys move sliders, tabs, and radios the right way, and popups place `inline-start` and `inline-end` sides correctly.",
       ]}
     />
     <H2>Build your own</H2>
@@ -675,8 +702,9 @@ const Translate = () => (
     <P>
       Every word that a Bloopy component shows or says, such as the Close button
       of a dialog, the name of a spinner, or “Page 2 of 9”, comes from one
-      place: <Code>LocaleProvider</Code>. Without it, components speak English,
-      as they always did. Numbers and dates follow its <Code>locale</Code> too.
+      place: <Code>LocaleProvider</Code>, which <Code>BloopyProvider</Code> sets
+      up for you. Without it, components speak English, as they always did.
+      Numbers and dates follow its <Code>locale</Code> too.
     </P>
     <H2>Try it</H2>
     <P>
@@ -694,18 +722,19 @@ const Translate = () => (
     </P>
     <CodeBlock language="shell" code={installCommand("locale-id")} />
     <P>
-      Then wrap your app in the provider, with the language tag and the pack:
+      Then pass the language tag and the pack to the <Code>BloopyProvider</Code>{" "}
+      around your app:
     </P>
     <CodeBlock
       code={`// index.html: <html lang="id">
 
-import { LocaleProvider } from "@/lib/locale";
+import { BloopyProvider } from "@/components/ui/provider";
 import { idMessages } from "@/lib/locales/id";
 
 export const App = () => (
-  <LocaleProvider locale="id" messages={idMessages}>
+  <BloopyProvider locale="id" messages={idMessages}>
     {/* your app */}
-  </LocaleProvider>
+  </BloopyProvider>
 );`}
     />
     <List
@@ -714,27 +743,25 @@ export const App = () => (
         '`messages` holds the words. A component\'s own prop still wins, so `<Spinner label="Saving" />` says "Saving" in every language.',
         "Set `lang` on the `html` element too, so screen readers pick the right voice.",
         "English needs no pack. It is built into `LocaleProvider`, as `enMessages`.",
+        "`BloopyProvider` passes `locale` and `messages` to a `LocaleProvider`. You can also use `LocaleProvider` on its own, from `@/lib/locale`.",
       ]}
     />
     <H2>Arabic and right to left</H2>
     <P>
-      Arabic reads right to left. Pair the pack with a{" "}
-      <Code>DirectionProvider</Code>, as the{" "}
-      <Link to="/docs/right-to-left">Right to left</Link> guide shows:
+      Arabic reads right to left. Pass <Code>direction=&quot;rtl&quot;</Code>{" "}
+      with the pack, as the <Link to="/docs/right-to-left">Right to left</Link>{" "}
+      guide shows:
     </P>
     <CodeBlock
       code={`// index.html: <html lang="ar" dir="rtl">
 
-import { DirectionProvider } from "@/components/ui/direction";
-import { LocaleProvider } from "@/lib/locale";
+import { BloopyProvider } from "@/components/ui/provider";
 import { arMessages } from "@/lib/locales/ar";
 
 export const App = () => (
-  <DirectionProvider direction="rtl">
-    <LocaleProvider locale="ar" messages={arMessages}>
-      {/* your app */}
-    </LocaleProvider>
-  </DirectionProvider>
+  <BloopyProvider direction="rtl" locale="ar" messages={arMessages}>
+    {/* your app */}
+  </BloopyProvider>
 );`}
     />
     <H2>The calendar</H2>
@@ -867,7 +894,7 @@ export const SignUp = () => {
           </Field>
         )}
       />
-      <Button type="submit" block disabled={formState.isSubmitting}>
+      <Button type="submit" block loading={formState.isSubmitting}>
         Create account
       </Button>
     </Form>
@@ -957,7 +984,7 @@ export const SignUp = () => {
       </form.Field>
       <form.Subscribe selector={(state) => state.isSubmitting}>
         {(isSubmitting) => (
-          <Button type="submit" block disabled={isSubmitting}>
+          <Button type="submit" block loading={isSubmitting}>
             Create account
           </Button>
         )}

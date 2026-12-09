@@ -1,5 +1,9 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ComponentProps, MouseEvent, PointerEvent } from "react";
+import type { MouseEvent, PointerEvent } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
@@ -45,7 +49,7 @@ interface Gesture {
 const damp = (distance: number) =>
   ceiling * (1 - Math.exp((-stiffness * distance) / ceiling));
 
-export type PullToRefreshProps = ComponentProps<"div"> & {
+export type PullToRefreshProps = useRender.ComponentProps<"div"> & {
   /** Loads new content. The spinner shows until the promise settles. */
   onRefresh: () => Promise<void>;
   /** Stops the pull and hides the Refresh button. */
@@ -75,6 +79,7 @@ export const PullToRefresh = ({
   refreshingLabel: refreshingLabelProp,
   doneLabel: doneLabelProp,
   children,
+  render,
   ...props
 }: PullToRefreshProps) => {
   const { play } = useFeedback();
@@ -346,92 +351,99 @@ export const PullToRefresh = ({
     },
   };
 
-  return (
-    <div
-      ref={root}
-      data-phase={phase}
-      className={cn(
-        "group/pull relative isolate flex min-h-0 flex-col overflow-hidden [--pull-progress:0] [--pull:0px]",
-        className
-      )}
-      {...props}
-    >
-      {disabled ? null : (
-        <Button
-          variant="secondary"
-          size="sm"
-          disabled={phase === "refreshing"}
-          className="sr-only focus:not-sr-only focus:absolute focus:start-1/2 focus:top-3 focus:z-30 focus:-translate-x-1/2 rtl:focus:translate-x-1/2"
-          onClick={() => {
-            refresh();
-          }}
-        >
-          {refreshLabel}
-        </Button>
-      )}
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        children: (
+          <>
+            {disabled ? null : (
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={phase === "refreshing"}
+                className="sr-only focus:not-sr-only focus:absolute focus:start-1/2 focus:top-3 focus:z-30 focus:-translate-x-1/2 rtl:focus:translate-x-1/2"
+                onClick={() => {
+                  refresh();
+                }}
+              >
+                {refreshLabel}
+              </Button>
+            )}
 
-      {/* The indicator. Screen readers hear the live region below instead. */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-center",
-          "translate-y-[calc(var(--pull)-3.25rem)] opacity-(--pull-progress) motion-reduce:translate-y-3",
-          "ease-spring-soft transition-[translate,opacity] duration-(--duration-release) group-data-pulling/pull:transition-none",
-          "group-data-[phase=refreshing]/pull:opacity-100"
-        )}
-      >
-        <div
-          className={cn(
-            "chunky-static border-border bg-card text-primary-ink flex size-11 items-center justify-center rounded-full border-2",
-            "ease-spring transition-[scale] duration-(--duration-release) group-data-[phase=armed]/pull:scale-110"
-          )}
-        >
-          {phase === "refreshing" ? (
-            <Spinner size="sm" />
-          ) : (
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={3}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="size-7"
+            {/* The indicator. Screen readers hear the live region below instead. */}
+            <div
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-center",
+                "translate-y-[calc(var(--pull)-3.25rem)] opacity-(--pull-progress) motion-reduce:translate-y-3",
+                "ease-spring-soft transition-[translate,opacity] duration-(--duration-release) group-data-pulling/pull:transition-none",
+                "group-data-[phase=refreshing]/pull:opacity-100"
+              )}
             >
-              <circle cx="12" cy="12" r="9" className="stroke-border" />
-              <circle
-                cx="12"
-                cy="12"
-                r="9"
-                strokeDasharray={ring}
-                className="origin-center -rotate-90 [stroke-dashoffset:calc(56.549*(1-var(--pull-progress)))]"
-              />
-              <path
-                d="M12 8v8m-3.5-3.5L12 16l3.5-3.5"
-                strokeWidth={2.5}
-                className="ease-spring origin-center transition-[rotate] duration-(--duration-release) group-data-[phase=armed]/pull:rotate-180"
-              />
-            </svg>
-          )}
-        </div>
-      </div>
+              <div
+                className={cn(
+                  "chunky-static border-border bg-card text-primary-ink flex size-11 items-center justify-center rounded-full border-2",
+                  "ease-spring transition-[scale] duration-(--duration-release) group-data-[phase=armed]/pull:scale-110"
+                )}
+              >
+                {phase === "refreshing" ? (
+                  <Spinner size="sm" />
+                ) : (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={3}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="size-7"
+                  >
+                    <circle cx="12" cy="12" r="9" className="stroke-border" />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="9"
+                      strokeDasharray={ring}
+                      className="origin-center -rotate-90 [stroke-dashoffset:calc(56.549*(1-var(--pull-progress)))]"
+                    />
+                    <path
+                      d="M12 8v8m-3.5-3.5L12 16l3.5-3.5"
+                      strokeWidth={2.5}
+                      className="ease-spring origin-center transition-[rotate] duration-(--duration-release) group-data-[phase=armed]/pull:rotate-180"
+                    />
+                  </svg>
+                )}
+              </div>
+            </div>
 
-      <div
-        ref={scroller}
-        aria-busy={phase === "refreshing"}
-        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- A scroller must take focus, or Safari does not let the keyboard scroll it (axe `scrollable-region-focusable`).
-        tabIndex={0}
-        className="focus-ring min-h-0 flex-1 overflow-y-auto overscroll-y-contain group-data-pulling/pull:select-none focus-visible:-outline-offset-4"
-        {...mouseHandlers}
-      >
-        <div className="ease-spring-soft translate-y-(--pull) transition-[translate] duration-(--duration-release) group-data-pulling/pull:transition-none motion-reduce:translate-y-0">
-          {children}
-        </div>
-      </div>
+            <div
+              ref={scroller}
+              aria-busy={phase === "refreshing"}
+              // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- A scroller must take focus, or Safari does not let the keyboard scroll it (axe `scrollable-region-focusable`).
+              tabIndex={0}
+              className="focus-ring min-h-0 flex-1 overflow-y-auto overscroll-y-contain group-data-pulling/pull:select-none focus-visible:-outline-offset-4"
+              {...mouseHandlers}
+            >
+              <div className="ease-spring-soft translate-y-(--pull) transition-[translate] duration-(--duration-release) group-data-pulling/pull:transition-none motion-reduce:translate-y-0">
+                {children}
+              </div>
+            </div>
 
-      <div aria-live="polite" className="sr-only">
-        {message}
-      </div>
-    </div>
-  );
+            <div aria-live="polite" className="sr-only">
+              {message}
+            </div>
+          </>
+        ),
+        className: cn(
+          "group/pull relative isolate flex min-h-0 flex-col overflow-hidden [--pull-progress:0] [--pull:0px]",
+          className
+        ),
+      },
+      props
+    ),
+    ref: root,
+    render,
+    state: { phase },
+  });
 };

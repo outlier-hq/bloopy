@@ -18,6 +18,8 @@ updated: 2026-12-09
 | Links | Items link to each other by absolute URL. The build reads `BLOOPY_URL`. The default is the production site. |
 | Install everything | `bloopy.json` is a `registry:style` item that depends on every item except blocks, theme presets, and language packs. |
 | Languages | `locale` is a `registry:lib` with `LocaleProvider` and the English words, and every component that shows or says words depends on it. Each other language is its own `registry:lib` item, such as `locale-id`, with one file in `src/locales/`. People add the languages they want. See [ADR-0010](decision-records/0010-translate-with-a-locale-provider-and-language-packs.md). |
+| Providers | `provider` is a `registry:ui` item with `BloopyProvider`, which wraps the direction, locale, and feedback providers and Base UI's `CSPProvider`. It depends on `direction`, `locale`, and `feedback`, so one item sets up an app. |
+| Server components | Each file that uses hooks, context, event handlers, or browser APIs starts with `"use client"`, and the build fails when the directive is not on the first line. The smoke test builds a Next.js App Router page that renders Bloopy from a server component. See [Mark client files](adding-a-component.md#mark-client-files). |
 | Blocks | A block is a whole screen built only from Bloopy components, such as `lesson-complete`. Its source lives in `packages/ui/src/blocks/`, and it is not exported from `src/index.ts`, because it is an example screen that people copy and change, not part of the component API. It ships as a `registry:block` item. People add blocks one at a time, so `bloopy.json` leaves them out. `lesson-complete` is free, to show what blocks are before paid blocks ship. |
 | Hosting | GitHub Pages at https://outlier-hq.github.io/bloopy, deployed by [`deploy-www.yml`](../../.github/workflows/deploy-www.yml) on each push to `main`. It needs no secrets. Bloopy moves to Cloudflare with Alchemy and Infisical, like other Outlier apps, at v1, together with a custom domain (founder, 2026-12-09). The move needs a Cloudflare account token in Infisical and a Secret Sync for this repository. |
 | Agents | The site serves `llms.txt` and `components.json` (the same docs data as JSON: parts, props, keyboard keys, accessibility notes, and example source), both built by [`apps/www/scripts/build-llms.ts`](../../apps/www/scripts/build-llms.ts) from the docs content. The style rules are in [`DESIGN.md`](../../DESIGN.md). The `bloopy` agent skill is in [`skills/bloopy/SKILL.md`](../../skills/bloopy/SKILL.md), and people install it with `npx skills add outlier-hq/bloopy`. It points to `llms.txt` and `DESIGN.md` instead of copying them. |
@@ -61,6 +63,7 @@ The [registry smoke test](#registry-smoke-test) checks these with the shadcn ver
 | --- | --- |
 | `everything` | `bloopy.json`, then each block, each theme preset, and each language pack, by URL, as the README says. |
 | Each block alone | `@bloopy/<block>`, so one command must bring everything that the block needs. |
+| `next-app-router` | A Next.js app from `shadcn init --template next` with `button`, `card`, `provider`, and `locale-id`. Its page is a server component that renders them, and `next build` must pass. A file that needs the browser but lacks `"use client"` fails it. |
 | Each item alone | `@bloopy/<item>`, with `--each` only, because it takes 10 to 15 minutes. |
 
 The script pins the shadcn CLI version (now 4.24.1). To move to a new version, change it in the script, run the test, and fix what breaks. The Vite template comes from npm at its latest version, and the npm dependencies at the newest release in their catalog range, as they do for people who install Bloopy.
@@ -68,9 +71,10 @@ The script pins the shadcn CLI version (now 4.24.1). To move to a new version, c
 Run it from the repository root. It needs network access to npm.
 
 ```sh
-vp run smoke-registry                     # everything, and each block (about 2 minutes)
+vp run smoke-registry                     # everything, each block, and Next.js (about 3 minutes)
 vp run smoke-registry --each              # also each item alone
 vp run smoke-registry --only=chart,table  # only these items, each alone
+vp run smoke-registry --only=next-app-router  # only the Next.js case
 vp run smoke-registry --keep              # keep the apps in the temp folder to look at them
 vp run smoke-registry --each --jobs=2     # run 2 cases at a time (the default is 3)
 ```
@@ -81,5 +85,5 @@ On failure it prints the failed command and its output for each case, and exits 
 
 CI runs it in [`registry-smoke.yml`](../../.github/workflows/registry-smoke.yml), apart from the `Ready` job:
 
-- On pull requests that change `packages/ui`, `apps/www/scripts`, `pnpm-workspace.yaml`, or `vite.config.ts`, and on each push to `main`: everything, and each block.
+- On pull requests that change `packages/ui`, `apps/www/scripts`, `pnpm-workspace.yaml`, or `vite.config.ts`, and on each push to `main`: everything, each block, and the Next.js case.
 - Each Monday, and by hand from the Actions tab: also each item alone.

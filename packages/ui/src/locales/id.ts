@@ -1,3 +1,5 @@
+"use client";
+
 import type { Messages } from "../lib/locale.tsx";
 
 /* A rating such as 4,3, with the Indonesian decimal comma. */
@@ -16,6 +18,7 @@ export const idMessages: Messages = {
     showSuggestions: "Tampilkan saran",
   },
   breadcrumb: { label: "Jejak halaman", more: "Tampilkan halaman lain" },
+  button: { loading: "Memuat" },
   calendar: {
     selected: (day) => `${day}, dipilih`,
     today: (day) => `Hari ini, ${day}`,

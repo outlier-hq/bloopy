@@ -1,3 +1,5 @@
+"use client";
+
 import { Button as BaseButton } from "@base-ui/react/button";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
@@ -100,24 +102,29 @@ export const listRowStyles =
 const tileStyles =
   "group-data-[variant=separate]/list:border-border group-data-[variant=separate]/list:bg-card group-data-[variant=separate]/list:rounded-[calc(var(--radius-lg)+0.5rem)] group-data-[variant=separate]/list:border-2";
 
-export type ListItemProps = ComponentProps<"li">;
+export type ListItemProps = useRender.ComponentProps<"li">;
 
 /**
  * One row. Put `ListItemStart`, `ListItemContent`, and `ListItemEnd` in it for a plain row, or a
  * `ListItemButton` for a row that people press.
  */
-export const ListItem = ({ className, ...props }: ListItemProps) => (
-  <li
-    className={cn(
-      listRowStyles,
-      "relative has-[>[data-list-button]]:p-0",
-      tileStyles,
-      "group-data-[variant=separate]/list:chunky-static group-data-[variant=separate]/list:has-[>[data-list-button]]:border-0 group-data-[variant=separate]/list:has-[>[data-list-button]]:shadow-none",
-      className
-    )}
-    {...props}
-  />
-);
+export const ListItem = ({ className, render, ...props }: ListItemProps) =>
+  useRender({
+    defaultTagName: "li",
+    props: mergeProps<"li">(
+      {
+        className: cn(
+          listRowStyles,
+          "relative has-[>[data-list-button]]:p-0",
+          tileStyles,
+          "group-data-[variant=separate]/list:chunky-static group-data-[variant=separate]/list:has-[>[data-list-button]]:border-0 group-data-[variant=separate]/list:has-[>[data-list-button]]:shadow-none",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
 /* A row that people press: a button or a link. */
 const pressableRowStyles = cn(
@@ -194,70 +201,110 @@ export const ListItemLink = ({
   });
 };
 
-export type ListItemStartProps = ComponentProps<"div">;
+export type ListItemStartProps = useRender.ComponentProps<"div">;
 
 /** Something at the start of the row, such as an `Avatar` or an icon in a soft bubble. */
-export const ListItemStart = ({ className, ...props }: ListItemStartProps) => (
-  <div
-    className={cn(
-      "flex shrink-0 items-center justify-center [&>svg]:size-6",
-      className
-    )}
-    {...props}
-  />
-);
+export const ListItemStart = ({
+  className,
+  render,
+  ...props
+}: ListItemStartProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "flex shrink-0 items-center justify-center [&>svg]:size-6",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
-export type ListItemContentProps = ComponentProps<"div">;
+export type ListItemContentProps = useRender.ComponentProps<"div">;
 
 /** Holds the title and the description. It takes the space left in the row. */
 export const ListItemContent = ({
   className,
+  render,
   ...props
-}: ListItemContentProps) => (
-  <div
-    className={cn("flex min-w-0 flex-1 flex-col gap-0.5", className)}
-    {...props}
-  />
-);
+}: ListItemContentProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      { className: cn("flex min-w-0 flex-1 flex-col gap-0.5", className) },
+      props
+    ),
+    render,
+  });
 
-export type ListItemTitleProps = ComponentProps<"p">;
+export type ListItemTitleProps = useRender.ComponentProps<"p">;
 
 /** The main line of the row. */
-export const ListItemTitle = ({ className, ...props }: ListItemTitleProps) => (
-  <p
-    className={cn("truncate text-base leading-snug font-extrabold", className)}
-    {...props}
-  />
-);
+export const ListItemTitle = ({
+  className,
+  render,
+  ...props
+}: ListItemTitleProps) =>
+  useRender({
+    defaultTagName: "p",
+    props: mergeProps<"p">(
+      {
+        className: cn(
+          "truncate text-base leading-snug font-extrabold",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
-export type ListItemDescriptionProps = ComponentProps<"p">;
+export type ListItemDescriptionProps = useRender.ComponentProps<"p">;
 
 /** A second, muted line, such as a preview or a count. */
 export const ListItemDescription = ({
   className,
+  render,
   ...props
-}: ListItemDescriptionProps) => (
-  <p
-    className={cn(
-      "text-muted-foreground line-clamp-2 text-sm font-semibold text-pretty",
-      className
-    )}
-    {...props}
-  />
-);
+}: ListItemDescriptionProps) =>
+  useRender({
+    defaultTagName: "p",
+    props: mergeProps<"p">(
+      {
+        className: cn(
+          "text-muted-foreground line-clamp-2 text-sm font-semibold text-pretty",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
-export type ListItemEndProps = ComponentProps<"div">;
+export type ListItemEndProps = useRender.ComponentProps<"div">;
 
 /** Something at the end of the row, such as a `Badge`, a time, or a chevron. */
-export const ListItemEnd = ({ className, ...props }: ListItemEndProps) => (
-  <div
-    className={cn(
-      "text-muted-foreground flex shrink-0 items-center gap-2 text-sm font-bold [&>svg]:size-5",
-      className
-    )}
-    {...props}
-  />
-);
+export const ListItemEnd = ({
+  className,
+  render,
+  ...props
+}: ListItemEndProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "text-muted-foreground flex shrink-0 items-center gap-2 text-sm font-bold [&>svg]:size-5",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
 /** The list a row is in, for swipe rows. */
 export const useList = () => use(ListContext);

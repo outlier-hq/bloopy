@@ -1,5 +1,9 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { createContext, use, useEffect, useMemo, useReducer } from "react";
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 import type {
   HighlighterCore,
   LanguageRegistration,
@@ -253,7 +257,7 @@ const useCodeBlock = (part: string) => {
   return context;
 };
 
-export type CodeBlockProps = ComponentProps<"div"> & {
+export type CodeBlockProps = useRender.ComponentProps<"div"> & {
   /** The code to show and copy. A newline at the end is dropped. */
   code: string;
   /** The language to highlight. `text` shows the code without colors. */
@@ -268,6 +272,7 @@ export const CodeBlock = ({
   code,
   language = "text",
   className,
+  render,
   ...props
 }: CodeBlockProps) => {
   const trimmed = code.replace(/\n+$/u, "");
@@ -277,76 +282,96 @@ export const CodeBlock = ({
     [trimmed, language]
   );
 
-  return (
-    <CodeBlockContext value={value}>
-      <div
-        data-slot="code-block"
-        className={cn(
+  const element = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
           "chunky-static border-border bg-card text-card-foreground flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 [--chunky-depth:var(--press-depth-sm)]",
           className
-        )}
-        {...props}
-      />
-    </CodeBlockContext>
-  );
+        ),
+      },
+      props
+    ),
+    render,
+    state: { slot: "code-block" },
+  });
+
+  return <CodeBlockContext value={value}>{element}</CodeBlockContext>;
 };
 
-export type CodeBlockHeaderProps = ComponentProps<"div">;
+export type CodeBlockHeaderProps = useRender.ComponentProps<"div">;
 
 /** The bar above the code, for a `CodeBlockTitle`, a `CodeBlockLanguage`, and a copy button. */
 export const CodeBlockHeader = ({
   className,
+  render,
   ...props
-}: CodeBlockHeaderProps) => (
-  <div
-    data-slot="code-block-header"
-    className={cn(
-      "border-border bg-muted flex min-h-14 min-w-0 items-center gap-2 border-b-2 py-2 ps-4 pe-2",
-      className
-    )}
-    {...props}
-  />
-);
+}: CodeBlockHeaderProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "border-border bg-muted flex min-h-14 min-w-0 items-center gap-2 border-b-2 py-2 ps-4 pe-2",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+    state: { slot: "code-block-header" },
+  });
 
-export type CodeBlockTitleProps = ComponentProps<"span">;
+export type CodeBlockTitleProps = useRender.ComponentProps<"span">;
 
 /** The name of the code, such as a file name. A long name ends with an ellipsis. */
 export const CodeBlockTitle = ({
   className,
+  render,
   ...props
-}: CodeBlockTitleProps) => (
-  <span
-    data-slot="code-block-title"
-    className={cn(
-      "min-w-0 truncate font-mono text-sm font-bold [&_svg]:inline-block [&_svg]:size-4 [&_svg]:align-[-0.125em]",
-      className
-    )}
-    {...props}
-  />
-);
+}: CodeBlockTitleProps) =>
+  useRender({
+    defaultTagName: "span",
+    props: mergeProps<"span">(
+      {
+        className: cn(
+          "min-w-0 truncate font-mono text-sm font-bold [&_svg]:inline-block [&_svg]:size-4 [&_svg]:align-[-0.125em]",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+    state: { slot: "code-block-title" },
+  });
 
-export type CodeBlockLanguageProps = ComponentProps<"span">;
+export type CodeBlockLanguageProps = useRender.ComponentProps<"span">;
 
 /** A small pill with the name of the language, such as "Python". Pass children to name it yourself. */
 export const CodeBlockLanguage = ({
   className,
   children,
+  render,
   ...props
 }: CodeBlockLanguageProps) => {
   const { language } = useCodeBlock("CodeBlockLanguage");
 
-  return (
-    <span
-      data-slot="code-block-language"
-      className={cn(
-        "bg-primary-soft text-primary-ink inline-flex h-7 shrink-0 items-center rounded-full px-3 text-xs font-extrabold whitespace-nowrap",
-        className
-      )}
-      {...props}
-    >
-      {children ?? labels[toGrammar(language)]}
-    </span>
-  );
+  return useRender({
+    defaultTagName: "span",
+    props: mergeProps<"span">(
+      {
+        children: children ?? labels[toGrammar(language)],
+        className: cn(
+          "bg-primary-soft text-primary-ink inline-flex h-7 shrink-0 items-center rounded-full px-3 text-xs font-extrabold whitespace-nowrap",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+    state: { slot: "code-block-language" },
+  });
 };
 
 export type CodeBlockCopyButtonProps = Omit<
@@ -391,7 +416,10 @@ export const CodeBlockCopyButton = ({
 
 const noLines: number[] = [];
 
-export type CodeBlockContentProps = Omit<ComponentProps<"pre">, "children"> & {
+export type CodeBlockContentProps = Omit<
+  useRender.ComponentProps<"pre">,
+  "children"
+> & {
   /** Shows a line number in front of each line. */
   lineNumbers?: boolean;
   /** The number of the first line, for a snippet from the middle of a file. */
@@ -409,6 +437,7 @@ export const CodeBlockContent = ({
   startLine = 1,
   highlightLines = noLines,
   className,
+  render,
   ...props
 }: CodeBlockContentProps) => {
   const { code, language } = useCodeBlock("CodeBlockContent");
@@ -418,19 +447,11 @@ export const CodeBlockContent = ({
   const lines: Pick<ThemedToken, "content" | "color">[][] =
     tokens ?? code.split("\n").map((content) => [{ content }]);
 
-  return (
-    // Code reads left to right in every language, so the scroll area does too.
-    <DirectionProvider direction="ltr">
-      <ScrollArea dir="ltr">
-        <pre
-          data-slot="code-block-content"
-          data-language={toGrammar(language)}
-          className={cn(
-            "text-foreground py-4 text-start font-mono text-sm leading-relaxed",
-            className
-          )}
-          {...props}
-        >
+  const pre = useRender({
+    defaultTagName: "pre",
+    props: mergeProps<"pre">(
+      {
+        children: (
           <code
             className={cn(
               "grid w-max min-w-full",
@@ -482,8 +503,22 @@ export const CodeBlockContent = ({
               );
             })}
           </code>
-        </pre>
-      </ScrollArea>
+        ),
+        className: cn(
+          "text-foreground py-4 text-start font-mono text-sm leading-relaxed",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+    state: { language: toGrammar(language), slot: "code-block-content" },
+  });
+
+  return (
+    // Code reads left to right in every language, so the scroll area does too.
+    <DirectionProvider direction="ltr">
+      <ScrollArea dir="ltr">{pre}</ScrollArea>
     </DirectionProvider>
   );
 };

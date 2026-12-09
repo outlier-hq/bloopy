@@ -1,4 +1,8 @@
+"use client";
+
 import { useDirection } from "@base-ui/react/direction-provider";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { createContext, use, useId, useMemo } from "react";
 import type { ComponentProps, ComponentType, ReactNode } from "react";
 import {
@@ -87,7 +91,10 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
 
 const defaultDimension = { height: 200, width: 320 };
 
-export type ChartContainerProps = Omit<ComponentProps<"figure">, "children"> & {
+export type ChartContainerProps = Omit<
+  useRender.ComponentProps<"figure">,
+  "children"
+> & {
   config: ChartConfig;
   /** One Recharts chart, such as `<BarChart>`. It fills the container. */
   children: ComponentProps<typeof ResponsiveContainer>["children"];
@@ -110,18 +117,26 @@ export const ChartContainer = ({
   children,
   config,
   initialDimension = defaultDimension,
+  render,
   ...props
 }: ChartContainerProps) => {
   const generated = useId();
   const chartId = `chart-${(id ?? generated).replaceAll(/[^\w-]/gu, "")}`;
   const context = useMemo(() => ({ config }), [config]);
 
-  return (
-    <ChartContext value={context}>
-      <figure
-        data-slot="chart"
-        data-chart={chartId}
-        className={cn(
+  const element = useRender({
+    defaultTagName: "figure",
+    props: mergeProps<"figure">(
+      {
+        children: (
+          <>
+            <ChartStyle id={chartId} config={config} />
+            <ResponsiveContainer initialDimension={initialDimension}>
+              {children}
+            </ResponsiveContainer>
+          </>
+        ),
+        className: cn(
           "flex aspect-[4/3] w-full justify-center text-xs font-bold tabular-nums sm:aspect-video",
           // A sideways drag moves the tooltip on a touch screen. Scrolling and zooming still work.
           "touch-pan-y touch-pinch-zoom",
@@ -138,17 +153,16 @@ export const ChartContainer = ({
           "[&_.recharts-layer]:outline-none [&_.recharts-sector]:outline-none",
           "[&_.recharts-surface]:rounded-lg [&_.recharts-surface]:outline-3 [&_.recharts-surface]:outline-offset-4 [&_.recharts-surface]:outline-transparent [&_.recharts-surface:focus-visible]:outline-(--ring)",
           className
-        )}
-        style={{ ...colorVariables(config), ...style }}
-        {...props}
-      >
-        <ChartStyle id={chartId} config={config} />
-        <ResponsiveContainer initialDimension={initialDimension}>
-          {children}
-        </ResponsiveContainer>
-      </figure>
-    </ChartContext>
-  );
+        ),
+        style: { ...colorVariables(config), ...style },
+      },
+      props
+    ),
+    render,
+    state: { chart: chartId, slot: "chart" },
+  });
+
+  return <ChartContext value={context}>{element}</ChartContext>;
 };
 
 /** A row of the chart's data, such as one day. A row can carry its own `fill`. */

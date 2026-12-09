@@ -1,8 +1,11 @@
-import type { ComponentProps } from "react";
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "../lib/cn.ts";
 
-export type AspectRatioProps = ComponentProps<"div"> & {
+export type AspectRatioProps = useRender.ComponentProps<"div"> & {
   /** The width divided by the height, such as `16 / 9` for video or `1` for a square. */
   ratio?: number;
 };
@@ -14,16 +17,22 @@ export type AspectRatioProps = ComponentProps<"div"> & {
 export const AspectRatio = ({
   ratio = 1,
   className,
-  style,
+  render,
   ...props
-}: AspectRatioProps) => (
-  <div
-    data-slot="aspect-ratio"
-    className={cn(
-      "relative w-full overflow-hidden *:size-full *:object-cover",
-      className
-    )}
-    style={{ aspectRatio: ratio, ...style }}
-    {...props}
-  />
-);
+}: AspectRatioProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "relative w-full overflow-hidden *:size-full *:object-cover",
+          className
+        ),
+        style: { aspectRatio: ratio },
+      },
+      props
+    ),
+    render,
+    // Sets `data-slot`.
+    state: { slot: "aspect-ratio" },
+  });

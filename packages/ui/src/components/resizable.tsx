@@ -1,3 +1,5 @@
+"use client";
+
 import { useDirection } from "@base-ui/react/direction-provider";
 import { Group, Panel, Separator } from "react-resizable-panels";
 import type {

@@ -1,3 +1,5 @@
+"use client";
+
 import { Button as BaseButton } from "@base-ui/react/button";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
@@ -10,7 +12,7 @@ import { usePress } from "../lib/use-press.ts";
 
 type WithClassName<T> = Omit<T, "className"> & { className?: string };
 
-export type BreadcrumbProps = ComponentProps<"nav">;
+export type BreadcrumbProps = useRender.ComponentProps<"nav">;
 
 /**
  * The trail of pages above the current one, such as Courses › Spanish › Unit 2. It is a `nav`
@@ -18,41 +20,59 @@ export type BreadcrumbProps = ComponentProps<"nav">;
  */
 export const Breadcrumb = ({
   "aria-label": ariaLabel,
+  render,
   ...props
 }: BreadcrumbProps) => {
   const { messages } = useLocale();
 
-  return <nav aria-label={ariaLabel ?? messages.breadcrumb.label} {...props} />;
+  return useRender({
+    defaultTagName: "nav",
+    props: mergeProps<"nav">(
+      { "aria-label": ariaLabel ?? messages.breadcrumb.label },
+      props
+    ),
+    render,
+  });
 };
 
-export type BreadcrumbListProps = ComponentProps<"ol">;
+export type BreadcrumbListProps = useRender.ComponentProps<"ol">;
 
 /** The ordered list of pages. It wraps onto a second line when the trail is long. */
 export const BreadcrumbList = ({
   className,
+  render,
   ...props
-}: BreadcrumbListProps) => (
-  <ol
-    className={cn(
-      "text-muted-foreground flex min-w-0 flex-wrap items-center gap-1 text-sm font-bold",
-      className
-    )}
-    {...props}
-  />
-);
+}: BreadcrumbListProps) =>
+  useRender({
+    defaultTagName: "ol",
+    props: mergeProps<"ol">(
+      {
+        className: cn(
+          "text-muted-foreground flex min-w-0 flex-wrap items-center gap-1 text-sm font-bold",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
-export type BreadcrumbItemProps = ComponentProps<"li">;
+export type BreadcrumbItemProps = useRender.ComponentProps<"li">;
 
 /** One page in the trail. Put a `BreadcrumbLink` or a `BreadcrumbPage` in it. */
 export const BreadcrumbItem = ({
   className,
+  render,
   ...props
-}: BreadcrumbItemProps) => (
-  <li
-    className={cn("inline-flex min-w-0 items-center", className)}
-    {...props}
-  />
-);
+}: BreadcrumbItemProps) =>
+  useRender({
+    defaultTagName: "li",
+    props: mergeProps<"li">(
+      { className: cn("inline-flex min-w-0 items-center", className) },
+      props
+    ),
+    render,
+  });
 
 /* A small pill that tints on hover and sinks a little when pressed. */
 const pillStyles = cn(
@@ -93,24 +113,30 @@ export const BreadcrumbLink = ({
   });
 };
 
-export type BreadcrumbPageProps = ComponentProps<"span">;
+export type BreadcrumbPageProps = useRender.ComponentProps<"span">;
 
 /** The current page, at the end of the trail. Screen readers hear it as the current page. */
 export const BreadcrumbPage = ({
   className,
+  render,
   ...props
-}: BreadcrumbPageProps) => (
-  <span
-    aria-current="page"
-    className={cn(
-      "text-foreground min-w-0 truncate px-1.5 font-extrabold",
-      className
-    )}
-    {...props}
-  />
-);
+}: BreadcrumbPageProps) =>
+  useRender({
+    defaultTagName: "span",
+    props: mergeProps<"span">(
+      {
+        "aria-current": "page",
+        className: cn(
+          "text-foreground min-w-0 truncate px-1.5 font-extrabold",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
-export type BreadcrumbSeparatorProps = ComponentProps<"li">;
+export type BreadcrumbSeparatorProps = useRender.ComponentProps<"li">;
 
 /**
  * The mark between two pages: a chevron that points the way the trail reads, so it flips right
@@ -119,31 +145,36 @@ export type BreadcrumbSeparatorProps = ComponentProps<"li">;
 export const BreadcrumbSeparator = ({
   className,
   children,
+  render,
   ...props
-}: BreadcrumbSeparatorProps) => (
-  <li
-    role="presentation"
-    aria-hidden="true"
-    className={cn(
-      "text-border flex items-center [&>svg]:size-4 [&>svg]:rtl:-scale-x-100",
-      className
-    )}
-    {...props}
-  >
-    {children ?? (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={3.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="m9.5 6 6 6-6 6" />
-      </svg>
-    )}
-  </li>
-);
+}: BreadcrumbSeparatorProps) =>
+  useRender({
+    defaultTagName: "li",
+    props: mergeProps<"li">(
+      {
+        "aria-hidden": "true",
+        children: children ?? (
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={3.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m9.5 6 6 6-6 6" />
+          </svg>
+        ),
+        className: cn(
+          "text-border flex items-center [&>svg]:size-4 [&>svg]:rtl:-scale-x-100",
+          className
+        ),
+        role: "presentation",
+      },
+      props
+    ),
+    render,
+  });
 
 export type BreadcrumbEllipsisProps = WithClassName<
   ComponentProps<typeof BaseButton>

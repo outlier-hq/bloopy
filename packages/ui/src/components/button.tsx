@@ -1,10 +1,14 @@
+"use client";
+
 import { Button as BaseButton } from "@base-ui/react/button";
 import { mergeProps } from "@base-ui/react/merge-props";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
+import { Spinner } from "./spinner.tsx";
 
 const variants = {
   primary:
@@ -54,7 +58,8 @@ export const buttonStyles = ({
   cn(
     "chunky focus-ring hit-area relative inline-flex shrink-0 cursor-pointer items-center justify-center font-extrabold whitespace-nowrap select-none",
     "[-webkit-tap-highlight-color:transparent] [&_svg]:size-[1.25em] [&_svg]:shrink-0",
-    "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:border-transparent data-disabled:[--chunky-edge:var(--border)] data-disabled:[--chunky-shine:transparent]",
+    // A loading button is disabled, but it keeps its color, so it does not look broken.
+    "data-disabled:not-data-loading:bg-muted data-disabled:not-data-loading:text-muted-foreground data-disabled:not-data-loading:cursor-not-allowed data-disabled:not-data-loading:border-transparent data-disabled:not-data-loading:[--chunky-edge:var(--border)] data-disabled:not-data-loading:[--chunky-shine:transparent] data-loading:cursor-progress",
     variants[variant],
     sizes[size],
     // A block button may shrink, so two of them can share a row, as in a DialogFooter.
@@ -66,7 +71,24 @@ export type ButtonProps = Omit<ComponentProps<typeof BaseButton>, "className"> &
     className?: string;
     /** The feedback cue to play on press. Pass `false` for none. */
     cue?: FeedbackCue | false;
+    /**
+     * Shows a spinner in place of the content while your app works, such as while a form sends.
+     * The button keeps its width and its focus, sets `aria-busy`, and ignores presses.
+     */
+    loading?: boolean;
+    /** What screen readers hear while `loading`. The default is "Loading", in the language of the `LocaleProvider`. */
+    loadingLabel?: string;
   };
+
+/* Smaller buttons get smaller dots, so the spinner fits inside a round icon button. */
+const spinnerSizes: Record<ButtonSize, "sm" | "md"> = {
+  icon: "sm",
+  "icon-lg": "md",
+  "icon-sm": "sm",
+  lg: "md",
+  md: "md",
+  sm: "sm",
+};
 
 /**
  * The chunky button. It stands on a solid edge, sinks into it when pressed, and springs back
@@ -75,18 +97,47 @@ export type ButtonProps = Omit<ComponentProps<typeof BaseButton>, "className"> &
 export const Button = ({
   className,
   variant,
-  size,
+  size = "md",
   block,
   cue,
+  loading = false,
+  loadingLabel,
+  disabled,
+  focusableWhenDisabled,
+  children,
   ...props
 }: ButtonProps) => {
-  const pressProps = usePress(cue);
+  const pressProps = usePress(loading ? false : cue);
+  const { messages } = useLocale();
 
   return (
     <BaseButton
       className={cn(buttonStyles({ block, size, variant }), className)}
+      aria-busy={loading || undefined}
+      data-loading={loading ? "" : undefined}
+      // A loading button stays in the tab order and keeps focus, so keyboard users do not lose
+      // their place. Base UI ignores presses on it.
+      disabled={disabled === true || loading}
+      focusableWhenDisabled={focusableWhenDisabled ?? (loading || undefined)}
       {...mergeProps(pressProps, props)}
-    />
+    >
+      {loading ? (
+        <>
+          {/* The content stays, but clear, so the button keeps its width and its name. */}
+          <span className="inline-flex items-center gap-[inherit] opacity-0">
+            {children}
+          </span>
+          <span className="absolute inset-0 flex items-center justify-center">
+            <Spinner
+              size={spinnerSizes[size]}
+              label={loadingLabel ?? messages.button.loading}
+            />
+          </span>
+        </>
+      ) : (
+        children
+      )}
+    </BaseButton>
   );
 };
 

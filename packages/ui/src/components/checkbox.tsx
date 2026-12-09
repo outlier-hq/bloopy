@@ -1,3 +1,5 @@
+"use client";
+
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { mergeProps } from "@base-ui/react/merge-props";
 import type { ComponentProps } from "react";
