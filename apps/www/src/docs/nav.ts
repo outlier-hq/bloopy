@@ -50,6 +50,9 @@ export const docGroups: DocGroup[] = [
   {
     links: [
       { slug: "card", title: "Card" },
+      { slug: "list", title: "List" },
+      { slug: "swipe-actions", title: "Swipe actions" },
+      { slug: "pull-to-refresh", title: "Pull to refresh" },
       { slug: "accordion", title: "Accordion" },
       { slug: "empty-state", title: "Empty state" },
       { slug: "badge", title: "Badge" },

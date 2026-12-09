@@ -47,6 +47,9 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Name an icon control | `Tooltip` | `Popover` |
 | Show detail people read or use | `Popover` | `Tooltip` |
 | Offer extra actions behind a button, such as Share and Report | `Menu` | A `Popover` of buttons, or a `Sheet` you open only on phones |
+| Show a list of things people open, such as messages or lessons | `List` with `ListItemButton` or `ListItemLink` | A stack of `Card`s or `Button`s |
+| Offer quick actions on a list row, such as Archive and Delete | `SwipeItem` and `SwipeAction` in a `List` | A row of small icon buttons on every row |
+| Let people load new content at the top of a feed | `PullToRefresh` | A Refresh button alone, or the browser's own pull to refresh |
 | Let people open one of many answers or sections | `Accordion` | A list of `Card`s with a show-more button |
 | Show a phone sheet at half height that people can drag to full | `Sheet` with `snapPoints={[0.5, 1]}` | Two sheets of different heights |
 | Confirm that something happened | `toast()` | A `Dialog` |
@@ -132,6 +135,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 - For a control that must look smaller than 44px, such as a checkbox or a close button, add the `hit-area` utility. It grows the area people can hit to 44px on touch screens (40px with a mouse) without changing the look.
 - Put the main action at the bottom of the screen on phones, where thumbs reach.
 - Use `Sheet` for overlays on phones and `TabBar` for app navigation.
+- A gesture is a shortcut, never the only way. `SwipeAction`s are buttons in the tab order, and `PullToRefresh` has a Refresh button for the keyboard. Keep the same rule in your own gestures. See [docs/design/gestures.md](docs/design/gestures.md).
 - Keep inputs at 16px text, so iOS does not zoom in.
 - Respect safe areas. `Sheet`, `TabBar`, `Toaster`, and the `lesson-complete` block already do.
 
