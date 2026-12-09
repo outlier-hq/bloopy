@@ -311,7 +311,7 @@ Keep this list to one release. Each item wraps a Base UI part that already exist
 | Visual theme editor for the candy palette | Feature | shadcn, HeroUI, and Mantine have one. The value is low while there is one theme. |
 | Agent skills and an MCP listing | Feature | Five libraries ship skills. Do it after the per-page markdown. |
 
-v0.5 shipped swipe actions, pull to refresh, combobox, and the date picker. v0.6 takes the top app bar, the floating action button, the action sheet, agent skills, and the MCP listing. See the scope sections in the [product brief](brief.md).
+v0.5 shipped swipe actions, pull to refresh, combobox, and the date picker. v0.6 shipped the top app bar, the floating action button, the action sheet, agent skills, and the MCP listing. v0.7 takes the carousel, coach marks, countdown, and rating. See the scope sections in the [product brief](brief.md).
 
 Not planned: data table, sidebar, navigation menu, menubar, context menu, command palette, resizable panels, tree view, charts, a Figma kit, versioned docs, and "open in a sandbox". They serve dashboards, the brief rules them out, or the founder dropped them (versioned docs and the sandbox, 2026-12-09).
 
