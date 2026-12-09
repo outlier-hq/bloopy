@@ -51,6 +51,8 @@ Export the component and its prop types from `packages/ui/src/index.ts`.
 
 Add an item to `packages/ui/registry.ts` with its name, title, description, and files. The registry test fails when a component is missing. See [Distribution](distribution.md) for how the build turns the item into `<site>/r/<name>.json`.
 
+When the component adds an npm dependency, run `vp run smoke-registry --only=<name>`. It installs the item with the shadcn CLI into a new app and builds the app. See [Registry smoke test](distribution.md#registry-smoke-test).
+
 ## 5. Test it
 
 Add tests in `packages/ui/tests/`, in the file for its group (for example `form-controls.test.tsx`), or in a new file.

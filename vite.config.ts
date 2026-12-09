@@ -39,5 +39,13 @@ export default defineConfig({
   },
   run: {
     cache: true,
+    tasks: {
+      // Installs the registry with the shadcn CLI into new apps. See docs/engineering/distribution.md.
+      "smoke-registry": {
+        command: "vpx scripts/smoke-registry.ts",
+        cwd: "apps/www",
+        cache: false,
+      },
+    },
   },
 });

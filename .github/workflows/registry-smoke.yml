@@ -1,0 +1,46 @@
+# Installs the shadcn registry into new Vite apps with the shadcn CLI, then type checks and builds
+# them. See "Registry smoke test" in docs/engineering/distribution.md.
+name: Registry smoke test
+
+on:
+  pull_request:
+    paths:
+      - packages/ui/**
+      - apps/www/scripts/**
+      - pnpm-workspace.yaml
+      - vite.config.ts
+      - .github/workflows/registry-smoke.yml
+  push:
+    branches: [main]
+  # Each Monday, and by hand: also each item alone. Items take the latest npm packages, so this
+  # finds breakage from new releases that no commit here caused.
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: registry-smoke-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  smoke:
+    name: Registry smoke test
+    runs-on: ${{ vars.RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version-file: .node-version
+          cache: true
+          run-install: false
+      - run: vp install --frozen-lockfile
+      - name: Install everything, and each block
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        run: vp run smoke-registry
+      - name: Install everything, each block, and each item alone
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: vp run smoke-registry --each
