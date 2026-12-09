@@ -24,11 +24,19 @@ Do not create empty directories for future work. Add a package or app only when 
 
 ## Workflow
 
+- To add a component, follow [docs/engineering/adding-a-component.md](docs/engineering/adding-a-component.md).
 - Run `vp run ready` before you hand off code. It formats, lints, type checks, finds unused code, and runs tests.
 - Run `vp run build` when you change build or app code.
 - Each pull request that changes a package adds a changeset (`vp run changeset`).
 - Commit messages and pull request titles follow Conventional Commits, for example `feat(ui): add switch`.
-- Never commit secrets.
+- Never commit secrets. CI scans every pull request with TruffleHog.
+- Releases and deploys follow [docs/engineering/releases.md](docs/engineering/releases.md).
+
+## Decisions and issues
+
+- Record an important decision as an ADR in `docs/engineering/decision-records/`. Write it as `proposed`. Only the founder sets `approved`.
+- Bug reports and proposals from the public live in GitHub Issues. Outlier plans internal work in Linear.
+- When a user corrects how you built something, apply the fix and add the reusable rule to this file in the same task.
 
 ## Writing
 
