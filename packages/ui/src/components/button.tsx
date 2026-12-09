@@ -52,12 +52,13 @@ export const buttonStyles = ({
   block,
 }: ButtonStyleOptions = {}) =>
   cn(
-    "chunky focus-ring relative inline-flex shrink-0 cursor-pointer items-center justify-center font-extrabold whitespace-nowrap select-none",
+    "chunky focus-ring hit-area relative inline-flex shrink-0 cursor-pointer items-center justify-center font-extrabold whitespace-nowrap select-none",
     "[-webkit-tap-highlight-color:transparent] [&_svg]:size-[1.25em] [&_svg]:shrink-0",
     "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:border-transparent data-disabled:[--chunky-edge:var(--border)] data-disabled:[--chunky-shine:transparent]",
     variants[variant],
     sizes[size],
-    block === true && "w-full"
+    // A block button may shrink, so two of them can share a row, as in a DialogFooter.
+    block === true && "w-full min-w-0 shrink"
   );
 
 export type ButtonProps = Omit<ComponentProps<typeof BaseButton>, "className"> &

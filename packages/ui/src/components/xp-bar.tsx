@@ -51,6 +51,7 @@ export const XpBar = ({
   }, [value, cue, play]);
 
   const clamped = Math.min(Math.max(value, 0), max);
+  const filled = max > 0 ? clamped / max : 0;
 
   return (
     <div className={cn("flex w-full items-center gap-3", className)} {...props}>
@@ -85,20 +86,41 @@ export const XpBar = ({
         className="relative flex-1"
       >
         <BaseProgress.Track className="bg-muted relative h-5 w-full overflow-hidden rounded-full shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)]">
-          <BaseProgress.Indicator className="bg-xp ease-spring-soft after:bg-shine relative block h-full overflow-hidden rounded-full shadow-[inset_0_-3px_0_0_var(--xp-edge)] transition-[width] duration-700 after:absolute after:inset-x-2 after:top-[3px] after:h-1.5 after:rounded-full after:content-['']">
+          {/*
+            The fill is as wide as the track, plus 2rem hidden on the left, and slides in with
+            `translate`, like the fill of Progress.
+          */}
+          <div
+            aria-hidden="true"
+            className="bg-xp ease-spring-soft after:bg-shine absolute inset-y-0 -left-8 w-[calc(100%+2rem)] overflow-hidden rounded-full shadow-[inset_0_-3px_0_0_var(--xp-edge)] transition-[translate] duration-(--duration-fill) after:absolute after:inset-x-2 after:top-[3px] after:h-1.5 after:rounded-full after:content-['']"
+            style={{ translate: `calc((100% - 2rem) * ${filled - 1}) 0` }}
+          >
             {gain === undefined ? null : (
+              // The shine sweeps across the visible part of the fill only.
               <span
-                key={gain.id}
-                aria-hidden="true"
-                className="animate-shimmer absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent via-white/60 to-transparent motion-reduce:hidden"
-              />
+                className="absolute inset-y-0 right-0 overflow-hidden"
+                style={{ width: `calc((100% - 2rem) * ${filled})` }}
+              >
+                <span
+                  key={gain.id}
+                  className="animate-shimmer absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent via-white/60 to-transparent motion-reduce:hidden"
+                />
+              </span>
             )}
-          </BaseProgress.Indicator>
+          </div>
         </BaseProgress.Track>
+        {/*
+          The live region stays in the page, so screen readers announce each change. A region that
+          appears together with its text is often not announced. The total makes each message
+          different, so a second +10 XP is announced too.
+        */}
+        <span aria-live="polite" className="sr-only">
+          {gain === undefined ? "" : `+${gain.amount} XP, ${clamped} of ${max}`}
+        </span>
         {gain === undefined ? null : (
           <span
             key={gain.id}
-            aria-live="polite"
+            aria-hidden="true"
             className="animate-rise motion-reduce:animate-fade bg-xp text-xp-foreground pointer-events-none absolute -top-8 right-0 rounded-full px-2.5 py-0.5 text-sm font-extrabold shadow-[0_3px_0_0_var(--xp-edge)]"
           >
             +{gain.amount} XP

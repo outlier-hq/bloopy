@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
@@ -53,7 +54,8 @@ const counterSizes = {
 } as const;
 
 /**
- * A flame and a day count. When the count changes, the flame wiggles and the number bumps.
+ * A flame and a day count. When the count changes, the flame wiggles and the number bumps. It
+ * stays still when it first appears, so a screen with a streak on it does not wiggle on each visit.
  */
 export const StreakCounter = ({
   count,
@@ -61,33 +63,45 @@ export const StreakCounter = ({
   size = "md",
   className,
   ...props
-}: StreakCounterProps) => (
-  <output
-    aria-label={`${count} day streak${active ? "" : ", not done today"}`}
-    className={cn("inline-flex items-center gap-1.5", className)}
-    {...props}
-  >
-    <Flame
-      key={`flame-${count}`}
-      lit={active}
-      className={cn(
-        counterSizes[size].flame,
-        "animate-wiggle motion-reduce:animate-none"
-      )}
-    />
-    <span
-      key={`count-${count}`}
-      aria-hidden="true"
-      className={cn(
-        "animate-bump font-display leading-none font-semibold tabular-nums motion-reduce:animate-none",
-        active ? "text-streak-ink" : "text-muted-foreground",
-        counterSizes[size].text
-      )}
+}: StreakCounterProps) => {
+  // Remember the last count, and whether it has changed since the counter appeared.
+  const [previousCount, setPreviousCount] = useState(count);
+  const [changed, setChanged] = useState(false);
+
+  if (count !== previousCount) {
+    setPreviousCount(count);
+    setChanged(true);
+  }
+
+  return (
+    <output
+      aria-label={`${count} day streak${active ? "" : ", not done today"}`}
+      className={cn("inline-flex items-center gap-1.5", className)}
+      {...props}
     >
-      {count}
-    </span>
-  </output>
-);
+      <Flame
+        key={`flame-${count}`}
+        lit={active}
+        className={cn(
+          counterSizes[size].flame,
+          changed && "animate-wiggle motion-reduce:animate-none"
+        )}
+      />
+      <span
+        key={`count-${count}`}
+        aria-hidden="true"
+        className={cn(
+          "font-display leading-none font-semibold tabular-nums",
+          changed && "animate-bump motion-reduce:animate-none",
+          active ? "text-streak-ink" : "text-muted-foreground",
+          counterSizes[size].text
+        )}
+      >
+        {count}
+      </span>
+    </output>
+  );
+};
 
 export type StreakWeekProps = ComponentProps<"ol"> & {
   /** One entry per day, oldest first. `true` means the goal was met that day. */
@@ -103,9 +117,13 @@ export const StreakWeek = ({
   className,
   ...props
 }: StreakWeekProps) => (
-  <ol className={cn("flex w-full justify-between gap-1", className)} {...props}>
+  // A grid of equal columns, so seven days fit a narrow phone. The gap leaves room for today's ring.
+  <ol className={cn("grid w-full grid-cols-7 gap-2", className)} {...props}>
     {days.map((day, index) => (
-      <li key={day.label} className="flex flex-col items-center gap-1.5">
+      <li
+        key={day.label}
+        className="flex min-w-0 flex-col items-center gap-1.5"
+      >
         <span
           className={cn(
             "text-muted-foreground text-xs font-extrabold",
@@ -116,7 +134,7 @@ export const StreakWeek = ({
         </span>
         <span
           className={cn(
-            "bg-muted flex size-10 items-center justify-center rounded-full",
+            "bg-muted flex aspect-square w-full max-w-10 items-center justify-center rounded-full",
             day.done && "bg-streak-soft",
             index === today &&
               "ring-streak ring-offset-card ring-3 ring-offset-2"

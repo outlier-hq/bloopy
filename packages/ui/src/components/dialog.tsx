@@ -30,9 +30,10 @@ export const DialogContent = ({
     <BaseDialog.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <BaseDialog.Popup
         className={cn(
-          "chunky-static border-border bg-popover text-popover-foreground relative flex w-full max-w-md flex-col gap-4 rounded-2xl border-2 p-6 outline-none [--chunky-depth:var(--press-depth-lg)]",
-          "ease-spring transition-[scale,opacity] duration-(--duration-enter)",
-          "data-starting-style:scale-75 data-starting-style:opacity-0",
+          // The corner radius is the radius of the buttons inside plus the padding, so the corners nest.
+          "chunky-static border-border bg-popover text-popover-foreground relative flex w-full max-w-md flex-col gap-4 rounded-[calc(var(--radius-lg)+1.5rem)] border-2 p-6 outline-none [--chunky-depth:var(--press-depth-lg)]",
+          "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter)",
+          "data-starting-style:scale-90 data-starting-style:opacity-0",
           "data-ending-style:ease-smooth data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit)",
           className
         )}
@@ -42,7 +43,7 @@ export const DialogContent = ({
         {showClose ? (
           <BaseDialog.Close
             aria-label="Close"
-            className="focus-ring text-muted-foreground hover:bg-muted absolute top-4 right-4 flex size-10 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90"
+            className="focus-ring hit-area text-muted-foreground hover:bg-muted absolute top-4 right-4 flex size-10 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90"
           >
             <svg
               viewBox="0 0 24 24"
@@ -68,7 +69,7 @@ export const DialogTitle = ({
 }: WithClassName<ComponentProps<typeof BaseDialog.Title>>) => (
   <BaseDialog.Title
     className={cn(
-      "font-display pr-10 text-2xl leading-tight font-semibold",
+      "font-display pr-10 text-2xl leading-tight font-semibold text-balance",
       className
     )}
     {...props}
@@ -80,7 +81,10 @@ export const DialogDescription = ({
   ...props
 }: WithClassName<ComponentProps<typeof BaseDialog.Description>>) => (
   <BaseDialog.Description
-    className={cn("text-muted-foreground text-base font-semibold", className)}
+    className={cn(
+      "text-muted-foreground text-base font-semibold text-pretty",
+      className
+    )}
     {...props}
   />
 );

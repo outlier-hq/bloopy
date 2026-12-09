@@ -41,7 +41,9 @@ export const TooltipContent = ({
       <BaseTooltip.Popup
         className={cn(
           "bg-foreground text-background origin-(--transform-origin) rounded-lg px-3 py-2 text-sm font-bold",
-          "ease-spring transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-50 data-starting-style:opacity-0",
+          "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-90 data-starting-style:opacity-0",
+          // Moving from one tooltip to the next shows it at once, without a second pop.
+          "data-instant:transition-none",
           className
         )}
         {...props}

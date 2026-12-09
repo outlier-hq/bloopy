@@ -28,7 +28,7 @@ export const Checkbox = ({
   return (
     <BaseCheckbox.Root
       className={cn(
-        "chunky focus-ring border-border bg-card text-primary-foreground inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[0.6rem] border-2",
+        "chunky focus-ring hit-area border-input bg-card text-primary-foreground relative inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[0.6rem] border-2",
         "[--chunky-depth:var(--press-depth-sm)] [--chunky-shine:transparent]",
         "data-checked:bg-primary data-checked:border-transparent data-checked:[--chunky-edge:var(--primary-edge)] data-checked:[--chunky-shine:var(--shine)]",
         "data-indeterminate:bg-primary data-indeterminate:border-transparent data-indeterminate:[--chunky-edge:var(--primary-edge)]",

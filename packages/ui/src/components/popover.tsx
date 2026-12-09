@@ -38,7 +38,7 @@ export const PopoverContent = ({
       <BasePopover.Popup
         className={cn(
           "chunky-static border-border bg-popover text-popover-foreground flex max-w-[min(20rem,calc(100vw-2rem))] origin-(--transform-origin) flex-col gap-2 rounded-xl border-2 p-4 outline-none",
-          "ease-spring transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-50 data-starting-style:opacity-0",
+          "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-90 data-starting-style:opacity-0",
           className
         )}
         {...props}
@@ -65,7 +65,7 @@ export const PopoverTitle = ({
   ...props
 }: WithClassName<ComponentProps<typeof BasePopover.Title>>) => (
   <BasePopover.Title
-    className={cn("text-base font-extrabold", className)}
+    className={cn("text-base font-extrabold text-balance", className)}
     {...props}
   />
 );
@@ -75,7 +75,10 @@ export const PopoverDescription = ({
   ...props
 }: WithClassName<ComponentProps<typeof BasePopover.Description>>) => (
   <BasePopover.Description
-    className={cn("text-muted-foreground text-sm font-semibold", className)}
+    className={cn(
+      "text-muted-foreground text-sm font-semibold text-pretty",
+      className
+    )}
     {...props}
   />
 );

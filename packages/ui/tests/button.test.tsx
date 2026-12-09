@@ -76,6 +76,64 @@ describe(Button, () => {
     Reflect.deleteProperty(navigator, "vibrate");
   });
 
+  it("waits for a finger to lift before it plays the cue", () => {
+    const vibrate = vi.fn<(pattern: VibratePattern) => boolean>(() => true);
+    Object.defineProperty(navigator, "vibrate", {
+      configurable: true,
+      value: vibrate,
+    });
+    render(
+      <FeedbackProvider haptics>
+        <Button>Bloop</Button>
+      </FeedbackProvider>
+    );
+    const button = screen.getByRole("button");
+
+    fireEvent.pointerDown(button, { button: 0, pointerType: "touch" });
+
+    expect(Object.hasOwn(button.dataset, "pressed")).toBeTruthy();
+    expect(vibrate).not.toHaveBeenCalled();
+
+    fireEvent.pointerUp(button, { pointerType: "touch" });
+
+    expect(vibrate).toHaveBeenCalledOnce();
+
+    Reflect.deleteProperty(navigator, "vibrate");
+  });
+
+  it("plays no cue when a touch turns into a scroll", () => {
+    const vibrate = vi.fn<(pattern: VibratePattern) => boolean>(() => true);
+    Object.defineProperty(navigator, "vibrate", {
+      configurable: true,
+      value: vibrate,
+    });
+    render(
+      <FeedbackProvider haptics>
+        <Button>Bloop</Button>
+      </FeedbackProvider>
+    );
+    const button = screen.getByRole("button");
+
+    fireEvent.pointerDown(button, { button: 0, pointerType: "touch" });
+    // The browser cancels the touch when the page starts to scroll.
+    fireEvent.pointerCancel(button, { pointerType: "touch" });
+    fireEvent.pointerUp(button, { pointerType: "touch" });
+
+    expect(Object.hasOwn(button.dataset, "pressed")).toBeFalsy();
+    expect(vibrate).not.toHaveBeenCalled();
+
+    Reflect.deleteProperty(navigator, "vibrate");
+  });
+
+  it("lets a block button shrink, so two can share a row", () => {
+    render(<Button block>Bloop</Button>);
+    const classes = screen.getByRole("button").className.split(" ");
+
+    expect(classes).toContain("w-full");
+    expect(classes).toContain("min-w-0");
+    expect(classes).not.toContain("shrink-0");
+  });
+
   it("is silent without a feedback provider", () => {
     const vibrate = vi.fn<(pattern: VibratePattern) => boolean>(() => true);
     Object.defineProperty(navigator, "vibrate", {

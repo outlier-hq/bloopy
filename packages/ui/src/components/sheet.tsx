@@ -45,7 +45,7 @@ export const SheetContent = ({
     <BaseDrawer.Portal>
       {/* The backdrop fades only to 40% while swiping. Below the top snap point the sheet is still
         modal, so the page behind it stays dimmed. Closing fades it out the rest of the way. */}
-      <BaseDrawer.Backdrop className="bg-overlay ease-smooth fixed inset-0 z-50 min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress)*0.6)] transition-opacity duration-(--duration-enter) data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*300ms)] data-starting-style:opacity-0 data-swiping:duration-0" />
+      <BaseDrawer.Backdrop className="bg-overlay ease-smooth fixed inset-0 z-50 min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress)*0.6)] transition-opacity duration-(--duration-enter) data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*var(--duration-sheet-exit))] data-starting-style:opacity-0 data-swiping:duration-0" />
       <BaseDrawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
         <BaseDrawer.Popup
           className={cn(
@@ -54,9 +54,9 @@ export const SheetContent = ({
             // Base UI measures snap points against the whole popup, so take the 3rem back off the
             // snap offset. Without snap points the offset is 0 and max() keeps it at 0.
             "[transform:translateY(calc(max(0px,var(--drawer-snap-point-offset)_-_3rem)_+_var(--drawer-swipe-movement-y)))] shadow-[0_-6px_0_0_var(--card-edge)]",
-            "ease-spring-soft transition-transform duration-[500ms] data-swiping:select-none",
+            "ease-spring-soft transition-transform duration-(--duration-sheet) data-swiping:select-none",
             "data-starting-style:[transform:translateY(100%)]",
-            "data-ending-style:ease-smooth data-ending-style:[transform:translateY(100%)] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*350ms)]",
+            "data-ending-style:ease-smooth data-ending-style:[transform:translateY(100%)] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*var(--duration-sheet-exit))]",
             className
           )}
           {...props}
@@ -85,7 +85,7 @@ export const SheetTitle = ({
 }: WithClassName<ComponentProps<typeof BaseDrawer.Title>>) => (
   <BaseDrawer.Title
     className={cn(
-      "font-display text-2xl leading-tight font-semibold",
+      "font-display text-2xl leading-tight font-semibold text-balance",
       className
     )}
     {...props}
@@ -97,7 +97,10 @@ export const SheetDescription = ({
   ...props
 }: WithClassName<ComponentProps<typeof BaseDrawer.Description>>) => (
   <BaseDrawer.Description
-    className={cn("text-muted-foreground text-base font-semibold", className)}
+    className={cn(
+      "text-muted-foreground text-base font-semibold text-pretty",
+      className
+    )}
     {...props}
   />
 );

@@ -19,7 +19,7 @@ Bloopy surfaces look like soft candy that stands on a solid edge.
 | Shine | A thin, light highlight on the top inside edge (`inset 0 2px`). It makes a flat fill look puffy without a gradient. |
 | Press | The surface sinks by the full edge depth and squishes a little (`scale: 1.015 0.985`). |
 | Release | The surface springs back with a bouncy curve that overshoots about 20%. |
-| Corners | Large and round: 16px on a 48px control, 24px on cards, fully round on icon buttons and pills. |
+| Corners | Large and round: 16px on a 48px control, fully round on icon buttons and pills. A surface that holds controls nests its corners: its radius is the control radius plus its padding, so 36px on a card and 40px on a dialog. |
 | Labels | Sentence case and extra bold (800). We do not use all caps. |
 
 How this differs from Duolingo: Duolingo draws a gray border on secondary buttons with a thick bottom border, uses all-caps labels, and its own green brand. Bloopy uses a shadow edge, a glossy top highlight, a squish and spring on release, sentence-case labels, and a grape primary.
@@ -28,7 +28,8 @@ How this differs from Duolingo: Duolingo draws a gray border on secondary button
 
 - **Palette.** Seven candy hues: grape, bubblegum, tangerine, lemon, mint, sky, and cherry. Each has four values: a fill, an edge, a soft tint, and an ink for text on the tint.
 - **Roles.** `primary` is grape. `success` is mint, `warning` is lemon, `info` is sky, and `destructive` is cherry. The reward roles are `xp` (lemon) and `streak` (tangerine).
-- **Text on fills.** White text sits only on the deep fills (grape 4.7:1 and cherry 4.4:1). The bright fills (mint, lemon, sky, tangerine, bubblegum) use dark ink text, at 7:1 or more. Measured with WCAG 2 contrast on 2026-12-09.
+- **Text on fills.** White text sits only on the deep fills, at 4.5:1 or more: grape 4.7:1 and cherry 4.5:1 in light mode, grape 4.8:1 and cherry 4.9:1 in dark mode. The bright fills (mint, lemon, sky, tangerine, bubblegum) use dark ink text, at 7:1 or more. Measured with WCAG 2 contrast on 2026-12-09.
+- **Edges of controls.** The focus ring (`--ring`) is solid and has at least 3:1 contrast with every surface: 3.6:1 in light mode and 5.1:1 in dark mode. The edge of a text box, checkbox, radio, or switch that is off (`--input`) has 3:1 or more, so people can see where to type and tap. Card edges (`--border`) are decoration and stay soft.
 - **Color space.** All values are OKLCH, so lightness steps are even across hues.
 - **Names.** The surface and role names match shadcn/ui (`background`, `primary`, `card`, `muted`, `border`, `ring`, and others). Other shadcn components pick up the Bloopy look when Bloopy is installed. Bloopy adds `-edge`, `-soft`, and `-ink` names.
 - **Dark mode.** A deep grape night background, not black. Fills stay bright. Edges get darker, and soft tints become dark tinted surfaces with light ink.
@@ -39,11 +40,17 @@ How this differs from Duolingo: Duolingo draws a gray border on secondary button
 | --- | --- | --- |
 | `--duration-press` | 70ms, ease-out | Sinking on press. Fast, so the press feels instant. |
 | `--duration-release` | 420ms | Springing back on release |
+| `--duration-enter` | 360ms | A popup or dialog opening |
+| `--duration-exit` | 160ms | A popup, dialog, or toast closing. Leaving is quicker than arriving. |
+| `--duration-sheet` | 500ms | A sheet sliding up the screen. `--duration-sheet-exit` (350ms) for sliding down. |
+| `--duration-fill` | 700ms | A progress fill moving to its new value |
 | `--spring` | `linear()` spring, about 20% overshoot | Presses, toggles, and rewards |
 | `--spring-soft` | `linear()` spring, about 3% overshoot | Overlays and large surfaces |
 | `--smooth` | `cubic-bezier(0.22, 1, 0.36, 1)` | Things that must not bounce |
 
-With `prefers-reduced-motion: reduce`, the springs become a plain ease-out, enter and exit animations are instant, and confetti does not play. The press still changes the edge, because that is feedback and not decoration.
+With `prefers-reduced-motion: reduce`, the springs become a plain ease-out, enter and exit animations are instant (sheets and progress fills too), and confetti does not play. The press still changes the edge, because that is feedback and not decoration.
+
+The focus ring shows at once, without a transition. `focus-ring` must not set `transition-property`, because buttons also use `chunky`, and the last `transition-property` wins: the press would stop animating. A test in `packages/ui/tests/styles.test.ts` checks this.
 
 ## Type
 
@@ -62,3 +69,7 @@ Both are open source, and neither is the font of a known brand.
 ## Pressing on touch screens
 
 iOS Safari applies `:active` only when the element has a touch listener. Bloopy sets a `data-pressed` attribute from pointer and keyboard events (the `usePress` hook) and styles both `data-pressed` and `:active`. Space and Enter press a control the same way a finger does.
+
+A finger plays the press cue when it lifts, not when it lands. A touch that turns into a scroll is cancelled by the browser, so scrolling past a list of buttons makes no sound. A mouse and a key still play the cue at once.
+
+Small controls, such as checkboxes, radios, switches, and close buttons, keep their look and get a larger invisible hit area from the `hit-area` utility: 44px on touch screens and 40px with a mouse.

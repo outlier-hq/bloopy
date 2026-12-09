@@ -7,50 +7,81 @@ import type { FeedbackCue } from "./feedback.tsx";
 const isDisabled = (element: HTMLElement) =>
   element.matches(':disabled, [data-disabled], [aria-disabled="true"]');
 
-const release = (event: { currentTarget: HTMLElement }) => {
-  delete event.currentTarget.dataset.pressed;
-};
-
 /**
  * Makes an element press like a Bloopy control. It sets `data-pressed` while a pointer or the
- * Space or Enter key holds it down, and plays a feedback cue at that moment.
+ * Space or Enter key holds it down, and plays a feedback cue.
  * Styles sink the element with the `chunky` utility. `data-pressed` also works on iOS, where
  * `:active` needs a touch listener.
  *
- * Pass `false` to press without a cue.
+ * A mouse, a pen, or a key plays the cue at once. A finger plays it when it lifts, because a touch
+ * that turns into a scroll is not a press. The browser cancels that touch, and the cue never plays.
+ *
+ * Pass `false` to press without a cue. Pass an `attribute` to set `data-<attribute>` instead of
+ * `data-pressed`, for an element whose `data-pressed` already means something else.
  */
-export const usePress = (cue: FeedbackCue | false = "press") => {
+export const usePress = (
+  cue: FeedbackCue | false = "press",
+  attribute = "pressed"
+) => {
   const { play } = useFeedback();
 
   return useMemo(() => {
-    const press = (element: HTMLElement) => {
-      if (isDisabled(element)) {
-        return;
-      }
+    // The cue that waits for a finger to lift.
+    let waitingCue: FeedbackCue | undefined;
 
-      element.dataset.pressed = "";
-
+    const playCue = () => {
       if (cue !== false) {
         play(cue);
       }
     };
 
+    const press = (element: HTMLElement) => {
+      if (isDisabled(element)) {
+        return false;
+      }
+
+      element.setAttribute(`data-${attribute}`, "");
+
+      return true;
+    };
+
+    const release = (event: { currentTarget: HTMLElement }) => {
+      waitingCue = undefined;
+      event.currentTarget.removeAttribute(`data-${attribute}`);
+    };
+
     return {
       onBlur: release,
       onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
-        if ((event.key === " " || event.key === "Enter") && !event.repeat) {
-          press(event.currentTarget);
+        if (
+          (event.key === " " || event.key === "Enter") &&
+          !event.repeat &&
+          press(event.currentTarget)
+        ) {
+          playCue();
         }
       },
       onKeyUp: release,
       onPointerCancel: release,
       onPointerDown: (event: PointerEvent<HTMLElement>) => {
-        if (event.button === 0) {
-          press(event.currentTarget);
+        if (event.button !== 0 || !press(event.currentTarget)) {
+          return;
+        }
+
+        if (event.pointerType === "touch") {
+          waitingCue = cue === false ? undefined : cue;
+        } else {
+          playCue();
         }
       },
       onPointerLeave: release,
-      onPointerUp: release,
+      onPointerUp: (event: PointerEvent<HTMLElement>) => {
+        if (waitingCue !== undefined) {
+          play(waitingCue);
+        }
+
+        release(event);
+      },
     };
-  }, [cue, play]);
+  }, [attribute, cue, play]);
 };

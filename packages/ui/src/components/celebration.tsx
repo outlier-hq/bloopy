@@ -69,11 +69,11 @@ export const Celebration = ({
             <div ref={artRef} className="animate-pop-in mb-2">
               {art ?? <Mascot mood="cheer" animated className="size-36" />}
             </div>
-            <BaseDialog.Title className="font-display text-primary-ink text-4xl leading-tight font-semibold">
+            <BaseDialog.Title className="font-display text-primary-ink text-4xl leading-tight font-semibold text-balance">
               {title}
             </BaseDialog.Title>
             {description === undefined ? null : (
-              <BaseDialog.Description className="text-muted-foreground text-lg font-bold">
+              <BaseDialog.Description className="text-muted-foreground text-lg font-bold text-pretty">
                 {description}
               </BaseDialog.Description>
             )}
