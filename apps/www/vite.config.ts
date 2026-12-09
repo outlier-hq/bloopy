@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite-plus";
 import type { Plugin } from "vite-plus";
+import { playwright } from "vite-plus/test/browser-playwright";
 
 import uiPackage from "../../packages/ui/package.json" with { type: "json" };
 import { routes } from "./src/docs/nav.ts";
@@ -39,6 +40,25 @@ const routePages = (): Plugin => ({
   name: "bloopy-route-pages",
 });
 
+/*
+ * The browser tests (see docs/engineering/browser-tests.md). They run in Chromium through
+ * Playwright, with reduced motion and a fixed locale and time zone, so pages render the same on
+ * every run.
+ */
+const browser = () => ({
+  enabled: true,
+  headless: true,
+  instances: [{ browser: "chromium" as const }],
+  provider: playwright({
+    contextOptions: {
+      locale: "en-US",
+      reducedMotion: "reduce",
+      timezoneId: "UTC",
+    },
+  }),
+  viewport: { height: 900, width: 1280 },
+});
+
 export default defineConfig(({ command }) => ({
   // Demos load with their page (see demo-frame.tsx). Warn if the main bundle grows past this.
   build: { chunkSizeWarningLimit: 800 },
@@ -48,6 +68,35 @@ export default defineConfig(({ command }) => ({
     __BLOOPY_VERSION__: JSON.stringify(version),
   },
   plugins: [react(), tailwindcss(), routePages()],
+  test: {
+    projects: [
+      {
+        extends: true,
+        test: {
+          browser: browser(),
+          include: ["tests/a11y.test.tsx"],
+          name: "a11y",
+        },
+      },
+      {
+        extends: true,
+        test: {
+          browser: {
+            ...browser(),
+            expect: {
+              // Any changed pixel fails, because the reference images come from the same image
+              // as CI. Playwright ends the animations that end, and stops the ones that loop.
+              toMatchScreenshot: {
+                screenshotOptions: { animations: "disabled" as const },
+              },
+            },
+          },
+          include: ["tests/visual.test.tsx"],
+          name: "visual",
+        },
+      },
+    ],
+  },
   resolve: {
     // Demos import Bloopy the way an app does after `shadcn add`.
     alias: {

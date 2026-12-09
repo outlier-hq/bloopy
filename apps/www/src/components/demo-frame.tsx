@@ -54,7 +54,10 @@ const getDemo = (name: string): LazyDemo => {
   return demo;
 };
 
-const Loading = () => <Spinner className="text-muted-foreground" />;
+// The browser tests wait until no demo shows this.
+const Loading = () => (
+  <Spinner data-demo-loading="" className="text-muted-foreground" />
+);
 
 /**
  * A live demo from `src/demos`, with its source code one tab away. Pass `phone` to show a whole
@@ -77,6 +80,8 @@ export const DemoFrame = ({
       </TabsList>
       <TabsPanel
         value="preview"
+        // The visual tests screenshot each demo by this name.
+        data-demo={name}
         className={cn(
           "border-border bg-card flex min-h-64 items-center justify-center rounded-2xl border-2 px-4 py-10 sm:px-8",
           // A phone frame needs the width more than the padding on a phone.

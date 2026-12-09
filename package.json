@@ -8,6 +8,8 @@
     "dev": "vp run -r dev",
     "build": "vp run -r build",
     "knip": "knip",
+    "test:a11y": "vp run --filter www test:a11y",
+    "test:visual": "sh apps/www/tests/docker/run.sh",
     "typecheck": "vp run -r typecheck",
     "size": "vpx packages/ui/scripts/bundle-size.ts",
     "changeset": "changeset",

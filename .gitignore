@@ -25,3 +25,8 @@ apps/www/public/r/
 apps/www/public/llms.txt
 apps/www/public/docs/
 apps/www/public/changelog.md
+
+# Browser test output. Reference screenshots come from Linux only (docs/engineering/browser-tests.md).
+apps/www/.vitest/
+apps/www/tests/__screenshots__/**/*-darwin.png
+apps/www/tests/__screenshots__/**/*-win32.png

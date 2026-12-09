@@ -75,8 +75,9 @@ The site, the docs page, and `llms.txt` all read the same data.
 1. Run `vp run changeset` and pick a minor change for `@bloopy/ui`.
 2. Run `vp run ready` and `vp run build`.
 3. Run `vp run size --update` to give the component a size budget, and commit `packages/ui/bundle-size.json`. See [Bundle size](bundle-size.md).
-4. Run `vp run dev` and review the docs page with the checklist below.
-5. Open a pull request with a Conventional Commits title, for example `feat(ui): add swipe action`. Add a screenshot or a recording of the component.
+4. Run the [browser tests](browser-tests.md): `vp run test:a11y`, then `vp run test:visual --update` to make the reference screenshots for the new demos. Look at each new screenshot before you commit it.
+5. Run `vp run dev` and review the docs page with the checklist below.
+6. Open a pull request with a Conventional Commits title, for example `feat(ui): add swipe action`. Add a screenshot or a recording of the component.
 
 ## Review checklist
 
