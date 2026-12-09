@@ -1641,6 +1641,117 @@ const docs = {
       "With reduced motion, the bubble appears without the pop, and targets jump into view instead of scrolling.",
     ],
   },
+  collapsible: {
+    anatomy: `<Collapsible>
+  <CollapsibleTrigger />
+  <CollapsiblePanel />
+</Collapsible>`,
+    demos: ["collapsible"],
+    item: "collapsible",
+    lede: 'One section that opens and closes, such as "Show more" under a tip. The trigger presses like a button, and the panel springs open.',
+    notes: [
+      "Use it for one section that people may want to see, such as the rest of a tip or the details of an order.",
+      "For a set of sections, such as an FAQ, use `Accordion`. It puts each header in a heading and can keep one panel open at a time.",
+      "The trigger is a `soft` button by default. Pass `variant` and `size` to match the screen.",
+      'Pass `open` and `onOpenChange` to change the trigger\'s text, such as "Show more" and "Show less".',
+      "Keep the main action of a screen out of the panel. People may never open it.",
+      "Pass `hiddenUntilFound` to `CollapsiblePanel` so the browser's find in page can search and open it.",
+    ],
+    baseUi: "collapsible",
+    api: [
+      {
+        name: "Collapsible",
+        baseUi: "Collapsible.Root",
+        description: "Holds the state. It renders a `div`.",
+        props: [
+          {
+            name: "open",
+            type: "boolean",
+            description: "Whether the panel is open, when you control it.",
+          },
+          {
+            name: "defaultOpen",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the panel starts open, when it controls itself.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean, details) => void",
+            description: "Called when the panel opens or closes.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Stops the trigger from opening or closing the panel.",
+          },
+        ],
+      },
+      {
+        name: "CollapsibleTrigger",
+        baseUi: "Collapsible.Trigger",
+        description:
+          "The button that opens and closes the panel. Its chevron flips when the panel opens.",
+        props: [
+          {
+            name: "variant",
+            type: '"primary" | "secondary" | "soft" | "ghost" | ...',
+            default: '"soft"',
+            description:
+              "The look of the button. It takes the variants of `Button`.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg"',
+            default: '"sm"',
+            description: "The size of the button.",
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none.",
+          },
+        ],
+      },
+      {
+        name: "CollapsiblePanel",
+        baseUi: "Collapsible.Panel",
+        description:
+          "The content. Its height animates open and closed. `className` styles the box inside the panel.",
+        props: [
+          {
+            name: "hiddenUntilFound",
+            type: "boolean",
+            default: "false",
+            description:
+              "Lets the browser's find in page search the closed panel and open it.",
+          },
+          {
+            name: "keepMounted",
+            type: "boolean",
+            default: "false",
+            description:
+              "Keeps the content in the page while the panel is closed.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter Space",
+        action: "On the trigger, opens or closes the panel.",
+      },
+    ],
+    accessibility: [
+      "The trigger is a `button` with `aria-expanded` and `aria-controls`, so screen readers announce whether the panel is open.",
+      "A closed panel is hidden from screen readers and from Tab.",
+      "With reduced motion, the panel opens and closes at once, and the chevron flips without the spring.",
+    ],
+  },
   combobox: {
     anatomy: `<Combobox>
   <ComboboxInput />
@@ -3440,6 +3551,81 @@ const docs = {
       "With reduced motion, the dropdown appears without the pop, and the sheet slides without the spring bounce.",
     ],
   },
+  meter: {
+    demos: ["meter"],
+    item: "meter",
+    lede: "A thick, round bar for an amount in a known range, such as storage used or minutes practiced today.",
+    notes: [
+      "Use `Meter` for an amount that can go up and down, such as storage, a battery, or a daily limit. Use `Progress` for how far people are through a task, such as a lesson or a download.",
+      "Screen readers read a meter as a measurement and a progress bar as a task that finishes, so pick the one that fits, even though they look alike.",
+      "Pass `label` for a visible label, or `aria-label` when there is none.",
+      'Pass a function to `showValue` to word the value yourself, such as "3.2 of 5 GB".',
+      "Pick a `tone` that matches the amount. Use `warning` or `destructive` when it runs out.",
+    ],
+    baseUi: "meter",
+    api: [
+      {
+        name: "Meter",
+        baseUi: "Meter.Root",
+        props: [
+          {
+            name: "value",
+            type: "number",
+            description: "Required. The current amount.",
+          },
+          {
+            name: "min",
+            type: "number",
+            default: "0",
+            description: "The amount of an empty bar.",
+          },
+          {
+            name: "max",
+            type: "number",
+            default: "100",
+            description: "The amount of a full bar.",
+          },
+          {
+            name: "tone",
+            type: '"primary" | "success" | "warning" | "info" | "destructive" | "xp" | "streak"',
+            default: '"primary"',
+            description: "The color of the fill.",
+          },
+          {
+            name: "label",
+            type: "ReactNode",
+            description:
+              "A visible label above the bar. Without it, pass `aria-label`.",
+          },
+          {
+            name: "showValue",
+            type: "boolean | ((formattedValue: string, value: number) => ReactNode)",
+            default: "false",
+            description:
+              "Shows the value next to the label, as a percent or in your own words.",
+          },
+          {
+            name: "format",
+            type: "Intl.NumberFormatOptions",
+            description: "How to format the value, such as a unit.",
+          },
+          {
+            name: "getAriaValueText",
+            type: "(formattedValue: string, value: number) => string",
+            description:
+              'The value as screen readers read it, such as "3.2 of 5 gigabytes".',
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "Has the `meter` role, with its value, minimum, and maximum.",
+      "Give it a name: pass `label` for a visible label, or pass `aria-label`.",
+      "Pass `getAriaValueText` when the percent is not what people need to hear.",
+      "With reduced motion, the fill moves at once.",
+    ],
+  },
   "number-stepper": {
     demos: ["number-stepper"],
     item: "number-stepper",
@@ -3724,6 +3910,151 @@ const docs = {
       "With reduced motion, the row does not shake and the focused slot does not lift.",
     ],
   },
+  pagination: {
+    anatomy: `<Pagination>
+  <PaginationContent>
+    <PaginationItem>
+      <PaginationPrevious />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationEllipsis />
+    </PaginationItem>
+    <PaginationStatus />
+    <PaginationItem>
+      <PaginationNext />
+    </PaginationItem>
+  </PaginationContent>
+</Pagination>`,
+    demos: ["pagination", "pagination-compact"],
+    item: "pagination",
+    lede: 'Round page links that press like buttons, with Previous and Next. On a phone it shows "Page 2 of 9" instead.',
+    notes: [
+      "Use it to move through the pages of a long list or a `Table`. For a feed, load more as people scroll instead.",
+      "Show the first page, the last page, and one page on each side of the current one. Put a `PaginationEllipsis` in each gap.",
+      "Mark the current page with `isActive`. Turn off Previous on the first page and Next on the last with `disabled`.",
+      "When the pagination is narrower than 32rem, as on a phone, the page links and ellipses hide, and `PaginationStatus` shows. Always add a `PaginationStatus`.",
+      "Previous and Next show only their arrows until there is room for their text. Screen readers always read the text.",
+      'Each link is an `a`. Pass `render={<Link to="..." />}` to use your router\'s link.',
+    ],
+    api: [
+      {
+        name: "Pagination",
+        description:
+          'The landmark. It renders a `nav` named "Pagination". Pass `aria-label` to name what it pages through.',
+        props: [],
+      },
+      {
+        name: "PaginationContent",
+        description: "The row of items. It renders a `ul`.",
+        props: [],
+      },
+      {
+        name: "PaginationItem",
+        description: "One item of the row. It renders an `li`.",
+        props: [],
+      },
+      {
+        name: "PaginationLink",
+        description:
+          "A link to one page, as a round button. It renders an `a` and takes its props.",
+        props: [
+          {
+            name: "isActive",
+            type: "boolean",
+            default: "false",
+            description:
+              'Marks the current page. It fills the link and sets `aria-current="page"`.',
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Turns the link off and drops its `href`.",
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            description: "Renders your router's link instead of an `a`.",
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none.",
+          },
+        ],
+      },
+      {
+        name: "PaginationPrevious",
+        description:
+          "The link to the page before, with an arrow toward the start. It takes the props of `PaginationLink`, except `isActive`.",
+        props: [
+          {
+            name: "children",
+            type: "ReactNode",
+            default: '"Previous"',
+            description: "The text next to the arrow.",
+          },
+        ],
+      },
+      {
+        name: "PaginationNext",
+        description:
+          "The link to the page after, with an arrow toward the end. It takes the props of `PaginationLink`, except `isActive`.",
+        props: [
+          {
+            name: "children",
+            type: "ReactNode",
+            default: '"Next"',
+            description: "The text next to the arrow.",
+          },
+        ],
+      },
+      {
+        name: "PaginationEllipsis",
+        description:
+          'Stands for the pages that the row skips. Screen readers read "More pages".',
+        props: [],
+      },
+      {
+        name: "PaginationStatus",
+        description:
+          'The text of the compact form, such as "Page 2 of 9". It renders an `li` and shows only when the pagination is narrower than 32rem.',
+        props: [
+          {
+            name: "page",
+            type: "number",
+            description: "Required. The current page, from 1.",
+          },
+          {
+            name: "total",
+            type: "number",
+            description: "Required. The number of pages.",
+          },
+          {
+            name: "children",
+            type: "ReactNode",
+            description:
+              "Other words for the status, such as in another language.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves focus to the next link." },
+      { keys: "Enter", action: "Opens the page." },
+    ],
+    accessibility: [
+      "It is a `navigation` landmark. Give it an `aria-label` when the page has more than one.",
+      'The current page has `aria-current="page"`, so screen readers announce it.',
+      "A turned-off link keeps the `link` role and has `aria-disabled`, so screen readers read it as dimmed. It has no `href`, so it does not take focus.",
+      "The arrows mirror in a right-to-left layout.",
+    ],
+  },
   popover: {
     anatomy: `<Popover>
   <PopoverTrigger />
@@ -3834,6 +4165,114 @@ const docs = {
       "The trigger has `aria-expanded`, so screen readers announce whether the popover is open.",
       "Focus moves into the popover when it opens, and goes back to the trigger when it closes.",
       "With reduced motion, the popover appears and goes away without the pop.",
+    ],
+  },
+  "preview-card": {
+    anatomy: `<PreviewCard>
+  <PreviewCardTrigger />
+  <PreviewCardContent />
+</PreviewCard>`,
+    demos: ["preview-card"],
+    item: "preview-card",
+    lede: "A peek at what a link leads to, such as a profile, when people hover over the link or focus it. It looks like a `Popover`.",
+    notes: [
+      "Use it on a desktop screen to preview a person, a lesson, or a course behind a link.",
+      "Touch screens have no hover, and a tap follows the link. Never put anything in the card that people cannot also find on the page it links to.",
+      "Keep the card short and with nothing to press. For content people interact with, use a `Popover`.",
+      "The card opens after 600ms and closes 300ms after the pointer leaves. Pass `delay` and `closeDelay` to `PreviewCardTrigger` to change them.",
+    ],
+    baseUi: "preview-card",
+    api: [
+      {
+        name: "PreviewCard",
+        baseUi: "PreviewCard.Root",
+        description: "Holds the state of the card. It renders nothing.",
+        props: [
+          {
+            name: "open",
+            type: "boolean",
+            description: "Whether the card is open, when you control it.",
+          },
+          {
+            name: "defaultOpen",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the card starts open, when it controls itself.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean, details) => void",
+            description: "Called when the card opens or closes.",
+          },
+        ],
+      },
+      {
+        name: "PreviewCardTrigger",
+        baseUi: "PreviewCard.Trigger",
+        description:
+          "The link that opens the card. It renders an `a` with a thick underline.",
+        props: [
+          {
+            name: "href",
+            type: "string",
+            description: "Required. Where the link goes.",
+          },
+          {
+            name: "delay",
+            type: "number",
+            default: "600",
+            description:
+              "How long the pointer rests on the link before the card opens, in milliseconds.",
+          },
+          {
+            name: "closeDelay",
+            type: "number",
+            default: "300",
+            description:
+              "How long the card stays after the pointer leaves, in milliseconds.",
+          },
+        ],
+      },
+      {
+        name: "PreviewCardContent",
+        baseUi: "PreviewCard.Popup",
+        description: "The card, with its tail. It pops in from the link.",
+        props: [
+          {
+            name: "side",
+            type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end"',
+            default: '"bottom"',
+            description: "The side of the link that the card shows on.",
+          },
+          {
+            name: "align",
+            type: '"start" | "center" | "end"',
+            default: '"center"',
+            description: "How the card lines up with the link.",
+          },
+          {
+            name: "sideOffset",
+            type: "number",
+            default: "12",
+            description: "The gap between the link and the card, in pixels.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action:
+          "Focusing the link opens the card. Moving focus away closes it.",
+      },
+      { keys: "Esc", action: "Closes the card." },
+      { keys: "Enter", action: "Follows the link." },
+    ],
+    accessibility: [
+      "The trigger is a plain link, so it works with a keyboard, a screen reader, and a touch screen.",
+      "The card is extra. Screen readers do not move into it, so keep its content on the linked page too.",
+      "With reduced motion, the card appears and goes away without the pop.",
     ],
   },
   progress: {
@@ -4258,6 +4697,59 @@ const docs = {
       "With reduced motion, the stars fill without the spring and the chosen star does not bump.",
     ],
   },
+  "scroll-area": {
+    demos: ["scroll-area"],
+    item: "scroll-area",
+    lede: "A box that scrolls its content, with round, chunky scrollbars that show on hover and while scrolling.",
+    notes: [
+      "Use it for a list inside a fixed space, such as a side panel or a word list on a desktop screen. Let the page itself scroll as usual.",
+      "Give it a height, such as `h-72`, to scroll up and down, or a width to scroll sideways. It shows each scrollbar only when its content overflows.",
+      "Style the box with `className`, and the space around the content with `viewportClassName`.",
+      "Leave room at the end of the content, such as `pe-4`, so the scrollbar does not cover it.",
+      "On touch screens it scrolls as the browser does.",
+    ],
+    baseUi: "scroll-area",
+    api: [
+      {
+        name: "ScrollArea",
+        baseUi: "ScrollArea.Root",
+        description: "The box, its viewport, and both scrollbars.",
+        props: [
+          {
+            name: "viewportClassName",
+            type: "string",
+            description: "Classes for the box that scrolls.",
+          },
+          {
+            name: "overflowEdgeThreshold",
+            type: "number",
+            default: "0",
+            description:
+              "How far from an edge, in pixels, the content must scroll before the edge counts as overflowing.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action: "Focuses the box when its content overflows.",
+      },
+      {
+        keys: "ArrowUp ArrowDown ArrowLeft ArrowRight",
+        action: "Scrolls the box.",
+      },
+      {
+        keys: "PageUp PageDown Home End",
+        action: "Scrolls the box by a page, or to the top or the bottom.",
+      },
+    ],
+    accessibility: [
+      "The box takes focus when its content overflows, so keyboard users can scroll it. It shows the focus ring inside its edge.",
+      "The scrollbars are for the pointer. Screen readers and keyboards scroll the box itself.",
+      "The scrollbars fade in and out without moving, so they are the same with reduced motion.",
+    ],
+  },
   "segmented-control": {
     anatomy: `<SegmentedControl>
   <Segment />
@@ -4546,6 +5038,38 @@ const docs = {
       "Focus returns to the trigger when the list closes.",
       "Give the select a name with `FieldLabel`, `SelectLabel`, or `aria-label` on `SelectTrigger`.",
       "The chosen option has a check mark, not only a tint.",
+    ],
+  },
+  separator: {
+    demos: ["separator"],
+    item: "separator",
+    lede: "A thick, round line between groups of content, across or up and down.",
+    notes: [
+      "Use it between groups that space alone does not set apart, such as a header and a list.",
+      "Prefer space. Too many lines make a screen look busy.",
+      'Pass `orientation="vertical"` for a line between items in a row. It stretches to the height of a flex row. Elsewhere, give it a height, such as `h-6`.',
+      "`MenuSeparator` and `ToolbarSeparator` are separators made for those parts.",
+    ],
+    baseUi: "separator",
+    api: [
+      {
+        name: "Separator",
+        baseUi: "Separator",
+        description: "It renders a `div`.",
+        props: [
+          {
+            name: "orientation",
+            type: '"horizontal" | "vertical"',
+            default: '"horizontal"',
+            description: "The direction of the line.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "Has the `separator` role with `aria-orientation`, so screen readers announce the break between groups.",
+      'For a line that is only decoration, pass `role="presentation"`.',
     ],
   },
   sheet: {
@@ -5256,6 +5780,96 @@ const docs = {
       "The icon is hidden from screen readers. The `label` names each item.",
     ],
   },
+  table: {
+    anatomy: `<Table>
+  <TableCaption />
+  <TableHeader>
+    <TableRow>
+      <TableHead />
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell />
+    </TableRow>
+  </TableBody>
+  <TableFooter>
+    <TableRow>
+      <TableCell />
+    </TableRow>
+  </TableFooter>
+</Table>`,
+    demos: ["table"],
+    item: "table",
+    lede: "A table in a raised, rounded card. On a phone it scrolls sideways inside the card, and the page stays still.",
+    notes: [
+      "Use it for data that people compare across rows and columns, such as results or a list of lessons on a desktop screen.",
+      "On a phone, a table with more than three columns is hard to read. Think about a `List` there instead.",
+      "Give the table a `TableCaption`. It names the table for screen readers.",
+      "Numbers use tabular figures, so they line up. Add `text-end` to a column of numbers and to its `TableHead`.",
+      "Give the table a `min-w-*` class so its columns do not squeeze on a phone. It then scrolls sideways inside its card.",
+      "Pass `containerClassName` to style the card, such as a `max-h-96` to scroll a long table.",
+      "It does not sort or filter. Pair it with `Pagination` for long data.",
+    ],
+    api: [
+      {
+        name: "Table",
+        description:
+          "The card and the `table` inside it. `className` and the other props go to the `table`.",
+        props: [
+          {
+            name: "containerClassName",
+            type: "string",
+            description: "Classes for the card around the table.",
+          },
+        ],
+      },
+      {
+        name: "TableCaption",
+        description:
+          "What the table shows, under it. It renders a `caption` and names the table.",
+        props: [],
+      },
+      {
+        name: "TableHeader",
+        description: "The header rows, on a muted band. It renders a `thead`.",
+        props: [],
+      },
+      {
+        name: "TableBody",
+        description: "The body rows. It renders a `tbody`.",
+        props: [],
+      },
+      {
+        name: "TableFooter",
+        description:
+          "The totals, in bold on a muted band. It renders a `tfoot`.",
+        props: [],
+      },
+      {
+        name: "TableRow",
+        description: "One row, with a line under it. It renders a `tr`.",
+        props: [],
+      },
+      {
+        name: "TableHead",
+        description:
+          'A column or row header. It renders a `th`. Pass `scope="row"` for a row header.',
+        props: [],
+      },
+      {
+        name: "TableCell",
+        description: "One cell. It renders a `td`.",
+        props: [],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "It is a native `table`, so screen readers announce its size and read the header of each cell.",
+      "`TableCaption` gives the table its name. Without one, pass `aria-label` to `Table`.",
+      "When the table is wider than its card, the browser lets keyboard users focus the card and scroll it with the arrow keys.",
+    ],
+  },
   tabs: {
     anatomy: `<Tabs>
   <TabsList>
@@ -5585,6 +6199,179 @@ const docs = {
       "Renders a `button` with `aria-pressed`, so screen readers announce whether it is on.",
       "An icon-only toggle needs an `aria-label`.",
       "It sinks only while you hold it, so a button that is on does not look stuck.",
+    ],
+  },
+  toolbar: {
+    anatomy: `<Toolbar>
+  <ToolbarToggle />
+  <ToolbarSeparator />
+  <ToolbarToggleGroup>
+    <ToolbarToggle />
+  </ToolbarToggleGroup>
+  <ToolbarGroup>
+    <ToolbarButton />
+  </ToolbarGroup>
+</Toolbar>`,
+    demos: ["toolbar"],
+    item: "toolbar",
+    lede: "A raised bar of tools, such as Bold and Undo above an editor. Each tool squishes when pressed, and the arrow keys move between them.",
+    notes: [
+      "Use it for a set of tools that act on one thing, such as a note or a drawing. For the actions of a screen, use `TopAppBar` or `Button`s.",
+      "Use `ToolbarToggle` for a tool that stays on, such as Bold, and `ToolbarButton` for an action, such as Undo.",
+      "Put toggles in a `ToolbarToggleGroup` when one of a set is on, such as alignment. Pass `multiple` to let several stay on.",
+      "Give every tool with only an icon an `aria-label`. Mirror icons that point to a side with `rtl:-scale-x-100`.",
+      "Pass `render={<MenuTrigger />}` to `ToolbarButton` to open a menu from the bar.",
+      "On a narrow screen the bar scrolls sideways. Keep it to the tools people use most, so they fit on a phone.",
+    ],
+    baseUi: "toolbar",
+    api: [
+      {
+        name: "Toolbar",
+        baseUi: "Toolbar.Root",
+        description:
+          "The raised bar. It renders a `div` with the `toolbar` role.",
+        props: [
+          {
+            name: "orientation",
+            type: '"horizontal" | "vertical"',
+            default: '"horizontal"',
+            description: "The direction of the bar and of its arrow keys.",
+          },
+          {
+            name: "loopFocus",
+            type: "boolean",
+            default: "true",
+            description: "Moves focus from the last tool back to the first.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            description: "Turns off every tool.",
+          },
+        ],
+      },
+      {
+        name: "ToolbarButton",
+        baseUi: "Toolbar.Button",
+        description: "A tool that runs an action.",
+        props: [
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description:
+              "Turns the tool off. It stays focusable, so people can find it.",
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none.",
+          },
+        ],
+      },
+      {
+        name: "ToolbarToggle",
+        baseUi: "Toggle",
+        description:
+          "A tool that stays on or off. On, it fills with the soft primary tint.",
+        props: [
+          {
+            name: "pressed",
+            type: "boolean",
+            description: "Whether the tool is on, when you control it.",
+          },
+          {
+            name: "defaultPressed",
+            type: "boolean",
+            default: "false",
+            description: "Whether the tool starts on, when it controls itself.",
+          },
+          {
+            name: "onPressedChange",
+            type: "(pressed: boolean, details) => void",
+            description: "Called when the tool turns on or off.",
+          },
+          {
+            name: "value",
+            type: "string",
+            description: "Names the tool in a `ToolbarToggleGroup`.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays the toggle sound when the tool turns on or off. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "ToolbarToggleGroup",
+        baseUi: "ToggleGroup",
+        description: "A set of toggles where one is on at a time.",
+        props: [
+          {
+            name: "value",
+            type: "string[]",
+            description:
+              "The values of the tools that are on, when you control it.",
+          },
+          {
+            name: "defaultValue",
+            type: "string[]",
+            description: "The values of the tools that start on.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: string[], details) => void",
+            description: "Called when a tool turns on or off.",
+          },
+          {
+            name: "multiple",
+            type: "boolean",
+            default: "false",
+            description: "Lets several tools stay on.",
+          },
+        ],
+      },
+      {
+        name: "ToolbarGroup",
+        baseUi: "Toolbar.Group",
+        description: "Groups related tools, so you can turn them off together.",
+        props: [],
+      },
+      {
+        name: "ToolbarSeparator",
+        baseUi: "Toolbar.Separator",
+        description: "A short round line between groups of tools.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action:
+          "Moves focus into the bar, to the last tool that had focus, and out again.",
+      },
+      {
+        keys: "ArrowRight ArrowLeft",
+        action:
+          "Moves to the next or previous tool, in the reading direction. In right to left, ArrowLeft moves to the next tool.",
+      },
+      {
+        keys: "ArrowDown ArrowUp",
+        action: "In a vertical bar, moves to the next or previous tool.",
+      },
+      { keys: "Home End", action: "Moves to the first or last tool." },
+      { keys: "Enter Space", action: "Runs the tool, or turns it on or off." },
+    ],
+    accessibility: [
+      'The bar has the `toolbar` role. Name it with `aria-label`, such as "Note formatting".',
+      "Tab stops at the bar once. The arrow keys move inside it, so keyboard users do not tab through every tool.",
+      "Toggles have `aria-pressed`, so screen readers announce on and off. Keep the label the same in both states.",
+      "With reduced motion, tools squish without the spring.",
     ],
   },
   tooltip: {

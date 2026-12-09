@@ -1,7 +1,6 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { mergeProps } from "@base-ui/react/merge-props";
-import { Separator as BaseSeparator } from "@base-ui/react/separator";
 import { createContext, use, useId, useMemo } from "react";
 import type { CSSProperties, ComponentProps, ReactNode } from "react";
 
@@ -9,6 +8,8 @@ import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { useSheetQuery } from "../lib/use-sheet-query.ts";
+import { Separator } from "./separator.tsx";
+import type { SeparatorProps } from "./separator.tsx";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "./sheet.tsx";
 
 type WithClassName<T> = Omit<T, "className"> & { className?: string };
@@ -232,16 +233,11 @@ export const MenuItem = ({
   );
 };
 
-export type MenuSeparatorProps = WithClassName<
-  ComponentProps<typeof BaseSeparator>
->;
+export type MenuSeparatorProps = SeparatorProps;
 
-/** A line between groups of items. */
+/** A line between groups of items. It is a `Separator` with room around it. */
 export const MenuSeparator = ({ className, ...props }: MenuSeparatorProps) => (
-  <BaseSeparator
-    className={cn("bg-border mx-3 my-1 h-0.5 shrink-0 rounded-full", className)}
-    {...props}
-  />
+  <Separator className={cn("mx-3 my-1", className)} {...props} />
 );
 
 export type MenuGroupProps = WithClassName<
