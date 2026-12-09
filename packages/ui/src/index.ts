@@ -213,6 +213,17 @@ export {
 
 export type { TooltipContentProps } from "./components/tooltip.tsx";
 
+export { Calendar } from "./components/calendar.tsx";
+
+export type { CalendarProps } from "./components/calendar.tsx";
+
+export { DatePicker } from "./components/date-picker.tsx";
+
+export type {
+  DatePickerCalendarProps,
+  DatePickerProps,
+} from "./components/date-picker.tsx";
+
 export { Checkbox } from "./components/checkbox.tsx";
 
 export type { CheckboxProps } from "./components/checkbox.tsx";
@@ -363,5 +374,7 @@ export type {
 } from "./lib/feedback.tsx";
 
 export { usePress } from "./lib/use-press.ts";
+
+export { useSheetQuery } from "./lib/use-sheet-query.ts";
 
 export { cn } from "./lib/cn.ts";

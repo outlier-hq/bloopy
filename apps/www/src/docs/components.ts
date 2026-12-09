@@ -564,6 +564,127 @@ const docs = {
       "Give an `IconButton` an `aria-label`. TypeScript requires it.",
     ],
   },
+  calendar: {
+    demos: ["calendar", "calendar-range"],
+    item: "calendar",
+    lede: "A month of big round days. Each day sinks when you press it, and the one you pick pops up as a raised candy bubble.",
+    notes: [
+      'Pass `mode="single"` with `selected` and `onSelect` to pick one day, or `mode="range"` to pick a start and an end.',
+      "To pick a date in a form, use `DatePicker`. It opens this calendar from a field and closes it after a pick.",
+      "Today has a soft tint. Days from the months before and after show muted, so every week is full. Pass `showOutsideDays={false}` to hide them.",
+      "Block days with `disabled`, for example `disabled={{ before: new Date() }}` for days in the past. Limit the months with `startMonth` and `endMonth`.",
+      "Calendar is built on DayPicker (`react-day-picker`) and takes all of its props. See daypicker.dev for the full list. To translate the month and the weekdays, pass a `locale` from `react-day-picker/locale`.",
+      "It reads the direction from `DirectionProvider`, so the arrows and the arrow keys mirror in right-to-left text.",
+    ],
+    api: [
+      {
+        name: "Calendar",
+        description:
+          "Renders DayPicker with Bloopy styles, and takes every DayPicker prop.",
+        props: [
+          {
+            name: "mode",
+            type: '"single" | "multiple" | "range"',
+            description: "How many days people can pick.",
+          },
+          {
+            name: "selected",
+            type: "Date | Date[] | { from, to }",
+            description: "The picked day, days, or range, for the mode.",
+          },
+          {
+            name: "onSelect",
+            type: "(selected) => void",
+            description: "Called when people pick a day.",
+          },
+          {
+            name: "required",
+            type: "boolean",
+            default: "false",
+            description:
+              "Stops people from clearing the selection by pressing the picked day again.",
+          },
+          {
+            name: "disabled",
+            type: "Matcher | Matcher[]",
+            description:
+              "Days that people cannot pick, such as `{ before: new Date() }` or `{ dayOfWeek: [0, 6] }`.",
+          },
+          {
+            name: "defaultMonth",
+            type: "Date",
+            description: "The month it shows first. It defaults to this month.",
+          },
+          {
+            name: "startMonth",
+            type: "Date",
+            description: "The first month people can go to.",
+          },
+          {
+            name: "endMonth",
+            type: "Date",
+            description: "The last month people can go to.",
+          },
+          {
+            name: "showOutsideDays",
+            type: "boolean",
+            default: "true",
+            description:
+              "Shows the days of the months before and after, muted.",
+          },
+          {
+            name: "locale",
+            type: "DayPickerLocale",
+            description:
+              "Translates the month, the weekdays, and the screen reader names, for example `es` from `react-day-picker/locale`.",
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"pop"',
+            description:
+              "The feedback cue a day plays when pressed. Pass `false` for none. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowLeft ArrowRight",
+        action:
+          "Moves to the day before or after. In right-to-left text, the keys swap.",
+      },
+      {
+        keys: "ArrowUp ArrowDown",
+        action: "Moves to the same day in the week before or after.",
+      },
+      {
+        keys: "Home End",
+        action: "Moves to the first or last day of the week.",
+      },
+      {
+        keys: "PageUp PageDown",
+        action: "Moves to the same day in the month before or after.",
+      },
+      {
+        keys: "Shift+PageUp Shift+PageDown",
+        action: "Moves to the same day in the year before or after.",
+      },
+      { keys: "Enter Space", action: "Picks the focused day." },
+      {
+        keys: "Tab Shift+Tab",
+        action:
+          "Moves between the month buttons and the grid. The grid is one tab stop.",
+      },
+    ],
+    accessibility: [
+      'The month is a `grid` named by its month, such as "December 2026". Each day is a button with a full name, such as "Today, Wednesday, December 9th, 2026, selected".',
+      "The month name is in a polite live region, so screen readers announce the new month after people press a month button.",
+      'The month buttons have names, such as "Go to the Next Month". A button at the `startMonth` or `endMonth` limit is `aria-disabled`.',
+      "The picked day is a raised bubble with a heavier weight, and today has a tint, so neither relies on color alone.",
+      "With reduced motion, the picked day appears without the pop.",
+    ],
+  },
   card: {
     anatomy: `<Card>
   <CardHeader>
@@ -1379,6 +1500,150 @@ const docs = {
     accessibility: [
       "The confetti draws on a canvas that is hidden from screen readers and lets clicks pass through.",
       "It does nothing when the person prefers reduced motion, so do not put information only in the confetti.",
+    ],
+  },
+  "date-picker": {
+    anatomy: `<Field>
+  <FieldLabel />
+  <DatePicker />
+  <FieldDescription />
+</Field>`,
+    demos: ["date-picker", "date-picker-sheet"],
+    item: "date-picker",
+    lede: "A field for picking a day. It sits in a soft well with a chunky calendar button, and opens a calendar that pops a bubble on the day you pick.",
+    notes: [
+      "On a phone (a screen narrower than 640px, or a touch screen shorter than 500px) the calendar slides up in a sheet with a title. Elsewhere it opens in a popover under the field. Pass `sheet` or `sheet={false}` to choose the look yourself.",
+      'Picking a day closes the calendar. The field shows the date in the reader\'s language, such as "Dec 9, 2026". Change it with `locale` and `formatOptions`.',
+      'In a `Field`, render the label as a `div`: `<FieldLabel nativeLabel={false} render={<div />}>`. The field then reads as the label and the date, such as "Start date, Dec 9, 2026".',
+      "Pass `title` to name the calendar. It is the title of the sheet on phones.",
+      "Pass `calendarProps` for the calendar, for example `{ disabled: { before: new Date() } }` to block days in the past.",
+      "Pass `name` to submit the date with a form as `YYYY-MM-DD`.",
+      'Use it for one day, such as a start date or an exam day. For a range, put a `Calendar` with `mode="range"` on the page.',
+    ],
+    api: [
+      {
+        name: "DatePicker",
+        description:
+          "The field and its calendar. It renders a button that opens a `Popover` or a `Sheet`.",
+        props: [
+          {
+            name: "value",
+            type: "Date | null",
+            description:
+              "The picked day, when you control it. `null` means none yet.",
+          },
+          {
+            name: "defaultValue",
+            type: "Date | null",
+            default: "null",
+            description: "The day it starts with, when it controls itself.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: Date) => void",
+            description: "Called when people pick a different day.",
+          },
+          {
+            name: "placeholder",
+            type: "ReactNode",
+            default: '"Pick a date"',
+            description: "What the field shows before a day is picked.",
+          },
+          {
+            name: "title",
+            type: "string",
+            default: '"Pick a date"',
+            description:
+              "Names the calendar for screen readers, and titles the sheet on phones.",
+          },
+          {
+            name: "sheet",
+            type: "boolean",
+            description:
+              "Shows the calendar in a bottom sheet (`true`) or a popover (`false`). By default it is a sheet on phones and a popover elsewhere.",
+          },
+          {
+            name: "locale",
+            type: "string",
+            description:
+              'The language of the date in the field, such as `"en-GB"`. It defaults to the browser\'s.',
+          },
+          {
+            name: "formatOptions",
+            type: "Intl.DateTimeFormatOptions",
+            default: '{ dateStyle: "medium" }',
+            description: "How the field formats the date.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims the field, so people cannot open it.",
+          },
+          {
+            name: "calendarProps",
+            type: "DatePickerCalendarProps",
+            description:
+              "Props for the calendar, such as `disabled` days, `startMonth`, `endMonth`, and a DayPicker `locale`.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description:
+              "Submits the date with a form as `YYYY-MM-DD`, under this name.",
+          },
+          {
+            name: "open",
+            type: "boolean",
+            description: "Whether the calendar is open, when you control it.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean) => void",
+            description: "Called when the calendar opens or closes.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a pop when people pick a day. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter Space",
+        action:
+          "On the field, opens the calendar and moves focus to the picked day, or to today.",
+      },
+      {
+        keys: "ArrowLeft ArrowRight ArrowUp ArrowDown",
+        action:
+          "Moves between days. Left and right swap in right-to-left text.",
+      },
+      {
+        keys: "PageUp PageDown",
+        action: "Moves to the same day in the month before or after.",
+      },
+      {
+        keys: "Enter Space",
+        action:
+          "In the calendar, picks the focused day and closes the calendar.",
+      },
+      {
+        keys: "Esc",
+        action:
+          "Closes the calendar without a change. Focus goes back to the field.",
+      },
+    ],
+    accessibility: [
+      'The field is a button. In a `Field`, its name is the label and the date, such as "Start date Dec 9, 2026". Outside a `Field`, give it a name with `aria-label`.',
+      "The popover and the sheet are dialogs named by `title`. Focus moves into the calendar when it opens, and back to the field when it closes.",
+      "The calendar is a `grid` with a full name for each day. See the Calendar page.",
+      "The sheet has a hidden Close button, so screen reader users on touch screens can leave without picking.",
+      "With reduced motion, the popover and the sheet appear without the spring, and the picked day without the pop.",
     ],
   },
   dialog: {

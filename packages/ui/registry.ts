@@ -53,6 +53,14 @@ export const registry = {
       files: ["src/lib/use-press.ts"],
     },
     {
+      name: "use-sheet-query",
+      type: "registry:hook",
+      title: "useSheetQuery",
+      description:
+        "Tells whether the screen is a phone, so a component can show a bottom sheet there.",
+      files: ["src/lib/use-sheet-query.ts"],
+    },
+    {
       name: "button",
       type: "registry:ui",
       title: "Button",
@@ -83,6 +91,22 @@ export const registry = {
       description:
         "An input in a soft well that filters a raised list of big options as you type, with chips for picking several.",
       files: ["src/components/combobox.tsx"],
+    },
+    {
+      name: "calendar",
+      type: "registry:ui",
+      title: "Calendar",
+      description:
+        "A month of big round days. The chosen day pops up as a raised bubble, and the month buttons sink when pressed.",
+      files: ["src/components/calendar.tsx"],
+    },
+    {
+      name: "date-picker",
+      type: "registry:ui",
+      title: "Date picker",
+      description:
+        "A field in a soft well that opens a calendar in a popover on a desktop and in a bottom sheet on a phone.",
+      files: ["src/components/date-picker.tsx"],
     },
     {
       name: "otp-field",
