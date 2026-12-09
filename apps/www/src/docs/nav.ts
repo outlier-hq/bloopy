@@ -29,6 +29,8 @@ export const docGroups: DocGroup[] = [
   {
     links: [
       { slug: "button", title: "Button" },
+      { slug: "button-group", title: "Button group" },
+      { slug: "copy-button", title: "Copy button" },
       { slug: "field", title: "Field and Input" },
       { slug: "textarea", title: "Textarea" },
       { slug: "input-group", title: "Input group" },
@@ -36,7 +38,9 @@ export const docGroups: DocGroup[] = [
       { slug: "fieldset", title: "Fieldset" },
       { slug: "otp-field", title: "OTP field" },
       { slug: "select", title: "Select" },
+      { slug: "native-select", title: "Native select" },
       { slug: "combobox", title: "Combobox" },
+      { slug: "autocomplete", title: "Autocomplete" },
       { slug: "date-picker", title: "Date picker" },
       { slug: "calendar", title: "Calendar" },
       { slug: "checkbox", title: "Checkbox" },
@@ -48,6 +52,7 @@ export const docGroups: DocGroup[] = [
       { slug: "segmented-control", title: "Segmented control" },
       { slug: "chip", title: "Chip" },
       { slug: "toggle-button", title: "Toggle button" },
+      { slug: "toggle-group", title: "Toggle group" },
       { slug: "choice-group", title: "Choice group" },
       { slug: "rating", title: "Rating" },
     ],

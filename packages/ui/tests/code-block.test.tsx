@@ -160,7 +160,7 @@ describe("code block", () => {
     expect(writeText).toHaveBeenCalledWith("pip install greet");
   });
 
-  it("stays ready to copy when the clipboard is blocked", async () => {
+  it("says so when the clipboard is blocked, and stays ready to copy", async () => {
     const user = userEvent.setup();
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
@@ -175,7 +175,10 @@ describe("code block", () => {
 
     await user.click(screen.getByRole("button", { name: "Copy" }));
 
-    expect(screen.getByRole("button", { name: "Copy" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Couldn't copy" })).toBeTruthy();
+    expect(document.querySelector("[aria-live=polite]")?.textContent).toBe(
+      "Couldn't copy"
+    );
   });
 
   it("numbers the lines for the eye only, and marks highlighted lines", () => {

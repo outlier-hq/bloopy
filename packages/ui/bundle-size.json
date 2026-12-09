@@ -20,6 +20,10 @@
       "initial": 15100,
       "lazy": 0
     },
+    "autocomplete": {
+      "initial": 59600,
+      "lazy": 0
+    },
     "avatar-group": {
       "initial": 10800,
       "lazy": 0
@@ -34,6 +38,10 @@
     },
     "breadcrumb": {
       "initial": 14200,
+      "lazy": 0
+    },
+    "button-group": {
+      "initial": 12200,
       "lazy": 0
     },
     "button": {
@@ -81,7 +89,7 @@
       "lazy": 0
     },
     "code-block": {
-      "initial": 22900,
+      "initial": 23300,
       "lazy": 243600
     },
     "collapsible": {
@@ -102,6 +110,10 @@
     },
     "context-menu": {
       "initial": 52500,
+      "lazy": 0
+    },
+    "copy-button": {
+      "initial": 15100,
       "lazy": 0
     },
     "countdown": {
@@ -178,6 +190,10 @@
     },
     "meter": {
       "initial": 13500,
+      "lazy": 0
+    },
+    "native-select": {
+      "initial": 14900,
       "lazy": 0
     },
     "navigation-menu": {
@@ -308,6 +324,10 @@
       "initial": 15400,
       "lazy": 0
     },
+    "toggle-group": {
+      "initial": 19200,
+      "lazy": 0
+    },
     "toolbar": {
       "initial": 19000,
       "lazy": 0
@@ -325,7 +345,7 @@
       "lazy": 0
     },
     "lesson-complete": {
-      "initial": 20600,
+      "initial": 20700,
       "lazy": 0
     }
   },
