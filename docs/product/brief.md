@@ -100,7 +100,7 @@ Four items from the "Later" list in section 5 of the [UI library landscape](ui-l
 - **Swipe actions:** swipe a list row to show actions such as Archive and Delete. The actions are buttons in the tab order, so the keyboard and screen readers reach them without the gesture, and the swipe mirrors right to left.
 - **Pull to refresh:** pull a scroll area down to load new content, with a spring and optional sound and haptics. It is safe with reduced motion, and the browser's own pull to refresh does not run as well.
 - **Combobox:** on Base UI Combobox, with chips for picking several options.
-- **Date picker:** a calendar in a popover on a desktop and in a sheet on a phone. Base UI has no calendar, so it builds on react-day-picker. See [ADR-0004](../engineering/decision-records/0004-build-the-calendar-on-react-day-picker.md), which is `proposed`.
+- **Date picker:** a calendar in a popover on a desktop and in a sheet on a phone. Base UI has no calendar, so it builds on react-day-picker. See [ADR-0004](../engineering/decision-records/0004-build-the-calendar-on-react-day-picker.md), which is `approved`.
 
 Swipe and pull are the first gestures in Bloopy. Their design is in [Gestures](../design/gestures.md).
 
