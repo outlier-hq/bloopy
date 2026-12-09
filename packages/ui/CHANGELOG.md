@@ -1,5 +1,35 @@
 # @bloopy/ui
 
+## 0.13.0
+
+### Minor Changes
+
+- [#73](https://github.com/outlier-hq/bloopy/pull/73) [`a1960db`](https://github.com/outlier-hq/bloopy/commit/a1960db5ade407091f53471c5262bcf91d88c40f) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add Link, Indicator, Skip link, Timeline, Stat, and Points counter, and safe-area utilities.
+
+  - `Link` is a link inside text, with tones, a router `render`, and an `external` mode that opens a new tab and tells screen readers. `Prose` links get the same thicker underline on hover.
+  - `Indicator` puts a dot or a count on the corner of a tab, an icon button, or an avatar. It caps at 99+, hides at 0, and pops when the count changes.
+  - `SkipLink` is a "Skip to content" link that keyboard users reach first. It moves focus to `#main`.
+  - `Timeline` shows dated events in order, with done, current, and upcoming states, vertical or horizontal.
+  - `Stat` and `StatGroup` show a number with a label, an icon, and a change such as "+12% this week".
+  - `PointsCounter` shows gems, coins, or another currency with an icon. The icon pops and the number counts up when it changes.
+  - The theme adds safe-area utilities, such as `pt-safe`, `pb-safe-offset-4`, `ps-safe`, and `inset-safe`, and the `--safe-top`, `--safe-bottom`, `--safe-start`, and `--safe-end` variables. Start and end follow the reading direction.
+  - New words in every language pack: `indicator`, `link`, `pointsCounter`, `skipLink`, `stat`, and `timeline`.
+
+- [#74](https://github.com/outlier-hq/bloopy/pull/74) [`22a4934`](https://github.com/outlier-hq/bloopy/commit/22a4934d3efc0ea46daa5c5deec71b5707fc146e) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add the time picker, the date field, a range on the date picker, and a character count.
+
+  - `TimePicker` picks a time of day, such as a daily reminder, on hour and minute wheels. It adds an AM and PM wheel where the language uses a 12-hour clock, takes a `minuteStep`, and opens in a popover on a desktop and a bottom sheet on a phone. The value is `HH:mm`.
+  - `DateField` types a date that people know by heart, such as a birthday, in three number boxes in the order of their language. It moves on when a box is full, checks for a real date and for `min` and `max`, and works with `Field` and `Form`.
+  - `DatePicker` takes `mode="range"` for a first and a last day, with two months side by side on a desktop, the range on the trigger in the reader's language, and optional `presets`. The single-date API does not change.
+  - `FieldCount` shows "12/140" for an `Input` or a `Textarea` with a `maxLength`. It turns the warning color near the limit and the destructive color past it, and tells screen readers the count only near the limit, after typing pauses.
+  - New words in every language pack: `dateField`, `fieldCount`, `timePicker`, and range words in `datePicker`.
+
+- [#77](https://github.com/outlier-hq/bloopy/pull/77) [`9253ee2`](https://github.com/outlier-hq/bloopy/commit/9253ee223dd13d882af87871e63a5a16c9a397d0) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Make Bloopy ready for server components, and add one provider and a loading button.
+
+  - Every file that uses hooks, context, event handlers, or browser APIs starts with `"use client"`, so a Next.js App Router page can render Bloopy components. Language packs start with it too, because their words include functions.
+  - Every part that renders its own element takes `render`, built on Base UI's `useRender`, so `<Card render={<a href="/lesson" />}>` renders a link. This adds `render` to the parts of `Card`, `Alert`, `Badge`, `Kbd`, `EmptyState`, `Table`, `List`, `Leaderboard`, `Breadcrumb`, `Pagination`, `Sidebar`, `TopAppBar`, `Carousel`, `CodeBlock`, `FileUpload`, and more.
+  - `BloopyProvider` sets the reading direction, the language, sound and haptics, and the nonce of a Content Security Policy in one place. It wraps `DirectionProvider`, `LocaleProvider`, `FeedbackProvider`, and Base UI's `CSPProvider`, which Bloopy now also exports. It ships as the `provider` registry item.
+  - `Button` and `IconButton` take `loading`. The button shows a spinner without changing its width, sets `aria-busy`, keeps focus, and ignores presses. `loadingLabel` names it for screen readers, and the new `button.loading` message translates it in every language pack.
+
 ## 0.12.0
 
 ### Minor Changes
