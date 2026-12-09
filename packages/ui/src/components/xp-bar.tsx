@@ -99,7 +99,7 @@ export const XpBar = ({
           <span
             key={gain.id}
             aria-live="polite"
-            className="animate-rise bg-xp text-xp-foreground pointer-events-none absolute -top-8 right-0 rounded-full px-2.5 py-0.5 text-sm font-extrabold shadow-[0_3px_0_0_var(--xp-edge)]"
+            className="animate-rise motion-reduce:animate-fade bg-xp text-xp-foreground pointer-events-none absolute -top-8 right-0 rounded-full px-2.5 py-0.5 text-sm font-extrabold shadow-[0_3px_0_0_var(--xp-edge)]"
           >
             +{gain.amount} XP
           </span>

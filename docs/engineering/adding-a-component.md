@@ -25,7 +25,7 @@ Create `packages/ui/src/components/<name>.tsx`.
 - Give pressable parts the press with `usePress` from `src/lib/use-press.ts`. Combine its props with `mergeProps` from Base UI.
 - Play sounds and haptics through `useFeedback` from `src/lib/feedback.tsx`. Add a `cue` prop when people may want to turn the cue off. Feedback stays off until the app adds a `FeedbackProvider`.
 - Design for touch: targets at least 44px tall, and 48px for default controls. Respect safe areas in anything fixed to the screen edge.
-- Respect reduced motion. Check the component with reduced motion turned on.
+- Respect reduced motion. The reduced-motion tokens shorten transitions, but they do not stop keyframe animations, because Tailwind inlines each `animate-*` value. Put `motion-reduce:animate-none`, or a calmer animation such as `motion-reduce:animate-fade`, next to every `animate-*` class that moves something. Check the component with reduced motion turned on.
 - Write a short JSDoc comment on the component and on each prop that is not obvious.
 
 `switch.tsx` is a small example that uses all of these.

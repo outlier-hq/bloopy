@@ -49,7 +49,7 @@ export type FieldErrorProps = WithClassName<
 export const FieldError = ({ className, ...props }: FieldErrorProps) => (
   <BaseField.Error
     className={cn(
-      "animate-shake text-destructive-ink flex items-center gap-1.5 text-sm font-bold",
+      "animate-shake text-destructive-ink flex items-center gap-1.5 text-sm font-bold motion-reduce:animate-none",
       className
     )}
     {...props}

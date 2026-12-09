@@ -53,7 +53,7 @@ export const Choice = ({
         "hover:bg-muted [--chunky-shine:transparent]",
         "data-checked:border-primary data-checked:bg-primary-soft data-checked:text-primary-ink data-checked:[--chunky-edge:var(--primary)]",
         "data-[status=correct]:border-success-edge data-[status=correct]:bg-success-soft data-[status=correct]:text-success-ink data-[status=correct]:[--chunky-edge:var(--success-edge)]",
-        "data-[status=incorrect]:animate-shake data-[status=incorrect]:border-destructive data-[status=incorrect]:bg-destructive-soft data-[status=incorrect]:text-destructive-ink data-[status=incorrect]:[--chunky-edge:var(--destructive-edge)]",
+        "data-[status=incorrect]:animate-shake data-[status=incorrect]:border-destructive data-[status=incorrect]:bg-destructive-soft data-[status=incorrect]:text-destructive-ink data-[status=incorrect]:[--chunky-edge:var(--destructive-edge)] data-[status=incorrect]:motion-reduce:animate-none",
         "data-disabled:cursor-not-allowed data-disabled:not-data-status:opacity-60",
         className
       )}
