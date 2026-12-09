@@ -232,6 +232,14 @@ export const registry = {
       files: ["src/components/list.tsx"],
     },
     {
+      name: "leaderboard",
+      type: "registry:ui",
+      title: "Leaderboard",
+      description:
+        "People ranked by XP in chunky rows, with medals for the top three, the current person highlighted, and promotion and demotion zones.",
+      files: ["src/components/leaderboard.tsx"],
+    },
+    {
       name: "swipe-actions",
       type: "registry:ui",
       title: "Swipe actions",
@@ -264,12 +272,36 @@ export const registry = {
       files: ["src/components/empty-state.tsx"],
     },
     {
+      name: "alert",
+      type: "registry:ui",
+      title: "Alert",
+      description:
+        'A message inside a screen, such as "You are offline", in the info, success, warning, and destructive tones, with an icon or Bloop and an action.',
+      files: ["src/components/alert.tsx"],
+    },
+    {
+      name: "speech-bubble",
+      type: "registry:ui",
+      title: "Speech bubble",
+      description:
+        "What Bloop, or a tutor, says: a round bubble with a tail that points at the speaker and mirrors right to left.",
+      files: ["src/components/speech-bubble.tsx"],
+    },
+    {
       name: "choice-group",
       type: "registry:ui",
       title: "Choice group",
       description:
         "Big pressable answer tiles with correct and incorrect states.",
       files: ["src/components/choice-group.tsx"],
+    },
+    {
+      name: "answer-feedback",
+      type: "registry:ui",
+      title: "Answer feedback",
+      description:
+        "The panel that slides up after Check in a lesson: right or wrong, why, and Continue, with the success or error cue.",
+      files: ["src/components/answer-feedback.tsx"],
     },
     {
       name: "badge",
@@ -284,6 +316,14 @@ export const registry = {
       title: "Avatar",
       description: "A round picture, or initials on a candy color.",
       files: ["src/components/avatar.tsx"],
+    },
+    {
+      name: "avatar-group",
+      type: "registry:ui",
+      title: "Avatar group",
+      description:
+        'A stack of overlapping avatars with a ring and a +N count, for "3 friends are learning this".',
+      files: ["src/components/avatar-group.tsx"],
     },
     {
       name: "progress",

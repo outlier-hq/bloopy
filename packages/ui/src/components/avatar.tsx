@@ -1,4 +1,5 @@
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
+import { createContext, use } from "react";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
@@ -12,12 +13,19 @@ const colors = [
   "bg-sky text-candy-foreground",
 ] as const;
 
-const sizes = {
+export const avatarSizes = {
   sm: "size-8 text-xs border-2",
   md: "size-11 text-base border-[3px]",
   lg: "size-16 text-xl border-4",
   xl: "size-24 text-3xl border-4",
 } as const;
+
+export type AvatarSize = keyof typeof avatarSizes;
+
+/* The size that an `AvatarGroup` gives the avatars inside it. */
+export const AvatarSizeContext = createContext<AvatarSize | undefined>(
+  undefined
+);
 
 /* The same name always gets the same candy color. */
 const colorFor = (name: string) => {
@@ -46,7 +54,8 @@ export type AvatarProps = Omit<
   /** The person's name. It gives the image its alternative text and the fallback its initials and color. */
   name: string;
   src?: string;
-  size?: keyof typeof sizes;
+  /** The diameter. Inside an `AvatarGroup`, it defaults to the group's size. */
+  size?: AvatarSize;
 };
 
 /** A round picture of a person. Without a picture, it shows their initials on a candy color. */
@@ -54,28 +63,32 @@ export const Avatar = ({
   className,
   name,
   src,
-  size = "md",
+  size,
   ...props
-}: AvatarProps) => (
-  <BaseAvatar.Root
-    className={cn(
-      "border-card font-display relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-semibold select-none",
-      sizes[size],
-      colorFor(name),
-      className
-    )}
-    {...props}
-  >
-    {src === undefined ? null : (
-      <BaseAvatar.Image
-        src={src}
-        alt={name}
-        className="size-full object-cover"
-      />
-    )}
-    <BaseAvatar.Fallback>
-      <span aria-hidden="true">{initials(name)}</span>
-      <span className="sr-only">{name}</span>
-    </BaseAvatar.Fallback>
-  </BaseAvatar.Root>
-);
+}: AvatarProps) => {
+  const groupSize = use(AvatarSizeContext);
+
+  return (
+    <BaseAvatar.Root
+      className={cn(
+        "font-display relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border-[color:var(--avatar-ring,var(--card))] font-semibold select-none",
+        avatarSizes[size ?? groupSize ?? "md"],
+        colorFor(name),
+        className
+      )}
+      {...props}
+    >
+      {src === undefined ? null : (
+        <BaseAvatar.Image
+          src={src}
+          alt={name}
+          className="size-full object-cover"
+        />
+      )}
+      <BaseAvatar.Fallback>
+        <span aria-hidden="true">{initials(name)}</span>
+        <span className="sr-only">{name}</span>
+      </BaseAvatar.Fallback>
+    </BaseAvatar.Root>
+  );
+};

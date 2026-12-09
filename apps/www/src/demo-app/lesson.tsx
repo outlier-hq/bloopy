@@ -1,5 +1,11 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import {
+  AnswerFeedback,
+  AnswerFeedbackAction,
+  AnswerFeedbackDescription,
+  AnswerFeedbackTitle,
+} from "@/components/ui/answer-feedback";
 import { Button, IconButton } from "@/components/ui/button";
 import { Choice, ChoiceGroup } from "@/components/ui/choice-group";
 import type { ChoiceStatus } from "@/components/ui/choice-group";
@@ -13,10 +19,9 @@ import {
 } from "@/components/ui/dialog";
 import { Mascot } from "@/components/ui/mascot";
 import { Progress } from "@/components/ui/progress";
-import { useFeedback } from "@/lib/feedback";
-import { cn } from "@/lib/utils";
+import { SpeechBubble } from "@/components/ui/speech-bubble";
 
-import { CheckIcon, CloseIcon, HeartIcon } from "../components/icons.tsx";
+import { CloseIcon, HeartIcon } from "../components/icons.tsx";
 import type { Question } from "./questions.ts";
 
 export interface LessonResult {
@@ -32,58 +37,7 @@ interface LessonProps {
 
 type Verdict = "open" | "right" | "wrong";
 
-const looks = {
-  open: { button: "primary", mood: "happy", panel: "border-border" },
-  right: {
-    button: "success",
-    mood: "cheer",
-    panel: "border-success-edge/40 bg-success-soft",
-  },
-  wrong: {
-    button: "destructive",
-    mood: "sad",
-    panel: "border-destructive/40 bg-destructive-soft",
-  },
-} as const;
-
-/** The panel under a checked answer: right or wrong, and why. */
-const VerdictMessage = ({
-  verdict,
-  question,
-}: {
-  verdict: Verdict;
-  question: Question;
-}) => {
-  if (verdict === "open") {
-    return null;
-  }
-
-  const right = verdict === "right";
-  const ink = right ? "text-success-ink" : "text-destructive-ink";
-
-  return (
-    <output className="animate-pop-in flex items-center gap-3">
-      <span
-        className={cn(
-          "flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-6",
-          right
-            ? "bg-success text-success-foreground"
-            : "bg-destructive text-destructive-foreground"
-        )}
-      >
-        {right ? <CheckIcon /> : <CloseIcon />}
-      </span>
-      <span className="flex flex-col">
-        <span className={cn("font-display text-xl font-semibold", ink)}>
-          {right ? "Nice one!" : "Not quite"}
-        </span>
-        <span className={cn("text-sm font-bold", ink)}>
-          {right ? question.fact : `The answer is ${question.answer}.`}
-        </span>
-      </span>
-    </output>
-  );
-};
+const moods = { open: "happy", right: "cheer", wrong: "sad" } as const;
 
 const QuitDialog = ({
   open,
@@ -113,13 +67,20 @@ const QuitDialog = ({
 
 /** One lesson: a question at a time, a check, and a feedback panel. */
 export const Lesson = ({ questions, onQuit, onFinish }: LessonProps) => {
-  const { play } = useFeedback();
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<string | null>(null);
   const [verdict, setVerdict] = useState<Verdict>("open");
   const [correct, setCorrect] = useState(0);
   const [hearts, setHearts] = useState(3);
   const [quitOpen, setQuitOpen] = useState(false);
+  const prompt = useRef<HTMLDivElement>(null);
+
+  // Continue removes the panel that held focus, so focus moves to the next question.
+  useEffect(() => {
+    if (index > 0) {
+      prompt.current?.focus();
+    }
+  }, [index]);
 
   const question = questions[index];
 
@@ -128,17 +89,14 @@ export const Lesson = ({ questions, onQuit, onFinish }: LessonProps) => {
   }
 
   const checked = verdict !== "open";
-  const look = looks[verdict];
 
   const check = () => {
     if (answer === question.answer) {
       setVerdict("right");
       setCorrect(correct + 1);
-      play("success");
     } else {
       setVerdict("wrong");
       setHearts(Math.max(0, hearts - 1));
-      play("error");
     }
   };
 
@@ -196,18 +154,20 @@ export const Lesson = ({ questions, onQuit, onFinish }: LessonProps) => {
         <p className="text-primary-ink text-sm font-extrabold tracking-wider uppercase">
           Question {index + 1} of {questions.length}
         </p>
-        <div className="flex items-end gap-3">
+        <div className="flex items-end gap-4">
           <Mascot
             className="size-16 shrink-0"
-            mood={look.mood}
+            mood={moods[verdict]}
             color={verdict === "right" ? "mint" : "grape"}
           />
-          <p
+          <SpeechBubble
+            ref={prompt}
             id="question"
-            className="border-border bg-card font-display relative rounded-xl border-2 px-4 py-3 text-xl leading-snug font-semibold"
+            tabIndex={-1}
+            className="text-xl outline-none"
           >
             {question.prompt}
-          </p>
+          </SpeechBubble>
         </div>
         <ChoiceGroup
           key={index}
@@ -231,23 +191,25 @@ export const Lesson = ({ questions, onQuit, onFinish }: LessonProps) => {
         </ChoiceGroup>
       </div>
 
-      <div
-        className={cn(
-          "flex flex-col gap-3 border-t-2 px-5 pt-4 pb-5 transition-colors duration-200",
-          look.panel
-        )}
-      >
-        <VerdictMessage verdict={verdict} question={question} />
-        <Button
-          block
-          size="lg"
-          variant={look.button}
-          disabled={answer === null}
-          onClick={checked ? next : check}
-        >
-          {checked ? "Continue" : "Check"}
-        </Button>
-      </div>
+      {checked ? (
+        <AnswerFeedback status={verdict === "right" ? "correct" : "incorrect"}>
+          <AnswerFeedbackTitle>
+            {verdict === "right" ? "Nice one!" : "Not quite"}
+          </AnswerFeedbackTitle>
+          <AnswerFeedbackDescription>
+            {verdict === "right"
+              ? question.fact
+              : `The answer is ${question.answer}.`}
+          </AnswerFeedbackDescription>
+          <AnswerFeedbackAction onClick={next}>Continue</AnswerFeedbackAction>
+        </AnswerFeedback>
+      ) : (
+        <div className="border-border border-t-2 px-5 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]">
+          <Button block size="lg" disabled={answer === null} onClick={check}>
+            Check
+          </Button>
+        </div>
+      )}
 
       <QuitDialog open={quitOpen} onOpenChange={setQuitOpen} onQuit={onQuit} />
     </div>
