@@ -1,5 +1,13 @@
 # @bloopy/ui
 
+## 0.7.0
+
+### Minor Changes
+
+- [#42](https://github.com/outlier-hq/bloopy/pull/42) [`a3d1cb8`](https://github.com/outlier-hq/bloopy/commit/a3d1cb88ac4a24c6013e1e523df62373cacd374f) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add `Carousel`, slides that people swipe with native scroll snap, with dots, next and previous buttons, and `useCarousel` for controls of your own. Add `CoachMarks`, a short tour that dims the screen around each target and explains it in a bubble, with Next, Back, and Skip. `Popover` now exports `PopoverArrow` and `popoverPopupStyles`, which coach marks share.
+
+- [#43](https://github.com/outlier-hq/bloopy/pull/43) [`6e9b988`](https://github.com/outlier-hq/bloopy/commit/6e9b9884975d22c1302f0b5f56bd1fb5e66d21c4) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add `Rating`, stars or any icon that people press to rate, built on a radio group. Each star sinks into its edge, and a read-only mode shows an average with part of a star filled. Add `Countdown`, a timer for a timed quiz or an offer, as a ring that drains or as text. The app owns the clock, the countdown turns yellow as time runs out, ticks in the last seconds, and tells screen readers the time at set points.
+
 ## 0.6.0
 
 ### Minor Changes
