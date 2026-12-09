@@ -1,7 +1,7 @@
 ---
 title: Add a component
 status: draft
-owner: Outlier
+owner: Founder
 updated: 2026-12-09
 ---
 

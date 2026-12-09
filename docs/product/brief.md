@@ -1,7 +1,7 @@
 ---
 title: Product brief
-status: accepted
-owner: Outlier
+status: draft
+owner: Founder
 updated: 2026-12-09
 ---
 

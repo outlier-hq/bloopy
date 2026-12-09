@@ -1,7 +1,7 @@
 ---
 title: Bloopy documentation
 status: draft
-owner: Outlier
+owner: Founder
 updated: 2026-12-09
 ---
 
@@ -16,4 +16,6 @@ updated: 2026-12-09
 | [Releases and deploys](engineering/releases.md) | The release and deploy pipelines, and what to do when something goes wrong |
 | [Add a component](engineering/adding-a-component.md) | The complete path for a new component, from Base UI to the docs page |
 | [Architecture decision records](engineering/decision-records/README.md) | Important decisions, their alternatives, and their consequences |
+| [Issue tracker](agents/issue-tracker.md) | Where issues live, and how agents read and change them |
+| [Triage labels](agents/triage-labels.md) | The five triage labels and their meanings |
 | [DESIGN.md](../DESIGN.md) | Style rules for agents and contributors |
