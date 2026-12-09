@@ -16,6 +16,7 @@ Fetch these before you write UI. They are always current; this skill is only the
 1. `https://outlier-hq.github.io/bloopy/llms.txt`: every component and block, with its install command and a link to its docs.
 2. `https://github.com/outlier-hq/bloopy/blob/main/DESIGN.md`: the style rules and the "Pick the right component" table.
 3. Before you use a component for the first time, fetch its docs page as Markdown: `https://outlier-hq.github.io/bloopy/docs/<name>.md`, for example `docs/sheet.md`. It has examples, the API, keyboard keys, and accessibility notes.
+4. When a tool needs the API as data, fetch `https://outlier-hq.github.io/bloopy/components.json`: every component with its parts, props, keyboard keys, accessibility notes, and example source.
 
 ## Set up
 
