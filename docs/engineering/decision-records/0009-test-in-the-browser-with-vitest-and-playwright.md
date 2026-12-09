@@ -9,7 +9,7 @@ updated: 2026-12-09
 
 | Field | Value |
 | --- | --- |
-| Status | `approved` |
+| Status | `approved` by the founder on 2026-12-09. |
 | Date | 2026-12-09 |
 | Owner | Founder |
 | Scope | Bloopy: accessibility and visual regression tests for the components and the site |
