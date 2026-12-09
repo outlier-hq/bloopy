@@ -104,6 +104,18 @@ Four items from the "Later" list in section 5 of the [UI library landscape](ui-l
 
 Swipe and pull are the first gestures in Bloopy. Their design is in [Gestures](../design/gestures.md).
 
+## v0.6 scope
+
+Items from two rows of the "Later" list in section 5 of the [UI library landscape](ui-library-landscape.md) (founder, 2026-12-09):
+
+- **Top app bar:** the bar at the top of a phone screen, with a back button, a title, and actions. It keeps clear of the notch, and it shows an edge once the page scrolls under it. With `TabBar`, it completes the frame of a phone screen.
+- **Floating action button:** one round button for the main action of a screen, such as "New lesson". It floats above the content and the tab bar, keeps clear of the home indicator, and can carry a label.
+- **Action sheet:** a list of actions that slides up from the bottom. `Menu` already shows as a sheet on phones, so this is not a new component. The Menu page gains an action sheet example, and `DESIGN.md` says when to use it.
+- **Agent skills:** a `bloopy` skill in `skills/bloopy/SKILL.md`, in the open Agent Skills format. People install it with `npx skills add outlier-hq/bloopy`. It teaches an agent to install Bloopy, pick the right component, and keep the style. It points to `llms.txt` and `DESIGN.md` instead of copying them, so it does not fall behind.
+- **MCP listing:** a `@bloopy` registry namespace, so people add components with `npx shadcn add @bloopy/button` and the shadcn MCP server finds Bloopy by name. The entry in the shadcn registry directory waits for v1, because the site URL changes with the custom domain.
+
+The founder dropped versioned docs and "open in a sandbox" (2026-12-09). Carousel, coach marks, countdown, rating, and the theme editor stay on the "Later" list.
+
 ## v1 scope
 
 These wait for v1 (founder, 2026-12-09):
