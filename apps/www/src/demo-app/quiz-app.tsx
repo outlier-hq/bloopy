@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { ReactNode } from "react";
 
 import { Achievement, AchievementBadge } from "@/components/ui/achievement";
@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Celebration } from "@/components/ui/celebration";
 import { Mascot } from "@/components/ui/mascot";
+import { Segment, SegmentedControl } from "@/components/ui/segmented-control";
 import { StreakCounter, StreakWeek } from "@/components/ui/streak";
 import { Switch } from "@/components/ui/switch";
 import { TabBar, TabBarItem } from "@/components/ui/tab-bar";
@@ -237,8 +238,12 @@ const Quests = ({ progress }: { progress: Progress }) => (
   </div>
 );
 
+type Goal = "casual" | "regular" | "serious";
+
 const Profile = ({ progress }: { progress: Progress }) => {
   const { sound, setSound, haptics, setHaptics } = useSettings();
+  const [goal, setGoal] = useState<Goal>("regular");
+  const goalLabel = useId();
 
   return (
     <div className="flex flex-col gap-5 px-5 py-5">
@@ -296,6 +301,20 @@ const Profile = ({ progress }: { progress: Progress }) => {
         </div>
       </div>
       <Card className="gap-4 p-4">
+        <div className="flex flex-col gap-2">
+          <p id={goalLabel} className="font-extrabold">
+            Daily goal
+          </p>
+          <SegmentedControl<Goal>
+            aria-labelledby={goalLabel}
+            value={goal}
+            onValueChange={setGoal}
+          >
+            <Segment value="casual">Casual</Segment>
+            <Segment value="regular">Regular</Segment>
+            <Segment value="serious">Serious</Segment>
+          </SegmentedControl>
+        </div>
         <label className="flex items-center justify-between gap-3 font-extrabold">
           Sound effects
           <Switch

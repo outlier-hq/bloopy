@@ -71,7 +71,7 @@ Read the [getting started guide](https://outlier-hq.github.io/bloopy/docs/gettin
 
 | Group | Components |
 | --- | --- |
-| Controls | Button, IconButton, Field and Input, Checkbox, Radio group, Switch, Slider, Choice group |
+| Controls | Button, IconButton, Field and Input, Textarea, Select, Checkbox, Radio group, Switch, Slider, Number stepper, Segmented control, Choice group |
 | Layout and display | Card, Badge, Avatar, Progress, Tabs, Tab bar |
 | Overlays | Dialog, Sheet, Toast, Tooltip, Popover |
 | Reward kit | XP bar, Streak, Achievement, Celebration, Confetti, Mascot |
