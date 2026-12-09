@@ -5,5 +5,9 @@
       // Package scripts run these with `vpx`, which knip does not follow.
       "entry": ["scripts/*.ts"],
     },
+    "packages/ui": {
+      // The root `size` script runs this with `vpx`, which knip does not follow.
+      "entry": ["scripts/*.ts"],
+    },
   },
 }
