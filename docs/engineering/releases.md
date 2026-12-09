@@ -47,7 +47,7 @@ To deploy again without a new commit, open **Actions → Deploy www → Run work
 
 ## Change the site URL
 
-The registry, `llms.txt`, and the site base path all read `BLOOPY_URL`. To move the site, change `BLOOPY_URL` in `deploy-www.yml`. Install commands that use the old URL stop working, so tell people about the move. See [ADR-0003](decision-records/0003-host-on-github-pages-for-v0-1.md).
+The registry, `llms.txt`, and the site base path all read `BLOOPY_URL`. To move the site, change `BLOOPY_URL` in `deploy-www.yml`, and the URLs in `skills/bloopy/SKILL.md`. A test fails when the skill points to another site. Install commands that use the old URL stop working, so tell people about the move. See [ADR-0003](decision-records/0003-host-on-github-pages-for-v0-1.md).
 
 ## Secrets and personal data
 

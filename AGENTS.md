@@ -21,6 +21,7 @@ Bloopy is an open-source React component library from Outlier. Its style is chun
 | `packages/ui` | `@bloopy/ui`. Components in `src/components/`, tokens in `src/styles.css`, tests in `tests/`. |
 | `apps/www` | The playground site. It imports `@bloopy/ui` from source. |
 | `docs/` | Product and engineering documentation. |
+| `skills/` | Agent skills for people who build with Bloopy, in the Agent Skills format. A test in `packages/ui/tests/skill.test.ts` keeps them in step with the code. |
 
 Do not create empty directories for future work. Add a package or app only when real content exists for it.
 

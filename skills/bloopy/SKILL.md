@@ -1,0 +1,76 @@
+---
+name: bloopy
+description: Build React UI with Bloopy, a shadcn registry of chunky, playful components that sink when pressed, with a reward kit (XP, streaks, hearts, celebrations) and optional sound and haptics. Use when a project uses Bloopy (its components.json lists the @bloopy registry, or components/ui holds Bloopy files), or when someone asks for a playful, gamified, or tactile mobile UI in React with Tailwind CSS v4.
+---
+
+# Bloopy
+
+Bloopy is "UI that feels good to press". Things people press look like soft candy on a solid edge, sink when pressed, and spring back. Rewards are bright. Everything else stays calm.
+
+The site is https://outlier-hq.github.io/bloopy. Every link below starts there.
+
+## Read first
+
+Fetch these before you write UI. They are always current; this skill is only the short version.
+
+1. `https://outlier-hq.github.io/bloopy/llms.txt`: every component and block, with its install command and a link to its docs.
+2. `https://github.com/outlier-hq/bloopy/blob/main/DESIGN.md`: the style rules and the "Pick the right component" table.
+3. Before you use a component for the first time, fetch its docs page as Markdown: `https://outlier-hq.github.io/bloopy/docs/<name>.md`, for example `docs/sheet.md`. It has examples, the API, keyboard keys, and accessibility notes.
+
+## Set up
+
+Bloopy needs React 19, Tailwind CSS v4, and shadcn. If the project has no `components.json`, run `npx shadcn@latest init` first.
+
+Add the `@bloopy` registry to `components.json`, so the CLI and the shadcn MCP server find Bloopy by name:
+
+```json
+{
+  "registries": {
+    "@bloopy": "https://outlier-hq.github.io/bloopy/r/{name}.json"
+  }
+}
+```
+
+Then install:
+
+```sh
+npx shadcn@latest add @bloopy/bloopy -o   # the theme, fonts, feedback provider, and every component
+npx shadcn@latest add @bloopy/button      # one component and what it needs
+npx shadcn@latest add @bloopy/lesson-complete   # a block: a whole screen
+```
+
+- `@bloopy/bloopy` replaces the theme. When you add single components to a project that has another shadcn theme, add `@bloopy/theme` first, or the Bloopy colors do not win.
+- `-o` lets Bloopy replace the button that `shadcn init` made.
+- Components land in `@/components/ui`, the feedback provider in `@/lib/feedback`, and the press hook in `@/hooks/use-press`. Blocks land in `@/components`.
+- With the shadcn MCP server, search and add items from `@bloopy` instead of running the CLI by hand.
+
+## Pick the right component
+
+Use the table in `DESIGN.md`. The choices that agents get wrong most:
+
+- A phone app navigates with `TabBar`, not `Tabs`. Each screen has a `TopAppBar` at the top, and at most one `Fab` for its main action.
+- Overlays on phones are a `Sheet`. Extra actions go in a `Menu`, which becomes a sheet on phones. Pass `sheet` for an action sheet on every screen.
+- A quiz answer is a `ChoiceGroup`. A form option is a `RadioGroup`.
+- A setting that applies at once is a `Switch`. A form tick is a `Checkbox`.
+- XP is an `XpBar`, a daily goal is a `ProgressRing`, and task progress is a `Progress`.
+- A big win is a `Celebration`. A small one is a reward `toast()`.
+
+## Rules
+
+- Use role tokens, such as `bg-primary`, `text-success-ink`, and `border-border`. Never hardcode a color, a radius, or a press depth, and never use Tailwind's default palette.
+- Use one `primary` button per screen. Use `secondary`, `soft`, or `ghost` for the rest.
+- Only things people press look pressable. They use `Button`, `Choice`, or the `chunky` utility. Things people only read use `Card` or `chunky-static`.
+- Design for a phone first: targets at least 44px tall, the main action at the bottom, and safe areas respected. Bloopy's sheets and bars already keep clear of the notch and the home indicator.
+- Use logical sides, so the UI mirrors right to left: `ps-4`, `me-2`, `start-0`, `text-start`. Not `pl-4`, `mr-2`, `left-0`, or `text-left`.
+- Keep sound and haptics off unless the person turns them on. They start only inside a `FeedbackProvider`.
+- Reward real progress, such as a finished lesson, and never a click.
+- Give every icon-only control an `aria-label`, and every `Input` a `Field` with a `FieldLabel`.
+- Do not add drop shadows, gradients, or new keyframe animations. Depth comes from the solid edge, and motion from the tokens.
+
+## Check your work
+
+- No hex, `rgb()`, or `oklch()` values and no `blue-500`-style classes in your code.
+- No `pl-`, `pr-`, `left-`, `right-`, or `text-left` classes.
+- One `primary` button on each screen.
+- Each icon button has an `aria-label`.
+- The screen works at 390px wide with no sideways scroll.

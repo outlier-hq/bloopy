@@ -499,6 +499,12 @@ export const App = () => (
   </>
 );
 
+const registriesConfig = `{
+  "registries": {
+    "@bloopy": "${__SITE_URL__}/r/{name}.json"
+  }
+}`;
+
 const ForAgents = () => (
   <>
     <P>
@@ -507,11 +513,47 @@ const ForAgents = () => (
     </P>
     <List
       items={[
-        `\`${__SITE_URL__}/llms.txt\` lists every component with its install command and its docs.`,
+        `\`${__SITE_URL__}/llms.txt\` lists every component with its install command and its docs. Each docs page has a Markdown copy: add \`.md\` to its URL.`,
         `\`${__SITE_URL__}/r/registry.json\` is the shadcn registry. Agents with the shadcn MCP server can search it.`,
         "`DESIGN.md` in the repository holds the style rules: which variant to use where, which tokens to use, and what not to do.",
+        "The `bloopy` agent skill teaches an agent to set up Bloopy, pick the right component, and keep the style.",
       ]}
     />
+    <H2>Install the agent skill</H2>
+    <P>
+      The skill is in the open Agent Skills format, so it works with Claude
+      Code, Cursor, Codex, and other agents. It is short, and it tells the agent
+      to read <Code>llms.txt</Code> and <Code>DESIGN.md</Code>, so it does not
+      fall behind a release.
+    </P>
+    <CodeBlock language="shell" code="npx skills add outlier-hq/bloopy" />
+    <H2>Add the registry by name</H2>
+    <P>
+      Add Bloopy to the <Code>registries</Code> in your{" "}
+      <Code>components.json</Code>. Then you and your agent can add components
+      by name, and the shadcn MCP server can search Bloopy.
+    </P>
+    <CodeBlock code={registriesConfig} />
+    <CodeBlock
+      language="shell"
+      code={`npx shadcn@latest add @bloopy/bloopy -o
+npx shadcn@latest add @bloopy/button
+npx shadcn@latest search @bloopy -q streak`}
+    />
+    <H2>Connect the shadcn MCP server</H2>
+    <P>
+      The MCP server lets an agent browse, search, and install registry items
+      itself. Set it up for your client, such as <Code>claude</Code>,{" "}
+      <Code>cursor</Code>, <Code>vscode</Code>, or <Code>codex</Code>:
+    </P>
+    <CodeBlock
+      language="shell"
+      code="npx shadcn@latest mcp init --client claude"
+    />
+    <P>
+      Then ask, for example: &ldquo;Add a streak counter from @bloopy to the
+      home screen.&rdquo;
+    </P>
     <H2>A prompt to start with</H2>
     <CodeBlock
       language="shell"
