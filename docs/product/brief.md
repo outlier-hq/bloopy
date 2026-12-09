@@ -118,7 +118,7 @@ The founder dropped versioned docs and "open in a sandbox" (2026-12-09). Carouse
 
 ## v0.7 scope
 
-Proposed on 2026-12-09. It waits for the founder.
+Approved by the founder on 2026-12-09.
 
 v0.7 takes the last component row of the "Later" list in section 5 of the [UI library landscape](ui-library-landscape.md): carousel, coach marks, countdown, and rating. These four serve onboarding and quizzes, the flows that the paid blocks will need. Base UI has none of them, so each one builds on parts Bloopy already has. None adds a dependency.
 
