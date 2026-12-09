@@ -74,7 +74,7 @@ Use the table in `DESIGN.md`. The choices that agents get wrong most:
 - Use role tokens, such as `bg-primary`, `text-success-ink`, and `border-border`. Never hardcode a color, a radius, or a press depth, and never use Tailwind's default palette.
 - Use one `primary` button per screen. Use `secondary`, `soft`, or `ghost` for the rest.
 - Only things people press look pressable. They use `Button`, `Choice`, or the `chunky` utility. Things people only read use `Card` or `chunky-static`.
-- Design for a phone first: targets at least 44px tall, the main action at the bottom, and safe areas respected. Bloopy's sheets and bars already keep clear of the notch and the home indicator.
+- Design for a phone first: targets at least 44px tall, the main action at the bottom, and safe areas respected. Bloopy's sheets and bars already keep clear of the notch and the home indicator. For your own screens, set `viewport-fit=cover` and use the safe-area utilities, such as `pt-safe` and `pb-safe-offset-4`.
 - Use logical sides, so the UI mirrors right to left: `ps-4`, `me-2`, `start-0`, `text-start`. Not `pl-4`, `mr-2`, `left-0`, or `text-left`.
 - Do not pass English words to a Bloopy component only to name it, such as `label="Loading"`. `LocaleProvider` names it in the app's language.
 - Keep sound and haptics off unless the person turns them on. They start only inside a `FeedbackProvider`.

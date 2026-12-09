@@ -549,6 +549,76 @@ export const App = () => (
   </>
 );
 
+const SafeAreas = () => (
+  <>
+    <P>
+      On a phone, the notch, the rounded corners, and the home indicator cover
+      part of the screen. These are the safe areas. Content in them is hard to
+      see and hard to tap.
+    </P>
+    <H2>Turn them on</H2>
+    <P>
+      Let the page fill the whole screen with <Code>viewport-fit=cover</Code> in
+      the viewport meta tag. Without it, the browser keeps the page out of the
+      safe areas, and every inset is 0.
+    </P>
+    <CodeBlock
+      language="html"
+      code={`<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+/>`}
+    />
+    <P>
+      <Code>TabBar</Code>, <Code>TopAppBar</Code>, <Code>Sheet</Code>,{" "}
+      <Code>Fab</Code>, <Code>Toaster</Code>, <Code>Celebration</Code>,{" "}
+      <Code>AnswerFeedback</Code>, <Code>SkipLink</Code>, and the{" "}
+      <Code>lesson-complete</Code> block already keep clear of them. Use the
+      utilities below for your own screens.
+    </P>
+    <H2>The utilities</H2>
+    <P>
+      Each utility adds the inset of one side. Add <Code>-offset-</Code> and a
+      number to add space on top of the inset: <Code>pb-safe-offset-4</Code> is
+      the inset plus 1rem, the same as <Code>pb-4</Code> on a screen with no
+      home indicator.
+    </P>
+    <List
+      items={[
+        "Padding: `p-safe`, `px-safe`, `py-safe`, `pt-safe`, `pb-safe`, `ps-safe`, and `pe-safe`.",
+        "Margin: `mt-safe`, `mb-safe`, `ms-safe`, and `me-safe`.",
+        "Position: `inset-safe`, `top-safe`, `bottom-safe`, `start-safe`, and `end-safe`.",
+        "Every one has an `-offset-<number>` form, such as `pt-safe-offset-2` or `bottom-safe-offset-6`.",
+      ]}
+    />
+    <CodeBlock
+      code={`// A full screen: the header clears the notch, and the button clears the home indicator.
+<div className="flex min-h-svh flex-col px-safe">
+  <header className="pt-safe-offset-4">…</header>
+  <main id="main" className="flex-1">…</main>
+  <footer className="pb-safe-offset-4">
+    <Button block>Continue</Button>
+  </footer>
+</div>`}
+    />
+    <H2>The variables</H2>
+    <P>
+      For your own <Code>calc()</Code>, use the variables that the utilities
+      read: <Code>--safe-top</Code>, <Code>--safe-bottom</Code>,{" "}
+      <Code>--safe-start</Code>, and <Code>--safe-end</Code>.
+    </P>
+    <CodeBlock code='<div className="fixed bottom-[calc(var(--safe-bottom)+5rem)] end-safe-offset-4">…</div>' />
+    <H2>Right to left</H2>
+    <P>
+      The start and end sides follow the reading direction, as <Code>ps-4</Code>{" "}
+      and <Code>pe-4</Code> do. In a right-to-left page, <Code>ps-safe</Code>{" "}
+      takes the inset of the right side. Set <Code>dir</Code> on the{" "}
+      <Code>html</Code> element, as the{" "}
+      <Link to="/docs/right-to-left">Right to left</Link> guide shows.
+    </P>
+  </>
+);
+
 const LanguagePreview = () => {
   const { language, setLanguage } = useSettings();
 
@@ -1038,6 +1108,11 @@ const guidePages = {
     body: RightToLeft,
     lede: "Mirror every component for languages that read right to left.",
     title: "Right to left",
+  },
+  "safe-areas": {
+    body: SafeAreas,
+    lede: "Keep content clear of the notch, the rounded corners, and the home indicator on a phone.",
+    title: "Safe areas",
   },
   principles: {
     body: Principles,

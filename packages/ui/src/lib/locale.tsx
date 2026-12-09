@@ -159,6 +159,14 @@ export interface Messages {
     /** The description that tells people to hold, such as "Press and hold". */
     hold: string;
   };
+  indicator: {
+    /** The name of a count, such as "3 new". */
+    count: (count: number) => string;
+    /** The name of a count over `max`, such as "More than 99 new". */
+    overflow: (max: number) => string;
+    /** The name of a dot. */
+    dot: string;
+  };
   infiniteScroll: {
     loadMore: string;
     loading: string;
@@ -167,6 +175,10 @@ export interface Messages {
   leaderboard: {
     /** The word after the XP. */
     unit: string;
+  };
+  link: {
+    /** Read after a link that opens in a new tab. */
+    newTab: string;
   };
   numberStepper: {
     decrement: string;
@@ -196,6 +208,10 @@ export interface Messages {
     hidePassword: string;
     shown: string;
     hidden: string;
+  };
+  pointsCounter: {
+    /** Such as "120 points". `formatted` is the value in the current number format, such as "1,234". */
+    label: (value: number, formatted: string) => string;
   };
   poll: {
     /** Marks the option people voted for. */
@@ -232,11 +248,19 @@ export interface Messages {
     /** The name of the trigger button. */
     trigger: string;
   };
+  skipLink: {
+    label: string;
+  };
   slideToConfirm: {
     loading: string;
   };
   spinner: {
     label: string;
+  };
+  stat: {
+    /** Read before a change that goes up, such as "Up +12% this week". */
+    up: string;
+    down: string;
   };
   steps: {
     /** Such as "Step 1 of 4". */
@@ -253,6 +277,14 @@ export interface Messages {
   tableOfContents: {
     /** The name of the `nav`, and the toggle on phones. */
     label: string;
+  };
+  timeline: {
+    /** Read in the dot of an event that is done. */
+    done: string;
+    /** Read in the dot of the event that is happening now. */
+    current: string;
+    /** Read in the dot of an event that has not happened yet. */
+    upcoming: string;
   };
   toast: {
     dismiss: string;
@@ -387,12 +419,18 @@ export const enMessages: Messages = {
     value: (lives, max) => `${lives} of ${max} lives`,
   },
   holdButton: { hold: "Press and hold" },
+  indicator: {
+    count: (count) => `${count} new`,
+    dot: "New",
+    overflow: (max) => `More than ${max} new`,
+  },
   infiniteScroll: {
     end: "You have reached the end",
     loadMore: "Load more",
     loading: "Loading more",
   },
   leaderboard: { unit: "XP" },
+  link: { newTab: "(opens in a new tab)" },
   numberStepper: { decrement: "Decrease", increment: "Increase" },
   otpField: {
     character: (index, length) => `Character ${index} of ${length}`,
@@ -412,6 +450,10 @@ export const enMessages: Messages = {
     show: "Show",
     showPassword: "Show password",
     shown: "Your password is visible",
+  },
+  pointsCounter: {
+    label: (value, formatted) =>
+      `${formatted} ${value === 1 ? "point" : "points"}`,
   },
   poll: {
     votes: (count, formatted) =>
@@ -434,8 +476,10 @@ export const enMessages: Messages = {
   searchInput: { clear: "Clear search" },
   sheet: { close: "Close" },
   sidebar: { label: "Main", trigger: "Sidebar" },
+  skipLink: { label: "Skip to content" },
   slideToConfirm: { loading: "Loading" },
   spinner: { label: "Loading" },
+  stat: { down: "Down", up: "Up" },
   steps: {
     done: ", done",
     step: (step, count) => `Step ${step} of ${count}`,
@@ -447,6 +491,7 @@ export const enMessages: Messages = {
     goalNotMet: "Goal not met",
   },
   tableOfContents: { label: "On this page" },
+  timeline: { current: "Now", done: "Done", upcoming: "Coming up" },
   toast: { dismiss: "Dismiss", region: "Notifications" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

@@ -123,12 +123,18 @@ export const frMessages: Messages = {
     value: (lives, max) => `${count(lives, "vie", "vies")} sur ${max}`,
   },
   holdButton: { hold: "Appuyez longuement" },
+  indicator: {
+    count: (value) => count(value, "nouveau", "nouveaux"),
+    dot: "Nouveau",
+    overflow: (max) => `Plus de ${max} nouveaux`,
+  },
   infiniteScroll: {
     end: "Vous êtes arrivé au bout",
     loadMore: "Charger plus",
     loading: "Chargement",
   },
   leaderboard: { unit: "XP" },
+  link: { newTab: "(s’ouvre dans un nouvel onglet)" },
   numberStepper: { decrement: "Diminuer", increment: "Augmenter" },
   otpField: {
     character: (index, length) => `Caractère ${index} sur ${length}`,
@@ -148,6 +154,10 @@ export const frMessages: Messages = {
     show: "Afficher",
     showPassword: "Afficher le mot de passe",
     shown: "Ton mot de passe est visible",
+  },
+  pointsCounter: {
+    label: (value, formatted) =>
+      `${formatted} ${rules.select(value) === "one" ? "point" : "points"}`,
   },
   poll: {
     votes: (value, formatted) =>
@@ -170,8 +180,10 @@ export const frMessages: Messages = {
   searchInput: { clear: "Effacer la recherche" },
   sheet: { close: "Fermer" },
   sidebar: { label: "Principal", trigger: "Barre latérale" },
+  skipLink: { label: "Aller au contenu" },
   slideToConfirm: { loading: "Chargement" },
   spinner: { label: "Chargement" },
+  stat: { down: "En baisse", up: "En hausse" },
   steps: {
     done: ", terminée",
     step: (step, total) => `Étape ${step} sur ${total}`,
@@ -183,6 +195,11 @@ export const frMessages: Messages = {
     goalNotMet: "Objectif non atteint",
   },
   tableOfContents: { label: "Sur cette page" },
+  timeline: {
+    current: "En cours",
+    done: "Terminé",
+    upcoming: "À venir",
+  },
   toast: { dismiss: "Fermer", region: "Notifications" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

@@ -4883,6 +4883,89 @@ const docs = {
       "With reduced motion, the fill still sweeps at a steady speed, because it shows the progress. Letting go fades it back without a bounce, and the check does not pop.",
     ],
   },
+  indicator: {
+    demos: ["indicator", "indicator-tab-bar"],
+    item: "indicator",
+    lede: "A dot or a count on the corner of another element: unread messages on a tab or an icon button, or “online” on an avatar. It pops when the count changes.",
+    notes: [
+      "Wrap the element: `<Indicator count={3}><IconButton /></Indicator>`. Leave out `count` for a dot.",
+      "A count over `max` (99) shows as 99+. A count of 0 hides the indicator, unless you pass `showZero`.",
+      "Pass `round` for a round element, such as an `Avatar`, so the indicator sits on the edge of the circle and not off its corner.",
+      "`placement` is `top-end` by default. Start and end follow the reading direction, so it moves to the other corner in right to left.",
+      "Pick the color with `tone`: `destructive` for unread counts, `success` for “online”.",
+      "The ring around it has the page color. On a card or a `TabBar`, set `--indicator-ring` to `var(--card)`.",
+      "For a status in text, such as “New” next to a title, use a `Badge`.",
+    ],
+    api: [
+      {
+        name: "Indicator",
+        description:
+          "A `span` that wraps the element, with the dot or count on its corner.",
+        props: [
+          {
+            name: "count",
+            type: "number",
+            description: "The number to show. Leave it out for a dot.",
+          },
+          {
+            name: "max",
+            type: "number",
+            default: "99",
+            description:
+              "The highest count to show. A higher count shows as 99+.",
+          },
+          {
+            name: "showZero",
+            type: "boolean",
+            default: "false",
+            description: "Shows a count of 0.",
+          },
+          {
+            name: "visible",
+            type: "boolean",
+            default: "true",
+            description: "Hides the dot or count, and keeps the element.",
+          },
+          {
+            name: "tone",
+            type: '"primary" | "neutral" | "success" | "warning" | "info" | "destructive" | "xp" | "streak"',
+            default: '"destructive"',
+            description: "The color.",
+          },
+          {
+            name: "placement",
+            type: '"top-end" | "top-start" | "bottom-end" | "bottom-start"',
+            default: '"top-end"',
+            description: "The corner it sits on.",
+          },
+          {
+            name: "round",
+            type: "boolean",
+            default: "false",
+            description: "The element is round, such as an `Avatar`.",
+          },
+          {
+            name: "label",
+            type: "string | null",
+            description:
+              'What screen readers hear, such as "3 unread" or "Online". The default is "3 new" for a count and "New" for a dot. Pass `null` when the element\'s name already says it.',
+          },
+          {
+            name: "render",
+            type: "ReactElement | function",
+            description: "Renders another element in place of the `span`.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "The dot and the number are hidden from screen readers. They hear the `label` after the element instead, such as “3 new”.",
+      'Screen readers do not read text after a button when it has focus. On a control, put the count in its name, such as `aria-label="Inbox, 3 unread"`, and pass `label={null}`.',
+      "The icon of a `TabBarItem` is hidden from screen readers, so add the count to its `label` in a `sr-only` span, as in the tab bar example. Keep the visible label first, so voice control still finds it.",
+      "With reduced motion, the count changes without the pop.",
+    ],
+  },
   "infinite-scroll": {
     demos: ["infinite-scroll", "infinite-scroll-pull"],
     item: "infinite-scroll",
@@ -5254,6 +5337,82 @@ const docs = {
       'The button\'s name changes with its text, from "Show password" to "Hide password", so the visible word is always part of the name. A status message says whether the password is visible. This follows the GOV.UK password input.',
       '`SearchInput` is a native `type="search"` input, so it has the `searchbox` role, and phones show a search key.',
       "The clear button returns focus to the input, so keyboard users do not lose their place.",
+    ],
+  },
+  link: {
+    demos: ["link"],
+    item: "link",
+    lede: "A link inside text, such as “Forgot password?”. It is always underlined, and the underline gets thicker on hover.",
+    notes: [
+      'Pass `render={<NextLink href="/learn" />}`, or your router\'s link, to keep client-side navigation.',
+      "Pass `external` for a link to another site. It opens a new tab, adds an arrow, and tells screen readers.",
+      "Use it for links in text. For a link that looks like a button, style your link with `buttonStyles()`.",
+      "`Prose` gives links in Markdown the same look. For an `a` that you cannot swap, use `linkStyles()`.",
+      "Write link text that makes sense alone: “Read how streaks work”, not “Click here”.",
+    ],
+    api: [
+      {
+        name: "Link",
+        description: "It renders an `a` and takes its props.",
+        props: [
+          {
+            name: "tone",
+            type: '"primary" | "neutral" | "success" | "warning" | "info" | "destructive"',
+            default: '"primary"',
+            description: "The color of the text and the underline.",
+          },
+          {
+            name: "external",
+            type: "boolean",
+            default: "false",
+            description:
+              'Opens a new tab with `target="_blank"` and `rel="noopener noreferrer"`, and adds an arrow.',
+          },
+          {
+            name: "visited",
+            type: "boolean",
+            default: "false",
+            description:
+              "Shows links that people already opened in another color, for long lists of links.",
+          },
+          {
+            name: "newTabLabel",
+            type: "string",
+            description:
+              'What screen readers hear after an external link. The default is "(opens in a new tab)".',
+          },
+          {
+            name: "render",
+            type: "ReactElement | function",
+            description: "Renders your router's link in place of the `a`.",
+          },
+        ],
+      },
+      {
+        name: "linkStyles",
+        description:
+          "A function that returns the classes of a link, for an `a` that you cannot swap for `Link`.",
+        props: [
+          {
+            name: "tone",
+            type: '"primary" | "neutral" | "success" | "warning" | "info" | "destructive"',
+            default: '"primary"',
+            description: "The color.",
+          },
+          {
+            name: "visited",
+            type: "boolean",
+            default: "false",
+            description: "Colors visited links.",
+          },
+        ],
+      },
+    ],
+    keyboard: [{ action: "Opens the link.", keys: "Enter" }],
+    accessibility: [
+      "It is always underlined, so people who do not see color can still find it.",
+      "An external link says “(opens in a new tab)” after its text, in the language of the `LocaleProvider`.",
+      "The focus ring shows at once. A link in a line of text may be smaller than 44px, as WCAG allows for links in text.",
     ],
   },
   list: {
@@ -6528,6 +6687,79 @@ const docs = {
       'The current page has `aria-current="page"`, so screen readers announce it.',
       "A turned-off link keeps the `link` role and has `aria-disabled`, so screen readers read it as dimmed. It has no `href`, so it does not take focus.",
       "The arrows mirror in a right-to-left layout.",
+    ],
+  },
+  "points-counter": {
+    demos: ["points-counter"],
+    item: "points-counter",
+    lede: "An icon and an amount for the top bar of a game, such as gems, coins, or energy, next to the streak. The icon pops and the number counts up when it changes.",
+    notes: [
+      'Put it in the top bar next to `StreakCounter`. Use `size="sm"` there.',
+      'Give the icon its candy color, such as `<GemIcon className="text-sky" />`, and the number the matching `color`.',
+      "Pass `label` with the amount and the name of your currency, such as “120 gems”. The default says “120 points”.",
+      "It counts with `NumberTicker` and plays its tick. Pass `cue={false}` to turn the tick off.",
+      "It stays still when it first appears, so a screen does not pop on each visit.",
+      "For lives that a wrong answer costs, use `Hearts`. For days in a row, use `StreakCounter`.",
+    ],
+    api: [
+      {
+        name: "PointsCounter",
+        description: "It renders an `output` and takes its props.",
+        props: [
+          {
+            name: "value",
+            type: "number",
+            description: "Required. The amount.",
+          },
+          {
+            name: "icon",
+            type: "ReactNode",
+            description: "Required. The icon of the currency.",
+          },
+          {
+            name: "label",
+            type: "string",
+            description:
+              'What screen readers hear, such as "120 gems". The default is "120 points".',
+          },
+          {
+            name: "color",
+            type: '"grape" | "bubblegum" | "tangerine" | "lemon" | "mint" | "sky"',
+            description: "A palette color for the number. It wins over `tone`.",
+          },
+          {
+            name: "tone",
+            type: '"primary" | "neutral" | "success" | "warning" | "info" | "destructive" | "xp" | "streak"',
+            description:
+              "A semantic color for the number. Leave both out for the text color around it.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg"',
+            default: '"md"',
+            description: "The size of the icon and the number.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a tick while it counts. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "locale",
+            type: "string",
+            description:
+              "The locale of the number format. The default is the locale of the `LocaleProvider`.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      'It has the `status` role and a name such as "120 gems". Screen readers do not hear the numbers in between while it counts.',
+      "Screen readers do not hear when the amount changes. Tell them about a reward with a `toast()`.",
+      "With reduced motion, the number jumps to the new amount and the icon does not pop.",
     ],
   },
   poll: {
@@ -7998,6 +8230,7 @@ const docs = {
       "Give each `SidebarItem` an `icon`, so it still shows when the sidebar collapses. A tooltip names a collapsed item.",
       'Pass `active` to the item of the current page. Pass `render={<Link to="..." />}` to use your router\'s link. Picking an item on a phone closes the sheet.',
       "Use `useSidebar()` in your own parts, such as a header that hides its text when the sidebar collapses, as in the example.",
+      "Pair it with a `SkipLink` first in the page, so keyboard users can jump past the sidebar to the `main`.",
       "On a phone app with three to five sections, a `TabBar` is easier to reach than a sidebar.",
     ],
     api: [
@@ -8172,6 +8405,53 @@ const docs = {
       "Each block has `aria-hidden`, so screen readers skip it.",
       'Mark the region that loads with `aria-busy="true"`, and put a status message such as "Loading your lesson" next to it, in an `output` or a `Spinner`.',
       "The blocks fade with opacity only. With reduced motion, they stay still.",
+    ],
+  },
+  "skip-link": {
+    demos: ["skip-link"],
+    item: "skip-link",
+    lede: "A “Skip to content” link that keyboard users reach first. It stays hidden until it gets focus, then jumps past the header and the navigation.",
+    notes: [
+      "Put it first in the page, before the header, so it is the first Tab stop.",
+      'Give your `main` element `id="main"`. To go somewhere else, pass `href`.',
+      "Add it to every page with a `Sidebar`, a `NavigationMenu`, or a long header.",
+      "It sits at the top start corner, clear of the notch.",
+    ],
+    api: [
+      {
+        name: "SkipLink",
+        description: "It renders an `a` and takes its props.",
+        props: [
+          {
+            name: "href",
+            type: "string",
+            default: '"#main"',
+            description: "The id of the main content, with a `#`.",
+          },
+          {
+            name: "children",
+            type: "ReactNode",
+            description: 'The text. The default is "Skip to content".',
+          },
+          {
+            name: "render",
+            type: "ReactElement | function",
+            description: "Renders another element in place of the `a`.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      { action: "Shows the link, when it is the first stop.", keys: "Tab" },
+      {
+        action: "Moves focus to the main content. The next Tab starts there.",
+        keys: "Enter",
+      },
+    ],
+    accessibility: [
+      "It meets WCAG 2.4.1, Bypass Blocks.",
+      'It moves focus to the target, and gives the target `tabindex="-1"` when it cannot take focus by itself.',
+      "The text is in the language of the `LocaleProvider`.",
     ],
   },
   slider: {
@@ -8444,6 +8724,98 @@ const docs = {
       "Has the `status` role, so screen readers read its label without moving focus.",
       "The label is visually hidden text inside the status, and the dots are hidden from screen readers.",
       "With reduced motion, the dots stay in place and fade in turn.",
+    ],
+  },
+  stat: {
+    anatomy: `<StatGroup>
+  <Stat>
+    <StatLabel />
+    <StatValue />
+    <StatChange />
+  </Stat>
+</StatGroup>`,
+    demos: ["stat", "stat-plain"],
+    item: "stat",
+    lede: "A big number with a label, such as the stats on a profile or the numbers on a dashboard, with an optional icon and a change such as “+12% this week”.",
+    notes: [
+      "Put `NumberTicker` in `StatValue` to count up to the number.",
+      "`StatGroup` lays stats in a grid that wraps: a row on a wide screen, two columns or one on a phone.",
+      'Pass `variant="plain"` for stats inside your own `Card`.',
+      '`StatChange` is green when it goes up and red when it goes down. When less is better, such as mistakes, pass `tone="success"` to a change that goes down.',
+      "The number shows above the label, but screen readers read the label first.",
+      "For progress toward a goal, use `ProgressRing`. For a trend over time, use a chart.",
+    ],
+    api: [
+      {
+        name: "StatGroup",
+        description: "A grid of stats. It renders a `div`.",
+        props: [],
+      },
+      {
+        name: "Stat",
+        description:
+          "One stat. It renders a `div` with the icon and a `dl` around its parts.",
+        props: [
+          {
+            name: "icon",
+            type: "ReactNode",
+            description: "An icon in a round tint at the start.",
+          },
+          {
+            name: "tone",
+            type: '"primary" | "neutral" | "success" | "warning" | "info" | "destructive" | "xp" | "streak"',
+            default: '"primary"',
+            description: "The color of the icon's tint.",
+          },
+          {
+            name: "variant",
+            type: '"card" | "plain"',
+            default: '"card"',
+            description:
+              "`card` is a raised tile. `plain` has no frame, for a stat inside your own card.",
+          },
+        ],
+      },
+      {
+        name: "StatLabel",
+        description: "What the number counts. It renders a `dt`.",
+        props: [],
+      },
+      {
+        name: "StatValue",
+        description: "The number, in the display font. It renders a `dd`.",
+        props: [],
+      },
+      {
+        name: "StatChange",
+        description:
+          "How the number changed, with an arrow. It renders a `dd`.",
+        props: [
+          {
+            name: "trend",
+            type: '"up" | "down"',
+            description: "Required. Which way the number went.",
+          },
+          {
+            name: "tone",
+            type: '"success" | "destructive" | "neutral"',
+            description:
+              "The color. By default up is `success` and down is `destructive`.",
+          },
+          {
+            name: "trendLabel",
+            type: "string",
+            description:
+              'What screen readers hear before the change. The default is "Up" or "Down".',
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "Each stat is a description list, so screen readers read each label with its value.",
+      "The arrow and the color are hidden. Screen readers hear “Up” or “Down” before the change, in the language of the `LocaleProvider`.",
+      "A `NumberTicker` reads only its final number.",
     ],
   },
   streak: {
@@ -9161,6 +9533,108 @@ const docs = {
     accessibility: [
       "Renders a native `textarea`, so screen readers announce it as a multi-line text box.",
       "Inside a `Field`, the label, description, and errors connect to it for screen readers.",
+    ],
+  },
+  timeline: {
+    anatomy: `<Timeline>
+  <TimelineItem>
+    <TimelineDot />
+    <TimelineContent>
+      <TimelineTime />
+      <TimelineTitle />
+      <TimelineDescription />
+    </TimelineContent>
+  </TimelineItem>
+</Timeline>`,
+    demos: ["timeline", "timeline-history", "timeline-horizontal"],
+    item: "timeline",
+    lede: "Dated events in order, such as a learning history or the status of an order. Each event has a round dot, and a line joins them.",
+    notes: [
+      "Give an item a `state` when the events lead somewhere, such as an order: `done`, `current`, or `upcoming`. Leave it out for a history, where every event is in the past.",
+      "A dot that is done shows a check. Put an icon in `TimelineDot` to show what happened, such as a bolt for XP.",
+      "Pick the color of a dot and the line after it with `tone`, such as `xp` for XP and `streak` for streaks.",
+      "Put the date in `TimelineTime` with a `dateTime` in a machine format, such as `2026-12-09`.",
+      'It is vertical by default. Use `orientation="horizontal"` for three to five short events on a wide screen. It runs from the start side, so it mirrors in right to left.',
+      "For progress through the screens of a flow, such as onboarding, use `Steps`.",
+    ],
+    api: [
+      {
+        name: "Timeline",
+        description: "The list of events. It renders an `ol`.",
+        props: [
+          {
+            name: "orientation",
+            type: '"vertical" | "horizontal"',
+            default: '"vertical"',
+            description: "Which way the events run.",
+          },
+        ],
+      },
+      {
+        name: "TimelineItem",
+        description: "One event. It renders an `li`.",
+        props: [
+          {
+            name: "state",
+            type: '"done" | "current" | "upcoming"',
+            description:
+              "Where the event is. Leave it out for an event in a history.",
+          },
+          {
+            name: "tone",
+            type: '"primary" | "neutral" | "success" | "warning" | "info" | "destructive" | "xp" | "streak"',
+            default: '"primary"',
+            description: "The color of the dot and of the line after it.",
+          },
+        ],
+      },
+      {
+        name: "TimelineDot",
+        description:
+          "The round marker. Put an icon inside, or leave it empty. It renders a `span`.",
+        props: [
+          {
+            name: "label",
+            type: "string",
+            description:
+              'What screen readers hear in the dot. The default follows the `state`, such as "Done".',
+          },
+        ],
+      },
+      {
+        name: "TimelineContent",
+        description: "The text of the event. It renders a `div`.",
+        props: [],
+      },
+      {
+        name: "TimelineTime",
+        description: "The date or time. It renders a `time`.",
+        props: [
+          {
+            name: "dateTime",
+            type: "string",
+            description: "The date in a machine format, such as `2026-12-09`.",
+          },
+        ],
+      },
+      {
+        name: "TimelineTitle",
+        description:
+          "The name of the event. It renders a `p`. Pass `render={<h3 />}` when events are sections.",
+        props: [],
+      },
+      {
+        name: "TimelineDescription",
+        description: "More about the event, in quiet text. It renders a `p`.",
+        props: [],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "It is an ordered list, so screen readers say how many events there are.",
+      "Name it with `aria-label`, such as “Order status”.",
+      "A dot with a `state` tells screen readers “Done”, “Now”, or “Coming up”, in the language of the `LocaleProvider`. The color is not the only sign.",
+      "Each part takes `render`, so a title can be a heading or an event can be a link.",
     ],
   },
   toast: {

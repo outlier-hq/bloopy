@@ -137,9 +137,9 @@ const proseStyles = cn(
   "[:where(&)_h3]:mt-8 [:where(&)_h3]:mb-3 [:where(&)_h3]:text-xl",
   "[:where(&)_:is(h4,h5,h6)]:mt-6 [:where(&)_:is(h4,h5,h6)]:mb-2 [:where(&)_:is(h4,h5,h6)]:text-lg",
 
-  // Inline text.
+  // Inline text. Links look like `Link`.
   "[:where(&)_:is(strong,b)]:font-extrabold",
-  "[:where(&)_a]:text-primary-ink [:where(&)_a]:focus-ring [:where(&)_a]:decoration-primary/40 [:where(&)_a:hover]:decoration-primary [:where(&)_a]:rounded-md [:where(&)_a]:font-bold [:where(&)_a]:underline [:where(&)_a]:decoration-2 [:where(&)_a]:underline-offset-3",
+  "[:where(&)_a]:text-primary-ink [:where(&)_a]:focus-ring [:where(&)_a]:decoration-primary/40 [:where(&)_a:hover]:decoration-primary [:where(&)_a]:ease-smooth [:where(&)_a]:rounded-md [:where(&)_a]:font-bold [:where(&)_a]:underline [:where(&)_a]:decoration-2 [:where(&)_a]:underline-offset-3 [:where(&)_a]:transition-[text-decoration-color,text-decoration-thickness] [:where(&)_a]:duration-(--duration-exit) [:where(&)_a:hover]:decoration-3",
   "[:where(&)_:not(pre)>code]:bg-muted [:where(&)_:not(pre)>code]:text-foreground [:where(&)_:not(pre)>code]:rounded-md [:where(&)_:not(pre)>code]:px-1.5 [:where(&)_:not(pre)>code]:py-0.5 [:where(&)_:not(pre)>code]:font-mono [:where(&)_:not(pre)>code]:text-[0.875em] [:where(&)_:not(pre)>code]:font-semibold",
   "[:where(&)_mark]:bg-xp-soft [:where(&)_mark]:text-xp-ink [:where(&)_mark]:rounded-md [:where(&)_mark]:px-1",
 

@@ -28,6 +28,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Join two or three related actions, such as Previous and Next, or a split button with a menu | `ButtonGroup`, with a `ButtonGroupSeparator` and a `MenuTrigger` for a split button | `Button`s in a `div` with no gap, or a `Toolbar` |
 | Copy a value, such as an invite code or a link | `CopyButton` | A `Button` with your own clipboard code and no message |
 | Go to another page | `a` or your router link, styled with `buttonStyles()` | `Button` with `onClick` that navigates |
+| Link to a page from inside a sentence, such as "Forgot password?" | `Link`, with `external` for another site | An `a` you style by hand, or a `ghost` `Button` |
 | Pick one answer in a quiz or a big list | `ChoiceGroup` and `Choice` | `RadioGroup` |
 | Pick one option in a form | `RadioGroup` and `Radio` | `ChoiceGroup` |
 | Let people rate something, such as a lesson | `Rating` | A `RadioGroup` of numbers, or a row of `IconButton`s |
@@ -71,6 +72,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Offer the actions of one thing on right-click or long press, as a shortcut | `ContextMenu`, with the same actions in a visible `Menu` | A `ContextMenu` as the only way to an action |
 | Offer many commands at the top of a desktop app, such as File and Edit | `Menubar` | A row of `Menu`s, or `Tabs` |
 | Navigate a desktop app with many sections | `Sidebar` (a sheet on phones) | A `TabBar` on desktop, or a `Sheet` you open only on phones |
+| Let keyboard users jump past the header and the navigation | `SkipLink` first in the page, and `id="main"` on the `main` | A link you hide and show by hand |
 | Show the main links of a site header, with panels of links | `NavigationMenu` | A row of `Menu`s, or `Tabs` |
 | Show where a page sits in a deep tree, such as a lesson in a unit | `Breadcrumb` | A row of links divided by slashes |
 | Link to the sections of a long page, such as a docs page or a guide | `TableOfContents` | A list of links that you mark as current by hand |
@@ -96,6 +98,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Float the one main action of a phone screen, such as New lesson | `Fab` | A fixed `Button`, or more than one `Fab` |
 | Switch between views of the same thing | `Tabs` | `TabBar` |
 | Show a status or a count | `Badge` | A small `Button` or a `Chip` |
+| Show an unread count, or "online", on a tab, an icon button, or an avatar | `Indicator` around it | A `Badge` that you place with absolute positioning |
 | Show a few of the people who do something, such as friends on a course | `AvatarGroup` with `max` | A row of `Avatar`s that each read their name |
 | Rank people by XP, as in a league | `Leaderboard` and `LeaderboardItem` | A `List` or a table you style by hand |
 | Hold the place of content that is loading | `Skeleton` | A `Spinner` in the middle of an empty card |
@@ -103,11 +106,14 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Show progress through a task | `Progress` | `XpBar` |
 | Show an amount in a known range, such as storage used | `Meter` | `Progress`, which screen readers read as a task |
 | Show where people are in a short flow, such as onboarding | `Steps` | `Progress` or a "2/4" `Badge` |
+| Show dated events in order, such as a learning history or the status of an order | `Timeline` | `Steps`, or a `List` with dates |
 | Show a few slides people swipe, such as welcome screens or a row of lesson cards | `Carousel` with `CarouselDots` | `Tabs`, or a carousel that moves by itself |
 | Point out the parts of a new screen, once | `CoachMarks` | A `Popover` on each part, or a `Dialog` full of screenshots |
 | Show progress toward a daily or weekly goal | `ProgressRing` | `Progress` or `XpBar` |
 | Show experience points | `XpBar` | `Progress` |
 | Count up XP, coins, or gems after a win | `NumberTicker` | A plain number that jumps |
+| Show a number with a label, such as the stats on a profile or a dashboard | `Stat` in a `StatGroup`, with a `NumberTicker` inside | A `Card` with a big number styled by hand |
+| Show gems, coins, or another currency in the top bar of a game | `PointsCounter` next to the `StreakCounter` | An icon and a `NumberTicker` in a `div` |
 | Show days in a row | `StreakCounter` and `StreakWeek` | A `Badge` with a number |
 | Show lives that a wrong answer costs | `Hearts` | A row of icons or a `Badge` with a number |
 | Say if an answer in a lesson was right, and move on | `AnswerFeedback` in place of the "Check" button | A `toast()` or a `Dialog` |
@@ -140,6 +146,11 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 
 - `ToggleGroup`: each option turns on or off on its own, such as Bold and Italic, or filters. With `multiple`, any number are on. Without it, one or none is on.
 - `SegmentedControl`: exactly one of a few options is chosen, such as one view or one difficulty. It never has none.
+
+### Timeline or steps
+
+- `Timeline`: events with dates, in order, such as the status of an order or a learning history. People read it. Events can be done, happening now, or coming up.
+- `Steps`: where people are in a flow of screens that they move through now, such as onboarding. It has no dates, and it shows only progress.
 
 ## Buttons
 
@@ -208,7 +219,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 - Use at most one `Fab` per screen. Above a `TabBar`, set `--fab-offset` so it does not cover the bar.
 - A gesture is a shortcut, never the only way. `SwipeAction`s are buttons in the tab order, and `PullToRefresh` has a Refresh button for the keyboard. Keep the same rule in your own gestures. See [docs/design/gestures.md](docs/design/gestures.md).
 - Keep inputs at 16px text, so iOS does not zoom in.
-- Respect safe areas. `Sheet`, `TabBar`, `TopAppBar`, `Fab`, `Toaster`, and the `lesson-complete` block already do.
+- Respect safe areas. `Sheet`, `TabBar`, `TopAppBar`, `Fab`, `Toaster`, and the `lesson-complete` block already do. In your own screens, set `viewport-fit=cover` in the viewport meta tag and use the safe-area utilities, such as `pt-safe` and `pb-safe-offset-4`. Do not write `env(safe-area-inset-*)` by hand.
 
 ## Right to left
 

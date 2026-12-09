@@ -103,12 +103,18 @@ export const zhCNMessages: Messages = {
     value: (lives, max) => `剩余 ${lives} 条命，共 ${max} 条`,
   },
   holdButton: { hold: "按住不放" },
+  indicator: {
+    count: (value) => `${value} 条新消息`,
+    dot: "有新消息",
+    overflow: (max) => `超过 ${max} 条新消息`,
+  },
   infiniteScroll: {
     end: "已经到底了",
     loadMore: "加载更多",
     loading: "正在加载",
   },
   leaderboard: { unit: "XP" },
+  link: { newTab: "（在新标签页中打开）" },
   numberStepper: { decrement: "减少", increment: "增加" },
   otpField: {
     character: (index, length) => `第 ${index} 个字符，共 ${length} 个`,
@@ -129,6 +135,7 @@ export const zhCNMessages: Messages = {
     showPassword: "显示密码",
     shown: "密码已显示",
   },
+  pointsCounter: { label: (_value, formatted) => `${formatted} 积分` },
   poll: {
     votes: (_count, formatted) => `${formatted} 票`,
     yourVote: "你的选择",
@@ -149,8 +156,10 @@ export const zhCNMessages: Messages = {
   searchInput: { clear: "清除搜索" },
   sheet: { close: "关闭" },
   sidebar: { label: "主导航", trigger: "侧边栏" },
+  skipLink: { label: "跳到主要内容" },
   slideToConfirm: { loading: "正在加载" },
   spinner: { label: "加载中" },
+  stat: { down: "下降", up: "上升" },
   steps: {
     done: "，已完成",
     step: (step, total) => `第 ${step} 步，共 ${total} 步`,
@@ -162,6 +171,7 @@ export const zhCNMessages: Messages = {
     goalNotMet: "未达成目标",
   },
   tableOfContents: { label: "本页内容" },
+  timeline: { current: "进行中", done: "已完成", upcoming: "即将到来" },
   toast: { dismiss: "关闭", region: "通知" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

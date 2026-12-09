@@ -1,5 +1,6 @@
 import { Suspense, lazy } from "react";
 
+import { SkipLink } from "@/components/ui/skip-link";
 import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -57,12 +58,8 @@ const Page = () => {
 export const App = () => (
   <SettingsProvider>
     <TooltipProvider>
-      <a
-        href="#main"
-        className="focus-ring bg-primary text-primary-foreground sr-only z-50 rounded-lg px-4 py-2 font-extrabold focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
-      >
-        Skip to content
-      </a>
+      {/* The site's own text stays English, whatever language the demos speak. */}
+      <SkipLink>Skip to content</SkipLink>
       <SiteHeader />
       <Suspense>
         <Page />

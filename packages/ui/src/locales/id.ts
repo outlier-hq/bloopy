@@ -111,12 +111,18 @@ export const idMessages: Messages = {
     value: (lives, max) => `${lives} dari ${max} nyawa`,
   },
   holdButton: { hold: "Tekan dan tahan" },
+  indicator: {
+    count: (value) => `${value} baru`,
+    dot: "Baru",
+    overflow: (max) => `Lebih dari ${max} baru`,
+  },
   infiniteScroll: {
     end: "Kamu sudah sampai di akhir",
     loadMore: "Muat lagi",
     loading: "Memuat lagi",
   },
   leaderboard: { unit: "XP" },
+  link: { newTab: "(buka di tab baru)" },
   numberStepper: { decrement: "Kurangi", increment: "Tambah" },
   otpField: {
     character: (index, length) => `Karakter ${index} dari ${length}`,
@@ -137,6 +143,7 @@ export const idMessages: Messages = {
     showPassword: "Lihat kata sandi",
     shown: "Kata sandi terlihat",
   },
+  pointsCounter: { label: (_value, formatted) => `${formatted} poin` },
   poll: {
     votes: (_count, formatted) => `${formatted} suara`,
     yourVote: "Pilihanmu",
@@ -157,8 +164,10 @@ export const idMessages: Messages = {
   searchInput: { clear: "Hapus pencarian" },
   sheet: { close: "Tutup" },
   sidebar: { label: "Utama", trigger: "Bilah samping" },
+  skipLink: { label: "Langsung ke konten" },
   slideToConfirm: { loading: "Memuat" },
   spinner: { label: "Memuat" },
+  stat: { down: "Turun", up: "Naik" },
   steps: {
     done: ", selesai",
     step: (step, count) => `Langkah ${step} dari ${count}`,
@@ -170,6 +179,11 @@ export const idMessages: Messages = {
     goalNotMet: "Target belum tercapai",
   },
   tableOfContents: { label: "Di halaman ini" },
+  timeline: {
+    current: "Sekarang",
+    done: "Selesai",
+    upcoming: "Akan datang",
+  },
   toast: { dismiss: "Tutup", region: "Notifikasi" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

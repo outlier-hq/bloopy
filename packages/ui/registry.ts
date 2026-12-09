@@ -892,6 +892,54 @@ export const registry = {
       files: ["src/components/typography.tsx"],
     },
     {
+      name: "link",
+      type: "registry:ui",
+      title: "Link",
+      description:
+        "A link inside text, underlined in the brand color, with a thicker underline on hover, a focus ring, a router `render`, and an `external` mode that opens a new tab and says so to screen readers.",
+      files: ["src/components/link.tsx"],
+    },
+    {
+      name: "skip-link",
+      type: "registry:ui",
+      title: "Skip link",
+      description:
+        "A “Skip to content” link that stays hidden until a keyboard user reaches it, then moves focus to the main content.",
+      files: ["src/components/skip-link.tsx"],
+    },
+    {
+      name: "indicator",
+      type: "registry:ui",
+      title: "Indicator",
+      description:
+        "A dot or a count on the corner of a tab, an icon button, or an avatar, such as unread messages or “online”. It caps at 99+ and pops when the count changes.",
+      files: ["src/components/indicator.tsx"],
+    },
+    {
+      name: "timeline",
+      type: "registry:ui",
+      title: "Timeline",
+      description:
+        "Dated events in order, such as a learning history or an order status, with round dots that show done, now, and coming up. Vertical or horizontal.",
+      files: ["src/components/timeline.tsx"],
+    },
+    {
+      name: "stat",
+      type: "registry:ui",
+      title: "Stat",
+      description:
+        "A big number with a label, an icon, and a change such as “+12% this week”, for profile stats and dashboards. A group wraps on phones.",
+      files: ["src/components/stat.tsx"],
+    },
+    {
+      name: "points-counter",
+      type: "registry:ui",
+      title: "Points counter",
+      description:
+        "An icon and an amount for the top bar of a game, such as gems or coins. The icon pops and the number counts up when it changes.",
+      files: ["src/components/points-counter.tsx"],
+    },
+    {
       name: "aspect-ratio",
       type: "registry:ui",
       title: "Aspect ratio",
