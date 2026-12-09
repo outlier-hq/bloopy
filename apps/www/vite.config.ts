@@ -6,6 +6,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite-plus";
 import type { Plugin } from "vite-plus";
 
+import uiPackage from "../../packages/ui/package.json" with { type: "json" };
 import { routes } from "./src/docs/nav.ts";
 
 // The production URL. The site and the registry build both read it.
@@ -14,6 +15,9 @@ const siteUrl = new URL(
 );
 
 const ui = path.resolve(import.meta.dirname, "../../packages/ui/src");
+
+// The released version of @bloopy/ui. The site shows it, so it never falls behind a release.
+const { version } = uiPackage;
 
 /*
  * GitHub Pages serves static files only. Copy index.html to each route, so deep links load with
@@ -41,6 +45,7 @@ export default defineConfig(({ command }) => ({
   base: command === "build" ? `${siteUrl.pathname.replace(/\/$/u, "")}/` : "/",
   define: {
     __SITE_URL__: JSON.stringify(siteUrl.href.replace(/\/$/u, "")),
+    __BLOOPY_VERSION__: JSON.stringify(version),
   },
   plugins: [react(), tailwindcss(), routePages()],
   resolve: {

@@ -27,6 +27,7 @@ Do not create empty directories for future work. Add a package or app only when 
 - To add a component, follow [docs/engineering/adding-a-component.md](docs/engineering/adding-a-component.md).
 - Run `vp run ready` before you hand off code. It formats, lints, type checks, finds unused code, and runs tests.
 - Run `vp run build` when you change build or app code.
+- Do not hardcode the `@bloopy/ui` version in the site. Use `__BLOOPY_VERSION__`, which `apps/www/vite.config.ts` reads from `packages/ui/package.json`, so the site never falls behind a release.
 - Each pull request that changes a package adds a changeset (`vp run changeset`).
 - Commit messages and pull request titles follow Conventional Commits, for example `feat(ui): add switch`.
 - Never commit secrets. CI scans every pull request with TruffleHog.
