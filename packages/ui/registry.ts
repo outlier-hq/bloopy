@@ -652,6 +652,14 @@ export const registry = {
       files: ["src/components/pagination.tsx"],
     },
     {
+      name: "data-table",
+      type: "registry:ui",
+      title: "Data table",
+      description:
+        "A table that people sort, search, and select, on TanStack Table. Headers press to sort, a menu hides columns, and pagination follows the table.",
+      files: ["src/components/data-table.tsx"],
+    },
+    {
       name: "toolbar",
       type: "registry:ui",
       title: "Toolbar",

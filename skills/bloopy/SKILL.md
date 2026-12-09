@@ -59,7 +59,7 @@ Use the table in `DESIGN.md`. The choices that agents get wrong most:
 - A big win is a `Celebration`. A small one is a reward `toast()`.
 - After "Check" in a lesson, show `AnswerFeedback` in place of the button. It plays the cue and moves focus, so do not do either yourself. A message that stays on a screen is an `Alert`, not a `toast()`.
 - An amount in a range, such as storage, is a `Meter`, not a `Progress`. One "Show more" section is a `Collapsible`; a set of sections is an `Accordion`.
-- Desktop data is a `Table` with `Pagination`. On a phone, a table scrolls sideways inside its card, so prefer a `List` when it has more than three columns.
+- Desktop data that only shows is a `Table` with `Pagination`. Data that people sort, search, or select is a `DataTable` from `useDataTable`. On a phone, a table scrolls sideways inside its card, so prefer a `List` when it has more than three columns.
 - A desktop app navigates with a `Sidebar`, which becomes a sheet on phones. Search for any action is a `CommandPalette`. Show shortcuts with `Kbd`.
 
 ## Rules

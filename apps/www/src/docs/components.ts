@@ -2644,6 +2644,235 @@ const docs = {
       "Timed content is hard for many people. WCAG 2.2.1 asks that people can turn a time limit off, change it, or extend it, unless the limit is essential, as in a timed quiz.",
     ],
   },
+  "data-table": {
+    anatomy: `<DataTable>
+  <DataTableToolbar>
+    <DataTableSearch />
+    <DataTableColumnToggle />
+  </DataTableToolbar>
+  <DataTableContent />
+  <DataTableFooter>
+    <DataTableSelectionCount />
+    <DataTablePagination />
+  </DataTableFooter>
+</DataTable>`,
+    demos: ["data-table", "data-table-sorting"],
+    item: "data-table",
+    lede: "A table that people sort, search, and select. Headers press to sort, a list hides columns, and the pagination follows the table. It runs on TanStack Table.",
+    notes: [
+      "Use `Table` for data that only shows. Use `DataTable` when people sort, search, select, or page through the rows.",
+      "Make the table with `useDataTable({ data, columns, getRowId })` and pass it to `DataTable`. It is TanStack Table's `useTable` with the features that the parts need, so every TanStack option and method works.",
+      "Keep `data` and `columns` outside the component, or in state or a memo. A new array on every render makes the table redo its work.",
+      "Type the columns as `DataTableColumnDef<Row>[]`. A column with an `accessorKey` sorts by itself. Pass `enableSorting: false` to turn that off.",
+      'Pass `meta: { align: "end" }` on a column of numbers, so the header and the cells line up at the end. Pass `meta: { label }` when the header is not plain text, so the column list can name it.',
+      'For a selection column, render `DataTableSelectAll` as the header and `DataTableSelectRow` as the cell, with `enableSorting: false` and `enableHiding: false`. Give each row checkbox a name, such as "Select Ana".',
+      "Give `DataTableContent` a `min-w-*` class so its columns do not squeeze on a phone. It then scrolls sideways inside its card, while the toolbar and the footer stack above and below it.",
+      "It shows 10 rows a page. Pass `initialState: { pagination: { pageIndex: 0, pageSize: 25 } }` for another size. A search goes back to the first page.",
+      "For data from a server, pass TanStack's `manualSorting`, `manualFiltering`, and `manualPagination` with `rowCount`, and send the table state with each request.",
+    ],
+    api: [
+      {
+        name: "useDataTable",
+        description:
+          "Makes the table. It takes TanStack Table's options without `features`, and returns its table. The search looks for the text in text and number columns.",
+        props: [
+          {
+            name: "data",
+            type: "Row[]",
+            description: "Required. The rows. Keep the array stable.",
+          },
+          {
+            name: "columns",
+            type: "DataTableColumnDef<Row>[]",
+            description: "Required. The columns. Keep the array stable.",
+          },
+          {
+            name: "getRowId",
+            type: "(row: Row) => string",
+            description:
+              "The id of a row. Give it, so a selection follows its rows when they sort or move.",
+          },
+          {
+            name: "initialState",
+            type: "object",
+            default: "{ pagination: { pageIndex: 0, pageSize: 10 } }",
+            description:
+              "The state the table starts with, such as `sorting`, `columnVisibility`, or `pagination`.",
+          },
+        ],
+      },
+      {
+        name: "DataTable",
+        description:
+          "Holds the table for the parts inside it. It renders a `div` that stacks its parts.",
+        props: [
+          {
+            name: "table",
+            type: "DataTableInstance<Row>",
+            description: "Required. The table from `useDataTable`.",
+          },
+        ],
+      },
+      {
+        name: "DataTableToolbar",
+        description:
+          "The row of controls over the table. It stacks on a phone. It renders a `div`.",
+        props: [],
+      },
+      {
+        name: "DataTableSearch",
+        description:
+          "A `SearchInput` that filters the rows as people type. Name it with `aria-label`.",
+        props: [
+          {
+            name: "column",
+            type: "string",
+            description:
+              "The id of one column to search. Without it, the search looks in every column of text or numbers.",
+          },
+        ],
+      },
+      {
+        name: "DataTableColumnToggle",
+        description:
+          'A "Columns" button that opens a checkbox for each column that people may hide. The last column that shows cannot be hidden. It takes the `Button` props.',
+        props: [
+          {
+            name: "title",
+            type: "string",
+            default: '"Show columns"',
+            description: "The name of the list of columns.",
+          },
+          {
+            name: "sheet",
+            type: "boolean",
+            description:
+              "Shows the list in a bottom sheet (`true`) or a popover (`false`). By default it is a sheet on phones and a popover elsewhere.",
+          },
+        ],
+      },
+      {
+        name: "DataTableContent",
+        description:
+          "The `Table`, with a header row and the rows of the current page. A selected row takes a primary tint. It takes the `Table` props. Put a `TableCaption` inside to name it.",
+        props: [
+          {
+            name: "empty",
+            type: "ReactNode",
+            default: '"No results."',
+            description: "What the table shows when no row matches.",
+          },
+        ],
+      },
+      {
+        name: "DataTableHead",
+        description:
+          "One column header, for your own header row. A column that sorts gets a `DataTableSortButton`, and `aria-sort` while it is sorted.",
+        props: [
+          {
+            name: "header",
+            type: "Header",
+            description: "Required. A header from `table.getHeaderGroups()`.",
+          },
+        ],
+      },
+      {
+        name: "DataTableCell",
+        description: "One cell, for your own rows.",
+        props: [
+          {
+            name: "cell",
+            type: "Cell",
+            description: "Required. A cell from `row.getVisibleCells()`.",
+          },
+        ],
+      },
+      {
+        name: "DataTableSortButton",
+        description:
+          "The button in a sortable header. Its arrows show the order, and it sinks when pressed.",
+        props: [
+          {
+            name: "column",
+            type: "Column",
+            description: "Required. The column that it sorts.",
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description: "The feedback cue to play on press.",
+          },
+        ],
+      },
+      {
+        name: "DataTableSelectAll",
+        description:
+          "The checkbox in the header of a selection column. It selects or clears every row on the page, and shows a dash when only some are selected. It takes the `Checkbox` props.",
+        props: [],
+      },
+      {
+        name: "DataTableSelectRow",
+        description:
+          "The checkbox in a row of a selection column. It takes the `Checkbox` props.",
+        props: [
+          {
+            name: "row",
+            type: "Row",
+            description: "Required. The row from the cell, `({ row })`.",
+          },
+        ],
+      },
+      {
+        name: "DataTableFooter",
+        description:
+          "The row under the table, for the selection count and the pagination. It stacks on a phone. It renders a `div`.",
+        props: [],
+      },
+      {
+        name: "DataTableSelectionCount",
+        description: '"2 of 24 rows selected". It renders a `p`.',
+        props: [
+          {
+            name: "children",
+            type: "(selected: number, total: number) => ReactNode",
+            description: "The words, for another language.",
+          },
+        ],
+      },
+      {
+        name: "DataTablePagination",
+        description:
+          'A `Pagination` with buttons, wired to the table: Previous, the page numbers, and Next. On a phone it shows "Page 2 of 4" in place of the numbers.',
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter Space",
+        action:
+          "On a header, sorts by its column: the first order, then the other, then no sort.",
+      },
+      {
+        keys: "Space",
+        action: "On a checkbox, selects or clears its row, or the whole page.",
+      },
+      {
+        keys: "Esc",
+        action:
+          "In the search, clears the text. In the column list, closes it.",
+      },
+    ],
+    accessibility: [
+      "It is a native `table`. Name it with `aria-label` on `DataTableContent`, or with a `TableCaption` inside it.",
+      'Each sortable header is a button inside the `th`. The `th` has `aria-sort="ascending"` or `"descending"` while its column sorts, so screen readers read the order.',
+      'Give each row checkbox a name that says which row it selects, such as "Select Ana". The header checkbox is named "Select all rows on this page", and reads as "mixed" when only some rows are selected.',
+      "`DataTableSelectionCount` is a polite live region, so screen readers hear the new count after a change.",
+      'Previous and Next stay focusable on the first and last page, with `aria-disabled`, so focus does not jump away. The current page has `aria-current="page"`.',
+      "The column list is a group of labelled checkboxes, in a popover or a sheet named by `title`.",
+      "Shift and a click on a row checkbox selects every row between it and the one clicked before. Keyboard users select rows one at a time.",
+    ],
+  },
   "date-picker": {
     anatomy: `<Field>
   <FieldLabel />
@@ -6677,7 +6906,7 @@ const docs = {
       "Numbers use tabular figures, so they line up. Add `text-end` to a column of numbers and to its `TableHead`.",
       "Give the table a `min-w-*` class so its columns do not squeeze on a phone. It then scrolls sideways inside its card.",
       "Pass `containerClassName` to style the card, such as a `max-h-96` to scroll a long table.",
-      "It does not sort or filter. Pair it with `Pagination` for long data.",
+      "It does not sort or filter. Pair it with `Pagination` for long data, or use a `DataTable` when people sort, search, or select rows.",
     ],
     api: [
       {

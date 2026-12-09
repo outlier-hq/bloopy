@@ -121,6 +121,7 @@ export const docGroups: DocGroup[] = [
       { slug: "kbd", title: "Kbd" },
       { slug: "table", title: "Table" },
       { slug: "pagination", title: "Pagination" },
+      { slug: "data-table", title: "Data table" },
       { slug: "toolbar", title: "Toolbar" },
       { slug: "preview-card", title: "Preview card" },
       { slug: "scroll-area", title: "Scroll area" },
