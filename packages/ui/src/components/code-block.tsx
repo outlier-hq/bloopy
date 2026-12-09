@@ -1,0 +1,585 @@
+import {
+  createContext,
+  use,
+  useEffect,
+  useMemo,
+  useReducer,
+  useState,
+} from "react";
+import type { ComponentProps, ReactNode } from "react";
+import type {
+  HighlighterCore,
+  LanguageRegistration,
+  ThemedToken,
+} from "shiki/core";
+
+import { cn } from "../lib/cn.ts";
+import { useFeedback } from "../lib/feedback.tsx";
+import type { FeedbackCue } from "../lib/feedback.tsx";
+import { Button } from "./button.tsx";
+import type { ButtonProps } from "./button.tsx";
+import { DirectionProvider } from "./direction.tsx";
+import { ScrollArea } from "./scroll-area.tsx";
+
+/*
+ * The languages a code block highlights. Each grammar loads the first time a block uses it, so a
+ * language costs nothing until then. To add one, add a line with its Shiki grammar, for example
+ * `ruby: () => import("shiki/langs/ruby.mjs")`. https://shiki.style/languages lists them all.
+ */
+const grammars = {
+  bash: async () => await import("shiki/langs/shellscript.mjs"),
+  c: async () => await import("shiki/langs/c.mjs"),
+  csharp: async () => await import("shiki/langs/csharp.mjs"),
+  css: async () => await import("shiki/langs/css.mjs"),
+  diff: async () => await import("shiki/langs/diff.mjs"),
+  go: async () => await import("shiki/langs/go.mjs"),
+  html: async () => await import("shiki/langs/html.mjs"),
+  java: async () => await import("shiki/langs/java.mjs"),
+  javascript: async () => await import("shiki/langs/javascript.mjs"),
+  json: async () => await import("shiki/langs/json.mjs"),
+  jsx: async () => await import("shiki/langs/jsx.mjs"),
+  kotlin: async () => await import("shiki/langs/kotlin.mjs"),
+  markdown: async () => await import("shiki/langs/markdown.mjs"),
+  python: async () => await import("shiki/langs/python.mjs"),
+  rust: async () => await import("shiki/langs/rust.mjs"),
+  sql: async () => await import("shiki/langs/sql.mjs"),
+  swift: async () => await import("shiki/langs/swift.mjs"),
+  tsx: async () => await import("shiki/langs/tsx.mjs"),
+  typescript: async () => await import("shiki/langs/typescript.mjs"),
+  yaml: async () => await import("shiki/langs/yaml.mjs"),
+} satisfies Record<string, () => Promise<{ default: LanguageRegistration[] }>>;
+
+type Grammar = keyof typeof grammars;
+
+/* Short names people also write, as in Markdown code fences. */
+const aliases = {
+  cs: "csharp",
+  js: "javascript",
+  kt: "kotlin",
+  md: "markdown",
+  py: "python",
+  rs: "rust",
+  sh: "bash",
+  shell: "bash",
+  ts: "typescript",
+  yml: "yaml",
+  zsh: "bash",
+} as const satisfies Record<string, Grammar>;
+
+/** A language that a code block highlights. `text` shows the code without colors. */
+export type CodeLanguage = Grammar | keyof typeof aliases | "text";
+
+const labels: Record<Grammar | "text", string> = {
+  bash: "Shell",
+  c: "C",
+  csharp: "C#",
+  css: "CSS",
+  diff: "Diff",
+  go: "Go",
+  html: "HTML",
+  java: "Java",
+  javascript: "JavaScript",
+  json: "JSON",
+  jsx: "JSX",
+  kotlin: "Kotlin",
+  markdown: "Markdown",
+  python: "Python",
+  rust: "Rust",
+  sql: "SQL",
+  swift: "Swift",
+  text: "Text",
+  tsx: "TSX",
+  typescript: "TypeScript",
+  yaml: "YAML",
+};
+
+const isAlias = (name: string): name is keyof typeof aliases =>
+  Object.hasOwn(aliases, name);
+
+const isGrammar = (name: string): name is Grammar =>
+  Object.hasOwn(grammars, name);
+
+/* The grammar for a language name. A name Bloopy does not know shows as plain text. */
+const toGrammar = (language: CodeLanguage): Grammar | "text" => {
+  if (isAlias(language)) {
+    return aliases[language];
+  }
+
+  return isGrammar(language) ? language : "text";
+};
+
+/*
+ * Shiki's CSS variables theme names each token by its kind, such as a keyword or a string. Each
+ * kind maps to a Bloopy ink, so the colors follow light and dark mode and every theme preset.
+ */
+const tokenStyles = new Map([
+  ["var(--code-token-comment)", "text-muted-foreground italic"],
+  ["var(--code-token-constant)", "text-tangerine-ink"],
+  ["var(--code-token-function)", "text-sky-ink"],
+  ["var(--code-token-keyword)", "text-bubblegum-ink"],
+  ["var(--code-token-link)", "text-sky-ink underline"],
+  ["var(--code-token-punctuation)", "text-muted-foreground"],
+  ["var(--code-token-string)", "text-mint-ink"],
+  ["var(--code-token-string-expression)", "text-mint-ink"],
+]);
+
+let highlighter: Promise<HighlighterCore> | undefined;
+let readyHighlighter: HighlighterCore | undefined;
+const grammarLoads = new Map<Grammar, Promise<void>>();
+
+/* Shiki loads on first use, so a page without a code block never downloads it. */
+const createHighlighter = async () => {
+  const [shiki, { createJavaScriptRegexEngine }] = await Promise.all([
+    import("shiki/core"),
+    import("shiki/engine/javascript"),
+  ]);
+
+  readyHighlighter = await shiki.createHighlighterCore({
+    // The JavaScript engine needs no WebAssembly download.
+    engine: createJavaScriptRegexEngine({ forgiving: true }),
+    langs: [],
+    themes: [
+      shiki.createCssVariablesTheme({
+        name: "bloopy",
+        variablePrefix: "--code-",
+      }),
+    ],
+  });
+
+  return readyHighlighter;
+};
+
+const loadGrammar = async (grammar: Grammar) => {
+  let load = grammarLoads.get(grammar);
+
+  if (load === undefined) {
+    load = (async () => {
+      highlighter ??= createHighlighter();
+      const shiki = await highlighter;
+      await shiki.loadLanguage(grammars[grammar]);
+    })();
+
+    grammarLoads.set(grammar, load);
+  }
+
+  try {
+    await load;
+  } catch (error) {
+    // Let a failed download try again next time.
+    grammarLoads.delete(grammar);
+
+    if (readyHighlighter === undefined) {
+      highlighter = undefined;
+    }
+
+    throw error;
+  }
+};
+
+/* Recent results, so a block that renders again does not highlight its code again. */
+const tokenCache = new Map<string, ThemedToken[][]>();
+
+/* The tokens of each line, or `undefined` until Shiki and the grammar have loaded. */
+const tokenize = (code: string, grammar: Grammar) => {
+  const key = `${grammar}\n${code}`;
+  let tokens = tokenCache.get(key);
+
+  if (
+    tokens === undefined &&
+    readyHighlighter?.getLoadedLanguages().includes(grammar) === true
+  ) {
+    ({ tokens } = readyHighlighter.codeToTokens(code, {
+      lang: grammar,
+      theme: "bloopy",
+    }));
+
+    tokenCache.set(key, tokens);
+
+    if (tokenCache.size > 100) {
+      tokenCache.delete(tokenCache.keys().next().value ?? "");
+    }
+  }
+
+  return tokens;
+};
+
+/*
+ * Highlights the code. It returns `undefined` while the grammar loads, so the block shows plain
+ * code first, in the same lines, and colors it without moving anything.
+ */
+const useTokens = (code: string, grammar: Grammar | "text") => {
+  const [, rerender] = useReducer((count: number) => count + 1, 0);
+  const tokens = grammar === "text" ? undefined : tokenize(code, grammar);
+  const waiting = grammar !== "text" && tokens === undefined;
+
+  useEffect(() => {
+    let current = true;
+
+    const load = async () => {
+      if (grammar === "text" || !waiting) {
+        return;
+      }
+
+      try {
+        await loadGrammar(grammar);
+      } catch {
+        // The code stays readable without colors.
+        return;
+      }
+
+      if (current) {
+        rerender();
+      }
+    };
+
+    void load();
+
+    return () => {
+      current = false;
+    };
+  }, [grammar, waiting]);
+
+  return tokens;
+};
+
+interface CodeBlockContextValue {
+  code: string;
+  language: CodeLanguage;
+}
+
+const CodeBlockContext = createContext<CodeBlockContextValue | undefined>(
+  undefined
+);
+
+const useCodeBlock = (part: string) => {
+  const context = use(CodeBlockContext);
+
+  if (context === undefined) {
+    throw new Error(`${part} must be inside a CodeBlock.`);
+  }
+
+  return context;
+};
+
+export type CodeBlockProps = ComponentProps<"div"> & {
+  /** The code to show and copy. A newline at the end is dropped. */
+  code: string;
+  /** The language to highlight. `text` shows the code without colors. */
+  language?: CodeLanguage;
+};
+
+/**
+ * Code in a raised card, highlighted with the Bloopy candy inks. Put a `CodeBlockHeader` and a
+ * `CodeBlockContent` in it. The code always reads left to right, also on a right-to-left page.
+ */
+export const CodeBlock = ({
+  code,
+  language = "text",
+  className,
+  ...props
+}: CodeBlockProps) => {
+  const trimmed = code.replace(/\n+$/u, "");
+
+  const value = useMemo(
+    () => ({ code: trimmed, language }),
+    [trimmed, language]
+  );
+
+  return (
+    <CodeBlockContext value={value}>
+      <div
+        data-slot="code-block"
+        className={cn(
+          "chunky-static border-border bg-card text-card-foreground flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 [--chunky-depth:var(--press-depth-sm)]",
+          className
+        )}
+        {...props}
+      />
+    </CodeBlockContext>
+  );
+};
+
+export type CodeBlockHeaderProps = ComponentProps<"div">;
+
+/** The bar above the code, for a `CodeBlockTitle`, a `CodeBlockLanguage`, and a copy button. */
+export const CodeBlockHeader = ({
+  className,
+  ...props
+}: CodeBlockHeaderProps) => (
+  <div
+    data-slot="code-block-header"
+    className={cn(
+      "border-border bg-muted flex min-h-14 min-w-0 items-center gap-2 border-b-2 py-2 ps-4 pe-2",
+      className
+    )}
+    {...props}
+  />
+);
+
+export type CodeBlockTitleProps = ComponentProps<"span">;
+
+/** The name of the code, such as a file name. A long name ends with an ellipsis. */
+export const CodeBlockTitle = ({
+  className,
+  ...props
+}: CodeBlockTitleProps) => (
+  <span
+    data-slot="code-block-title"
+    className={cn(
+      "min-w-0 truncate font-mono text-sm font-bold [&_svg]:inline-block [&_svg]:size-4 [&_svg]:align-[-0.125em]",
+      className
+    )}
+    {...props}
+  />
+);
+
+export type CodeBlockLanguageProps = ComponentProps<"span">;
+
+/** A small pill with the name of the language, such as "Python". Pass children to name it yourself. */
+export const CodeBlockLanguage = ({
+  className,
+  children,
+  ...props
+}: CodeBlockLanguageProps) => {
+  const { language } = useCodeBlock("CodeBlockLanguage");
+
+  return (
+    <span
+      data-slot="code-block-language"
+      className={cn(
+        "bg-primary-soft text-primary-ink inline-flex h-7 shrink-0 items-center rounded-full px-3 text-xs font-extrabold whitespace-nowrap",
+        className
+      )}
+      {...props}
+    >
+      {children ?? labels[toGrammar(language)]}
+    </span>
+  );
+};
+
+const CopyIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.5}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="8.5" y="8.5" width="12" height="12" rx="3" />
+    <path d="M15.5 8.5V6.5a3 3 0 0 0-3-3h-6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2" />
+  </svg>
+);
+
+const CheckIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={3}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    className="animate-pop-in motion-reduce:animate-none"
+  >
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </svg>
+);
+
+export type CodeBlockCopyButtonProps = Omit<ButtonProps, "children" | "cue"> & {
+  /** The text to copy. It is the code of the block by default. */
+  value?: string;
+  /** The feedback cue to play when the code is copied. Pass `false` for none. */
+  cue?: FeedbackCue | false;
+  /** The button text. */
+  label?: ReactNode;
+  /** The button text after copying, which screen readers also announce. */
+  copiedLabel?: string;
+};
+
+/**
+ * A chunky button that copies the code. It turns into "Copied" for two seconds, plays a cue, and
+ * tells screen readers.
+ */
+export const CodeBlockCopyButton = ({
+  value,
+  cue = "pop",
+  label = "Copy",
+  copiedLabel = "Copied",
+  variant = "secondary",
+  size = "sm",
+  className,
+  onClick,
+  ...props
+}: CodeBlockCopyButtonProps) => {
+  const { code } = useCodeBlock("CodeBlockCopyButton");
+  const { play } = useFeedback();
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    let timer = 0;
+
+    if (copied) {
+      timer = window.setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    }
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [copied]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value ?? code);
+    } catch {
+      // The browser blocked the clipboard. People can still select the code.
+      return;
+    }
+
+    setCopied(true);
+
+    if (cue !== false) {
+      play(cue);
+    }
+  };
+
+  return (
+    <>
+      <Button
+        data-slot="code-block-copy-button"
+        variant={variant}
+        size={size}
+        // The cue plays once the code is on the clipboard, not on press.
+        cue={false}
+        className={cn("ms-auto", className)}
+        onClick={(event) => {
+          onClick?.(event);
+          void copy();
+        }}
+        {...props}
+      >
+        {copied ? <CheckIcon /> : <CopyIcon />}
+        {/* Both labels take the same cell, so the button keeps its width when the text changes. */}
+        <span className="grid">
+          <span
+            aria-hidden={copied ? "true" : undefined}
+            className={cn("col-start-1 row-start-1", copied && "invisible")}
+          >
+            {label}
+          </span>
+          <span
+            aria-hidden={copied ? undefined : "true"}
+            className={cn("col-start-1 row-start-1", !copied && "invisible")}
+          >
+            {copiedLabel}
+          </span>
+        </span>
+      </Button>
+      <span aria-live="polite" className="sr-only">
+        {copied ? copiedLabel : ""}
+      </span>
+    </>
+  );
+};
+
+const noLines: number[] = [];
+
+export type CodeBlockContentProps = Omit<ComponentProps<"pre">, "children"> & {
+  /** Shows a line number in front of each line. */
+  lineNumbers?: boolean;
+  /** The number of the first line, for a snippet from the middle of a file. */
+  startLine?: number;
+  /** Line numbers to mark, such as `[2, 3]`, counted from `startLine`. */
+  highlightLines?: number[];
+};
+
+/**
+ * The code itself. Long lines scroll sideways inside the block, so the page never does. It shows
+ * plain code at once and colors it when the language has loaded.
+ */
+export const CodeBlockContent = ({
+  lineNumbers = false,
+  startLine = 1,
+  highlightLines = noLines,
+  className,
+  ...props
+}: CodeBlockContentProps) => {
+  const { code, language } = useCodeBlock("CodeBlockContent");
+  const tokens = useTokens(code, toGrammar(language));
+  const marked = new Set(highlightLines);
+
+  const lines: Pick<ThemedToken, "content" | "color">[][] =
+    tokens ?? code.split("\n").map((content) => [{ content }]);
+
+  return (
+    // Code reads left to right in every language, so the scroll area does too.
+    <DirectionProvider direction="ltr">
+      <ScrollArea dir="ltr">
+        <pre
+          data-slot="code-block-content"
+          data-language={toGrammar(language)}
+          className={cn(
+            "text-foreground py-4 text-start font-mono text-sm leading-relaxed",
+            className
+          )}
+          {...props}
+        >
+          <code
+            className={cn(
+              "grid w-max min-w-full",
+              lineNumbers && "grid-cols-[auto_1fr]"
+            )}
+          >
+            {lines.map((line, index) => {
+              const number = startLine + index;
+              const highlighted = marked.has(number);
+
+              return (
+                <span
+                  // Lines have no identity other than their position.
+                  // oxlint-disable-next-line react/no-array-index-key
+                  key={index}
+                  data-slot="code-block-line"
+                  data-highlighted={highlighted ? "" : undefined}
+                  className={cn(
+                    "min-h-lh px-4",
+                    lineNumbers
+                      ? "col-span-full grid grid-cols-subgrid"
+                      : "block",
+                    highlighted &&
+                      "bg-primary-soft border-primary border-s-4 ps-3"
+                  )}
+                >
+                  {lineNumbers && (
+                    <span
+                      aria-hidden="true"
+                      className="text-muted-foreground pe-4 text-end tabular-nums select-none"
+                    >
+                      {number}
+                    </span>
+                  )}
+                  <span>
+                    {line.map((token, tokenIndex) => (
+                      <span
+                        // Tokens have no identity other than their position.
+                        // oxlint-disable-next-line react/no-array-index-key
+                        key={tokenIndex}
+                        className={tokenStyles.get(token.color ?? "")}
+                      >
+                        {token.content}
+                      </span>
+                    ))}
+                    {index < lines.length - 1 && "\n"}
+                  </span>
+                </span>
+              );
+            })}
+          </code>
+        </pre>
+      </ScrollArea>
+    </DirectionProvider>
+  );
+};

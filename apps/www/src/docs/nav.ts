@@ -66,6 +66,7 @@ export const docGroups: DocGroup[] = [
       { slug: "empty-state", title: "Empty state" },
       { slug: "alert", title: "Alert" },
       { slug: "speech-bubble", title: "Speech bubble" },
+      { slug: "code-block", title: "Code block" },
       { slug: "badge", title: "Badge" },
       { slug: "avatar", title: "Avatar" },
       { slug: "avatar-group", title: "Avatar group" },

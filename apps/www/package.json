@@ -16,8 +16,7 @@
     "@fontsource-variable/fredoka": "catalog:",
     "@fontsource-variable/nunito": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:",
-    "sugar-high": "catalog:"
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",
