@@ -795,6 +795,46 @@ export const registry = {
       files: ["src/components/copy-button.tsx"],
     },
     {
+      name: "typography",
+      type: "registry:ui",
+      title: "Typography",
+      description:
+        "Headings in the round display font with a level apart from the size, body text with sizes and tones, and Prose, which styles rendered Markdown or CMS HTML in the Bloopy look.",
+      files: ["src/components/typography.tsx"],
+    },
+    {
+      name: "aspect-ratio",
+      type: "registry:ui",
+      title: "Aspect ratio",
+      description:
+        "A box that keeps its shape as its width changes, for pictures, video, and lesson thumbnails.",
+      files: ["src/components/aspect-ratio.tsx"],
+    },
+    {
+      name: "table-of-contents",
+      type: "registry:ui",
+      title: "Table of contents",
+      description:
+        'Links to the headings of a long page, with the current section marked as people scroll. A sidebar list on a desktop and a collapsed "On this page" on a phone.',
+      files: ["src/components/table-of-contents.tsx"],
+    },
+    {
+      name: "tree-view",
+      type: "registry:ui",
+      title: "Tree view",
+      description:
+        "A nested list of branches that open and close, with guide lines, for a course outline, a file list, or docs navigation. Built from disclosures, so every row is a plain button or link.",
+      files: ["src/components/tree-view.tsx"],
+    },
+    {
+      name: "infinite-scroll",
+      type: "registry:ui",
+      title: "Infinite scroll",
+      description:
+        "Loads the next page as people scroll near the end of a list, with a spinner, an end message, and a Load more button for the keyboard and screen readers.",
+      files: ["src/components/infinite-scroll.tsx"],
+    },
+    {
       name: "lesson-complete",
       type: "registry:block",
       title: "Lesson complete",

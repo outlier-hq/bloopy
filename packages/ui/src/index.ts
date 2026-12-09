@@ -967,3 +967,53 @@ export type {
   CopyState,
   UseCopyToClipboardOptions,
 } from "./components/copy-button.tsx";
+
+export { Heading, Prose, Text } from "./components/typography.tsx";
+
+export type {
+  HeadingLevel,
+  HeadingProps,
+  HeadingSize,
+  ProseProps,
+  TextProps,
+  TextSize,
+  TextTone,
+} from "./components/typography.tsx";
+
+export { AspectRatio } from "./components/aspect-ratio.tsx";
+
+export type { AspectRatioProps } from "./components/aspect-ratio.tsx";
+
+export {
+  TableOfContents,
+  useHeadings,
+} from "./components/table-of-contents.tsx";
+
+export type {
+  TableOfContentsItem,
+  TableOfContentsProps,
+  TableOfContentsVariant,
+  UseHeadingsOptions,
+} from "./components/table-of-contents.tsx";
+
+export {
+  TreeView,
+  TreeViewBranch,
+  TreeViewItem,
+  TreeViewLink,
+  TreeViewPanel,
+  TreeViewTrigger,
+} from "./components/tree-view.tsx";
+
+export type {
+  TreeViewBranchProps,
+  TreeViewItemProps,
+  TreeViewLinkProps,
+  TreeViewPanelProps,
+  TreeViewProps,
+  TreeViewTriggerProps,
+} from "./components/tree-view.tsx";
+
+export { InfiniteScroll } from "./components/infinite-scroll.tsx";
+
+export type { InfiniteScrollProps } from "./components/infinite-scroll.tsx";

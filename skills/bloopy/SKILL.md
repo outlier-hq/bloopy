@@ -60,6 +60,8 @@ Use the table in `DESIGN.md`. The choices that agents get wrong most:
 - A big win is a `Celebration`. A small one is a reward `toast()`.
 - After "Check" in a lesson, show `AnswerFeedback` in place of the button. It plays the cue and moves focus, so do not do either yourself. A message that stays on a screen is an `Alert`, not a `toast()`.
 - An amount in a range, such as storage, is a `Meter`, not a `Progress`. One "Show more" section is a `Collapsible`; a set of sections is an `Accordion`.
+- A nested outline, such as units and lessons or a file list, is a `TreeView`. It is a list of disclosures, not an ARIA tree, so do not add `role="tree"` or arrow keys. Rendered Markdown goes in `Prose`, and its headings feed a `TableOfContents` through `useHeadings`.
+- A long feed loads more with `InfiniteScroll` around the `List`. Keep its Load more button: it is the keyboard and screen reader path.
 - Desktop data that only shows is a `Table` with `Pagination`. Data that people sort, search, or select is a `DataTable` from `useDataTable`. On a phone, a table scrolls sideways inside its card, so prefer a `List` when it has more than three columns.
 - A trend or a comparison is a chart: `ChartContainer` with a `config` of series colors (`var(--chart-1)` to `var(--chart-5)`), a Recharts chart inside, and `ChartBar`, `ChartLine`, or `ChartArea`. Give it a name and a sentence or a `Table` that says the same thing.
 - A desktop app navigates with a `Sidebar`, which becomes a sheet on phones. Search for any action is a `CommandPalette`. Show shortcuts with `Kbd`.

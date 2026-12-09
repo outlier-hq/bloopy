@@ -69,14 +69,20 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Navigate a desktop app with many sections | `Sidebar` (a sheet on phones) | A `TabBar` on desktop, or a `Sheet` you open only on phones |
 | Show the main links of a site header, with panels of links | `NavigationMenu` | A row of `Menu`s, or `Tabs` |
 | Show where a page sits in a deep tree, such as a lesson in a unit | `Breadcrumb` | A row of links divided by slashes |
+| Link to the sections of a long page, such as a docs page or a guide | `TableOfContents` | A list of links that you mark as current by hand |
 | Let people search for any action or page in a desktop app | `CommandPalette` | A `Combobox` that runs commands, or a search `Input` in a `Dialog` |
 | Show a keyboard shortcut | `Kbd` and `KbdGroup` | A `Badge`, or text in a `code` element |
 | Show code that people read or copy, such as a step in a coding lesson | `CodeBlock`, with a `CodeBlockCopyButton` | A `pre` you color by hand, or a `Card` with monospace text |
+| Write a title or body text outside a component | `Heading` with a `level`, and `Text` | A `div` with font classes, or a heading level picked for its size |
+| Show Markdown or CMS content, such as a lesson or a help article | `Prose` around the HTML | Classes on each element by hand, or `@tailwindcss/typography` |
+| Keep a picture, a video, or a thumbnail at one shape | `AspectRatio` with a `ratio` | A fixed height, or the padding trick |
 | Show a list of things people open, such as messages or lessons | `List` with `ListItemButton` or `ListItemLink` | A stack of `Card`s or `Button`s |
 | Offer quick actions on a list row, such as Archive and Delete | `SwipeItem` and `SwipeAction` in a `List` | A row of small icon buttons on every row |
 | Let people load new content at the top of a feed | `PullToRefresh` | A Refresh button alone, or the browser's own pull to refresh |
+| Load more of a long list as people scroll to its end, such as a feed | `InfiniteScroll` around the `List` | A scroll listener you write, or a list with no Load more button |
 | Let people open one of many answers or sections | `Accordion` | A list of `Card`s with a show-more button |
 | Let people open one section, such as "Show more" under a tip | `Collapsible` | An `Accordion` with one item, or a `Button` that swaps the text |
+| Show a nested outline that people open, such as units and lessons, folders, or docs pages | `TreeView` | Nested `Accordion`s, or a `role="tree"` you write by hand |
 | Set apart groups that space alone does not | `Separator` | A `div` with a border, or an `hr` styled by hand |
 | Show a phone sheet at half height that people can drag to full | `Sheet` with `snapPoints={[0.5, 1]}` | Two sheets of different heights |
 | Confirm that something happened | `toast()` | A `Dialog` |
