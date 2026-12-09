@@ -12,7 +12,7 @@ updated: 2026-12-09
 | Topic | Decision |
 | --- | --- |
 | Channel | A shadcn registry, served by the site at `<site>/r/<name>.json`. |
-| npm | Not for v0.1. `@bloopy/ui` stays private. A registry gives people the source, which suits a style library that they will change. Revisit when someone needs versioned updates. |
+| npm | Not in v0.1. `@bloopy/ui` stays private for now. The founder decided on 2026-12-09 that Bloopy will also ship as an npm package later. The registry stays the main channel, because it gives people the source of a style library that they will change. Package name and timing: TBD. |
 | Source | [`packages/ui/registry.ts`](../../packages/ui/registry.ts) lists each item and its files. A test fails when a component is missing from it. |
 | Build | [`apps/www/scripts/build-registry.ts`](../../apps/www/scripts/build-registry.ts) runs before every site build and dev server. The output in `apps/www/public/r/` is not committed. |
 | Links | Items link to each other by absolute URL. The build reads `BLOOPY_URL`. The default is the production site. |
