@@ -14,6 +14,7 @@ import { useFeedback } from "@/lib/feedback";
 import type { FeedbackCue } from "@/lib/feedback";
 
 import { CodeBlock, installCommand } from "../components/code-block.tsx";
+import { DemoFrame } from "../components/demo-frame.tsx";
 import { Code, H2, List, P } from "../components/prose.tsx";
 import { useSettings } from "../lib/settings.tsx";
 
@@ -499,6 +500,219 @@ export const App = () => (
   </>
 );
 
+const reactHookFormSample = `import { Controller, useForm } from "react-hook-form";
+
+import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldLabel, Input } from "@/components/ui/field";
+import { Form } from "@/components/ui/form";
+import { PasswordInput } from "@/components/ui/input-group";
+
+interface SignUpValues {
+  username: string;
+  password: string;
+}
+
+export const SignUp = () => {
+  const { control, handleSubmit, setError, formState } = useForm<SignUpValues>({
+    defaultValues: { username: "", password: "" },
+  });
+
+  const onSubmit = async (values: SignUpValues) => {
+    // Your server returns errors keyed by field name, such as { username: "That username is taken." }
+    const errors = await signUp(values);
+
+    for (const [name, message] of Object.entries(errors)) {
+      setError(name as keyof SignUpValues, { type: "server", message });
+    }
+  };
+
+  return (
+    <Form onSubmit={handleSubmit(onSubmit)}>
+      <Controller
+        name="username"
+        control={control}
+        rules={{ required: "Pick a username." }}
+        render={({ field, fieldState }) => (
+          <Field name={field.name} invalid={fieldState.invalid} touched={fieldState.isTouched} dirty={fieldState.isDirty}>
+            <FieldLabel>Username</FieldLabel>
+            <Input
+              ref={field.ref}
+              value={field.value}
+              onBlur={field.onBlur}
+              onValueChange={field.onChange}
+              autoComplete="username"
+            />
+            <FieldError match={fieldState.invalid}>{fieldState.error?.message}</FieldError>
+          </Field>
+        )}
+      />
+      <Controller
+        name="password"
+        control={control}
+        rules={{
+          required: "Choose a password.",
+          minLength: { value: 8, message: "Use at least 8 characters." },
+        }}
+        render={({ field, fieldState }) => (
+          <Field name={field.name} invalid={fieldState.invalid} touched={fieldState.isTouched} dirty={fieldState.isDirty}>
+            <FieldLabel>Password</FieldLabel>
+            <PasswordInput
+              ref={field.ref}
+              value={field.value}
+              onBlur={field.onBlur}
+              onValueChange={field.onChange}
+              autoComplete="new-password"
+            />
+            <FieldError match={fieldState.invalid}>{fieldState.error?.message}</FieldError>
+          </Field>
+        )}
+      />
+      <Button type="submit" block disabled={formState.isSubmitting}>
+        Create account
+      </Button>
+    </Form>
+  );
+};`;
+
+const tanStackFormSample = `import { useForm } from "@tanstack/react-form";
+
+import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldLabel, Input } from "@/components/ui/field";
+import { PasswordInput } from "@/components/ui/input-group";
+
+export const SignUp = () => {
+  const form = useForm({
+    defaultValues: { username: "", password: "" },
+    validators: {
+      // Runs on submit. Your server returns errors keyed by field name.
+      onSubmitAsync: async ({ value }) => {
+        const errors = await signUp(value);
+
+        return Object.keys(errors).length > 0 ? { fields: errors } : undefined;
+      },
+    },
+    onSubmit: () => {
+      // The server accepted the sign-up. Go to the next screen.
+    },
+  });
+
+  return (
+    <form
+      noValidate
+      className="flex flex-col gap-5"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+    >
+      <form.Field
+        name="username"
+        validators={{ onChange: ({ value }) => (value === "" ? "Pick a username." : undefined) }}
+      >
+        {(field) => (
+          <Field
+            name={field.name}
+            invalid={!field.state.meta.isValid}
+            touched={field.state.meta.isTouched}
+            dirty={field.state.meta.isDirty}
+          >
+            <FieldLabel>Username</FieldLabel>
+            <Input
+              value={field.state.value}
+              onBlur={field.handleBlur}
+              onValueChange={field.handleChange}
+              autoComplete="username"
+            />
+            <FieldError match={!field.state.meta.isValid}>
+              {field.state.meta.errors.join(" ")}
+            </FieldError>
+          </Field>
+        )}
+      </form.Field>
+      <form.Field
+        name="password"
+        validators={{
+          onChange: ({ value }) => (value.length < 8 ? "Use at least 8 characters." : undefined),
+        }}
+      >
+        {(field) => (
+          <Field
+            name={field.name}
+            invalid={!field.state.meta.isValid}
+            touched={field.state.meta.isTouched}
+            dirty={field.state.meta.isDirty}
+          >
+            <FieldLabel>Password</FieldLabel>
+            <PasswordInput
+              value={field.state.value}
+              onBlur={field.handleBlur}
+              onValueChange={field.handleChange}
+              autoComplete="new-password"
+            />
+            <FieldError match={!field.state.meta.isValid}>
+              {field.state.meta.errors.join(" ")}
+            </FieldError>
+          </Field>
+        )}
+      </form.Field>
+      <form.Subscribe selector={(state) => state.isSubmitting}>
+        {(isSubmitting) => (
+          <Button type="submit" block disabled={isSubmitting}>
+            Create account
+          </Button>
+        )}
+      </form.Subscribe>
+    </form>
+  );
+};`;
+
+const Forms = () => (
+  <>
+    <P>
+      Bloopy forms are native forms. The browser checks each field with rules
+      such as <Code>required</Code> and <Code>minLength</Code>, and Base UI
+      connects each error to its field. You need no form library. If your app
+      already uses one, Bloopy works with it too.
+    </P>
+    <H2>Sign up with Bloopy alone</H2>
+    <List
+      items={[
+        "Wrap the fields in a `Form`, and give each `Field` a `name`. `onFormSubmit` gets the values as an object, and runs only when every field is valid.",
+        "Add a `FieldError` with `match` for each rule, such as `valueMissing` or `tooShort`, to say what to fix.",
+        "When the server rejects a value, pass its errors to `errors`, keyed by name. A `FieldError` without `match` shows the message, and focus moves to the field. The error goes away when the person changes the field.",
+      ]}
+    />
+    <P>Try it: the username &ldquo;bloop&rdquo; is taken.</P>
+    <DemoFrame name="form" />
+    <H2>With React Hook Form</H2>
+    <P>
+      Wrap each field in a <Code>Controller</Code>. Pass its state to{" "}
+      <Code>Field</Code>, its value and handlers to the input, and its error to{" "}
+      <Code>FieldError</Code>. Show server errors with <Code>setError</Code>.
+      Pass <Code>ref</Code> so React Hook Form can focus the first invalid
+      field.
+    </P>
+    <CodeBlock code={reactHookFormSample} />
+    <H2>With TanStack Form</H2>
+    <P>
+      Render each field with <Code>form.Field</Code> and pass its state to{" "}
+      <Code>Field</Code> in the same way. Return server errors from an{" "}
+      <Code>onSubmitAsync</Code> validator. TanStack Form submits the form
+      itself, so use a plain <Code>form</Code> element, not <Code>Form</Code>.
+    </P>
+    <CodeBlock code={tanStackFormSample} />
+    <H2>Tips</H2>
+    <List
+      items={[
+        "Check on submit first, then on each change. Errors that appear while people are still typing feel like nagging.",
+        'Write errors that say how to fix the value: "Use at least 8 characters", not "Invalid password".',
+        "Group long forms with `Fieldset` and `FieldsetLegend`, and lists of checkboxes with `CheckboxGroup`.",
+        "Use `autoComplete` on every input, so phones and password managers can fill it.",
+      ]}
+    />
+  </>
+);
+
 const registriesConfig = `{
   "registries": {
     "@bloopy": "${__SITE_URL__}/r/{name}.json"
@@ -574,6 +788,11 @@ Install components with the shadcn CLI and follow the rules in DESIGN.md.`}
 );
 
 const guidePages = {
+  forms: {
+    body: Forms,
+    lede: "Build forms that check their fields and show server errors, with Bloopy alone or with React Hook Form or TanStack Form.",
+    title: "Forms",
+  },
   "for-agents": {
     body: ForAgents,
     lede: "Everything an AI agent needs to build with Bloopy and keep the style right.",

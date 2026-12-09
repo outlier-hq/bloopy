@@ -52,6 +52,7 @@ Use the table in `DESIGN.md`. The choices that agents get wrong most:
 - Overlays on phones are a `Sheet`. Extra actions go in a `Menu`, which becomes a sheet on phones. Pass `sheet` for an action sheet on every screen.
 - A quiz answer is a `ChoiceGroup`. A form option is a `RadioGroup`.
 - A setting that applies at once is a `Switch`. A form tick is a `Checkbox`.
+- A password is a `PasswordInput`, and a search is a `SearchInput`. A form that submits is a `Form` with a named `Field` for each control, and server errors go in its `errors`.
 - XP is an `XpBar`, a daily goal is a `ProgressRing`, and task progress is a `Progress`.
 - A quiz timer is a `Countdown`: your app lowers its `value` each second. A rating is a `Rating`, and an average is a `Rating` with `readOnly`.
 - A big win is a `Celebration`. A small one is a reward `toast()`.
