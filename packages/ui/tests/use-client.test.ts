@@ -34,9 +34,6 @@ const clientOnly = [
  */
 const isLanguagePack = (file: string) => file.startsWith("locales/");
 
-/* Other v0.13 pull requests own these files. Each one adds the directive there. */
-const ownedElsewhere = new Set(["components/streak.tsx"]);
-
 const needsDirective = (file: string) =>
   isLanguagePack(file) ||
   clientOnly.some((pattern) => pattern.test(read(file)));
@@ -46,12 +43,7 @@ const hasDirective = (file: string) => read(file).startsWith('"use client";\n');
 describe('"use client"', () => {
   it('starts every client file with "use client"', () => {
     expect(
-      files.filter(
-        (file) =>
-          !ownedElsewhere.has(file) &&
-          needsDirective(file) &&
-          !hasDirective(file)
-      )
+      files.filter((file) => needsDirective(file) && !hasDirective(file))
     ).toStrictEqual([]);
   });
 

@@ -36,9 +36,6 @@ const noElement =
 const collection =
   "It renders its children once for each item, and no element around them.";
 
-const otherPullRequest =
-  "Another v0.13 pull request owns this file and adds `render` there.";
-
 const responsive =
   "It renders a different element on a phone (a sheet) and on a desktop (a popup), so one `render` cannot fit both.";
 
@@ -66,7 +63,8 @@ const withoutRender: Record<PartsWithoutRender, string> = {
   BloopyProvider: noElement,
   CSPProvider: noElement,
   AutocompleteCollection: collection,
-  Calendar: otherPullRequest,
+  Calendar:
+    "react-day-picker renders the month grid and takes its own props, so there is no one element to swap.",
   Celebration: noElement,
   ChartArea: recharts,
   ChartBar: recharts,
@@ -90,7 +88,6 @@ const withoutRender: Record<PartsWithoutRender, string> = {
   Dialog: noElement,
   DirectionProvider: noElement,
   FeedbackProvider: noElement,
-  Flame: otherPullRequest,
   Leaderboard:
     "It is always an `ol`, because the order of the people is what it means.",
   LocaleProvider: noElement,
@@ -110,9 +107,8 @@ const withoutRender: Record<PartsWithoutRender, string> = {
   ResizablePanelGroup: resizable,
   Select: noElement,
   Sheet: noElement,
-  StreakCounter: otherPullRequest,
-  StreakWeek: otherPullRequest,
-  Textarea: otherPullRequest,
+  Textarea:
+    "Its props go to the native `textarea`, which must stay a `textarea` so the field can label it and count its text.",
   TimePicker: wholeControl,
   Toaster: noElement,
   ToolbarToggle:
