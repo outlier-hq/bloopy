@@ -51,6 +51,135 @@ export interface ComponentDoc {
 }
 
 const docs = {
+  accordion: {
+    demos: ["accordion", "accordion-multiple"],
+    item: "accordion",
+    lede: "Questions that open to show their answers. Each header sinks when you press it, and its panel springs open.",
+    notes: [
+      "Use it for FAQs, settings groups, and course outlines: content that people scan, then open one part of.",
+      "One panel opens at a time. Pass `multiple` to let several stay open.",
+      "Give each `AccordionItem` a `value`, then pass `defaultValue` or `value` to `Accordion` to choose which panels are open.",
+      "Keep the main action of a screen out of the panels. People may never open them.",
+      "Pass `hiddenUntilFound` so the browser's find in page can search and open closed panels.",
+    ],
+    baseUi: "accordion",
+    api: [
+      {
+        name: "Accordion",
+        baseUi: "Accordion.Root",
+        props: [
+          {
+            name: "defaultValue",
+            type: "any[]",
+            description:
+              "The values of the items that start open, when the accordion controls itself.",
+          },
+          {
+            name: "value",
+            type: "any[]",
+            description: "The values of the open items, when you control them.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: any[], details) => void",
+            description: "Called when an item opens or closes.",
+          },
+          {
+            name: "multiple",
+            type: "boolean",
+            default: "false",
+            description: "Lets more than one item stay open.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Stops every item from opening or closing.",
+          },
+          {
+            name: "hiddenUntilFound",
+            type: "boolean",
+            default: "false",
+            description:
+              "Keeps closed panels in the page, so find in page can open them.",
+          },
+        ],
+      },
+      {
+        name: "AccordionItem",
+        description: "One header and its panel.",
+        baseUi: "Accordion.Item",
+        props: [
+          {
+            name: "value",
+            type: "any",
+            description:
+              "Names the item, so you can open it from code. Without it, the item gets an id.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the header and stops it from opening.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean, details) => void",
+            description: "Called when this item opens or closes.",
+          },
+        ],
+      },
+      {
+        name: "AccordionTrigger",
+        description:
+          "The header: an `h3` with a chunky button inside, and a chevron that flips with a spring.",
+        baseUi: "Accordion.Trigger",
+        props: [
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none.",
+          },
+        ],
+      },
+      {
+        name: "AccordionPanel",
+        description:
+          "The content of an item. `className` styles the padded box inside the panel.",
+        baseUi: "Accordion.Panel",
+        props: [
+          {
+            name: "keepMounted",
+            type: "boolean",
+            default: "false",
+            description:
+              "Keeps the content in the page while the panel is closed.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Space Enter",
+        action:
+          "Opens or closes the focused panel. The header sinks while the key is down.",
+      },
+      {
+        keys: "Tab",
+        action: "Moves focus to the next header, or into an open panel.",
+      },
+      { keys: "Shift+Tab", action: "Moves focus back." },
+    ],
+    accessibility: [
+      "Each header is a `button` inside an `h3`. It has `aria-expanded`, and `aria-controls` points at its panel.",
+      "Each open panel has the `region` role and is named by its header.",
+      "Arrow keys do not move between headers, as the current ARIA Authoring Practices advise. Tab moves through them like any other buttons.",
+      "A disabled header is a disabled `button`, so it leaves the tab order.",
+      "With reduced motion, panels open at once and the chevron flips without a bounce.",
+    ],
+  },
   achievement: {
     demos: ["achievement"],
     item: "achievement",
@@ -776,6 +905,72 @@ const docs = {
       "With reduced motion, the dialog appears and goes away without the pop.",
     ],
   },
+  "empty-state": {
+    demos: ["empty-state", "empty-state-art"],
+    item: "empty-state",
+    lede: "What to show when there is nothing here yet: Bloop, a short title, what to do next, and a button to do it.",
+    notes: [
+      'Say what is missing and how to fill it: "No friends yet" and "Find friends", not "No data".',
+      "Match the mascot's mood to the moment: `sleepy` (the default) for nothing here yet, `sad` for an error, and `happy` or `cheer` for all done.",
+      "Put one main action in `EmptyStateActions`. Add a `ghost` button for a way out.",
+      "Pass children to `EmptyStateArt` to replace Bloop with your own picture or icon.",
+      "Wrap it in a `Card` to give it a surface, or place it on the page as it is.",
+    ],
+    api: [
+      {
+        name: "EmptyState",
+        description:
+          "The centered column that holds the other parts. It takes every `div` prop.",
+        props: [],
+      },
+      {
+        name: "EmptyStateArt",
+        description:
+          "The art at the top. It shows a floating Bloop by default.",
+        props: [
+          {
+            name: "mood",
+            type: '"happy" | "cheer" | "wow" | "sad" | "sleepy"',
+            default: '"sleepy"',
+            description: "The mood of the default mascot.",
+          },
+          {
+            name: "color",
+            type: '"grape" | "bubblegum" | "tangerine" | "lemon" | "mint" | "sky"',
+            default: '"grape"',
+            description: "The color of the default mascot.",
+          },
+          {
+            name: "children",
+            type: "ReactNode",
+            description: "Your own art. It replaces the mascot.",
+          },
+        ],
+      },
+      {
+        name: "EmptyStateTitle",
+        description: "The title, as an `h3`.",
+        props: [],
+      },
+      {
+        name: "EmptyStateDescription",
+        description: "One or two sentences about what to do next.",
+        props: [],
+      },
+      {
+        name: "EmptyStateActions",
+        description:
+          "Holds the buttons. On phones they stack and fill the width.",
+        props: [],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "The title is an `h3`, so screen reader users can jump to it by heading.",
+      "The default mascot is decoration, so screen readers skip it. When you pass art that carries meaning, give it alt text.",
+      "With reduced motion, Bloop stops floating and blinking.",
+    ],
+  },
   field: {
     demos: ["field"],
     item: "field",
@@ -1022,6 +1217,70 @@ const docs = {
       "The number is a text box that screen readers announce as a number field.",
       'The buttons are named "Decrease" and "Increase". Change the names with `decrementLabel` and `incrementLabel`.',
       "At `min` or `max`, the button at that end is disabled.",
+    ],
+  },
+  "number-ticker": {
+    demos: ["number-ticker"],
+    item: "number-ticker",
+    lede: "A number that counts up to its value, then bumps. Use it for XP, coins, gems, and streaks.",
+    notes: [
+      "It counts when `value` changes. Pass `from={0}` to count up when it first appears, such as on a lesson-complete screen.",
+      "It formats with `Intl.NumberFormat`. Pass `locale` and `format` for other languages, currencies, or percentages.",
+      "With feedback on, it ticks while it counts. It ticks only when `value` changes, never when it first appears. Pass `cue={false}` to turn it off.",
+      'Put a label next to it, visible or `sr-only`, such as "XP" or "gems". A number alone does not say what it counts.',
+      "With reduced motion, it jumps straight to the value.",
+    ],
+    api: [
+      {
+        name: "NumberTicker",
+        description: "A `span`. It takes every `span` prop except `children`.",
+        props: [
+          {
+            name: "value",
+            type: "number",
+            description:
+              "The number to show. When it changes, the ticker counts to it.",
+          },
+          {
+            name: "from",
+            type: "number",
+            default: "value",
+            description:
+              "The number to count from when the ticker first appears.",
+          },
+          {
+            name: "duration",
+            type: "number",
+            default: "900",
+            description: "How long one count takes, in milliseconds.",
+          },
+          {
+            name: "locale",
+            type: "string",
+            description:
+              "The locale for `Intl.NumberFormat`. The default is the browser's.",
+          },
+          {
+            name: "format",
+            type: "Intl.NumberFormatOptions",
+            description:
+              'Options for `Intl.NumberFormat`, such as `{ style: "percent" }`.',
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Ticks while it counts after `value` changes. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "Screen readers read only the final value. The counting digits have `aria-hidden`, and a visually hidden copy of the final value sits beside them.",
+      'It does not announce changes on its own, because the action that changed the number usually announces its result, for example with a toast. To announce the new value, wrap the ticker and its label in an element with `role="status"`. The hidden copy changes once, so screen readers hear the final value and not each frame.',
+      "The digits use tabular numbers, and the ticker keeps the width of the larger number, so the text around it does not jump.",
     ],
   },
   popover: {
@@ -1549,12 +1808,16 @@ const docs = {
     ],
   },
   sheet: {
-    demos: ["sheet"],
+    demos: ["sheet", "sheet-snap-points"],
     item: "sheet",
     lede: "A panel that slides up from the bottom. Swipe it down to close it.",
     notes: [
       "Sheets are the best overlay on phones, because thumbs can reach them.",
       "The sheet keeps clear of the home indicator on phones with no home button.",
+      "Pass `snapPoints` to stop the sheet at set heights, for example `[0.5, 1]` for half and full height. Numbers up to 1 are parts of the screen height. Larger numbers, and strings in `px` or `rem`, are fixed heights.",
+      "Make `1` the last snap point. Below it, dragging up grows the sheet. At `1`, the content scrolls.",
+      "The sheet opens at the first snap point and goes back to it when it closes. Use `snapPoint` and `onSnapPointChange` to control it.",
+      "Keep the main action in the part that shows at the first snap point, so people who use a keyboard can see it too.",
     ],
     baseUi: "drawer",
     api: [
@@ -1579,6 +1842,28 @@ const docs = {
             name: "onOpenChange",
             type: "(open: boolean, details) => void",
             description: "Called when the sheet opens or closes.",
+          },
+          {
+            name: "snapPoints",
+            type: "(number | string)[]",
+            description:
+              "Heights where the sheet stops, lowest first. Numbers up to 1 are parts of the screen height. Make `1` the last one.",
+          },
+          {
+            name: "defaultSnapPoint",
+            type: "number | string | null",
+            description:
+              "The height the sheet opens at, when it controls itself. The default is the first snap point.",
+          },
+          {
+            name: "snapPoint",
+            type: "number | string | null",
+            description: "The current snap point, when you control it.",
+          },
+          {
+            name: "onSnapPointChange",
+            type: "(snapPoint, details) => void",
+            description: "Called when the sheet snaps to another height.",
           },
         ],
       },

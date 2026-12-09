@@ -39,17 +39,21 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Show options or detail on a phone | `Sheet` | `Dialog` or `Popover` |
 | Name an icon control | `Tooltip` | `Popover` |
 | Show detail people read or use | `Popover` | `Tooltip` |
+| Let people open one of many answers or sections | `Accordion` | A list of `Card`s with a show-more button |
+| Show a phone sheet at half height that people can drag to full | `Sheet` with `snapPoints={[0.5, 1]}` | Two sheets of different heights |
 | Confirm that something happened | `toast()` | A `Dialog` |
 | Navigate a phone app | `TabBar` and `TabBarItem` | `Tabs` |
 | Switch between views of the same thing | `Tabs` | `TabBar` |
 | Show a status or a count | `Badge` | A small `Button` |
 | Show progress through a task | `Progress` | `XpBar` |
 | Show experience points | `XpBar` | `Progress` |
+| Count up XP, coins, or gems after a win | `NumberTicker` | A plain number that jumps |
 | Show days in a row | `StreakCounter` and `StreakWeek` | A `Badge` with a number |
 | Show a milestone | `Achievement` or `AchievementBadge` | A `Card` with an icon |
 | Mark a big win | `Celebration` | `confetti()` with no message |
 | Add a small burst of joy | `confetti()` | `Celebration` |
-| Fill an empty state or cheer someone on | `Mascot` | A stock illustration |
+| Fill a screen or list that has nothing in it yet | `EmptyState` | A bare `Mascot` and a line of text |
+| Cheer someone on | `Mascot` | A stock illustration |
 
 ## Buttons
 

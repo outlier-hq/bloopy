@@ -123,6 +123,22 @@ export const registry = {
       files: ["src/components/card.tsx"],
     },
     {
+      name: "accordion",
+      type: "registry:ui",
+      title: "Accordion",
+      description:
+        "Chunky headers that sink when pressed and panels that spring open.",
+      files: ["src/components/accordion.tsx"],
+    },
+    {
+      name: "empty-state",
+      type: "registry:ui",
+      title: "Empty state",
+      description:
+        "Bloop, a title, a description, and a next step for a screen with nothing in it yet.",
+      files: ["src/components/empty-state.tsx"],
+    },
+    {
       name: "choice-group",
       type: "registry:ui",
       title: "Choice group",
@@ -221,6 +237,14 @@ export const registry = {
       title: "XP bar",
       description: "An experience bar that floats a +XP chip when XP goes up.",
       files: ["src/components/xp-bar.tsx"],
+    },
+    {
+      name: "number-ticker",
+      type: "registry:ui",
+      title: "Number ticker",
+      description:
+        "A number that counts up to its value and bumps, for XP, coins, and streaks.",
+      files: ["src/components/number-ticker.tsx"],
     },
     {
       name: "streak",

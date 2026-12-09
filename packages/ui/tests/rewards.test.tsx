@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import {
   afterEach,
   beforeEach,
@@ -11,7 +11,9 @@ import {
 import {
   Achievement,
   Celebration,
+  FeedbackProvider,
   Mascot,
+  NumberTicker,
   StreakCounter,
   XpBar,
   confetti,
@@ -84,5 +86,163 @@ describe("reward kit", () => {
     expect(container.querySelector("svg")?.getAttribute("aria-hidden")).toBe(
       "true"
     );
+  });
+});
+
+/* The digits people see. The sizer is invisible, and the final value is for screen readers. */
+const visibleText = (container: HTMLElement) =>
+  container.querySelector("[aria-hidden='true']:not(.invisible)")?.textContent;
+
+const stubReducedMotion = (matches: boolean) => {
+  vi.stubGlobal(
+    "matchMedia",
+    vi.fn<
+      (
+        query: string
+      ) => Pick<
+        MediaQueryList,
+        "matches" | "addEventListener" | "removeEventListener"
+      >
+    >(() => ({
+      addEventListener: vi.fn<MediaQueryList["addEventListener"]>(),
+      matches,
+      removeEventListener: vi.fn<MediaQueryList["removeEventListener"]>(),
+    }))
+  );
+};
+
+describe(NumberTicker, () => {
+  let frames: FrameRequestCallback[] = [];
+
+  /* Runs the frames that are waiting, at the given time in milliseconds. */
+  const runFrames = (time: number) => {
+    const waiting = frames;
+    frames = [];
+    act(() => {
+      for (const frame of waiting) {
+        frame(time);
+      }
+    });
+  };
+
+  beforeEach(() => {
+    frames = [];
+    stubReducedMotion(false);
+    vi.stubGlobal(
+      "requestAnimationFrame",
+      vi.fn<(frame: FrameRequestCallback) => number>((frame) => {
+        frames.push(frame);
+
+        return frames.length;
+      })
+    );
+    vi.stubGlobal("cancelAnimationFrame", vi.fn<(id: number) => void>());
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+    Reflect.deleteProperty(navigator, "vibrate");
+  });
+
+  it("counts up to a new value", () => {
+    const { container, rerender } = render(
+      <NumberTicker value={0} locale="en-US" />
+    );
+
+    rerender(<NumberTicker value={1000} locale="en-US" />);
+    runFrames(0);
+
+    expect(visibleText(container)).toBe("0");
+
+    runFrames(300);
+    const halfway = Number(visibleText(container)?.replaceAll(",", ""));
+
+    expect(halfway).toBeGreaterThan(0);
+    expect(halfway).toBeLessThan(1000);
+
+    runFrames(900);
+
+    expect(visibleText(container)).toBe("1,000");
+  });
+
+  it("gives screen readers only the final value", () => {
+    const { container, rerender } = render(
+      <NumberTicker value={0} locale="en-US" />
+    );
+
+    rerender(<NumberTicker value={1500} locale="en-US" />);
+    runFrames(0);
+    runFrames(300);
+
+    expect(visibleText(container)).not.toBe("1,500");
+    expect(screen.getByText("1,500", { selector: ".sr-only" })).toBeTruthy();
+    // Everything else is hidden from screen readers.
+    expect(
+      container.querySelectorAll(":scope > span > :not([aria-hidden='true'])")
+    ).toHaveLength(1);
+  });
+
+  it("counts from `from` when it appears", () => {
+    const { container } = render(
+      <NumberTicker from={0} value={25} locale="en-US" />
+    );
+
+    expect(visibleText(container)).toBe("0");
+
+    runFrames(0);
+    runFrames(900);
+
+    expect(visibleText(container)).toBe("25");
+  });
+
+  it("jumps to the value when motion is reduced", () => {
+    stubReducedMotion(true);
+
+    const { container, rerender } = render(
+      <NumberTicker value={10} locale="en-US" />
+    );
+
+    rerender(<NumberTicker value={20} locale="en-US" />);
+
+    // No frame has run, and the new value already shows.
+    expect(visibleText(container)).toBe("20");
+  });
+
+  it("formats with the locale and options", () => {
+    render(
+      <NumberTicker value={0.5} locale="en-US" format={{ style: "percent" }} />
+    );
+
+    expect(screen.getByText("50%", { selector: ".sr-only" })).toBeTruthy();
+  });
+
+  it("ticks when the value changes, but not when it appears", () => {
+    const vibrate = vi.fn<(pattern: VibratePattern) => boolean>(() => true);
+    Object.defineProperty(navigator, "vibrate", {
+      configurable: true,
+      value: vibrate,
+    });
+
+    const { rerender } = render(
+      <FeedbackProvider haptics>
+        <NumberTicker from={0} value={5} />
+      </FeedbackProvider>
+    );
+
+    runFrames(0);
+    runFrames(900);
+
+    expect(vibrate).not.toHaveBeenCalled();
+
+    rerender(
+      <FeedbackProvider haptics>
+        <NumberTicker from={0} value={50} />
+      </FeedbackProvider>
+    );
+    runFrames(0);
+    runFrames(100);
+
+    expect(vibrate).toHaveBeenCalledWith(4);
   });
 });

@@ -1,15 +1,27 @@
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
+import { createContext, use } from "react";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 
 type WithClassName<T> = Omit<T, "className"> & { className?: string };
 
+/* Whether the sheet has snap points. Its content scrolls only at the top snap point. */
+const SheetSnapContext = createContext(false);
+
+export type SheetProps<Payload = unknown> = BaseDrawer.Root.Props<Payload>;
+
 /**
  * A bottom sheet. It slides up from the bottom edge, and people swipe it down to close it.
- * It is the default overlay on phones.
+ * It is the default overlay on phones. Pass `snapPoints` to stop it at set heights, such as
+ * `[0.5, 1]` for half and full height. People drag it up to the next height, and its content
+ * scrolls once it reaches `1`.
  */
-export const Sheet = BaseDrawer.Root;
+export const Sheet = <Payload,>(props: SheetProps<Payload>) => (
+  <SheetSnapContext value={(props.snapPoints?.length ?? 0) > 0}>
+    <BaseDrawer.Root {...props} />
+  </SheetSnapContext>
+);
 
 /** Opens the sheet. Use `render={<Button />}` to make it a Bloopy button. */
 export const SheetTrigger = BaseDrawer.Trigger;
@@ -18,38 +30,54 @@ export type SheetContentProps = WithClassName<
   ComponentProps<typeof BaseDrawer.Popup>
 >;
 
-/** The sheet panel, with its backdrop and a grab handle. It keeps clear of the home indicator. */
+/**
+ * The sheet panel, with its backdrop and a grab handle. It keeps clear of the home indicator.
+ * The content scrolls under the handle, so people can always drag the sheet by its top.
+ */
 export const SheetContent = ({
   className,
   children,
   ...props
-}: SheetContentProps) => (
-  <BaseDrawer.Portal>
-    <BaseDrawer.Backdrop className="bg-overlay ease-smooth fixed inset-0 z-50 min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-(--duration-enter) data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*300ms)] data-starting-style:opacity-0 data-swiping:duration-0" />
-    <BaseDrawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
-      <BaseDrawer.Popup
-        className={cn(
-          // The popup reaches 3rem below the screen, so the spring overshoot never shows a gap.
-          "border-border bg-popover text-popover-foreground -mb-12 flex max-h-[calc(85dvh+3rem)] w-full max-w-lg flex-col overflow-y-auto overscroll-contain rounded-t-[2rem] border-2 border-b-0 px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px)+3rem)] outline-none",
-          "[transform:translateY(var(--drawer-swipe-movement-y))] shadow-[0_-6px_0_0_var(--card-edge)]",
-          "ease-spring-soft transition-transform duration-[500ms] data-swiping:select-none",
-          "data-starting-style:[transform:translateY(100%)]",
-          "data-ending-style:ease-smooth data-ending-style:[transform:translateY(100%)] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*350ms)]",
-          className
-        )}
-        {...props}
-      >
-        <div
-          aria-hidden="true"
-          className="bg-border mx-auto mb-4 h-1.5 w-12 shrink-0 rounded-full"
-        />
-        <BaseDrawer.Content className="flex flex-col gap-4">
-          {children}
-        </BaseDrawer.Content>
-      </BaseDrawer.Popup>
-    </BaseDrawer.Viewport>
-  </BaseDrawer.Portal>
-);
+}: SheetContentProps) => {
+  const snapping = use(SheetSnapContext);
+
+  return (
+    <BaseDrawer.Portal>
+      {/* The backdrop fades only to 40% while swiping. Below the top snap point the sheet is still
+        modal, so the page behind it stays dimmed. Closing fades it out the rest of the way. */}
+      <BaseDrawer.Backdrop className="bg-overlay ease-smooth fixed inset-0 z-50 min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress)*0.6)] transition-opacity duration-(--duration-enter) data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*300ms)] data-starting-style:opacity-0 data-swiping:duration-0" />
+      <BaseDrawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
+        <BaseDrawer.Popup
+          className={cn(
+            // The popup reaches 3rem below the screen, so the spring overshoot never shows a gap.
+            "group/sheet border-border bg-popover text-popover-foreground -mb-12 flex max-h-[calc(85dvh+3rem)] w-full max-w-lg flex-col rounded-t-[2rem] border-2 border-b-0 pt-3 outline-none",
+            // Base UI measures snap points against the whole popup, so take the 3rem back off the
+            // snap offset. Without snap points the offset is 0 and max() keeps it at 0.
+            "[transform:translateY(calc(max(0px,var(--drawer-snap-point-offset)_-_3rem)_+_var(--drawer-swipe-movement-y)))] shadow-[0_-6px_0_0_var(--card-edge)]",
+            "ease-spring-soft transition-transform duration-[500ms] data-swiping:select-none",
+            "data-starting-style:[transform:translateY(100%)]",
+            "data-ending-style:ease-smooth data-ending-style:[transform:translateY(100%)] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*350ms)]",
+            className
+          )}
+          {...props}
+        >
+          <div aria-hidden="true" className="flex shrink-0 justify-center pb-3">
+            <div className="bg-border h-1.5 w-12 rounded-full" />
+          </div>
+          <BaseDrawer.Content
+            className={cn(
+              "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-5 pt-1 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px)+3rem)]",
+              // Below the top snap point, dragging up grows the sheet instead of scrolling it.
+              snapping && "group-not-data-expanded/sheet:overflow-y-hidden"
+            )}
+          >
+            {children}
+          </BaseDrawer.Content>
+        </BaseDrawer.Popup>
+      </BaseDrawer.Viewport>
+    </BaseDrawer.Portal>
+  );
+};
 
 export const SheetTitle = ({
   className,
