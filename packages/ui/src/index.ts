@@ -733,6 +733,43 @@ export type {
 } from "./components/pagination.tsx";
 
 export {
+  DataTable,
+  DataTableCell,
+  DataTableColumnToggle,
+  DataTableContent,
+  DataTableFooter,
+  DataTableHead,
+  DataTablePagination,
+  DataTableSearch,
+  DataTableSelectAll,
+  DataTableSelectRow,
+  DataTableSelectionCount,
+  DataTableSortButton,
+  DataTableToolbar,
+  dataTableFeatures,
+  useDataTable,
+  useDataTableContext,
+} from "./components/data-table.tsx";
+
+export type {
+  DataTableCellProps,
+  DataTableColumnDef,
+  DataTableColumnMeta,
+  DataTableColumnToggleProps,
+  DataTableContentProps,
+  DataTableFeatures,
+  DataTableHeadProps,
+  DataTableInstance,
+  DataTableOptions,
+  DataTableProps,
+  DataTableSearchProps,
+  DataTableSelectAllProps,
+  DataTableSelectRowProps,
+  DataTableSelectionCountProps,
+  DataTableSortButtonProps,
+} from "./components/data-table.tsx";
+
+export {
   Toolbar,
   ToolbarButton,
   ToolbarGroup,

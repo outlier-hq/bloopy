@@ -101,6 +101,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Let Bloop, or a tutor, say something | `SpeechBubble` next to a `Mascot` or an `Avatar` | A `Card` or a `Tooltip` |
 | Show the end of a lesson | The `lesson-complete` block | A `Celebration` on top of the lesson |
 | Show data people compare across rows and columns, on a desktop screen | `Table` | A grid of `div`s, or a `List` with columns |
+| Let people sort, search, select, or hide the columns of data | `DataTable` with `useDataTable` | A `Table` with sort and filter state you wire by hand |
 | Move through the pages of a long list or table | `Pagination` | A row of `Button`s, or Previous and Next alone |
 | Group tools that act on one thing, such as Bold and Undo | `Toolbar` with `ToolbarToggle` and `ToolbarButton` | A row of `ToggleButton`s and `IconButton`s |
 | Preview a profile or a lesson behind a link, on hover | `PreviewCard` | A `Tooltip` with rich content, or a `Popover` that opens on hover |
