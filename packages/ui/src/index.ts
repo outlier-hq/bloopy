@@ -40,9 +40,27 @@ export type {
   StreakWeekProps,
 } from "./components/streak.tsx";
 
+export { NumberTicker } from "./components/number-ticker.tsx";
+
+export type { NumberTickerProps } from "./components/number-ticker.tsx";
+
 export { XpBar } from "./components/xp-bar.tsx";
 
 export type { XpBarProps } from "./components/xp-bar.tsx";
+
+export {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "./components/accordion.tsx";
+
+export type {
+  AccordionItemProps,
+  AccordionPanelProps,
+  AccordionProps,
+  AccordionTriggerProps,
+} from "./components/accordion.tsx";
 
 export { Avatar } from "./components/avatar.tsx";
 
@@ -60,6 +78,16 @@ export {
   CardHeader,
   CardTitle,
 } from "./components/card.tsx";
+
+export {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateArt,
+  EmptyStateDescription,
+  EmptyStateTitle,
+} from "./components/empty-state.tsx";
+
+export type { EmptyStateArtProps } from "./components/empty-state.tsx";
 
 export { Choice, ChoiceGroup } from "./components/choice-group.tsx";
 
@@ -105,7 +133,7 @@ export {
   SheetTrigger,
 } from "./components/sheet.tsx";
 
-export type { SheetContentProps } from "./components/sheet.tsx";
+export type { SheetContentProps, SheetProps } from "./components/sheet.tsx";
 
 export { TabBar, TabBarItem } from "./components/tab-bar.tsx";
 

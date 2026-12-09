@@ -1,0 +1,175 @@
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import type { ComponentProps } from "react";
+
+import { cn } from "../lib/cn.ts";
+import { useFeedback } from "../lib/feedback.tsx";
+
+export type NumberTickerProps = Omit<ComponentProps<"span">, "children"> & {
+  /** The number to show. When it changes, the ticker counts to it. */
+  value: number;
+  /**
+   * The number to count from when the ticker first appears. By default it starts at `value`, so
+   * it only counts when `value` changes. Pass `0` to count up as soon as it appears.
+   */
+  from?: number;
+  /** How long one count takes, in milliseconds. */
+  duration?: number;
+  /** The locale for `Intl.NumberFormat`, for example `"de-DE"`. The default is the browser's. */
+  locale?: string;
+  /**
+   * Options for `Intl.NumberFormat`, for example `{ style: "percent" }`. Define the object outside
+   * the component, so the formatter is not rebuilt on each frame.
+   */
+  format?: Intl.NumberFormatOptions;
+  /**
+   * Plays a quick tick while it counts, like coins dropping into a jar. It plays when `value`
+   * changes, not when the ticker first appears. Needs a FeedbackProvider.
+   */
+  cue?: boolean;
+};
+
+/* The shortest gap between two ticks, so a fast count sounds like a ratchet and not a buzz. */
+const tickGap = 70;
+
+/* A fast start and a soft landing. The bump at the end adds the spring. */
+const easeOut = (progress: number) =>
+  progress >= 1 ? 1 : 1 - 2 ** (-10 * progress);
+
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+const subscribeToReducedMotion = (onChange: () => void) => {
+  const query = window.matchMedia(reducedMotionQuery);
+  query.addEventListener("change", onChange);
+
+  return () => {
+    query.removeEventListener("change", onChange);
+  };
+};
+
+const getReducedMotion = () => window.matchMedia(reducedMotionQuery).matches;
+
+const getServerReducedMotion = () => false;
+
+/**
+ * A number that counts up or down to its value, then bumps. Use it for XP, coins, gems, and
+ * streak days. Screen readers read only the final value, never the numbers in between.
+ */
+export const NumberTicker = ({
+  value,
+  from,
+  duration = 900,
+  locale,
+  format,
+  cue = true,
+  className,
+  ...props
+}: NumberTickerProps) => {
+  const { play } = useFeedback();
+
+  const reducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotion,
+    getServerReducedMotion
+  );
+
+  const jump = reducedMotion || duration <= 0;
+  const [shown, setShown] = useState(from ?? value);
+  const [landings, setLandings] = useState(0);
+  const current = useRef(from ?? value);
+  const previous = useRef<number>(undefined);
+
+  const formatter = useMemo(
+    () => new Intl.NumberFormat(locale, format),
+    [locale, format]
+  );
+
+  useEffect(() => {
+    const start = current.current;
+
+    // A change after the first render, and not the first count. Strict mode runs effects twice.
+    const withCue =
+      cue && previous.current !== undefined && previous.current !== value;
+
+    previous.current = value;
+    let frame = 0;
+
+    if (jump || start === value) {
+      // Nothing to count. Keep the state in step with the value for when motion comes back.
+      current.current = value;
+      frame = requestAnimationFrame(() => {
+        setShown(value);
+      });
+
+      if (withCue) {
+        play("tick");
+      }
+    } else {
+      const whole = Number.isInteger(start) && Number.isInteger(value);
+      let startTime: number | undefined;
+      let lastTick = Number.NEGATIVE_INFINITY;
+      let lastShown = start;
+
+      const step = (time: number) => {
+        startTime ??= time;
+        const progress = Math.min((time - startTime) / duration, 1);
+        const raw = start + (value - start) * easeOut(progress);
+        const next = whole ? Math.round(raw) : raw;
+        current.current = raw;
+        setShown(next);
+
+        if (withCue && next !== lastShown && time - lastTick >= tickGap) {
+          play("tick");
+          lastTick = time;
+        }
+
+        lastShown = next;
+
+        if (progress < 1) {
+          frame = requestAnimationFrame(step);
+        } else {
+          current.current = value;
+          setLandings((count) => count + 1);
+        }
+      };
+
+      frame = requestAnimationFrame(step);
+    }
+
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, [value, duration, jump, cue, play]);
+
+  const text = formatter.format(jump ? value : shown);
+  const final = formatter.format(value);
+  // Reserve the width of the wider number, so the text around it does not jump while it counts up.
+  const widest = text.length > final.length ? text : final;
+
+  return (
+    <span
+      className={cn("relative inline-grid tabular-nums", className)}
+      {...props}
+    >
+      <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+        {widest}
+      </span>
+      <span
+        key={landings}
+        aria-hidden="true"
+        className={cn(
+          "col-start-1 row-start-1",
+          landings > 0 && "motion-safe:animate-bump"
+        )}
+      >
+        {text}
+      </span>
+      <span className="sr-only">{final}</span>
+    </span>
+  );
+};
