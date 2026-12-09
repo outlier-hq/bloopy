@@ -148,6 +148,17 @@ const GitHubLink = () => (
   </a>
 );
 
+/* Small screens have no room for these in the header, so the menu sheet holds them there. */
+const Settings = () => (
+  <>
+    <SoundToggle />
+    <Suspense fallback={<LanguageMenuPlaceholder />}>
+      <LanguageMenu />
+    </Suspense>
+    <DirectionToggle />
+  </>
+);
+
 const menuItem = cn(
   buttonStyles({ block: true, size: "lg", variant: "secondary" }),
   "justify-start"
@@ -174,11 +185,9 @@ export const SiteHeader = () => {
           ))}
         </nav>
         <SiteSearch />
-        <SoundToggle />
-        <Suspense fallback={<LanguageMenuPlaceholder />}>
-          <LanguageMenu />
-        </Suspense>
-        <DirectionToggle />
+        <span className="hidden items-center gap-2 sm:inline-flex">
+          <Settings />
+        </span>
         <ThemeToggle />
         <span className="hidden md:inline-flex">
           <GitHubLink />
@@ -217,6 +226,10 @@ export const SiteHeader = () => {
                 className={menuItem}
               />
             </nav>
+            <fieldset className="mt-4 flex min-w-0 items-center gap-2 border-0 p-0 sm:hidden">
+              <legend className="sr-only">Settings</legend>
+              <Settings />
+            </fieldset>
           </SheetContent>
         </Sheet>
       </div>
