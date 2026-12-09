@@ -63,6 +63,8 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Show a short wait, such as saving | `Spinner` | A `Skeleton`, or text that says "Loading..." |
 | Show progress through a task | `Progress` | `XpBar` |
 | Show where people are in a short flow, such as onboarding | `Steps` | `Progress` or a "2/4" `Badge` |
+| Show a few slides people swipe, such as welcome screens or a row of lesson cards | `Carousel` with `CarouselDots` | `Tabs`, or a carousel that moves by itself |
+| Point out the parts of a new screen, once | `CoachMarks` | A `Popover` on each part, or a `Dialog` full of screenshots |
 | Show progress toward a daily or weekly goal | `ProgressRing` | `Progress` or `XpBar` |
 | Show experience points | `XpBar` | `Progress` |
 | Count up XP, coins, or gems after a win | `NumberTicker` | A plain number that jumps |

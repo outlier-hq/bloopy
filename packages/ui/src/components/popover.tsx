@@ -11,6 +11,27 @@ export const Popover = BasePopover.Root;
 /** Opens the popover. Use `render={<Button />}` to make it a Bloopy button. */
 export const PopoverTrigger = BasePopover.Trigger;
 
+/** The classes of the popover bubble, for a popup built on Base UI Popover, such as coach marks. */
+export const popoverPopupStyles = cn(
+  "chunky-static border-border bg-popover text-popover-foreground flex max-w-[min(20rem,calc(100vw-2rem))] origin-(--transform-origin) flex-col gap-2 rounded-xl border-2 p-4 outline-none",
+  "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-90 data-starting-style:opacity-0"
+);
+
+/** The tail of a popover bubble. It points at the anchor from whichever side the bubble is on. */
+export const PopoverArrow = () => (
+  <BasePopover.Arrow className="data-[side=bottom]:top-[-11px] data-[side=inline-end]:start-[-15px] data-[side=inline-end]:-rotate-90 data-[side=inline-start]:end-[-15px] data-[side=inline-start]:rotate-90 data-[side=left]:right-[-15px] data-[side=left]:rotate-90 data-[side=right]:left-[-15px] data-[side=right]:-rotate-90 data-[side=top]:bottom-[-11px] data-[side=top]:rotate-180 rtl:data-[side=inline-end]:rotate-90 rtl:data-[side=inline-start]:-rotate-90">
+    <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true">
+      <path d="M0 12c4 0 7-9 11-9s7 9 11 9Z" className="fill-popover" />
+      <path
+        d="M0 12c4 0 7-9 11-9s7 9 11 9"
+        fill="none"
+        strokeWidth={2}
+        className="stroke-border"
+      />
+    </svg>
+  </BasePopover.Arrow>
+);
+
 export type PopoverContentProps = WithClassName<
   ComponentProps<typeof BasePopover.Popup>
 > & {
@@ -36,25 +57,11 @@ export const PopoverContent = ({
       className="z-50"
     >
       <BasePopover.Popup
-        className={cn(
-          "chunky-static border-border bg-popover text-popover-foreground flex max-w-[min(20rem,calc(100vw-2rem))] origin-(--transform-origin) flex-col gap-2 rounded-xl border-2 p-4 outline-none",
-          "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-90 data-starting-style:opacity-0",
-          className
-        )}
+        className={cn(popoverPopupStyles, className)}
         {...props}
       >
         {children}
-        <BasePopover.Arrow className="data-[side=bottom]:top-[-11px] data-[side=inline-end]:start-[-15px] data-[side=inline-end]:-rotate-90 data-[side=inline-start]:end-[-15px] data-[side=inline-start]:rotate-90 data-[side=left]:right-[-15px] data-[side=left]:rotate-90 data-[side=right]:left-[-15px] data-[side=right]:-rotate-90 data-[side=top]:bottom-[-11px] data-[side=top]:rotate-180 rtl:data-[side=inline-end]:rotate-90 rtl:data-[side=inline-start]:-rotate-90">
-          <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true">
-            <path d="M0 12c4 0 7-9 11-9s7 9 11 9Z" className="fill-popover" />
-            <path
-              d="M0 12c4 0 7-9 11-9s7 9 11 9"
-              fill="none"
-              strokeWidth={2}
-              className="stroke-border"
-            />
-          </svg>
-        </BasePopover.Arrow>
+        <PopoverArrow />
       </BasePopover.Popup>
     </BasePopover.Positioner>
   </BasePopover.Portal>

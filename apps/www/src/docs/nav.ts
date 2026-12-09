@@ -51,6 +51,7 @@ export const docGroups: DocGroup[] = [
     links: [
       { slug: "card", title: "Card" },
       { slug: "list", title: "List" },
+      { slug: "carousel", title: "Carousel" },
       { slug: "swipe-actions", title: "Swipe actions" },
       { slug: "pull-to-refresh", title: "Pull to refresh" },
       { slug: "accordion", title: "Accordion" },
@@ -76,6 +77,7 @@ export const docGroups: DocGroup[] = [
       { slug: "toast", title: "Toast" },
       { slug: "tooltip", title: "Tooltip" },
       { slug: "popover", title: "Popover" },
+      { slug: "coach-marks", title: "Coach marks" },
       { slug: "menu", title: "Menu" },
     ],
     title: "Overlays",

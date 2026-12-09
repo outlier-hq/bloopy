@@ -173,6 +173,33 @@ export { Steps } from "./components/steps.tsx";
 export type { StepsProps } from "./components/steps.tsx";
 
 export {
+  Carousel,
+  CarouselContent,
+  CarouselDots,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  useCarousel,
+} from "./components/carousel.tsx";
+
+export type {
+  CarouselButtonProps,
+  CarouselContentProps,
+  CarouselDotsProps,
+  CarouselItemProps,
+  CarouselProps,
+  CarouselState,
+} from "./components/carousel.tsx";
+
+export { CoachMarks } from "./components/coach-marks.tsx";
+
+export type {
+  CoachMarkStep,
+  CoachMarkTarget,
+  CoachMarksProps,
+} from "./components/coach-marks.tsx";
+
+export {
   Sheet,
   SheetClose,
   SheetContent,
