@@ -1,4 +1,7 @@
-import type { ComponentProps } from "react";
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
@@ -16,7 +19,10 @@ const delays = [
   "[--animate-delay:320ms]",
 ];
 
-export type SpinnerProps = Omit<ComponentProps<"output">, "children"> & {
+export type SpinnerProps = Omit<
+  useRender.ComponentProps<"output">,
+  "children"
+> & {
   size?: keyof typeof sizes;
   /** What is loading, for screen readers. */
   label?: string;
@@ -33,27 +39,35 @@ export const Spinner = ({
   className,
   size = "md",
   label,
+  render,
   ...props
 }: SpinnerProps) => {
   const { messages } = useLocale();
 
-  return (
-    <output
-      className={cn("inline-flex items-center", sizes[size].gap, className)}
-      {...props}
-    >
-      {delays.map((delay) => (
-        <span
-          key={delay}
-          aria-hidden="true"
-          className={cn(
-            "animate-hop motion-reduce:animate-breathe shrink-0 rounded-full bg-current",
-            sizes[size].dot,
-            delay
-          )}
-        />
-      ))}
-      <span className="sr-only">{label ?? messages.spinner.label}</span>
-    </output>
-  );
+  return useRender({
+    defaultTagName: "output",
+    props: mergeProps<"output">(
+      {
+        children: (
+          <>
+            {delays.map((delay) => (
+              <span
+                key={delay}
+                aria-hidden="true"
+                className={cn(
+                  "animate-hop motion-reduce:animate-breathe shrink-0 rounded-full bg-current",
+                  sizes[size].dot,
+                  delay
+                )}
+              />
+            ))}
+            <span className="sr-only">{label ?? messages.spinner.label}</span>
+          </>
+        ),
+        className: cn("inline-flex items-center", sizes[size].gap, className),
+      },
+      props
+    ),
+    render,
+  });
 };

@@ -1,5 +1,9 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { useEffect, useRef, useState } from "react";
-import type { ComponentProps, MouseEvent, RefObject } from "react";
+import type { MouseEvent, RefObject } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
@@ -272,7 +276,10 @@ const TocList = ({ nodes, depth, active, onPick }: TocListProps) => (
 
 export type TableOfContentsVariant = "list" | "collapsible" | "responsive";
 
-export type TableOfContentsProps = Omit<ComponentProps<"nav">, "children"> & {
+export type TableOfContentsProps = Omit<
+  useRender.ComponentProps<"nav">,
+  "children"
+> & {
   /** The headings to link to, in the order of the page. Read them from the page with `useHeadings`. */
   items: readonly TableOfContentsItem[];
   /** The name of the landmark and the title above the links. */
@@ -296,6 +303,7 @@ export const TableOfContents = ({
   label: labelProp,
   variant = "responsive",
   className,
+  render,
   ...props
 }: TableOfContentsProps) => {
   const { messages } = useLocale();
@@ -326,56 +334,76 @@ export const TableOfContents = ({
 
   const current = items.find((item) => item.id === active)?.title;
 
-  return (
-    <nav
-      aria-label={label}
-      data-slot="table-of-contents"
-      className={cn("min-w-0", className)}
-      {...props}
-    >
-      {variant === "list" ? null : (
-        <Collapsible
-          open={open}
-          onOpenChange={setOpen}
-          className={cn(variant === "responsive" && "lg:hidden")}
-        >
-          <CollapsibleTrigger
-            variant="secondary"
-            size="md"
-            className="w-full justify-between gap-3 px-4"
-          >
-            <span className="flex min-w-0 flex-1 items-baseline gap-2">
-              <span className="shrink-0">{label}</span>
-              {current !== undefined && (
-                <span
-                  aria-hidden="true"
-                  className="text-muted-foreground min-w-0 truncate text-sm font-bold"
+  return useRender({
+    defaultTagName: "nav",
+    props: mergeProps<"nav">(
+      {
+        "aria-label": label,
+        children: (
+          <>
+            {variant === "list" ? null : (
+              <Collapsible
+                open={open}
+                onOpenChange={setOpen}
+                className={cn(variant === "responsive" && "lg:hidden")}
+              >
+                <CollapsibleTrigger
+                  variant="secondary"
+                  size="md"
+                  className="w-full justify-between gap-3 px-4"
                 >
-                  {current}
-                </span>
-              )}
-            </span>
-          </CollapsibleTrigger>
-          <CollapsiblePanel>
-            <TocList nodes={nodes} depth={0} active={active} onPick={pick} />
-          </CollapsiblePanel>
-        </Collapsible>
-      )}
-      {variant === "collapsible" ? null : (
-        <div
-          className={cn(
-            "flex flex-col gap-3",
-            variant === "responsive" && "max-lg:hidden"
-          )}
-        >
-          <p aria-hidden="true" className="font-display text-sm font-semibold">
-            {label}
-          </p>
-          <TocList nodes={nodes} depth={0} active={active} onPick={pick} />
-        </div>
-      )}
-    </nav>
-  );
+                  <span className="flex min-w-0 flex-1 items-baseline gap-2">
+                    <span className="shrink-0">{label}</span>
+                    {current !== undefined && (
+                      <span
+                        aria-hidden="true"
+                        className="text-muted-foreground min-w-0 truncate text-sm font-bold"
+                      >
+                        {current}
+                      </span>
+                    )}
+                  </span>
+                </CollapsibleTrigger>
+                <CollapsiblePanel>
+                  <TocList
+                    nodes={nodes}
+                    depth={0}
+                    active={active}
+                    onPick={pick}
+                  />
+                </CollapsiblePanel>
+              </Collapsible>
+            )}
+            {variant === "collapsible" ? null : (
+              <div
+                className={cn(
+                  "flex flex-col gap-3",
+                  variant === "responsive" && "max-lg:hidden"
+                )}
+              >
+                <p
+                  aria-hidden="true"
+                  className="font-display text-sm font-semibold"
+                >
+                  {label}
+                </p>
+                <TocList
+                  nodes={nodes}
+                  depth={0}
+                  active={active}
+                  onPick={pick}
+                />
+              </div>
+            )}
+          </>
+        ),
+        className: cn("min-w-0", className),
+      },
+      props
+    ),
+    render,
+    state: { slot: "table-of-contents" },
+  });
 };
 
 export interface UseHeadingsOptions {

@@ -1,3 +1,5 @@
+"use client";
+
 import { Button as BaseButton } from "@base-ui/react/button";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ComponentProps } from "react";

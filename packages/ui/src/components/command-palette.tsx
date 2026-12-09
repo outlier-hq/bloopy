@@ -1,6 +1,9 @@
+"use client";
+
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { createContext, use, useCallback, useMemo, useState } from "react";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -413,7 +416,7 @@ export const CommandPaletteItem = ({
   );
 };
 
-export type CommandPaletteFooterProps = ComponentProps<"div">;
+export type CommandPaletteFooterProps = useRender.ComponentProps<"div">;
 
 /**
  * A strip of keyboard hints under the list. It shows how to move, pick, and close by default, and
@@ -422,47 +425,51 @@ export type CommandPaletteFooterProps = ComponentProps<"div">;
 export const CommandPaletteFooter = ({
   className,
   children,
+  render,
   ...props
 }: CommandPaletteFooterProps) => {
   const { messages } = useLocale();
 
-  return (
-    <div
-      className={cn(
-        "border-border text-muted-foreground flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-t-2 px-4 py-3 text-xs font-bold pointer-coarse:hidden",
-        className
-      )}
-      {...props}
-    >
-      {children ?? (
-        <>
-          <span className="flex items-center gap-1.5">
-            <KbdGroup>
-              <Kbd>
-                <span aria-hidden="true">↑</span>
-                <span className="sr-only">
-                  {messages.commandPalette.upArrow}
-                </span>
-              </Kbd>
-              <Kbd>
-                <span aria-hidden="true">↓</span>
-                <span className="sr-only">
-                  {messages.commandPalette.downArrow}
-                </span>
-              </Kbd>
-            </KbdGroup>
-            {messages.commandPalette.move}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Kbd>{messages.commandPalette.enterKey}</Kbd>
-            {messages.commandPalette.pick}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Kbd>{messages.commandPalette.escapeKey}</Kbd>
-            {messages.commandPalette.close}
-          </span>
-        </>
-      )}
-    </div>
-  );
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        children: children ?? (
+          <>
+            <span className="flex items-center gap-1.5">
+              <KbdGroup>
+                <Kbd>
+                  <span aria-hidden="true">↑</span>
+                  <span className="sr-only">
+                    {messages.commandPalette.upArrow}
+                  </span>
+                </Kbd>
+                <Kbd>
+                  <span aria-hidden="true">↓</span>
+                  <span className="sr-only">
+                    {messages.commandPalette.downArrow}
+                  </span>
+                </Kbd>
+              </KbdGroup>
+              {messages.commandPalette.move}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Kbd>{messages.commandPalette.enterKey}</Kbd>
+              {messages.commandPalette.pick}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Kbd>{messages.commandPalette.escapeKey}</Kbd>
+              {messages.commandPalette.close}
+            </span>
+          </>
+        ),
+        className: cn(
+          "border-border text-muted-foreground flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-t-2 px-4 py-3 text-xs font-bold pointer-coarse:hidden",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 };

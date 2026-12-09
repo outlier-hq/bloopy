@@ -1,3 +1,5 @@
+"use client";
+
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 import { createContext, use } from "react";
 import type { ComponentProps } from "react";

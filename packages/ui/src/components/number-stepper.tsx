@@ -1,3 +1,5 @@
+"use client";
+
 import { mergeProps } from "@base-ui/react/merge-props";
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { useRef } from "react";

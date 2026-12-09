@@ -1,3 +1,5 @@
+"use client";
+
 import { Button as BaseButton } from "@base-ui/react/button";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
@@ -93,7 +95,7 @@ const usePollContext = (part: string) => {
 };
 
 export type PollProps = Omit<
-  ComponentProps<"div">,
+  useRender.ComponentProps<"div">,
   "defaultValue" | "results"
 > & {
   /** The count of votes for each option, keyed by the option's `value`. Your app owns them. */
@@ -133,6 +135,7 @@ export const Poll = ({
   yourVoteLabel: yourVoteLabelProp,
   className,
   children,
+  render,
   ...props
 }: PollProps) => {
   const { play } = useFeedback();
@@ -217,23 +220,29 @@ export const Poll = ({
     yourVoteLabel,
   ]);
 
-  return (
-    <PollContext value={context}>
-      <div
-        ref={rootRef}
-        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- A fieldset would need its legend first. The group takes its name from PollQuestion.
-        role="group"
-        tabIndex={-1}
-        aria-labelledby={hasQuestion ? questionId : undefined}
-        data-revealed={showResults ? "" : undefined}
-        className={cn("flex w-full flex-col gap-3 outline-none", className)}
-        {...props}
-      >
-        {children}
-        <output className="sr-only">{announcement}</output>
-      </div>
-    </PollContext>
-  );
+  const element = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        "aria-labelledby": hasQuestion ? questionId : undefined,
+        children: (
+          <>
+            {children}
+            <output className="sr-only">{announcement}</output>
+          </>
+        ),
+        className: cn("flex w-full flex-col gap-3 outline-none", className),
+        role: "group",
+        tabIndex: -1,
+      },
+      props
+    ),
+    ref: rootRef,
+    render,
+    state: { revealed: showResults },
+  });
+
+  return <PollContext value={context}>{element}</PollContext>;
 };
 
 export type PollQuestionProps = useRender.ComponentProps<"p">;
@@ -420,25 +429,29 @@ const PollResult = ({
   );
 };
 
-export type PollTotalProps = ComponentProps<"p">;
+export type PollTotalProps = useRender.ComponentProps<"p">;
 
 /** The total line under the options, such as "128 votes". Pass `children` to say more, such as "128 votes · Closed". */
 export const PollTotal = ({
   className,
   children,
+  render,
   ...props
 }: PollTotalProps) => {
   const { total, getCountLabel } = usePollContext("PollTotal");
 
-  return (
-    <p
-      className={cn(
-        "text-muted-foreground text-sm font-bold tabular-nums",
-        className
-      )}
-      {...props}
-    >
-      {children ?? getCountLabel(total)}
-    </p>
-  );
+  return useRender({
+    defaultTagName: "p",
+    props: mergeProps<"p">(
+      {
+        children: children ?? getCountLabel(total),
+        className: cn(
+          "text-muted-foreground text-sm font-bold tabular-nums",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 };

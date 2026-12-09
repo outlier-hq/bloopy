@@ -1,7 +1,11 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { Slider as BaseSlider } from "@base-ui/react/slider";
+import { useRender } from "@base-ui/react/use-render";
 import { useId, useLayoutEffect, useRef, useState } from "react";
-import type { ComponentProps, RefObject } from "react";
+import type { RefObject } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
@@ -234,7 +238,10 @@ const swatchSizes = {
   lg: "size-12 border-[3px] [--chunky-depth:var(--press-depth-sm)]",
 } as const;
 
-export type ColorSwatchProps = Omit<ComponentProps<"span">, "color"> & {
+export type ColorSwatchProps = Omit<
+  useRender.ComponentProps<"span">,
+  "color"
+> & {
   /** A palette name, such as `"grape"`, or any CSS color, such as `"#ff8800"`. */
   color: string;
   size?: keyof typeof swatchSizes;
@@ -252,22 +259,27 @@ export const ColorSwatch = ({
   label,
   className,
   style,
+  render,
   ...props
-}: ColorSwatchProps) => (
-  <span
-    // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- An `img` element cannot draw a CSS color. The role makes the swatch one image with one name.
-    role={label === undefined ? undefined : "img"}
-    aria-label={label}
-    aria-hidden={label === undefined ? true : undefined}
-    className={cn(
-      "chunky-static border-card inline-block shrink-0 rounded-full bg-(--swatch) [--chunky-edge:color-mix(in_oklch,var(--swatch),black_28%)]",
-      swatchSizes[size],
-      className
-    )}
-    style={{ ...cssVariables({ "--swatch": cssColor(color) }), ...style }}
-    {...props}
-  />
-);
+}: ColorSwatchProps) =>
+  useRender({
+    defaultTagName: "span",
+    props: mergeProps<"span">(
+      {
+        "aria-hidden": label === undefined ? true : undefined,
+        "aria-label": label,
+        className: cn(
+          "chunky-static border-card inline-block shrink-0 rounded-full bg-(--swatch) [--chunky-edge:color-mix(in_oklch,var(--swatch),black_28%)]",
+          swatchSizes[size],
+          className
+        ),
+        role: label === undefined ? undefined : "img",
+        style: { ...cssVariables({ "--swatch": cssColor(color) }), ...style },
+      },
+      props
+    ),
+    render,
+  });
 
 /* ---------------------------------------------------------------------------------------------
  * ColorPicker
@@ -382,7 +394,7 @@ const ColorSlider = ({
 );
 
 export type ColorPickerProps = Omit<
-  ComponentProps<"div">,
+  useRender.ComponentProps<"div">,
   "defaultValue" | "onChange"
 > & {
   /** The picked color as a hex code, such as `"#815ae4"`, when you control it. `null` is no color. */
@@ -602,6 +614,7 @@ export const ColorPicker = ({
   cue = true,
   labels,
   className,
+  render,
   ...props
 }: ColorPickerProps) => {
   const { messages } = useLocale();
@@ -634,59 +647,65 @@ export const ColorPicker = ({
     }
   };
 
-  return (
-    <div
-      ref={rootRef}
-      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- A fieldset would need a legend first. The group takes its name from the title that the app points to.
-      role="group"
-      data-disabled={disabled ? "" : undefined}
-      className={cn("flex w-full max-w-sm flex-col gap-5", className)}
-      {...props}
-    >
-      <RadioGroup<number | null>
-        aria-label={labels?.swatches ?? words.swatches}
-        value={checked === -1 ? null : checked}
-        disabled={disabled}
-        cue={cue}
-        onValueChange={(index) => {
-          const hex = index === null ? null : hexes[index];
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        children: (
+          <>
+            <RadioGroup<number | null>
+              aria-label={labels?.swatches ?? words.swatches}
+              value={checked === -1 ? null : checked}
+              disabled={disabled}
+              cue={cue}
+              onValueChange={(index) => {
+                const hex = index === null ? null : hexes[index];
 
-          if (index === null || hex === null || hex === undefined) {
-            return;
-          }
+                if (index === null || hex === null || hex === undefined) {
+                  return;
+                }
 
-          setPicked({ hex, index });
-          change(hex);
-        }}
-        // Six columns, so the palette stays one row. A swatch shrinks in a narrow popover, and its
-        // hit area stays 44px.
-        className="grid grid-cols-6 gap-2"
-      >
-        {swatches.map((swatch, index) => (
-          <ColorPickerSwatchRadio
-            // Swatches have no identity other than their place and color.
-            // oxlint-disable-next-line react/no-array-index-key
-            key={`${index}-${swatch.color}`}
-            index={index}
-            swatch={swatch}
-            unavailable={hexes[index] === null}
-          />
-        ))}
-      </RadioGroup>
-      {custom ? (
-        <ColorPickerCustom
-          value={value}
-          disabled={disabled}
-          cue={cue}
-          labels={{ ...pick(words), ...withoutUndefined(labels) }}
-          onChange={change}
-        />
-      ) : null}
-      {name === undefined ? null : (
-        <input type="hidden" name={name} value={value ?? ""} />
-      )}
-    </div>
-  );
+                setPicked({ hex, index });
+                change(hex);
+              }}
+              // Six columns, so the palette stays one row. A swatch shrinks in a narrow popover, and its
+              // hit area stays 44px.
+              className="grid grid-cols-6 gap-2"
+            >
+              {swatches.map((swatch, index) => (
+                <ColorPickerSwatchRadio
+                  // Swatches have no identity other than their place and color.
+                  // oxlint-disable-next-line react/no-array-index-key
+                  key={`${index}-${swatch.color}`}
+                  index={index}
+                  swatch={swatch}
+                  unavailable={hexes[index] === null}
+                />
+              ))}
+            </RadioGroup>
+            {custom ? (
+              <ColorPickerCustom
+                value={value}
+                disabled={disabled}
+                cue={cue}
+                labels={{ ...pick(words), ...withoutUndefined(labels) }}
+                onChange={change}
+              />
+            ) : null}
+            {name === undefined ? null : (
+              <input type="hidden" name={name} value={value ?? ""} />
+            )}
+          </>
+        ),
+        className: cn("flex w-full max-w-sm flex-col gap-5", className),
+        role: "group",
+      },
+      props
+    ),
+    ref: rootRef,
+    render,
+    state: { disabled },
+  });
 };
 
 /*

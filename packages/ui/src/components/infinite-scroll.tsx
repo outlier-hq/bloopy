@@ -1,5 +1,9 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { useEffect, useRef } from "react";
-import type { ComponentProps, ReactNode, RefObject } from "react";
+import type { ReactNode, RefObject } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
@@ -69,7 +73,7 @@ const watchEnd = (
   return observer;
 };
 
-export type InfiniteScrollProps = ComponentProps<"div"> & {
+export type InfiniteScrollProps = useRender.ComponentProps<"div"> & {
   /** Whether there is more to load. When it is `false`, the end message shows. */
   hasMore: boolean;
   /** Whether a page is loading. Nothing else loads until it is `false` again. */
@@ -112,6 +116,7 @@ export const InfiniteScroll = ({
   endMessage: endMessageProp,
   className,
   children,
+  render,
   ...props
 }: InfiniteScrollProps) => {
   const { messages } = useLocale();
@@ -157,57 +162,64 @@ export const InfiniteScroll = ({
     };
   }, [hasMore, loading, root, rootMargin]);
 
-  return (
-    <div
-      data-slot="infinite-scroll"
-      aria-busy={loading}
-      className={cn("flex min-w-0 flex-col", className)}
-      {...props}
-    >
-      {children}
-      <div
-        ref={sentinel}
-        className="flex min-h-16 items-center justify-center p-3"
-      >
-        {hasMore ? (
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={loading}
-            focusableWhenDisabled
-            onClick={() => {
-              if (sentinel.current) {
-                lastOffset.current = sentinel.current.offsetTop;
-              }
-
-              onLoadMore();
-            }}
-          >
-            {loading ? (
-              <>
-                <Spinner
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        "aria-busy": loading,
+        children: (
+          <>
+            {children}
+            <div
+              ref={sentinel}
+              className="flex min-h-16 items-center justify-center p-3"
+            >
+              {hasMore ? (
+                <Button
+                  variant="secondary"
                   size="sm"
-                  label=""
-                  aria-hidden="true"
-                  className="text-primary-ink"
-                />
-                {loadingLabel}
-              </>
-            ) : (
-              loadMoreLabel
-            )}
-          </Button>
-        ) : (
-          endMessage !== null && (
-            <p className="text-muted-foreground text-center text-sm font-bold text-pretty">
-              {endMessage}
-            </p>
-          )
-        )}
-      </div>
-      <div aria-live="polite" className="sr-only">
-        {loading ? loadingLabel : ""}
-      </div>
-    </div>
-  );
+                  disabled={loading}
+                  focusableWhenDisabled
+                  onClick={() => {
+                    if (sentinel.current) {
+                      lastOffset.current = sentinel.current.offsetTop;
+                    }
+
+                    onLoadMore();
+                  }}
+                >
+                  {loading ? (
+                    <>
+                      <Spinner
+                        size="sm"
+                        label=""
+                        aria-hidden="true"
+                        className="text-primary-ink"
+                      />
+                      {loadingLabel}
+                    </>
+                  ) : (
+                    loadMoreLabel
+                  )}
+                </Button>
+              ) : (
+                endMessage !== null && (
+                  <p className="text-muted-foreground text-center text-sm font-bold text-pretty">
+                    {endMessage}
+                  </p>
+                )
+              )}
+            </div>
+            <div aria-live="polite" className="sr-only">
+              {loading ? loadingLabel : ""}
+            </div>
+          </>
+        ),
+        className: cn("flex min-w-0 flex-col", className),
+      },
+      props
+    ),
+    render,
+    state: { slot: "infinite-scroll" },
+  });
 };

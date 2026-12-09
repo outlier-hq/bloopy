@@ -1,4 +1,8 @@
+"use client";
+
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
@@ -96,16 +100,22 @@ export const DialogDescription = ({
 
 export const DialogFooter = ({
   className,
+  render,
   ...props
-}: ComponentProps<"div">) => (
-  <div
-    className={cn(
-      "mt-2 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end",
-      className
-    )}
-    {...props}
-  />
-);
+}: useRender.ComponentProps<"div">) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "mt-2 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
 /** Closes the dialog. Use `render={<Button />}` to make it a Bloopy button. */
 export const DialogClose = BaseDialog.Close;

@@ -19,6 +19,18 @@ npx shadcn@latest add https://outlier-hq.github.io/bloopy/r/button.json      # o
 
 Components land in `@/components/ui`. The feedback provider is in `@/lib/feedback`, and the press hook is in `@/hooks/use-press`.
 
+Wrap the app once in `BloopyProvider` from `@/components/ui/provider`. Pass only what the app needs:
+
+```tsx
+<BloopyProvider direction="ltr" locale="id" messages={idMessages} sound={settings.sound} haptics={settings.haptics}>
+  <App />
+</BloopyProvider>
+```
+
+It wraps `DirectionProvider`, `LocaleProvider`, `FeedbackProvider`, and Base UI's `CSPProvider`, which still work on their own. If a strict Content Security Policy blocks inline styles, pass its `nonce`, so `ScrollArea` and `Select` keep working.
+
+In Next.js, server components can render Bloopy components and `BloopyProvider`. Call style helpers such as `buttonStyles` only from client components. On the server, change the element with `render` instead, such as `<Button render={<Link href="/learn" />}>`.
+
 ## Pick the right component
 
 | To do this | Use | Not |
@@ -163,6 +175,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 - Use `success`, `warning`, `info`, and `destructive` only when the button's meaning matches. A "Check" button turns `success` or `destructive` after the answer is checked. "Quit" and "Delete" are `destructive`.
 - Use `block` for the main action at the bottom of a phone screen.
 - Write labels in sentence case, with a verb when you can: "Start lesson", not "START" or "Lesson".
+- While the action runs, such as a form that saves, pass `loading`. The button keeps its width and focus, shows a spinner, and ignores presses. Do not change its label to "Loading..." or disable it yourself.
 
 ## Color
 
@@ -209,7 +222,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 
 ## Sound and haptics
 
-- Keep both off by default. Turn them on with `<FeedbackProvider sound haptics>` only from a setting the person controls.
+- Keep both off by default. Turn them on with `<BloopyProvider sound haptics>` only from a setting the person controls.
 - Do not play a cue on page load or on scroll. Play cues only in response to what the person does.
 - Use the built-in cues. Components already play them, so do not call `play()` from a `Button`'s `onClick` as well.
 - Give a custom pressable element `usePress`. On touch screens it plays the cue when the finger lifts, so a scroll that starts on the element stays silent.
@@ -227,14 +240,14 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 
 ## Right to left
 
-- For Arabic, Hebrew, Persian, or Urdu, set `dir="rtl"` on the `html` element and wrap the app in `DirectionProvider direction="rtl"` from `@/components/ui/direction`. Both are needed: `dir` mirrors the layout, and the provider makes arrow keys follow the reading direction.
+- For Arabic, Hebrew, Persian, or Urdu, set `dir="rtl"` on the `html` element and pass `direction="rtl"` to `BloopyProvider`. Both are needed: `dir` mirrors the layout, and the provider makes arrow keys follow the reading direction.
 - Use logical classes in your own UI: `ps-4`, `me-2`, `start-0`, `end-0`, `text-start`. Not `pl-4`, `mr-2`, `left-0`, or `text-left`.
 - Flip icons that point, such as arrows, with `rtl:-scale-x-100`.
 - Keep code and other left-to-right text in an element with `dir="ltr"`.
 
 ## Language
 
-- Components speak English without setup. For another language, add its pack (`locale-id`, `locale-es`, `locale-pt-br`, `locale-fr`, `locale-de`, `locale-ja`, `locale-zh-cn`, or `locale-ar`) and wrap the app in `<LocaleProvider locale="id" messages={idMessages}>` from `@/lib/locale`. Set the same `lang` on the `html` element.
+- Components speak English without setup. For another language, add its pack (`locale-id`, `locale-es`, `locale-pt-br`, `locale-fr`, `locale-de`, `locale-ja`, `locale-zh-cn`, or `locale-ar`) and pass it to the provider: `<BloopyProvider locale="id" messages={idMessages}>`. Set the same `lang` on the `html` element.
 - Do not pass English words to a component only to name it, such as `label="Loading"` on a `Spinner`. The provider already gives it a name in the app's language. Pass a prop when the words are about your app, such as `label="Saving your streak"`.
 - Pass the react-day-picker locale to `Calendar` and to `DatePicker` (`calendarProps={{ locale }}`), so the month and the weekdays match.
 

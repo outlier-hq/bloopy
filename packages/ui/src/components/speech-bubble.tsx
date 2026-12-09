@@ -1,4 +1,7 @@
-import type { ComponentProps } from "react";
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "../lib/cn.ts";
 
@@ -41,7 +44,7 @@ const tails: Record<
   },
 };
 
-export type SpeechBubbleProps = ComponentProps<"div"> & {
+export type SpeechBubbleProps = useRender.ComponentProps<"div"> & {
   /**
    * Where the speaker is, so the tail points at them. `start` and `end` are logical sides: they
    * swap in a right-to-left layout. `bottom` is for a speaker under the bubble.
@@ -60,20 +63,13 @@ export const SpeechBubble = ({
   tone = "neutral",
   className,
   children,
+  render,
   ...props
 }: SpeechBubbleProps) => {
   const tail = tails[side];
 
-  return (
-    <div
-      data-side={side}
-      className={cn(
-        "chunky-static font-display relative w-fit max-w-full min-w-0 rounded-xl border-2 border-(--bubble-edge) px-4 py-3 text-lg leading-snug font-medium text-pretty",
-        tones[tone],
-        className
-      )}
-      {...props}
-    >
+  const content = (
+    <>
       {children}
       <svg
         aria-hidden="true"
@@ -93,6 +89,24 @@ export const SpeechBubble = ({
           strokeLinejoin="round"
         />
       </svg>
-    </div>
+    </>
   );
+
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        children: content,
+        className: cn(
+          "chunky-static font-display relative w-fit max-w-full min-w-0 rounded-xl border-2 border-(--bubble-edge) px-4 py-3 text-lg leading-snug font-medium text-pretty",
+          tones[tone],
+          className
+        ),
+      },
+      props
+    ),
+    render,
+    // Sets `data-side`.
+    state: { side },
+  });
 };

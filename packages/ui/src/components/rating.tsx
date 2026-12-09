@@ -1,3 +1,5 @@
+"use client";
+
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { useState } from "react";
 import type { ReactNode } from "react";

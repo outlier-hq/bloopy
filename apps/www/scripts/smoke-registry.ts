@@ -14,6 +14,9 @@
  *   URL, as the README says.
  * - each block alone, by the `@bloopy` namespace, so one command must bring all it needs.
  * - with --each: each other item alone, by the `@bloopy` namespace. This is slow.
+ * - next-app-router: a Next.js app (`shadcn init --template next`) whose server component page
+ *   renders `BloopyProvider`, `Button`, and `Card`, then `next build`. It fails when a file that
+ *   needs the browser lacks "use client".
  *
  * The app imports every installed file, so `vite build` resolves every import, not only the ones
  * that the starter App uses.
@@ -21,6 +24,7 @@
  *   vpx scripts/smoke-registry.ts                  # everything, and each block
  *   vpx scripts/smoke-registry.ts --each           # also each item alone
  *   vpx scripts/smoke-registry.ts --only=chart,kbd # only these items, each alone
+ *   vpx scripts/smoke-registry.ts --only=next-app-router # only the Next.js case
  *   vpx scripts/smoke-registry.ts --keep           # keep the apps for a look afterwards
  *   vpx scripts/smoke-registry.ts --jobs=2         # cases at a time (default 3)
  *
@@ -165,6 +169,12 @@ interface Case {
   name: string;
   /* Each entry is one `shadcn add` command. */
   adds: string[][];
+  /* The app to copy. The default is the Vite app. */
+  base?: string;
+  /* Files to write after the adds, by path in the app. */
+  files?: Record<string, string>;
+  /* The commands that type check and build the app, after `npx --yes`. */
+  checks?: [args: string[], label: string][];
 }
 
 interface Result {
@@ -181,13 +191,59 @@ const alone = (name: string): Case => ({
 
 const root = mkdtempSync(path.join(os.tmpdir(), "bloopy-registry-smoke-"));
 const base = path.join(root, "base");
+const nextBase = path.join(root, "next-base");
+
+const viteChecks: Case["checks"] = [
+  [["tsc", "-b"], "Type check"],
+  [["vite", "build"], "Build"],
+];
+
+/*
+ * A server component page, as the App Router renders it by default. `next build` renders it on
+ * the server, so a Bloopy file that uses hooks without "use client" fails the build. The language
+ * pack crosses from the server to `BloopyProvider`, a client component, so it must be a client
+ * module too.
+ */
+const nextPage = `import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { BloopyProvider } from "@/components/ui/provider";
+import { idMessages } from "@/lib/locales/id";
+
+export default function Page() {
+  return (
+    <BloopyProvider locale="id" messages={idMessages}>
+      <Card render={<section />}>
+        <CardHeader>
+          <CardTitle>Pelajaran 1</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Button loading>Simpan</Button>
+          <Button render={<a href="/learn" />} variant="secondary">
+            Belajar
+          </Button>
+        </CardContent>
+      </Card>
+    </BloopyProvider>
+  );
+}
+`;
+
+const nextCase: Case = {
+  adds: [
+    ["@bloopy/button", "@bloopy/card", "@bloopy/provider", "@bloopy/locale-id"],
+  ],
+  base: nextBase,
+  checks: [[["next", "build"], "next build"]],
+  files: { "app/page.tsx": nextPage },
+  name: "next-app-router",
+};
 
 const runCase = async (test: Case): Promise<Result> => {
   const started = performance.now();
   const app = path.join(root, test.name.replaceAll(/[^\w-]/gu, "-"));
 
   try {
-    await copyApp(base, app);
+    await copyApp(test.base ?? base, app);
 
     for (const items of test.adds) {
       // oxlint-disable-next-line no-await-in-loop -- Each add builds on the one before it.
@@ -198,8 +254,14 @@ const runCase = async (test: Case): Promise<Result> => {
       );
     }
 
-    await npx(["tsc", "-b"], app, "Type check");
-    await npx(["vite", "build"], app, "Build");
+    for (const [file, content] of Object.entries(test.files ?? {})) {
+      writeFileSync(path.join(app, file), content);
+    }
+
+    for (const [args, label] of test.checks ?? viteChecks) {
+      // oxlint-disable-next-line no-await-in-loop -- The build runs after the type check.
+      await npx(args, app, label);
+    }
 
     return { name: test.name, seconds: (performance.now() - started) / 1000 };
   } catch (error) {
@@ -247,6 +309,23 @@ const modules = import.meta.glob(
 console.log(Object.keys(modules).length);
 `;
 
+/* Adds the `@bloopy` namespace, as the site's guide tells people to set it up. */
+const addNamespace = (app: string) => {
+  const config = path.join(app, "components.json");
+
+  // SAFETY: `shadcn init` just wrote this file, and its schema makes it an object.
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- See SAFETY above.
+  const components = JSON.parse(readFileSync(config, "utf-8")) as {
+    registries?: Record<string, string>;
+  };
+
+  components.registries = {
+    ...components.registries,
+    "@bloopy": `${siteUrl}/r/{name}.json`,
+  };
+  writeFileSync(config, `${JSON.stringify(components, undefined, 2)}\n`);
+};
+
 const prepareBase = async () => {
   console.log(`Creating a Vite app with ${shadcn} init in ${root}`);
 
@@ -269,25 +348,37 @@ const prepareBase = async () => {
     "shadcn init"
   );
 
-  // The `@bloopy` namespace, as the site's guide tells people to set it up.
-  const config = path.join(base, "components.json");
-
-  // SAFETY: `shadcn init` just wrote this file, and its schema makes it an object.
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- See SAFETY above.
-  const components = JSON.parse(readFileSync(config, "utf-8")) as {
-    registries?: Record<string, string>;
-  };
-
-  components.registries = {
-    ...components.registries,
-    "@bloopy": `${siteUrl}/r/{name}.json`,
-  };
-  writeFileSync(config, `${JSON.stringify(components, undefined, 2)}\n`);
+  addNamespace(base);
 
   writeFileSync(path.join(base, "src/smoke.ts"), smokeEntry);
 
   const main = path.join(base, "src/main.tsx");
   writeFileSync(main, `import "./smoke"\n${readFileSync(main, "utf-8")}`);
+};
+
+const prepareNextBase = async () => {
+  console.log(`Creating a Next.js app with ${shadcn} init in ${root}`);
+
+  await npx(
+    [
+      shadcn,
+      "init",
+      "--template",
+      "next",
+      "--base",
+      "base",
+      "--preset",
+      "nova",
+      "--name",
+      "next-base",
+      "--no-monorepo",
+      "--yes",
+    ],
+    root,
+    "shadcn init (Next.js)"
+  );
+
+  addNamespace(nextBase);
 };
 
 let failed = true;
@@ -313,7 +404,10 @@ try {
   const only = options.only?.split(",").map((name) => name.trim());
 
   const unknown = only?.filter(
-    (name) => name !== "bloopy" && !items.some((item) => item.name === name)
+    (name) =>
+      name !== "bloopy" &&
+      name !== nextCase.name &&
+      !items.some((item) => item.name === name)
   );
 
   if (unknown !== undefined && unknown.length > 0) {
@@ -333,11 +427,18 @@ try {
             name: "everything",
           },
           ...blocks.map((item) => alone(item.name)),
+          nextCase,
           ...(options.each ? singles.map((item) => alone(item.name)) : []),
         ]
-      : only.map(alone);
+      : only.map((name) => (name === nextCase.name ? nextCase : alone(name)));
 
-  await prepareBase();
+  if (cases.some((test) => test.base === undefined)) {
+    await prepareBase();
+  }
+
+  if (cases.includes(nextCase)) {
+    await prepareNextBase();
+  }
 
   console.log(
     `Running ${cases.length} ${cases.length === 1 ? "case" : "cases"} against ${siteUrl} with ${shadcn}.`

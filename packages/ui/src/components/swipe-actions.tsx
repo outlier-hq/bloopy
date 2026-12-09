@@ -1,5 +1,8 @@
+"use client";
+
 import { Button as BaseButton } from "@base-ui/react/button";
 import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import {
   createContext,
   use,
@@ -160,7 +163,7 @@ const velocityOf = (samples: Sample[]) => {
   );
 };
 
-export type SwipeItemProps = ComponentProps<"li"> & {
+export type SwipeItemProps = useRender.ComponentProps<"li"> & {
   /** The side whose actions are showing, when you control it. `null` when the row is closed. */
   open?: SwipeSide | null;
   /** The side that starts open, when the row controls itself. */
@@ -189,6 +192,7 @@ export const SwipeItem = ({
   onBlur,
   onKeyDown,
   children,
+  render,
   ...props
 }: SwipeItemProps) => {
   const [uncontrolled, setUncontrolled] = useState(defaultOpen);
@@ -301,55 +305,58 @@ export const SwipeItem = ({
     ]
   );
 
-  return (
-    <SwipeContext value={context}>
-      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- The row only hears focus and keys that bubble up from its buttons. */}
-      <li
-        ref={item}
-        data-open={open ?? undefined}
-        className={cn(
-          "relative isolate overflow-hidden",
-          "group-data-[variant=separate]/list:rounded-[calc(var(--radius-lg)+0.5rem)] group-data-[variant=separate]/list:pb-(--press-depth)",
-          className
-        )}
-        onBlur={(event: FocusEvent<HTMLLIElement>) => {
-          // Focus that leaves the row closes it. Focus that leaves the window does not.
-          if (
-            event.relatedTarget !== null &&
-            !event.currentTarget.contains(event.relatedTarget)
-          ) {
-            setOpen(null);
-          }
+  const handleBlur = (event: FocusEvent<HTMLLIElement>) => {
+    // Focus that leaves the row closes it. Focus that leaves the window does not.
+    if (
+      event.relatedTarget !== null &&
+      !event.currentTarget.contains(event.relatedTarget)
+    ) {
+      setOpen(null);
+    }
 
-          onBlur?.(event);
-        }}
-        onKeyDown={(event: KeyboardEvent<HTMLLIElement>) => {
-          if (event.key === "Escape" && open !== null) {
-            event.stopPropagation();
+    onBlur?.(event);
+  };
 
-            const inActions = Object.values(actions.current).some(
-              (group) => group?.contains(document.activeElement) === true
-            );
+  const handleKeyDown = (event: KeyboardEvent<HTMLLIElement>) => {
+    if (event.key === "Escape" && open !== null) {
+      event.stopPropagation();
 
-            setOpen(null);
+      const inActions = Object.values(actions.current).some(
+        (group) => group?.contains(document.activeElement) === true
+      );
 
-            if (inActions) {
-              content.current
-                ?.querySelector<HTMLElement>(
-                  "button, a[href], input, [tabindex]"
-                )
-                ?.focus();
-            }
-          }
+      setOpen(null);
 
-          onKeyDown?.(event);
-        }}
-        {...props}
-      >
-        {children}
-      </li>
-    </SwipeContext>
-  );
+      if (inActions) {
+        content.current
+          ?.querySelector<HTMLElement>("button, a[href], input, [tabindex]")
+          ?.focus();
+      }
+    }
+
+    onKeyDown?.(event);
+  };
+
+  const element = useRender({
+    defaultTagName: "li",
+    // A plain object, not `mergeProps`: each handler below calls the one from `props` itself.
+    props: {
+      ...props,
+      children,
+      className: cn(
+        "relative isolate overflow-hidden",
+        "group-data-[variant=separate]/list:rounded-[calc(var(--radius-lg)+0.5rem)] group-data-[variant=separate]/list:pb-(--press-depth)",
+        className
+      ),
+      onBlur: handleBlur,
+      onKeyDown: handleKeyDown,
+    },
+    ref: item,
+    render,
+    state: { open: open ?? undefined },
+  });
+
+  return <SwipeContext value={context}>{element}</SwipeContext>;
 };
 
 interface Gesture {
@@ -366,7 +373,7 @@ interface Gesture {
   samples: Sample[];
 }
 
-export type SwipeItemContentProps = ComponentProps<"div">;
+export type SwipeItemContentProps = useRender.ComponentProps<"div">;
 
 /**
  * The part of the row that moves. Put a `ListItemButton`, or `ListItemStart`, `ListItemContent`,
@@ -381,6 +388,7 @@ export const SwipeItemContent = ({
   onPointerDown,
   onPointerMove,
   onPointerUp,
+  render,
   ...props
 }: SwipeItemContentProps) => {
   const { cue, disabled, measure, move, open, registerContent, setOpen } =
@@ -423,11 +431,139 @@ export const SwipeItemContent = ({
     }
   };
 
-  return (
-    <div
-      ref={registerContent}
-      data-slot="swipe-content"
-      className={cn(
+  const handleClickCapture = (event: MouseEvent<HTMLDivElement>) => {
+    // A click from the keyboard has `detail` 0 and always goes through. The click at the end
+    // of a drag does nothing, and a tap on an open row closes it.
+    if (event.detail > 0 && swallowClick.current) {
+      swallowClick.current = false;
+      event.preventDefault();
+      event.stopPropagation();
+    } else if (event.detail > 0 && open !== null) {
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(null);
+    }
+
+    onClickCapture?.(event);
+  };
+
+  const handleFocus = (event: FocusEvent<HTMLDivElement>) => {
+    // Moving back to the row with the keyboard closes it.
+    if (
+      open !== null &&
+      gesture.current === undefined &&
+      event.target.matches(":focus-visible")
+    ) {
+      setOpen(null);
+    }
+
+    onFocus?.(event);
+  };
+
+  const handleLostPointerCapture = (event: PointerEvent<HTMLDivElement>) => {
+    // Only the capture that the row took counts. A touch also starts with an implicit capture
+    // on the element under the finger, which ends when the row takes over.
+    if (
+      event.target === event.currentTarget &&
+      gesture.current?.pointer === event.pointerId
+    ) {
+      finish(event.currentTarget, true);
+    }
+
+    onLostPointerCapture?.(event);
+  };
+
+  const handlePointerCancel = (event: PointerEvent<HTMLDivElement>) => {
+    finish(event.currentTarget, true);
+    onPointerCancel?.(event);
+  };
+
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    swallowClick.current = false;
+
+    if (!disabled && event.button === 0 && gesture.current === undefined) {
+      const { offset, widths } = measure();
+
+      gesture.current = {
+        base: offset,
+        dragging: false,
+        pointer: event.pointerId,
+        rest: nearestRest(offset, widths),
+        rtl: isRtl(event.currentTarget),
+        samples: [],
+        widths,
+        x: event.clientX,
+        y: event.clientY,
+      };
+    }
+
+    onPointerDown?.(event);
+  };
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    onPointerMove?.(event);
+    const { current } = gesture;
+
+    if (current?.pointer !== event.pointerId) {
+      return;
+    }
+
+    const dx = event.clientX - current.x;
+    const dy = event.clientY - current.y;
+
+    if (!current.dragging) {
+      if (Math.hypot(dx, dy) < slop) {
+        return;
+      }
+
+      // A mostly vertical move is a scroll. Let the browser have it.
+      if (Math.abs(dx) <= Math.abs(dy)) {
+        gesture.current = undefined;
+
+        return;
+      }
+
+      current.dragging = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+
+    const next = resist(
+      current.base + (current.rtl ? -dx : dx),
+      current.widths
+    );
+
+    move(next, false);
+    current.samples.push({ offset: next, time: event.timeStamp });
+
+    while (
+      current.samples.length > 2 &&
+      event.timeStamp - (current.samples[0]?.time ?? 0) > velocityWindow
+    ) {
+      current.samples.shift();
+    }
+
+    const rest = nearestRest(next, current.widths);
+
+    if (rest !== current.rest) {
+      current.rest = rest;
+
+      if (rest !== 0 && cue) {
+        play("tick");
+      }
+    }
+  };
+
+  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    finish(event.currentTarget, false);
+    onPointerUp?.(event);
+  };
+
+  return useRender({
+    defaultTagName: "div",
+    // A plain object, not `mergeProps`: each handler below calls the one from `props` itself.
+    props: {
+      ...props,
+      className: cn(
         listRowStyles,
         "bg-card relative z-10 touch-pan-y has-[>[data-list-button]]:p-0",
         "translate-x-(--swipe-x) [--swipe-x:0px] rtl:-translate-x-(--swipe-x)",
@@ -435,133 +571,22 @@ export const SwipeItemContent = ({
         // In a `separate` list, a plain row is a tile of its own.
         "group-data-[variant=separate]/list:not-has-[>[data-list-button]]:chunky-static group-data-[variant=separate]/list:not-has-[>[data-list-button]]:border-border group-data-[variant=separate]/list:rounded-[calc(var(--radius-lg)+0.5rem)] group-data-[variant=separate]/list:not-has-[>[data-list-button]]:border-2 group-data-[variant=separate]/list:has-[>[data-list-button]]:bg-transparent",
         className
-      )}
-      onClickCapture={(event: MouseEvent<HTMLDivElement>) => {
-        // A click from the keyboard has `detail` 0 and always goes through. The click at the end
-        // of a drag does nothing, and a tap on an open row closes it.
-        if (event.detail > 0 && swallowClick.current) {
-          swallowClick.current = false;
-          event.preventDefault();
-          event.stopPropagation();
-        } else if (event.detail > 0 && open !== null) {
-          event.preventDefault();
-          event.stopPropagation();
-          setOpen(null);
-        }
-
-        onClickCapture?.(event);
-      }}
-      onFocus={(event: FocusEvent<HTMLDivElement>) => {
-        // Moving back to the row with the keyboard closes it.
-        if (
-          open !== null &&
-          gesture.current === undefined &&
-          event.target.matches(":focus-visible")
-        ) {
-          setOpen(null);
-        }
-
-        onFocus?.(event);
-      }}
-      onLostPointerCapture={(event: PointerEvent<HTMLDivElement>) => {
-        // Only the capture that the row took counts. A touch also starts with an implicit capture
-        // on the element under the finger, which ends when the row takes over.
-        if (
-          event.target === event.currentTarget &&
-          gesture.current?.pointer === event.pointerId
-        ) {
-          finish(event.currentTarget, true);
-        }
-
-        onLostPointerCapture?.(event);
-      }}
-      onPointerCancel={(event: PointerEvent<HTMLDivElement>) => {
-        finish(event.currentTarget, true);
-        onPointerCancel?.(event);
-      }}
-      onPointerDown={(event: PointerEvent<HTMLDivElement>) => {
-        swallowClick.current = false;
-
-        if (!disabled && event.button === 0 && gesture.current === undefined) {
-          const { offset, widths } = measure();
-
-          gesture.current = {
-            base: offset,
-            dragging: false,
-            pointer: event.pointerId,
-            rest: nearestRest(offset, widths),
-            rtl: isRtl(event.currentTarget),
-            samples: [],
-            widths,
-            x: event.clientX,
-            y: event.clientY,
-          };
-        }
-
-        onPointerDown?.(event);
-      }}
-      onPointerMove={(event: PointerEvent<HTMLDivElement>) => {
-        onPointerMove?.(event);
-        const { current } = gesture;
-
-        if (current?.pointer !== event.pointerId) {
-          return;
-        }
-
-        const dx = event.clientX - current.x;
-        const dy = event.clientY - current.y;
-
-        if (!current.dragging) {
-          if (Math.hypot(dx, dy) < slop) {
-            return;
-          }
-
-          // A mostly vertical move is a scroll. Let the browser have it.
-          if (Math.abs(dx) <= Math.abs(dy)) {
-            gesture.current = undefined;
-
-            return;
-          }
-
-          current.dragging = true;
-          event.currentTarget.setPointerCapture(event.pointerId);
-        }
-
-        const next = resist(
-          current.base + (current.rtl ? -dx : dx),
-          current.widths
-        );
-
-        move(next, false);
-        current.samples.push({ offset: next, time: event.timeStamp });
-
-        while (
-          current.samples.length > 2 &&
-          event.timeStamp - (current.samples[0]?.time ?? 0) > velocityWindow
-        ) {
-          current.samples.shift();
-        }
-
-        const rest = nearestRest(next, current.widths);
-
-        if (rest !== current.rest) {
-          current.rest = rest;
-
-          if (rest !== 0 && cue) {
-            play("tick");
-          }
-        }
-      }}
-      onPointerUp={(event: PointerEvent<HTMLDivElement>) => {
-        finish(event.currentTarget, false);
-        onPointerUp?.(event);
-      }}
-      {...props}
-    />
-  );
+      ),
+      onClickCapture: handleClickCapture,
+      onFocus: handleFocus,
+      onLostPointerCapture: handleLostPointerCapture,
+      onPointerCancel: handlePointerCancel,
+      onPointerDown: handlePointerDown,
+      onPointerMove: handlePointerMove,
+      onPointerUp: handlePointerUp,
+    },
+    ref: registerContent,
+    render,
+    state: { slot: "swipe-content" },
+  });
 };
 
-export type SwipeActionsProps = ComponentProps<"div"> & {
+export type SwipeActionsProps = useRender.ComponentProps<"div"> & {
   /** The side the actions sit on: `start` shows when people swipe toward the end, `end` when they swipe toward the start. */
   side: SwipeSide;
 };
@@ -575,33 +600,37 @@ export const SwipeActions = ({
   className,
   side,
   onFocus,
+  render,
   ...props
 }: SwipeActionsProps) => {
   const { registerActions, setOpen, open } = useSwipe("SwipeActions");
 
-  return (
-    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- The group only hears focus that bubbles up from its buttons.
-    <div
-      ref={(element) => {
-        registerActions(side, element);
-      }}
-      data-side={side}
-      className={cn(
-        "absolute top-0 bottom-0 flex group-data-[variant=separate]/list:bottom-(--press-depth)",
-        side === "start" ? "start-0" : "end-0",
-        className
-      )}
-      onFocus={(event: FocusEvent<HTMLDivElement>) => {
-        // A focused action must be visible, so its side opens.
-        if (open !== side) {
-          setOpen(side);
-        }
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "absolute top-0 bottom-0 flex group-data-[variant=separate]/list:bottom-(--press-depth)",
+          side === "start" ? "start-0" : "end-0",
+          className
+        ),
+        onFocus: (event: FocusEvent<HTMLDivElement>) => {
+          // A focused action must be visible, so its side opens.
+          if (open !== side) {
+            setOpen(side);
+          }
 
-        onFocus?.(event);
-      }}
-      {...props}
-    />
-  );
+          onFocus?.(event);
+        },
+      },
+      props
+    ),
+    ref: (element: HTMLDivElement | null) => {
+      registerActions(side, element);
+    },
+    render,
+    state: { side },
+  });
 };
 
 const actionVariants = {

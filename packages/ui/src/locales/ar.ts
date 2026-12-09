@@ -1,3 +1,5 @@
+"use client";
+
 import type { Messages } from "../lib/locale.tsx";
 
 const rules = new Intl.PluralRules("ar");
@@ -110,6 +112,7 @@ export const arMessages: Messages = {
     showSuggestions: "عرض الاقتراحات",
   },
   breadcrumb: { label: "مسار التنقّل", more: "عرض المزيد من الصفحات" },
+  button: { loading: "جارٍ التحميل" },
   calendar: {
     selected: (day) => `${day}، محدّد`,
     today: (day) => `اليوم، ${day}`,

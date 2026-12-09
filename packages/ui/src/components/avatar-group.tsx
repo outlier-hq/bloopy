@@ -1,5 +1,8 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { Children, useMemo } from "react";
-import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
@@ -22,7 +25,10 @@ const longCounts: Record<AvatarSize, string> = {
   xl: "text-xl",
 };
 
-export type AvatarGroupProps = Omit<ComponentProps<"div">, "aria-label"> & {
+export type AvatarGroupProps = Omit<
+  useRender.ComponentProps<"div">,
+  "aria-label"
+> & {
   /**
    * Required. One sentence that screen readers read for the whole group, such as "3 friends are
    * learning this". They do not read each name.
@@ -52,6 +58,7 @@ export const AvatarGroup = ({
   size = "md",
   className,
   children,
+  render,
   ...props
 }: AvatarGroupProps) => {
   // oxlint-disable-next-line react/no-react-children -- The group counts its avatars to show "+N" for the rest.
@@ -75,30 +82,37 @@ export const AvatarGroup = ({
   const rest = Math.max(0, (total ?? avatars.length) - shown.length);
   const count = `+${compact.format(rest)}`;
 
-  return (
-    <AvatarSizeContext value={size}>
-      <div
-        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- An `img` element cannot hold the avatars. The role makes them one image with one name.
-        role="img"
-        aria-label={label}
-        className={cn("flex items-center", overlaps[size], className)}
-        {...props}
-      >
-        {shown}
-        {rest > 0 ? (
-          <span
-            // Keeps the plus before the number in a right-to-left layout.
-            dir="ltr"
-            className={cn(
-              "bg-muted text-muted-foreground font-display inline-flex shrink-0 items-center justify-center rounded-full border-[color:var(--avatar-ring,var(--card))] font-semibold tabular-nums",
-              avatarSizes[size],
-              count.length > 3 && longCounts[size]
-            )}
-          >
-            {count}
-          </span>
-        ) : null}
-      </div>
-    </AvatarSizeContext>
-  );
+  const element = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        "aria-label": label,
+        children: (
+          <>
+            {shown}
+            {rest > 0 ? (
+              <span
+                // Keeps the plus before the number in a right-to-left layout.
+                dir="ltr"
+                className={cn(
+                  "bg-muted text-muted-foreground font-display inline-flex shrink-0 items-center justify-center rounded-full border-[color:var(--avatar-ring,var(--card))] font-semibold tabular-nums",
+                  avatarSizes[size],
+                  count.length > 3 && longCounts[size]
+                )}
+              >
+                {count}
+              </span>
+            ) : null}
+          </>
+        ),
+        className: cn("flex items-center", overlaps[size], className),
+        // An `img` element cannot hold the avatars. The role makes them one image with one name.
+        role: "img",
+      },
+      props
+    ),
+    render,
+  });
+
+  return <AvatarSizeContext value={size}>{element}</AvatarSizeContext>;
 };

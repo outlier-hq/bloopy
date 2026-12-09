@@ -1,5 +1,9 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
+import { useRender } from "@base-ui/react/use-render";
 import {
   createContext,
   use,
@@ -110,7 +114,7 @@ const followScroll = (element: HTMLElement, onTick: () => void) => {
     row.click();
   };
 
-  const onScroll = () => {
+  const mark = () => {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       const rows = rowsOf(element);
@@ -129,12 +133,17 @@ const followScroll = (element: HTMLElement, onTick: () => void) => {
         centered = index;
       }
     });
+  };
 
+  const onScroll = () => {
+    mark();
     clearTimeout(settleTimer);
     settleTimer = setTimeout(settle, settleDelay);
   };
 
-  onScroll();
+  // Mark the row in the band, but do not settle: nothing scrolled yet. A settle here could pick
+  // the wrong row if people touch the wheel before the timer ends.
+  mark();
   element.addEventListener("scroll", onScroll, { passive: true });
   element.addEventListener("scrollend", settle);
 
@@ -334,7 +343,7 @@ export const WheelPickerItem = ({
   />
 );
 
-export type WheelPickerGroupProps = ComponentProps<"div">;
+export type WheelPickerGroupProps = useRender.ComponentProps<"div">;
 
 /**
  * Wheels side by side, such as hours and minutes, or a day, a month, and a year. It draws one
@@ -343,21 +352,31 @@ export type WheelPickerGroupProps = ComponentProps<"div">;
 export const WheelPickerGroup = ({
   className,
   children,
+  render,
   ...props
-}: WheelPickerGroupProps) => (
-  <WheelGroupContext value>
-    <div
-      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- A fieldset would add a border and a legend; the group only names the wheels together.
-      role="group"
-      className={cn(
-        // The wheels share the width. A separator between them keeps its own width.
-        "relative flex items-center gap-1 [--wheel-row:2.75rem] [&>[role=radiogroup]]:flex-1",
-        className
-      )}
-      {...props}
-    >
-      <Band />
-      {children}
-    </div>
-  </WheelGroupContext>
-);
+}: WheelPickerGroupProps) => {
+  const element = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        children: (
+          <>
+            <Band />
+            {children}
+          </>
+        ),
+        className: cn(
+          // The wheels share the width. A separator between them keeps its own width.
+          "relative flex items-center gap-1 [--wheel-row:2.75rem] [&>[role=radiogroup]]:flex-1",
+          className
+        ),
+        // A fieldset would add a border and a legend; the group only names the wheels together.
+        role: "group",
+      },
+      props
+    ),
+    render,
+  });
+
+  return <WheelGroupContext value>{element}</WheelGroupContext>;
+};

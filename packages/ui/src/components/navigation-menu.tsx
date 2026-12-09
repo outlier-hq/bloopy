@@ -1,3 +1,5 @@
+"use client";
+
 import { mergeProps } from "@base-ui/react/merge-props";
 import { NavigationMenu as BaseNavigationMenu } from "@base-ui/react/navigation-menu";
 import type { ComponentProps } from "react";

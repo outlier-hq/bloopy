@@ -13,7 +13,7 @@
       "lazy": 0
     },
     "alert": {
-      "initial": 11900,
+      "initial": 13400,
       "lazy": 0
     },
     "answer-feedback": {
@@ -21,7 +21,7 @@
       "lazy": 0
     },
     "aspect-ratio": {
-      "initial": 10300,
+      "initial": 11900,
       "lazy": 0
     },
     "autocomplete": {
@@ -29,7 +29,7 @@
       "lazy": 0
     },
     "avatar-group": {
-      "initial": 12000,
+      "initial": 14000,
       "lazy": 0
     },
     "avatar": {
@@ -37,7 +37,7 @@
       "lazy": 0
     },
     "badge": {
-      "initial": 10600,
+      "initial": 12100,
       "lazy": 0
     },
     "breadcrumb": {
@@ -49,7 +49,7 @@
       "lazy": 0
     },
     "button": {
-      "initial": 14200,
+      "initial": 16300,
       "lazy": 0
     },
     "calendar": {
@@ -57,7 +57,7 @@
       "lazy": 0
     },
     "card": {
-      "initial": 10500,
+      "initial": 12000,
       "lazy": 0
     },
     "carousel": {
@@ -93,11 +93,11 @@
       "lazy": 0
     },
     "code-block": {
-      "initial": 24300,
+      "initial": 25600,
       "lazy": 243600
     },
     "collapsible": {
-      "initial": 18000,
+      "initial": 19700,
       "lazy": 0
     },
     "color-picker": {
@@ -149,11 +149,11 @@
       "lazy": 0
     },
     "empty-state": {
-      "initial": 11300,
+      "initial": 12900,
       "lazy": 0
     },
     "fab": {
-      "initial": 14300,
+      "initial": 16400,
       "lazy": 0
     },
     "field": {
@@ -193,7 +193,7 @@
       "lazy": 0
     },
     "kbd": {
-      "initial": 10400,
+      "initial": 12000,
       "lazy": 0
     },
     "leaderboard": {
@@ -209,7 +209,7 @@
       "lazy": 0
     },
     "mascot": {
-      "initial": 11000,
+      "initial": 12600,
       "lazy": 0
     },
     "menu": {
@@ -237,7 +237,7 @@
       "lazy": 0
     },
     "number-ticker": {
-      "initial": 12300,
+      "initial": 14200,
       "lazy": 0
     },
     "otp-field": {
@@ -270,6 +270,10 @@
     },
     "progress": {
       "initial": 14900,
+      "lazy": 0
+    },
+    "provider": {
+      "initial": 4100,
       "lazy": 0
     },
     "pull-to-refresh": {
@@ -313,7 +317,7 @@
       "lazy": 0
     },
     "skeleton": {
-      "initial": 10400,
+      "initial": 11900,
       "lazy": 0
     },
     "skip-link": {
@@ -329,11 +333,11 @@
       "lazy": 0
     },
     "speech-bubble": {
-      "initial": 10900,
+      "initial": 12400,
       "lazy": 0
     },
     "spinner": {
-      "initial": 11800,
+      "initial": 13800,
       "lazy": 0
     },
     "stat": {
@@ -341,7 +345,7 @@
       "lazy": 0
     },
     "steps": {
-      "initial": 12200,
+      "initial": 14100,
       "lazy": 0
     },
     "streak": {
@@ -361,7 +365,7 @@
       "lazy": 0
     },
     "table": {
-      "initial": 10600,
+      "initial": 12200,
       "lazy": 0
     },
     "table-of-contents": {
@@ -385,11 +389,11 @@
       "lazy": 0
     },
     "toggle-button": {
-      "initial": 15400,
+      "initial": 17100,
       "lazy": 0
     },
     "toggle-group": {
-      "initial": 19200,
+      "initial": 20800,
       "lazy": 0
     },
     "toolbar": {

@@ -1,3 +1,7 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import {
   createContext,
   use,
@@ -7,7 +11,6 @@ import {
   useRef,
   useState,
 } from "react";
-import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
@@ -106,7 +109,7 @@ const findCurrent = (
   return { count: slides.length, index: nearest };
 };
 
-export type CarouselProps = ComponentProps<"section"> & {
+export type CarouselProps = useRender.ComponentProps<"section"> & {
   /** Called when another slide becomes the current one, with its index from 0. */
   onIndexChange?: (index: number) => void;
 };
@@ -119,6 +122,7 @@ export type CarouselProps = ComponentProps<"section"> & {
 export const Carousel = ({
   className,
   onIndexChange,
+  render,
   ...props
 }: CarouselProps) => {
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
@@ -191,63 +195,83 @@ export const Carousel = ({
     [count, index, scrollTo]
   );
 
-  return (
-    <CarouselContext value={value}>
-      <section
-        aria-roledescription={messages.carousel.roleDescription}
-        className={cn("relative flex flex-col gap-4", className)}
-        {...props}
-      />
-    </CarouselContext>
-  );
+  const element = useRender({
+    defaultTagName: "section",
+    props: mergeProps<"section">(
+      {
+        "aria-roledescription": messages.carousel.roleDescription,
+        className: cn("relative flex flex-col gap-4", className),
+      },
+      props
+    ),
+    render,
+  });
+
+  return <CarouselContext value={value}>{element}</CarouselContext>;
 };
 
-export type CarouselContentProps = ComponentProps<"div">;
+export type CarouselContentProps = useRender.ComponentProps<"div">;
 
 /**
  * The row of slides that people swipe. Put one `CarouselItem` per slide in it.
  */
 export const CarouselContent = ({
   className,
+  render,
   ...props
 }: CarouselContentProps) => {
   const context = use(CarouselContext);
 
-  return (
-    <div
-      ref={context?.setViewport}
-      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- A scroller must take focus, or Safari does not let the keyboard scroll it (axe `scrollable-region-focusable`).
-      tabIndex={0}
-      className={cn(
-        "focus-ring flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth focus-visible:-outline-offset-4 motion-reduce:scroll-auto",
-        "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-        className
-      )}
-      {...props}
-    />
-  );
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "focus-ring flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth focus-visible:-outline-offset-4 motion-reduce:scroll-auto",
+          "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          className
+        ),
+        // A scroller must take focus, or Safari does not let the keyboard scroll it (axe `scrollable-region-focusable`).
+        tabIndex: 0,
+      },
+      props
+    ),
+    ref: context?.setViewport,
+    render,
+  });
 };
 
-export type CarouselItemProps = ComponentProps<"div">;
+export type CarouselItemProps = useRender.ComponentProps<"div">;
 
 /**
  * One slide. It fills the row by default. Give it a basis such as `basis-4/5` to let the next
  * slide peek in. It is named by its place, such as "2 of 3", unless you pass `aria-label`.
  */
-export const CarouselItem = ({ className, ...props }: CarouselItemProps) => {
+export const CarouselItem = ({
+  className,
+  render,
+  ...props
+}: CarouselItemProps) => {
   const { messages } = useLocale();
 
-  return (
-    <div
-      // The WAI-ARIA carousel pattern makes each slide a group with the "slide" role description.
-      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
-      role="group"
-      aria-roledescription={messages.carousel.slideRoleDescription}
-      data-named={props["aria-label"] === undefined ? undefined : ""}
-      className={cn("min-w-0 shrink-0 grow-0 basis-full snap-start", className)}
-      {...props}
-    />
-  );
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        "aria-roledescription": messages.carousel.slideRoleDescription,
+        className: cn(
+          "min-w-0 shrink-0 grow-0 basis-full snap-start",
+          className
+        ),
+        // The WAI-ARIA carousel pattern makes each slide a group with the "slide" role description.
+        role: "group",
+      },
+      props
+    ),
+    render,
+    // Sets `data-named` when the slide has its own name.
+    state: { named: props["aria-label"] !== undefined },
+  });
 };
 
 /* Points to the next slide, or back with `back`. It mirrors right to left. */
@@ -279,6 +303,7 @@ export const CarouselPrevious = ({
   disabled,
   onClick,
   "aria-label": ariaLabel,
+  render,
   ...props
 }: CarouselButtonProps) => {
   const context = use(CarouselContext);
@@ -334,7 +359,7 @@ export const CarouselNext = ({
   );
 };
 
-export type CarouselDotsProps = ComponentProps<"div"> & {
+export type CarouselDotsProps = useRender.ComponentProps<"div"> & {
   /** The accessible name of each dot. It gets the slide number from 1. */
   getDotLabel?: (slide: number) => string;
 };
@@ -346,6 +371,7 @@ export type CarouselDotsProps = ComponentProps<"div"> & {
 export const CarouselDots = ({
   className,
   getDotLabel,
+  render,
   ...props
 }: CarouselDotsProps) => {
   const context = use(CarouselContext);
@@ -353,28 +379,35 @@ export const CarouselDots = ({
   const count = context?.count ?? 0;
   const current = context?.index ?? 0;
 
-  return (
-    <div
-      className={cn("flex items-center justify-center gap-3", className)}
-      {...props}
-    >
-      {Array.from({ length: count }, (_, index) => (
-        <button
-          // The dots are a fixed list of positions, so the index is a stable key.
-          key={index}
-          type="button"
-          aria-label={(getDotLabel ?? messages.carousel.goTo)(index + 1)}
-          aria-current={index === current ? "true" : undefined}
-          onClick={() => context?.scrollTo(index)}
-          className={cn(
-            "focus-ring hit-area relative size-3 shrink-0 cursor-pointer rounded-full [-webkit-tap-highlight-color:transparent]",
-            "ease-spring transition-[scale,background-color] duration-(--duration-release)",
-            index === current
-              ? "bg-primary ring-primary-soft scale-150 ring-2"
-              : "bg-muted shadow-[inset_0_0_0_2px_var(--input)]"
-          )}
-        />
-      ))}
-    </div>
-  );
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        children: (
+          <>
+            {Array.from({ length: count }, (_, index) => (
+              <button
+                // The dots are a fixed list of positions, so the index is a stable key.
+                key={index}
+                type="button"
+                aria-label={(getDotLabel ?? messages.carousel.goTo)(index + 1)}
+                aria-current={index === current ? "true" : undefined}
+                onClick={() => context?.scrollTo(index)}
+                className={cn(
+                  "focus-ring hit-area relative size-3 shrink-0 cursor-pointer rounded-full [-webkit-tap-highlight-color:transparent]",
+                  "ease-spring transition-[scale,background-color] duration-(--duration-release)",
+                  index === current
+                    ? "bg-primary ring-primary-soft scale-150 ring-2"
+                    : "bg-muted shadow-[inset_0_0_0_2px_var(--input)]"
+                )}
+              />
+            ))}
+          </>
+        ),
+        className: cn("flex items-center justify-center gap-3", className),
+      },
+      props
+    ),
+    render,
+  });
 };

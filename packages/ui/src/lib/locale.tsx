@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext, use, useMemo } from "react";
 import type { ReactNode } from "react";
 
@@ -36,6 +38,10 @@ export interface Messages {
     label: string;
     /** The name of the ellipsis button. */
     more: string;
+  };
+  button: {
+    /** What screen readers hear while a button is `loading`. */
+    loading: string;
   };
   calendar: {
     /** The name of today, from the full date, such as "Today, Wednesday, December 9, 2026". */
@@ -372,6 +378,7 @@ export const enMessages: Messages = {
     showSuggestions: "Show suggestions",
   },
   breadcrumb: { label: "Breadcrumb", more: "Show more pages" },
+  button: { loading: "Loading" },
   calendar: {
     selected: (day) => `${day}, selected`,
     today: (day) => `Today, ${day}`,

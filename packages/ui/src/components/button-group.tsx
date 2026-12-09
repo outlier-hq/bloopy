@@ -1,4 +1,8 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
 import { Separator as BaseSeparator } from "@base-ui/react/separator";
+import { useRender } from "@base-ui/react/use-render";
 import { createContext, use } from "react";
 import type { ComponentProps } from "react";
 
@@ -8,7 +12,7 @@ type Orientation = "horizontal" | "vertical";
 
 const ButtonGroupContext = createContext<Orientation>("horizontal");
 
-export type ButtonGroupProps = ComponentProps<"div"> & {
+export type ButtonGroupProps = useRender.ComponentProps<"div"> & {
   /** Lays the buttons in a row, or in a column. */
   orientation?: Orientation;
 };
@@ -22,36 +26,44 @@ export type ButtonGroupProps = ComponentProps<"div"> & {
 export const ButtonGroup = ({
   className,
   orientation = "horizontal",
+  render,
   ...props
-}: ButtonGroupProps) => (
-  <ButtonGroupContext value={orientation}>
-    <div
-      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- A `fieldset` is for form controls, and it would disable every button with it. The buttons run actions.
-      role="group"
-      data-slot="button-group"
-      data-orientation={orientation}
-      className={cn(
-        "flex w-fit max-w-full items-stretch",
-        // A focused button rises above its neighbors, so its whole focus ring shows.
-        "*:focus-visible:z-10",
-        orientation === "horizontal"
-          ? [
-              // Square the corners where two buttons meet. Logical sides mirror right to left.
-              "*:not-first:rounded-s-none *:not-last:rounded-e-none",
-              // Each part overlaps the one before it, so two borders become one.
-              "*:not-first:-ms-0.5",
-            ]
-          : [
-              "flex-col",
-              "*:not-first:rounded-t-none *:not-last:rounded-b-none",
-              "*:not-first:-mt-0.5",
-            ],
-        className
-      )}
-      {...props}
-    />
-  </ButtonGroupContext>
-);
+}: ButtonGroupProps) => {
+  const element = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "flex w-fit max-w-full items-stretch",
+          // A focused button rises above its neighbors, so its whole focus ring shows.
+          "*:focus-visible:z-10",
+          orientation === "horizontal"
+            ? [
+                // Square the corners where two buttons meet. Logical sides mirror right to left.
+                "*:not-first:rounded-s-none *:not-last:rounded-e-none",
+                // Each part overlaps the one before it, so two borders become one.
+                "*:not-first:-ms-0.5",
+              ]
+            : [
+                "flex-col",
+                "*:not-first:rounded-t-none *:not-last:rounded-b-none",
+                "*:not-first:-mt-0.5",
+              ],
+          className
+        ),
+        // A `fieldset` is for form controls, and it would disable every button with it. The
+        // buttons run actions.
+        role: "group",
+      },
+      props
+    ),
+    render,
+    // Sets `data-slot` and `data-orientation`.
+    state: { orientation, slot: "button-group" },
+  });
+
+  return <ButtonGroupContext value={orientation}>{element}</ButtonGroupContext>;
+};
 
 export type ButtonGroupSeparatorProps = Omit<
   ComponentProps<typeof BaseSeparator>,

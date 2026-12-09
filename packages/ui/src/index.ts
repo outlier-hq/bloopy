@@ -635,6 +635,13 @@ export type {
   DirectionProviderProps,
 } from "./components/direction.tsx";
 
+export { BloopyProvider, CSPProvider } from "./components/provider.tsx";
+
+export type {
+  BloopyProviderProps,
+  CSPProviderProps,
+} from "./components/provider.tsx";
+
 export { ToggleButton } from "./components/toggle-button.tsx";
 
 export type {

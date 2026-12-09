@@ -1,3 +1,5 @@
+"use client";
+
 import { Button as BaseButton } from "@base-ui/react/button";
 import { useDirection } from "@base-ui/react/direction-provider";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
@@ -66,7 +68,7 @@ const useSidebarContext = () => {
   return context;
 };
 
-export type SidebarProviderProps = ComponentProps<"div"> & {
+export type SidebarProviderProps = useRender.ComponentProps<"div"> & {
   /** Whether the sidebar is expanded on a wide screen, when you control it. */
   open?: boolean;
   /** Whether the sidebar starts expanded on a wide screen, when it controls itself. */
@@ -85,6 +87,7 @@ export const SidebarProvider = ({
   onOpenChange,
   className,
   children,
+  render,
   ...props
 }: SidebarProviderProps) => {
   const phone = useSheetQuery();
@@ -120,16 +123,22 @@ export const SidebarProvider = ({
     };
   }, [openSheet, openWide, phone, setOpenWide, sidebarId]);
 
-  return (
-    <SidebarContext value={context}>
-      <div className={cn("flex w-full min-w-0", className)} {...props}>
-        {children}
-      </div>
-    </SidebarContext>
-  );
+  const element = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        children,
+        className: cn("flex w-full min-w-0", className),
+      },
+      props
+    ),
+    render,
+  });
+
+  return <SidebarContext value={context}>{element}</SidebarContext>;
 };
 
-export type SidebarProps = ComponentProps<"nav">;
+export type SidebarProps = useRender.ComponentProps<"nav">;
 
 /**
  * A side panel for the main navigation of a desktop app. On a wide screen it is a raised card on
@@ -140,6 +149,7 @@ export const Sidebar = ({
   className,
   children,
   "aria-label": ariaLabelProp,
+  render,
   ...props
 }: SidebarProps) => {
   const { collapsed, open, phone, setOpen, sidebarId } = useSidebarContext();
@@ -147,20 +157,24 @@ export const Sidebar = ({
   const ariaLabel = ariaLabelProp ?? messages.sidebar.label;
   const direction = useDirection();
 
-  const nav = (
-    <nav
-      id={sidebarId}
-      aria-label={ariaLabel}
-      data-state={collapsed ? "collapsed" : "expanded"}
-      className={cn(
-        "group/sidebar flex min-h-0 flex-1 flex-col gap-2 overflow-hidden p-3",
-        className
-      )}
-      {...props}
-    >
-      {children}
-    </nav>
-  );
+  const nav = useRender({
+    defaultTagName: "nav",
+    props: mergeProps<"nav">(
+      {
+        "aria-label": ariaLabel,
+        children,
+        className: cn(
+          "group/sidebar flex min-h-0 flex-1 flex-col gap-2 overflow-hidden p-3",
+          className
+        ),
+        id: sidebarId,
+      },
+      props
+    ),
+    render,
+    // Sets `data-state`, which the rows read to hide their labels.
+    state: { state: collapsed ? "collapsed" : "expanded" },
+  });
 
   if (phone) {
     return (
@@ -214,46 +228,76 @@ export const Sidebar = ({
   );
 };
 
-export type SidebarHeaderProps = ComponentProps<"div">;
+export type SidebarHeaderProps = useRender.ComponentProps<"div">;
 
 /** The top of the sidebar, such as the app's logo and name. */
-export const SidebarHeader = ({ className, ...props }: SidebarHeaderProps) => (
-  <div
-    className={cn("flex min-w-0 shrink-0 items-center gap-3 p-1", className)}
-    {...props}
-  />
-);
+export const SidebarHeader = ({
+  className,
+  render,
+  ...props
+}: SidebarHeaderProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "flex min-w-0 shrink-0 items-center gap-3 p-1",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
-export type SidebarContentProps = ComponentProps<"div">;
+export type SidebarContentProps = useRender.ComponentProps<"div">;
 
 /** The scrolling middle of the sidebar. Put `SidebarGroup`s in it. */
 export const SidebarContent = ({
   className,
+  render,
   ...props
-}: SidebarContentProps) => (
-  <div
-    className={cn(
-      "-mx-3 flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto overscroll-contain px-3 py-1",
-      className
-    )}
-    {...props}
-  />
-);
+}: SidebarContentProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "-mx-3 flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto overscroll-contain px-3 py-1",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
-export type SidebarFooterProps = ComponentProps<"div">;
+export type SidebarFooterProps = useRender.ComponentProps<"div">;
 
 /** The bottom of the sidebar, such as the person's avatar or a Settings item. */
-export const SidebarFooter = ({ className, ...props }: SidebarFooterProps) => (
-  <div
-    className={cn(
-      "flex min-w-0 shrink-0 flex-col gap-1 p-1 empty:hidden",
-      className
-    )}
-    {...props}
-  />
-);
+export const SidebarFooter = ({
+  className,
+  render,
+  ...props
+}: SidebarFooterProps) =>
+  useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "flex min-w-0 shrink-0 flex-col gap-1 p-1 empty:hidden",
+          className
+        ),
+      },
+      props
+    ),
+    render,
+  });
 
-export type SidebarGroupProps = Omit<ComponentProps<"div">, "children"> & {
+export type SidebarGroupProps = Omit<
+  useRender.ComponentProps<"div">,
+  "children"
+> & {
   /** A small heading over the group, such as "Learn". It names the group for screen readers. */
   label?: ReactNode;
   /** The `SidebarItem`s of the group. */
@@ -265,28 +309,36 @@ export const SidebarGroup = ({
   className,
   label,
   children,
+  render,
   ...props
 }: SidebarGroupProps) => {
   const labelId = useId();
 
-  return (
-    <div
-      role={label === undefined ? undefined : "group"}
-      aria-labelledby={label === undefined ? undefined : labelId}
-      className={cn("flex min-w-0 flex-col gap-1", className)}
-      {...props}
-    >
-      {label !== undefined && (
-        <div
-          id={labelId}
-          className="text-muted-foreground truncate px-3 pt-1 pb-0.5 text-sm font-extrabold group-data-[state=collapsed]/sidebar:sr-only"
-        >
-          {label}
-        </div>
-      )}
-      <ul className="flex min-w-0 flex-col gap-1">{children}</ul>
-    </div>
-  );
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        "aria-labelledby": label === undefined ? undefined : labelId,
+        children: (
+          <>
+            {label !== undefined && (
+              <div
+                id={labelId}
+                className="text-muted-foreground truncate px-3 pt-1 pb-0.5 text-sm font-extrabold group-data-[state=collapsed]/sidebar:sr-only"
+              >
+                {label}
+              </div>
+            )}
+            <ul className="flex min-w-0 flex-col gap-1">{children}</ul>
+          </>
+        ),
+        className: cn("flex min-w-0 flex-col gap-1", className),
+        role: label === undefined ? undefined : "group",
+      },
+      props
+    ),
+    render,
+  });
 };
 
 export type SidebarItemProps = useRender.ComponentProps<"a"> & {

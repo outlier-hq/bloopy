@@ -1087,14 +1087,15 @@ const docs = {
     ],
   },
   button: {
-    demos: ["button", "button-sizes"],
+    demos: ["button", "button-sizes", "button-loading"],
     item: "button",
     lede: "The button that started it all. It sinks into its edge when you press it and springs back when you let go.",
     notes: [
       "Use one `primary` button per screen for the main action.",
       "Use `IconButton` for a button with only an icon, and give it an `aria-label`.",
       "Pass `block` to fill the width, for example at the bottom of a phone screen.",
-      "Use `buttonStyles()` to style a link as a button.",
+      "Use `buttonStyles()` to style a link as a button. In a Next.js server component, pass `render={<Link />}` instead, because `buttonStyles` lives in a client file.",
+      "Pass `loading` while the action runs, such as a save or a form submit. The button keeps its width and focus, shows a spinner, and ignores presses. Keep the label as it is.",
       "The press works with touch, mouse, and keyboard (Space and Enter).",
     ],
     baseUi: "button",
@@ -1135,6 +1136,19 @@ const docs = {
             type: "boolean",
             default: "false",
             description: "Turns the button gray and stops presses.",
+          },
+          {
+            name: "loading",
+            type: "boolean",
+            default: "false",
+            description:
+              "Shows a spinner in place of the content, without changing the width. The button keeps its color and focus, sets `aria-busy`, and ignores presses, so a form does not submit twice.",
+          },
+          {
+            name: "loadingLabel",
+            type: "string",
+            description:
+              'What screen readers hear while it loads. By default, "Loading", in the language of `LocaleProvider`.',
           },
         ],
       },
@@ -1180,6 +1194,7 @@ const docs = {
     accessibility: [
       "Renders a native `button` element, so screen readers announce it as a button.",
       "A disabled button stays in the tab order with `aria-disabled` when you pass `focusableWhenDisabled`.",
+      "A loading button stays in the tab order with `aria-disabled` and `aria-busy`, so focus does not jump away while the action runs. Its spinner has the role `status` and the name from `loadingLabel`.",
       "Give an `IconButton` an `aria-label`. TypeScript requires it.",
     ],
   },
@@ -4825,6 +4840,7 @@ const docs = {
       'Check values with native rules, such as `required`, `type="email"`, and `minLength`. Show a message for each rule with `FieldError` and `match`.',
       'After the server answers, pass its errors as `errors`, such as `{ username: "That name is taken." }`. A `FieldError` without `match` shows it. The error goes away when the person changes the field.',
       "On submit, focus moves to the first field with an error.",
+      "While the server works, pass `loading` to the submit `Button`. It ignores presses, so the form does not submit twice.",
       "To use React Hook Form or TanStack Form, see the forms guide.",
     ],
     baseUi: "form",

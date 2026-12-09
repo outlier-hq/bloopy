@@ -1,5 +1,8 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { createContext, use, useEffect, useId, useMemo, useRef } from "react";
-import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
@@ -42,7 +45,7 @@ const AnswerFeedbackContext = createContext<AnswerFeedbackContextValue>({
   titleId: "",
 });
 
-export type AnswerFeedbackProps = ComponentProps<"div"> & {
+export type AnswerFeedbackProps = useRender.ComponentProps<"div"> & {
   /** Whether the answer was right. It sets the color, the icon, and the cue. */
   status: AnswerFeedbackStatus;
   /**
@@ -68,6 +71,7 @@ export const AnswerFeedback = ({
   cue = true,
   className,
   children,
+  render,
   ...props
 }: AnswerFeedbackProps) => {
   const { play } = useFeedback();
@@ -95,92 +99,112 @@ export const AnswerFeedback = ({
     played.current = status;
   }, [cue, play, status]);
 
-  return (
-    <AnswerFeedbackContext value={context}>
-      <div
-        data-status={status}
-        className={cn(
+  const element = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        children: (
+          <>
+            <span
+              aria-hidden="true"
+              className={cn(
+                "animate-pop-in row-span-2 flex size-10 shrink-0 items-center justify-center rounded-full shadow-[inset_0_2px_0_0_var(--shine)] motion-reduce:animate-none [&_svg]:size-6",
+                look.bubble
+              )}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={3.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {look.icon}
+              </svg>
+            </span>
+            <span id={context.statusId} className="sr-only">
+              {statusLabel ??
+                (status === "correct"
+                  ? messages.answerFeedback.correct
+                  : messages.answerFeedback.incorrect)}
+            </span>
+            {children}
+          </>
+        ),
+        className: cn(
           "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 border-t-2 px-5 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]",
           // It slides up from below with a soft spring. With reduced motion, it fades in place.
           "ease-spring-soft transition-[translate,opacity] duration-(--duration-sheet) starting:translate-y-full",
           "motion-reduce:transition-opacity motion-reduce:duration-200 motion-reduce:ease-out motion-reduce:starting:translate-y-0 motion-reduce:starting:opacity-0",
           look.panel,
           className
-        )}
-        {...props}
-      >
-        <span
-          aria-hidden="true"
-          className={cn(
-            "animate-pop-in row-span-2 flex size-10 shrink-0 items-center justify-center rounded-full shadow-[inset_0_2px_0_0_var(--shine)] motion-reduce:animate-none [&_svg]:size-6",
-            look.bubble
-          )}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={3.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            {look.icon}
-          </svg>
-        </span>
-        <span id={context.statusId} className="sr-only">
-          {statusLabel ??
-            (status === "correct"
-              ? messages.answerFeedback.correct
-              : messages.answerFeedback.incorrect)}
-        </span>
-        {children}
-      </div>
-    </AnswerFeedbackContext>
+        ),
+      },
+      props
+    ),
+    render,
+    // Sets `data-status`.
+    state: { status },
+  });
+
+  return (
+    <AnswerFeedbackContext value={context}>{element}</AnswerFeedbackContext>
   );
 };
 
-export type AnswerFeedbackTitleProps = ComponentProps<"p">;
+export type AnswerFeedbackTitleProps = useRender.ComponentProps<"p">;
 
 /** The verdict in a few words, such as "Nice one!" or "Not quite". */
 export const AnswerFeedbackTitle = ({
   className,
+  render,
   ...props
 }: AnswerFeedbackTitleProps) => {
   const { status, titleId } = use(AnswerFeedbackContext);
 
-  return (
-    <p
-      id={titleId}
-      className={cn(
-        "font-display col-start-2 text-xl leading-tight font-semibold text-balance",
-        looks[status].ink,
-        className
-      )}
-      {...props}
-    />
-  );
+  return useRender({
+    defaultTagName: "p",
+    props: mergeProps<"p">(
+      {
+        className: cn(
+          "font-display col-start-2 text-xl leading-tight font-semibold text-balance",
+          looks[status].ink,
+          className
+        ),
+        id: titleId,
+      },
+      props
+    ),
+    render,
+  });
 };
 
-export type AnswerFeedbackDescriptionProps = ComponentProps<"p">;
+export type AnswerFeedbackDescriptionProps = useRender.ComponentProps<"p">;
 
 /** Why: the right answer, or a fact to remember. */
 export const AnswerFeedbackDescription = ({
   className,
+  render,
   ...props
 }: AnswerFeedbackDescriptionProps) => {
   const { status, descriptionId } = use(AnswerFeedbackContext);
 
-  return (
-    <p
-      id={descriptionId}
-      className={cn(
-        "col-start-2 text-sm font-bold text-pretty",
-        looks[status].ink,
-        className
-      )}
-      {...props}
-    />
-  );
+  return useRender({
+    defaultTagName: "p",
+    props: mergeProps<"p">(
+      {
+        className: cn(
+          "col-start-2 text-sm font-bold text-pretty",
+          looks[status].ink,
+          className
+        ),
+        id: descriptionId,
+      },
+      props
+    ),
+    render,
+  });
 };
 
 export type AnswerFeedbackActionProps = ButtonProps & {
