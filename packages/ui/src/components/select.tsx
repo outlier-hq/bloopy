@@ -77,7 +77,7 @@ export const SelectTrigger = ({
         "group/select border-input bg-card text-foreground flex h-12 w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-lg border-2 pr-2 pl-4 text-left text-base font-semibold select-none",
         "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150 [-webkit-tap-highlight-color:transparent]",
         "data-popup-open:border-primary hover:border-[color-mix(in_oklch,var(--input),var(--primary)_35%)]",
-        "focus-visible:border-primary outline-none focus-visible:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_var(--ring)]",
+        "focus-visible:border-primary outline-none focus-visible:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
         "data-invalid:border-destructive data-invalid:bg-destructive-soft",
         "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:hover:border-input data-disabled:cursor-not-allowed",
         className
@@ -119,7 +119,7 @@ export type SelectValueProps = WithClassName<
 export const SelectValue = ({ className, ...props }: SelectValueProps) => (
   <BaseSelect.Value
     className={cn(
-      "data-placeholder:text-muted-foreground/80 min-w-0 flex-1 truncate",
+      "data-placeholder:text-muted-foreground min-w-0 flex-1 truncate",
       className
     )}
     {...props}
@@ -164,7 +164,7 @@ export const SelectContent = ({
       <BaseSelect.Popup
         className={cn(
           "chunky-static border-border bg-popover text-popover-foreground relative flex max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) flex-col overflow-hidden rounded-xl border-2 outline-none",
-          "ease-spring transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-ending-style:ease-out data-starting-style:scale-75 data-starting-style:opacity-0",
+          "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-ending-style:ease-out data-starting-style:scale-90 data-starting-style:opacity-0",
           className
         )}
         {...props}

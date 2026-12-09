@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
@@ -31,7 +32,8 @@ export type AchievementBadgeProps = ComponentProps<"span"> & {
 
 /**
  * The medal of an achievement: a candy gumdrop with an icon. Locked medals are gray and show a
- * lock. A newly unlocked medal pops in with a shine.
+ * lock. A medal that unlocks while it is on screen pops in with a shine. A medal that was already
+ * unlocked stays still, so a list of medals does not burst on each visit.
  */
 export const AchievementBadge = ({
   icon,
@@ -40,38 +42,53 @@ export const AchievementBadge = ({
   size = "md",
   className,
   ...props
-}: AchievementBadgeProps) => (
-  <span
-    className={cn(
-      "chunky-static relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[38%] [--chunky-depth:5px]",
-      size === "md" ? "size-16 [&_svg]:size-8" : "size-24 [&_svg]:size-12",
-      unlocked
-        ? cn(tones[tone], "animate-pop-in")
-        : "bg-muted text-muted-foreground [--chunky-edge:var(--border)] [--chunky-shine:transparent]",
-      className
-    )}
-    {...props}
-  >
-    <span aria-hidden="true" className={cn("flex", !unlocked && "opacity-40")}>
-      {icon}
-    </span>
-    {unlocked ? (
+}: AchievementBadgeProps) => {
+  // Remember the last state, and whether the medal unlocked since it appeared.
+  const [wasUnlocked, setWasUnlocked] = useState(unlocked);
+  const [justUnlocked, setJustUnlocked] = useState(false);
+
+  if (unlocked !== wasUnlocked) {
+    setWasUnlocked(unlocked);
+    setJustUnlocked(unlocked);
+  }
+
+  return (
+    <span
+      className={cn(
+        "chunky-static relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[38%] [--chunky-depth:5px]",
+        size === "md" ? "size-16 [&_svg]:size-8" : "size-24 [&_svg]:size-12",
+        unlocked
+          ? cn(tones[tone], justUnlocked && "animate-pop-in")
+          : "bg-muted text-muted-foreground [--chunky-edge:var(--border)] [--chunky-shine:transparent]",
+        className
+      )}
+      {...props}
+    >
       <span
         aria-hidden="true"
-        className="animate-shimmer absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-linear-to-r from-transparent via-white/50 to-transparent [animation-delay:300ms] motion-reduce:hidden"
-      />
-    ) : (
-      <span
-        aria-hidden="true"
-        className="bg-card text-muted-foreground absolute right-0.5 bottom-0.5 flex size-6 items-center justify-center rounded-full shadow-[0_2px_0_0_var(--border)] [&_svg]:size-3.5"
+        className={cn("flex", !unlocked && "opacity-40")}
       >
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10Zm2.5 0h5V8a2.5 2.5 0 0 0-5 0Z" />
-        </svg>
+        {icon}
       </span>
-    )}
-  </span>
-);
+      {justUnlocked ? (
+        <span
+          aria-hidden="true"
+          className="animate-shimmer absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-linear-to-r from-transparent via-white/50 to-transparent [animation-delay:300ms] motion-reduce:hidden"
+        />
+      ) : null}
+      {unlocked ? null : (
+        <span
+          aria-hidden="true"
+          className="bg-card text-muted-foreground absolute right-0.5 bottom-0.5 flex size-6 items-center justify-center rounded-full shadow-[0_2px_0_0_var(--border)] [&_svg]:size-3.5"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10Zm2.5 0h5V8a2.5 2.5 0 0 0-5 0Z" />
+          </svg>
+        </span>
+      )}
+    </span>
+  );
+};
 
 export type AchievementProps = Omit<ComponentProps<"div">, "title"> & {
   title: ReactNode;

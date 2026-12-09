@@ -88,6 +88,10 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 ## Motion
 
 - Use the motion tokens: `ease-spring` for presses, toggles, and rewards; `ease-spring-soft` for overlays; `ease-smooth` for things that must not bounce.
+- Use the duration tokens (`--duration-enter`, `--duration-exit`, `--duration-sheet`, `--duration-fill`, and others), not fixed milliseconds, so reduced motion can shorten them.
+- Start an overlay at 90% scale, not smaller, and let it leave faster than it came.
+- Animate `transform` and `opacity` (`translate`, `scale`), not `width` or `height`. Height is fine only where Base UI measures it, as in Accordion.
+- Animate a reward when it changes, not each time it appears. A streak that is already 12 days stays still.
 - Do not add new keyframe animations for things Bloopy already animates.
 - Respect reduced motion. Bloopy components already do. If you add motion, use `motion-safe:` or check `prefers-reduced-motion`.
 
@@ -107,6 +111,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 ## Touch and layout
 
 - Design for a phone first. Make targets at least 44px tall. The default controls are 48px.
+- For a control that must look smaller than 44px, such as a checkbox or a close button, add the `hit-area` utility. It grows the area people can hit to 44px on touch screens (40px with a mouse) without changing the look.
 - Put the main action at the bottom of the screen on phones, where thumbs reach.
 - Use `Sheet` for overlays on phones and `TabBar` for app navigation.
 - Keep inputs at 16px text, so iOS does not zoom in.

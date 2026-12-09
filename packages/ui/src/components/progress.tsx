@@ -34,32 +34,54 @@ export const Progress = ({
   tone = "primary",
   label,
   showValue = false,
+  value,
+  min = 0,
+  max = 100,
   ...props
-}: ProgressProps) => (
-  <BaseProgress.Root
-    className={cn("flex w-full flex-col gap-2", className)}
-    {...props}
-  >
-    {label === undefined && !showValue ? null : (
-      <div className="flex items-center justify-between gap-3 text-sm font-extrabold">
-        {label === undefined ? (
-          <span />
-        ) : (
-          <BaseProgress.Label>{label}</BaseProgress.Label>
-        )}
-        {showValue ? (
-          <BaseProgress.Value className="text-muted-foreground" />
-        ) : null}
-      </div>
-    )}
-    <BaseProgress.Track className="bg-muted h-4 w-full overflow-hidden rounded-full shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)]">
-      <BaseProgress.Indicator
-        className={cn(
-          "ease-spring-soft relative block h-full rounded-full transition-[width] duration-700",
-          "after:bg-shine after:absolute after:inset-x-2 after:top-[3px] after:h-1 after:rounded-full after:content-['']",
-          tones[tone]
-        )}
-      />
-    </BaseProgress.Track>
-  </BaseProgress.Root>
-);
+}: ProgressProps) => {
+  // Without a value, the progress is unknown, and the bar shows full.
+  const filled =
+    value === null || max <= min
+      ? 1
+      : Math.min(Math.max((value - min) / (max - min), 0), 1);
+
+  return (
+    <BaseProgress.Root
+      className={cn("flex w-full flex-col gap-2", className)}
+      value={value}
+      min={min}
+      max={max}
+      {...props}
+    >
+      {label === undefined && !showValue ? null : (
+        <div className="flex items-center justify-between gap-3 text-sm font-extrabold">
+          {label === undefined ? (
+            <span />
+          ) : (
+            <BaseProgress.Label>{label}</BaseProgress.Label>
+          )}
+          {showValue ? (
+            <BaseProgress.Value className="text-muted-foreground" />
+          ) : null}
+        </div>
+      )}
+      <BaseProgress.Track className="bg-muted relative h-4 w-full overflow-hidden rounded-full shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)]">
+        {/*
+        The fill is as wide as the track, plus 2rem hidden on the left. It slides in with
+        `translate`, which the compositor animates without laying out the page. The hidden 2rem
+        covers the spring's overshoot, so no gap opens on the left.
+      */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-y-0 -left-8 w-[calc(100%+2rem)] rounded-full",
+            "ease-spring-soft transition-[translate] duration-(--duration-fill)",
+            "after:bg-shine after:absolute after:inset-x-2 after:top-[3px] after:h-1 after:rounded-full after:content-['']",
+            tones[tone]
+          )}
+          style={{ translate: `calc((100% - 2rem) * ${filled - 1}) 0` }}
+        />
+      </BaseProgress.Track>
+    </BaseProgress.Root>
+  );
+};

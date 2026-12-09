@@ -257,6 +257,7 @@ const check = () => {
     <List
       items={[
         "Browsers start audio only after the first tap or key press, so the first cue may be silent.",
+        "On a touch screen, a press plays its cue when the finger lifts. A touch that turns into a scroll stays silent.",
         "Haptics use the Vibration API. Android browsers support it. iPhones do not, so they stay silent.",
         "Keep cues short and rare. A sound on every tap gets tiring fast.",
       ]}

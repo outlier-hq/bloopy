@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
@@ -254,6 +254,25 @@ describe("form controls", () => {
     expect(screen.getByRole("group", { name: "Difficulty" })).toBeTruthy();
     expect(easy.getAttribute("aria-pressed")).toBe("true");
     expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("marks a held segment with data-held and keeps data-pressed for the chosen one", () => {
+    render(
+      <SegmentedControl aria-label="Difficulty" defaultValue="easy">
+        <Segment value="easy">Easy</Segment>
+        <Segment value="hard">Hard</Segment>
+      </SegmentedControl>
+    );
+    const easy = screen.getByRole("button", { name: "Easy" });
+
+    fireEvent.pointerDown(easy, { button: 0 });
+
+    expect(Object.hasOwn(easy.dataset, "held")).toBeTruthy();
+
+    fireEvent.pointerUp(easy);
+
+    expect(Object.hasOwn(easy.dataset, "held")).toBeFalsy();
+    expect(Object.hasOwn(easy.dataset, "pressed")).toBeTruthy();
   });
 
   it("chooses a segment with arrow keys and Space, and plays the pop cue", async () => {

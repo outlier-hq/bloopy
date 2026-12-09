@@ -6,7 +6,8 @@ import { cn } from "../lib/cn.ts";
 export const Card = ({ className, ...props }: ComponentProps<"div">) => (
   <div
     className={cn(
-      "chunky-static border-border bg-card text-card-foreground flex flex-col gap-4 rounded-xl border-2 p-5",
+      // The corner radius is the radius of the controls inside plus the padding, so the corners nest.
+      "chunky-static border-border bg-card text-card-foreground flex flex-col gap-4 rounded-[calc(var(--radius-lg)+1.25rem)] border-2 p-5",
       className
     )}
     {...props}
@@ -24,7 +25,7 @@ export const CardTitle = ({
 }: ComponentProps<"h3">) => (
   <h3
     className={cn(
-      "font-display text-xl leading-tight font-semibold",
+      "font-display text-xl leading-tight font-semibold text-balance",
       className
     )}
     {...props}
@@ -38,7 +39,10 @@ export const CardDescription = ({
   ...props
 }: ComponentProps<"p">) => (
   <p
-    className={cn("text-muted-foreground text-sm font-semibold", className)}
+    className={cn(
+      "text-muted-foreground text-sm font-semibold text-pretty",
+      className
+    )}
     {...props}
   />
 );

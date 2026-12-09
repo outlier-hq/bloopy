@@ -96,6 +96,8 @@ const ToastItem = ({
         "[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+(var(--toast-index)*var(--peek))+(var(--shrink)*var(--height))))_scale(var(--scale))]",
         "data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]",
         "[transition:transform_var(--duration-release)_var(--spring-soft),opacity_200ms,height_150ms]",
+        // Leaving is quicker and calmer than arriving.
+        "data-ending-style:[transition:transform_var(--duration-exit)_var(--smooth),opacity_var(--duration-exit),height_150ms]",
         "data-limited:opacity-0 data-starting-style:[transform:translateY(-150%)_scale(0.9)]",
         "[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(-150%)]",
         "data-ending-style:opacity-0 data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]",
@@ -126,12 +128,12 @@ const ToastItem = ({
           )}
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <BaseToast.Title className="text-base leading-tight font-extrabold" />
-          <BaseToast.Description className="text-muted-foreground text-sm font-semibold" />
+          <BaseToast.Title className="text-base leading-tight font-extrabold text-balance" />
+          <BaseToast.Description className="text-muted-foreground text-sm font-semibold text-pretty" />
         </div>
         <BaseToast.Close
           aria-label="Dismiss"
-          className="focus-ring text-muted-foreground hover:bg-muted flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90"
+          className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90"
         >
           <svg
             viewBox="0 0 24 24"

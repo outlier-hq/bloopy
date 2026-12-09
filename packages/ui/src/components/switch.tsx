@@ -31,7 +31,7 @@ export const Switch = ({
   return (
     <BaseSwitch.Root
       className={cn(
-        "group/switch focus-ring bg-muted relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full p-1",
+        "group/switch focus-ring hit-area bg-muted relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full p-1",
         "shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)] transition-colors duration-200",
         "data-checked:bg-primary data-checked:shadow-[inset_0_3px_0_0_var(--primary-edge)]",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
@@ -49,9 +49,11 @@ export const Switch = ({
       <BaseSwitch.Thumb
         className={cn(
           "bg-knob block h-6 w-6 rounded-full shadow-[0_3px_0_0_var(--knob-edge)]",
-          "ease-spring transition-[translate,width] duration-(--duration-release)",
+          "ease-spring transition-[translate,scale] duration-(--duration-release)",
           "data-checked:translate-x-6",
-          "group-data-pressed/switch:w-7 group-data-pressed/switch:data-checked:translate-x-5"
+          // Stretch from 24px to 28px toward the middle while pressed. Scale and translate keep the
+          // animation on the compositor, where a width change would lay out the page each frame.
+          "group-data-pressed/switch:translate-x-0.5 group-data-pressed/switch:scale-x-[1.1667] group-data-pressed/switch:data-checked:translate-x-5.5"
         )}
       />
     </BaseSwitch.Root>

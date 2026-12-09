@@ -111,7 +111,7 @@ export const NumberStepper = ({
           className={cn(
             "border-input bg-card text-foreground font-display h-12 w-20 min-w-0 rounded-lg border-2 px-2 text-center text-2xl font-semibold tabular-nums",
             "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150",
-            "focus:border-primary outline-none focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_var(--ring)]",
+            "focus:border-primary outline-none focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
             "data-invalid:border-destructive data-invalid:bg-destructive-soft",
             "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed"
           )}

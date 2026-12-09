@@ -54,7 +54,7 @@ export const Radio = ({ className, value, ...props }: RadioProps) => {
   return (
     <BaseRadio.Root
       className={cn(
-        "chunky focus-ring border-border bg-card inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-2",
+        "chunky focus-ring hit-area border-input bg-card relative inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-2",
         "[--chunky-depth:var(--press-depth-sm)] [--chunky-shine:transparent]",
         "data-checked:border-primary data-checked:[--chunky-edge:var(--primary-edge)]",
         "data-disabled:bg-muted data-disabled:cursor-not-allowed data-disabled:opacity-60",

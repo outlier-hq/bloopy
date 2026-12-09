@@ -1,9 +1,11 @@
+import { mergeProps } from "@base-ui/react/merge-props";
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { usePress } from "../lib/use-press.ts";
 
 export type SegmentedControlProps<Value extends string = string> = Omit<
   BaseToggleGroup.Props<Value>,
@@ -130,7 +132,7 @@ export const SegmentedControl = <Value extends string = string>({
           "chunky-static bg-card absolute top-1.5 left-0 -z-1 h-[calc(100%-1rem)] w-(--segment-width) translate-x-(--segment-left) rounded-full [--chunky-depth:var(--press-depth-sm)] [--chunky-shine:transparent]",
           "ease-spring duration-(--duration-release)",
           // Sink the bubble while the chosen segment is held down.
-          "group-has-[[aria-pressed=true]:active]/segmented:translate-y-(--press-depth-sm) group-has-[[aria-pressed=true]:active]/segmented:shadow-none",
+          "group-has-[[aria-pressed=true][data-held]]/segmented:translate-y-(--press-depth-sm) group-has-[[aria-pressed=true][data-held]]/segmented:shadow-none",
           "not-group-data-placed/segmented:opacity-0 group-data-placed/segmented:transition-[translate,width,box-shadow]"
         )}
       />
@@ -147,19 +149,23 @@ export type SegmentProps<Value extends string = string> = Omit<
 };
 
 /**
- * One segment of a SegmentedControl. It squishes with `:active` and not with `usePress`,
- * because Base UI Toggle already uses `data-pressed` to mean "chosen".
+ * One segment of a SegmentedControl. It squishes while held. `usePress` marks it with
+ * `data-held`, because Base UI Toggle already uses `data-pressed` to mean "chosen".
  */
 export const Segment = <Value extends string = string>({
   className,
   ...props
-}: SegmentProps<Value>) => (
-  <BaseToggle<Value>
-    className={cn(
-      "focus-ring text-muted-foreground flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-base font-extrabold whitespace-nowrap transition-[color,scale] duration-150 select-none [-webkit-tap-highlight-color:transparent]",
-      "hover:text-foreground aria-pressed:text-primary-ink active:scale-95 data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:size-5",
-      className
-    )}
-    {...props}
-  />
-);
+}: SegmentProps<Value>) => {
+  const pressProps = usePress(false, "held");
+
+  return (
+    <BaseToggle<Value>
+      className={cn(
+        "focus-ring text-muted-foreground flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-base font-extrabold whitespace-nowrap transition-[color,scale] duration-150 select-none [-webkit-tap-highlight-color:transparent]",
+        "hover:text-foreground aria-pressed:text-primary-ink data-disabled:cursor-not-allowed data-disabled:opacity-50 data-held:scale-95 [&_svg]:size-5",
+        className
+      )}
+      {...mergeProps(pressProps, props)}
+    />
+  );
+};

@@ -53,7 +53,7 @@ export const Slider = <
       }}
       {...props}
     >
-      <BaseSlider.Control className="flex h-10 w-full items-center">
+      <BaseSlider.Control className="flex h-11 w-full items-center">
         <BaseSlider.Track className="bg-muted relative h-4 w-full rounded-full shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)]">
           <BaseSlider.Indicator className="bg-primary rounded-full shadow-[inset_0_2px_0_0_var(--shine)]" />
           {Array.from({ length: thumbs }, (_, index) => (

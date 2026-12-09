@@ -10,10 +10,12 @@ import {
 
 import {
   Achievement,
+  AchievementBadge,
   Celebration,
   FeedbackProvider,
   Mascot,
   NumberTicker,
+  Progress,
   StreakCounter,
   XpBar,
   confetti,
@@ -46,6 +48,58 @@ describe("reward kit", () => {
     expect(
       screen.getByRole("progressbar", { name: "Level 3 experience" })
     ).toBeTruthy();
+  });
+
+  it("announces each XP gain from a live region that stays in the page", () => {
+    const { container, rerender } = render(<XpBar value={40} max={100} />);
+    const region = container.querySelector("[aria-live]");
+
+    expect(region?.textContent).toBe("");
+
+    rerender(<XpBar value={50} max={100} />);
+
+    expect(container.querySelector("[aria-live]")).toBe(region);
+    expect(region?.textContent).toBe("+10 XP, 50 of 100");
+
+    rerender(<XpBar value={60} max={100} />);
+
+    expect(region?.textContent).toBe("+10 XP, 60 of 100");
+  });
+
+  it("slides the progress fill with translate", () => {
+    const { container } = render(<Progress value={25} aria-label="Lesson" />);
+    const fill = container.querySelector<HTMLElement>("[aria-hidden=true]");
+
+    expect(fill?.style.translate).toContain("-75%");
+    expect(fill?.style.width).toBe("");
+  });
+
+  it("keeps a streak still when it appears, and wiggles it when it changes", () => {
+    const { container, rerender } = render(<StreakCounter count={3} />);
+
+    expect(container.innerHTML).not.toContain("animate-wiggle");
+    expect(container.innerHTML).not.toContain("animate-bump");
+
+    rerender(<StreakCounter count={4} />);
+
+    expect(container.innerHTML).toContain("animate-wiggle");
+    expect(container.innerHTML).toContain("animate-bump");
+  });
+
+  it("pops a medal only when it unlocks on screen", () => {
+    const { container, rerender } = render(
+      <AchievementBadge icon="🔥" unlocked={false} />
+    );
+
+    rerender(<AchievementBadge icon="🔥" unlocked />);
+
+    expect(container.innerHTML).toContain("animate-pop-in");
+
+    cleanup();
+    const unlocked = render(<AchievementBadge icon="🔥" unlocked />);
+
+    expect(unlocked.container.innerHTML).not.toContain("animate-pop-in");
+    expect(unlocked.container.innerHTML).not.toContain("animate-shimmer");
   });
 
   it("describes the streak for screen readers", () => {
