@@ -70,13 +70,16 @@ export const StreakCounter = ({
     <Flame
       key={`flame-${count}`}
       lit={active}
-      className={cn(counterSizes[size].flame, "animate-wiggle")}
+      className={cn(
+        counterSizes[size].flame,
+        "animate-wiggle motion-reduce:animate-none"
+      )}
     />
     <span
       key={`count-${count}`}
       aria-hidden="true"
       className={cn(
-        "animate-bump font-display leading-none font-semibold tabular-nums",
+        "animate-bump font-display leading-none font-semibold tabular-nums motion-reduce:animate-none",
         active ? "text-streak-ink" : "text-muted-foreground",
         counterSizes[size].text
       )}

@@ -619,6 +619,7 @@ const docs = {
       "The group has the `radiogroup` role, and each choice has the `radio` role.",
       "Label the group with `aria-labelledby` that points at the question.",
       '`status` changes only the color and the motion. Tell screen reader users the result in text too, such as a "Correct!" message in a live region.',
+      "With reduced motion, a wrong answer does not shake. The red color still marks it.",
     ],
   },
   confetti: {
@@ -867,6 +868,7 @@ const docs = {
       "`Field` links the label to the input, and links the description and the error to the input with `aria-describedby`.",
       "When the field is invalid, the input gets `aria-invalid`, so screen readers announce it.",
       "Inputs use 16 pixel text, so phones do not zoom in when the input gets focus.",
+      "With reduced motion, errors appear without the shake.",
     ],
   },
   mascot: {
@@ -1416,6 +1418,7 @@ const docs = {
       '`StreakCounter` has a name such as "12 day streak". When `active` is false, it adds "not done today".',
       '`StreakWeek` is a list. Each day says "Goal met" or "Goal not met" to screen readers.',
       'Screen readers do not hear which day is today, because only a ring marks it. If it matters, use a label such as "Today".',
+      "With reduced motion, the flame does not wiggle and the count does not bump.",
     ],
   },
   switch: {
@@ -1880,7 +1883,7 @@ const docs = {
     accessibility: [
       'Has the `progressbar` role, with a name such as "Level 5 experience" and a value such as "40 of 100 XP".',
       "The +XP chip is in a polite live region, so screen readers announce each gain.",
-      "With reduced motion, the shine does not show and the fill moves without the spring.",
+      "With reduced motion, the shine does not show, the fill moves without the spring, and the +XP chip fades in place instead of floating up.",
     ],
   },
 } satisfies Record<string, ComponentDoc>;
