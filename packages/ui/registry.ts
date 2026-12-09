@@ -163,6 +163,14 @@ export const registry = {
       files: ["src/components/radio-group.tsx"],
     },
     {
+      name: "rating",
+      type: "registry:ui",
+      title: "Rating",
+      description:
+        "Stars, or any icon, that people press to rate. Each star sinks when pressed. A read-only mode shows an average.",
+      files: ["src/components/rating.tsx"],
+    },
+    {
       name: "switch",
       type: "registry:ui",
       title: "Switch",
@@ -411,6 +419,14 @@ export const registry = {
       description:
         "Lives as hearts, in a row or as one heart and a count. A lost heart pops off.",
       files: ["src/components/hearts.tsx"],
+    },
+    {
+      name: "countdown",
+      type: "registry:ui",
+      title: "Countdown",
+      description:
+        "A timer for a timed quiz or an offer, as a ring that drains or as text. It turns yellow as time runs out.",
+      files: ["src/components/countdown.tsx"],
     },
     {
       name: "number-ticker",

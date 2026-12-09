@@ -59,6 +59,10 @@ export { Heart, Hearts } from "./components/hearts.tsx";
 
 export type { HeartProps, HeartsProps } from "./components/hearts.tsx";
 
+export { Countdown } from "./components/countdown.tsx";
+
+export type { CountdownProps } from "./components/countdown.tsx";
+
 export {
   Accordion,
   AccordionItem,
@@ -298,6 +302,10 @@ export type { NumberStepperProps } from "./components/number-stepper.tsx";
 export { Radio, RadioGroup } from "./components/radio-group.tsx";
 
 export type { RadioGroupProps, RadioProps } from "./components/radio-group.tsx";
+
+export { Rating } from "./components/rating.tsx";
+
+export type { RatingProps } from "./components/rating.tsx";
 
 export { Segment, SegmentedControl } from "./components/segmented-control.tsx";
 

@@ -28,6 +28,8 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Go to another page | `a` or your router link, styled with `buttonStyles()` | `Button` with `onClick` that navigates |
 | Pick one answer in a quiz or a big list | `ChoiceGroup` and `Choice` | `RadioGroup` |
 | Pick one option in a form | `RadioGroup` and `Radio` | `ChoiceGroup` |
+| Let people rate something, such as a lesson | `Rating` | A `RadioGroup` of numbers, or a row of `IconButton`s |
+| Show an average rating | `Rating` with `readOnly` | Star icons with no accessible name |
 | Turn a setting on or off right away | `Switch` | `Checkbox` |
 | Tick an item in a form that people submit | `Checkbox` | `Switch` |
 | Enter text | `Field`, `FieldLabel`, and `Input` | A bare `Input` without a label |
@@ -70,6 +72,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Count up XP, coins, or gems after a win | `NumberTicker` | A plain number that jumps |
 | Show days in a row | `StreakCounter` and `StreakWeek` | A `Badge` with a number |
 | Show lives that a wrong answer costs | `Hearts` | A row of icons or a `Badge` with a number |
+| Show the time left in a timed quiz or an offer | `Countdown` | A `ProgressRing` or a text that you update by hand |
 | Show a milestone | `Achievement` or `AchievementBadge` | A `Card` with an icon |
 | Mark a big win | `Celebration` | `confetti()` with no message |
 | Add a small burst of joy | `confetti()` | `Celebration` |
