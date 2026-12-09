@@ -32,8 +32,11 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Tick an item in a form that people submit | `Checkbox` | `Switch` |
 | Enter text | `Field`, `FieldLabel`, and `Input` | A bare `Input` without a label |
 | Enter a longer answer, such as a note | `Field`, `FieldLabel`, and `Textarea` | An `Input` |
+| Enter a one-time code, such as a sign-in code | `Field`, `FieldLabel`, and `OtpField` | Six separate `Input`s, or one `Input` |
 | Pick one option from five or more in a form | `Select` | `RadioGroup` with a long list |
 | Pick one of two to four short options that apply right away | `SegmentedControl` and `Segment` | `Tabs` or a row of `Button`s |
+| Pick any number of short options, such as topics | `ChipGroup` and `Chip` | A list of `Checkbox`es, or `Badge`s with `onClick` |
+| Turn one thing on or off, such as a favorite | `ToggleButton` | A `Button` that swaps its variant, or a `Switch` |
 | Change a small count one step at a time | `NumberStepper` | `Slider` or an `Input` with `type="number"` |
 | Ask a question that needs an answer | `Dialog` | A `Sheet` on desktop |
 | Confirm an action that loses something, such as quitting a lesson | `AlertDialog` | A `Dialog` with a close button |
@@ -46,7 +49,9 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Confirm that something happened | `toast()` | A `Dialog` |
 | Navigate a phone app | `TabBar` and `TabBarItem` | `Tabs` |
 | Switch between views of the same thing | `Tabs` | `TabBar` |
-| Show a status or a count | `Badge` | A small `Button` |
+| Show a status or a count | `Badge` | A small `Button` or a `Chip` |
+| Hold the place of content that is loading | `Skeleton` | A `Spinner` in the middle of an empty card |
+| Show a short wait, such as saving | `Spinner` | A `Skeleton`, or text that says "Loading..." |
 | Show progress through a task | `Progress` | `XpBar` |
 | Show where people are in a short flow, such as onboarding | `Steps` | `Progress` or a "2/4" `Badge` |
 | Show progress toward a daily or weekly goal | `ProgressRing` | `Progress` or `XpBar` |

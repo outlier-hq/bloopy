@@ -745,6 +745,119 @@ const docs = {
       "With reduced motion, the check mark appears without the spring.",
     ],
   },
+  chip: {
+    demos: ["chip"],
+    item: "chip",
+    lede: "Pills that people press to pick, such as topics to learn. Each chip sinks when you press it, and its plus turns into a check mark when it is on.",
+    notes: [
+      "Use chips when people pick any number of options from a short list, such as topics or interests.",
+      "To pick exactly one option, use a `SegmentedControl` or a `RadioGroup`. To show a status that people do not press, use a `Badge`.",
+      "Give each `Chip` a `value`, then pass `value` or `defaultValue` to `ChipGroup` as an array.",
+      "Label the group with `aria-label` or `aria-labelledby`.",
+      "Keep labels to one or two words, so the row wraps neatly on a phone.",
+    ],
+    baseUi: "toggle-group",
+    api: [
+      {
+        name: "ChipGroup",
+        baseUi: "ToggleGroup",
+        description: "A wrapping row of chips. People can pick many.",
+        props: [
+          {
+            name: "value",
+            type: "string[]",
+            description:
+              "The values of the chips that are on, when you control them.",
+          },
+          {
+            name: "defaultValue",
+            type: "string[]",
+            description:
+              "The values of the chips that are on at first, when the group keeps its own state.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: string[], details) => void",
+            description: "Called with the values of the chips that are on.",
+          },
+          {
+            name: "multiple",
+            type: "boolean",
+            default: "true",
+            description: "Lets people pick more than one chip.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims every chip and stops changes.",
+          },
+        ],
+      },
+      {
+        name: "Chip",
+        baseUi: "Toggle",
+        description: "One chip. It also works alone, outside a group.",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            description:
+              "The value that the group reports when this chip is on. Required in a `ChipGroup`.",
+          },
+          {
+            name: "pressed",
+            type: "boolean",
+            description:
+              "Whether a chip on its own is on, when you control it.",
+          },
+          {
+            name: "onPressedChange",
+            type: "(pressed: boolean, details) => void",
+            description: "Called when the chip turns on or off.",
+          },
+          {
+            name: "indicator",
+            type: "boolean",
+            default: "true",
+            description:
+              "Shows a plus that turns into a check mark when the chip is on.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays the toggle sound when the chip changes. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims the chip and stops presses.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowLeft ArrowRight",
+        action: "Moves focus to the previous or next chip.",
+      },
+      { keys: "Home End", action: "Moves focus to the first or last chip." },
+      { keys: "Space Enter", action: "Turns the focused chip on or off." },
+      {
+        keys: "Tab",
+        action: "Moves focus into the group, and then to the next control.",
+      },
+    ],
+    accessibility: [
+      "The group has the `group` role, and each chip is a toggle button. Screen readers announce whether a chip is pressed.",
+      "Give the group a name with `aria-label` or `aria-labelledby`.",
+      "An on chip does not rely on color alone. Its plus turns into a check mark, and its edge turns the primary color.",
+      "Each chip is 44 pixels tall.",
+    ],
+  },
   "choice-group": {
     demos: ["choice-group"],
     item: "choice-group",
@@ -1641,6 +1754,112 @@ const docs = {
       "The digits use tabular numbers, and the ticker keeps the width of the larger number, so the text around it does not jump.",
     ],
   },
+  "otp-field": {
+    demos: ["otp-field", "otp-field-grouped"],
+    item: "otp-field",
+    lede: "Big slots for a one-time code, such as a sign-in code from an email. The focused slot lifts, and the whole row shakes when the code is wrong.",
+    notes: [
+      "Put it in a `Field` with a `FieldLabel`, so the label names the first slot. Add a `FieldDescription` that says where the code was sent.",
+      "Pass `length`. Leave out `children` to get one slot for each character, or compose `OtpFieldSlot` and `OtpFieldSeparator` to split the code into groups.",
+      'People can paste the whole code into any slot. The first slot has `autocomplete="one-time-code"`, so phones offer the code from a text message.',
+      "When the server rejects the code, pass `invalid` to the `Field`, and pass the same flag to the `match` prop of a `FieldError`. Clear `invalid` when people type again, so the next wrong code shakes too.",
+      "Use `onValueComplete` to check the code as soon as the last slot fills. Pass `autoSubmit` to submit the form instead.",
+      "Slots use 24 pixel text, so phones do not zoom in when you tap them.",
+    ],
+    baseUi: "otp-field",
+    api: [
+      {
+        name: "OtpField",
+        baseUi: "OTPField.Root",
+        props: [
+          {
+            name: "length",
+            type: "number",
+            description: "Required. How many characters the code has.",
+          },
+          {
+            name: "value",
+            type: "string",
+            description: "The code, when you control it.",
+          },
+          {
+            name: "defaultValue",
+            type: "string",
+            description:
+              "The code at first, when the field keeps its own state.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: string, details) => void",
+            description:
+              'Called when the code changes. `details.reason` says how, for example `"input-paste"`.',
+          },
+          {
+            name: "onValueComplete",
+            type: "(value: string, details) => void",
+            description: "Called when every slot is filled.",
+          },
+          {
+            name: "validationType",
+            type: '"numeric" | "alpha" | "alphanumeric" | "none"',
+            default: '"numeric"',
+            description:
+              "Which characters the slots accept. It also picks the phone keyboard.",
+          },
+          {
+            name: "autoSubmit",
+            type: "boolean",
+            default: "false",
+            description: "Submits the form when every slot is filled.",
+          },
+          {
+            name: "mask",
+            type: "boolean",
+            default: "false",
+            description: "Hides the characters, as a password field does.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the slots and stops typing.",
+          },
+        ],
+      },
+      {
+        name: "OtpFieldSlot",
+        baseUi: "OTPField.Input",
+        description:
+          'One character. Slots after the first are named "Character 2 of 6" and so on. Pass `aria-label` to name a slot in another language.',
+        props: [],
+      },
+      {
+        name: "OtpFieldSeparator",
+        baseUi: "OTPField.Separator",
+        description: "A short dash between two groups of slots.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowLeft ArrowRight",
+        action: "Moves focus to the previous or next slot.",
+      },
+      { keys: "Home End", action: "Moves focus to the first or last slot." },
+      {
+        keys: "Backspace",
+        action:
+          "Clears the slot, or the slot before it when the slot is empty.",
+      },
+      { keys: "Tab", action: "Moves focus out of the field." },
+    ],
+    accessibility: [
+      "Each slot is a text box. The first takes its name from the field label, and the others say which character they hold.",
+      "Inside a `Field`, the description and errors connect to the slots for screen readers, and an invalid field marks every slot with `aria-invalid`.",
+      "A wrong code does not rely on color alone: show a `FieldError` that says what to do next.",
+      "With reduced motion, the row does not shake and the focused slot does not lift.",
+    ],
+  },
   popover: {
     demos: ["popover"],
     item: "popover",
@@ -2356,6 +2575,36 @@ const docs = {
       "With reduced motion, the sheet slides without the spring bounce.",
     ],
   },
+  skeleton: {
+    demos: ["skeleton"],
+    item: "skeleton",
+    lede: "Soft blocks that stand in for content while it loads. They breathe gently, so the screen feels alive but calm.",
+    notes: [
+      "Shape each block like the content it replaces: `rounded-full` lines for text, a circle for an avatar, and a big rounded block for a card.",
+      "Use skeletons when you know the layout that is coming. For a short wait in a button or a small area, use a `Spinner`.",
+      "Show the real content as soon as it arrives, in the same place, so nothing jumps.",
+    ],
+    api: [
+      {
+        name: "Skeleton",
+        description:
+          "Renders a `div` and takes its props. Size and shape it with classes, such as `h-4 w-32 rounded-full`.",
+        props: [
+          {
+            name: "className",
+            type: "string",
+            description: "Classes for the size and shape of the block.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "Each block has `aria-hidden`, so screen readers skip it.",
+      'Mark the region that loads with `aria-busy="true"`, and put a status message such as "Loading your lesson" next to it, in an `output` or a `Spinner`.',
+      "The blocks fade with opacity only. With reduced motion, they stay still.",
+    ],
+  },
   slider: {
     demos: ["slider"],
     item: "slider",
@@ -2448,6 +2697,44 @@ const docs = {
       "Each thumb has the `slider` role, with its value, minimum, and maximum.",
       "Give each thumb a name: pass `thumbLabel`, pass `aria-labelledby` with the ID of a visible label, or put the slider in a `Field` with a `FieldLabel`.",
       "With reduced motion, the thumb grows without the spring.",
+    ],
+  },
+  spinner: {
+    demos: ["spinner"],
+    item: "spinner",
+    lede: "Three candy dots that hop in turn while something loads. They squash a little when they land.",
+    notes: [
+      "Use it for a short wait, such as saving or loading the next question. When you know the layout that is coming, use a `Skeleton`.",
+      "The dots take the text color. Set it with a class such as `text-primary-ink`, which keeps 3:1 contrast in light and dark mode.",
+      'Pass `label` to say what is loading, such as "Checking your answer".',
+      'Inside a button that already says what is happening, such as "Saving", pass `aria-hidden="true"` so screen readers do not hear it twice.',
+    ],
+    api: [
+      {
+        name: "Spinner",
+        description:
+          "Renders an `output`, which has the `status` role, and takes its props.",
+        props: [
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg"',
+            default: '"md"',
+            description: "The size of the dots. Use `sm` inside a button.",
+          },
+          {
+            name: "label",
+            type: "string",
+            default: '"Loading"',
+            description: "What is loading. Screen readers read it.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "Has the `status` role, so screen readers read its label without moving focus.",
+      "The label is visually hidden text inside the status, and the dots are hidden from screen readers.",
+      "With reduced motion, the dots stay in place and fade in turn.",
     ],
   },
   streak: {
@@ -2950,6 +3237,75 @@ const docs = {
       'Each close button has the name "Dismiss".',
       "A toast closes on its own after 5 seconds. For a message people must not miss, pass `timeout: 0` or show it on the page.",
       "With reduced motion, toasts slide in without the bounce.",
+    ],
+  },
+  "toggle-button": {
+    demos: ["toggle-button"],
+    item: "toggle-button",
+    lede: "A chunky button that stays on or off, such as Favorite or Remind me. It fills with color when it is on, and an outline icon inside it fills in.",
+    notes: [
+      "Use it for an on and off state that belongs to one thing, such as a favorite lesson. For a setting, use a `Switch`.",
+      "Off, it is a white `secondary` button. Pass `tone` for the fill when it is on.",
+      'Use outline icons with `fill="none"`. They fill in when the button is on, so the state does not rely on color alone.',
+      'Give an icon-only toggle an `aria-label` that does not change, such as "Favorite". Do not switch it to "Unfavorite": screen readers already announce whether it is pressed.',
+    ],
+    baseUi: "toggle",
+    api: [
+      {
+        name: "ToggleButton",
+        baseUi: "Toggle",
+        props: [
+          {
+            name: "pressed",
+            type: "boolean",
+            description: "Whether it is on, when you control it.",
+          },
+          {
+            name: "defaultPressed",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether it is on at first, when it keeps its own state.",
+          },
+          {
+            name: "onPressedChange",
+            type: "(pressed: boolean, details) => void",
+            description: "Called when it turns on or off.",
+          },
+          {
+            name: "tone",
+            type: '"primary" | "success" | "warning" | "info" | "destructive"',
+            default: '"primary"',
+            description: "The fill when it is on.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"',
+            default: '"md"',
+            description:
+              "The same sizes as `Button`. The `icon` sizes are round, for an icon alone.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays the toggle sound when it changes. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the button and stops presses.",
+          },
+        ],
+      },
+    ],
+    keyboard: [{ keys: "Space Enter", action: "Turns the button on or off." }],
+    accessibility: [
+      "Renders a `button` with `aria-pressed`, so screen readers announce whether it is on.",
+      "An icon-only toggle needs an `aria-label`.",
+      "It sinks only while you hold it, so a button that is on does not look stuck.",
     ],
   },
   tooltip: {

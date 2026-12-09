@@ -274,9 +274,33 @@ export type {
   SelectValueProps,
 } from "./components/select.tsx";
 
+export { Chip, ChipGroup } from "./components/chip.tsx";
+
+export type { ChipGroupProps, ChipProps } from "./components/chip.tsx";
+
+export {
+  OtpField,
+  OtpFieldSeparator,
+  OtpFieldSlot,
+} from "./components/otp-field.tsx";
+
+export type {
+  OtpFieldProps,
+  OtpFieldSeparatorProps,
+  OtpFieldSlotProps,
+} from "./components/otp-field.tsx";
+
+export { Skeleton } from "./components/skeleton.tsx";
+
+export type { SkeletonProps } from "./components/skeleton.tsx";
+
 export { Slider } from "./components/slider.tsx";
 
 export type { SliderProps } from "./components/slider.tsx";
+
+export { Spinner } from "./components/spinner.tsx";
+
+export type { SpinnerProps } from "./components/spinner.tsx";
 
 export { Switch } from "./components/switch.tsx";
 
@@ -288,6 +312,13 @@ export type {
   Direction,
   DirectionProviderProps,
 } from "./components/direction.tsx";
+
+export { ToggleButton } from "./components/toggle-button.tsx";
+
+export type {
+  ToggleButtonProps,
+  ToggleButtonTone,
+} from "./components/toggle-button.tsx";
 
 export { FeedbackProvider, useFeedback } from "./lib/feedback.tsx";
 
