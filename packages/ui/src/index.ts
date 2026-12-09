@@ -840,3 +840,15 @@ export type {
   CodeBlockTitleProps,
   CodeLanguage,
 } from "./components/code-block.tsx";
+
+export {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "./components/resizable.tsx";
+
+export type {
+  ResizableHandleProps,
+  ResizablePanelGroupProps,
+  ResizablePanelProps,
+} from "./components/resizable.tsx";

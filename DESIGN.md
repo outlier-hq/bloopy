@@ -107,6 +107,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Group tools that act on one thing, such as Bold and Undo | `Toolbar` with `ToolbarToggle` and `ToolbarButton` | A row of `ToggleButton`s and `IconButton`s |
 | Preview a profile or a lesson behind a link, on hover | `PreviewCard` | A `Tooltip` with rich content, or a `Popover` that opens on hover |
 | Scroll a list inside a fixed space, with styled scrollbars | `ScrollArea` | A `div` with `overflow-auto` and browser scrollbars |
+| Let people resize a split view on a desktop or tablet, such as a list next to its detail | `ResizablePanelGroup`, `ResizablePanel`, and `ResizableHandle` (one panel or a `Sheet` on phones) | A `div` you resize with your own pointer code, or panels people must drag on a phone |
 
 ## Buttons
 

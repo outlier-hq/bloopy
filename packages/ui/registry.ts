@@ -715,6 +715,14 @@ export const registry = {
       files: ["src/components/code-block.tsx"],
     },
     {
+      name: "resizable",
+      type: "registry:ui",
+      title: "Resizable",
+      description:
+        "Panels side by side or stacked, with a line between them that people drag or move with the arrow keys. An optional chunky grip sinks while it is dragged.",
+      files: ["src/components/resizable.tsx"],
+    },
+    {
       name: "lesson-complete",
       type: "registry:block",
       title: "Lesson complete",
