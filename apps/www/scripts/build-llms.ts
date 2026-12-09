@@ -59,38 +59,36 @@ const pageMarkdown = (title: string, slug: string, doc: ComponentDoc) => {
     lines.push(`## Example: ${demo}`, "", "```tsx", source.trim(), "```", "");
   }
 
-  if (doc.api !== undefined) {
-    lines.push("## API reference", "");
+  lines.push("## API reference", "");
 
-    for (const part of doc.api) {
-      lines.push(`### ${part.name}`, "");
+  for (const part of doc.api) {
+    lines.push(`### ${part.name}`, "");
 
-      if (part.description !== undefined) {
-        lines.push(part.description, "");
-      }
+    if (part.description !== undefined) {
+      lines.push(part.description, "");
+    }
 
-      if (part.props.length > 0) {
-        lines.push(
-          "| Prop | Type | Default | Description |",
-          "| --- | --- | --- | --- |",
-          ...part.props.map(
-            (prop) =>
-              `| ${code(prop.name)} | ${code(prop.type)} | ${prop.default === undefined ? "-" : code(prop.default)} | ${cell(prop.description)} |`
-          ),
-          ""
-        );
-      }
+    if (part.props.length > 0) {
+      lines.push(
+        "| Prop | Type | Default | Description |",
+        "| --- | --- | --- | --- |",
+        ...part.props.map(
+          (prop) =>
+            `| ${code(prop.name)} | ${code(prop.type)} | ${prop.default === undefined ? "-" : code(prop.default)} | ${cell(prop.description)} |`
+        ),
+        ""
+      );
+    }
 
-      if (part.baseUi !== undefined && doc.baseUi !== undefined) {
-        lines.push(
-          `It also takes every prop of Base UI [\`${part.baseUi}\`](https://base-ui.com/react/components/${doc.baseUi}).`,
-          ""
-        );
-      }
+    if (part.baseUi !== undefined && doc.baseUi !== undefined) {
+      lines.push(
+        `It also takes every prop of Base UI [\`${part.baseUi}\`](https://base-ui.com/react/components/${doc.baseUi}).`,
+        ""
+      );
     }
   }
 
-  if (doc.keyboard !== undefined && doc.keyboard.length > 0) {
+  if (doc.keyboard.length > 0) {
     lines.push(
       "## Keyboard",
       "",
@@ -104,14 +102,12 @@ const pageMarkdown = (title: string, slug: string, doc: ComponentDoc) => {
     );
   }
 
-  if (doc.accessibility !== undefined) {
-    lines.push(
-      "## Accessibility",
-      "",
-      ...doc.accessibility.map((note) => `- ${note}`),
-      ""
-    );
-  }
+  lines.push(
+    "## Accessibility",
+    "",
+    ...doc.accessibility.map((note) => `- ${note}`),
+    ""
+  );
 
   return lines.join("\n");
 };

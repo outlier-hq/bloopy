@@ -149,24 +149,16 @@ const ComponentPage = ({ slug }: { slug: string }) => {
       <CodeBlock language="shell" code={installCommand(doc.item)} />
       <H2>Use it well</H2>
       <List items={doc.notes} />
-      {doc.api === undefined ? null : (
-        <>
-          <H2 id="api">API reference</H2>
-          <ApiReference parts={doc.api} baseUi={doc.baseUi} />
-        </>
-      )}
-      {doc.keyboard === undefined || doc.keyboard.length === 0 ? null : (
+      <H2 id="api">API reference</H2>
+      <ApiReference parts={doc.api} baseUi={doc.baseUi} />
+      {doc.keyboard.length === 0 ? null : (
         <>
           <H2 id="keyboard">Keyboard</H2>
           <KeyboardTable keys={doc.keyboard} />
         </>
       )}
-      {doc.accessibility === undefined ? null : (
-        <>
-          <H2 id="accessibility">Accessibility</H2>
-          <List items={doc.accessibility} />
-        </>
-      )}
+      <H2 id="accessibility">Accessibility</H2>
+      <List items={doc.accessibility} />
     </>
   );
 };
