@@ -53,6 +53,7 @@ Use the table in `DESIGN.md`. The choices that agents get wrong most:
 - A quiz answer is a `ChoiceGroup`. A form option is a `RadioGroup`.
 - A setting that applies at once is a `Switch`. A form tick is a `Checkbox`.
 - XP is an `XpBar`, a daily goal is a `ProgressRing`, and task progress is a `Progress`.
+- A quiz timer is a `Countdown`: your app lowers its `value` each second. A rating is a `Rating`, and an average is a `Rating` with `readOnly`.
 - A big win is a `Celebration`. A small one is a reward `toast()`.
 
 ## Rules

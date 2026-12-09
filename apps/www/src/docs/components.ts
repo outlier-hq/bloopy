@@ -1698,6 +1698,112 @@ const docs = {
       "It does nothing when the person prefers reduced motion, so do not put information only in the confetti.",
     ],
   },
+  countdown: {
+    demos: ["countdown", "countdown-text"],
+    item: "countdown",
+    lede: "A timer for a timed quiz or a limited offer, as a ring that drains or as text. It turns yellow as time runs out and can tick in the last seconds.",
+    notes: [
+      "The app owns the clock. Pass the seconds left as `value` and the full time as `max`, and lower `value` as time passes, for example once a second. To pause, stop lowering it. To start again, raise it.",
+      "For an offer that ends at a set time, work out the seconds left from the end time on each tick: `(endsAt - Date.now()) / 1000`. A fraction shows as the next whole second.",
+      "`onComplete` runs once when the time reaches zero on screen. Stop your clock there, and show what happens next.",
+      'Use the ring for a timed question. Use `variant="text"` in a top bar, or for an offer that lasts hours. The text shows "0:42", or "1:02:05" from one hour.',
+      "It turns to the warning color in the last quarter of the time. Pass `warningAt` to change when.",
+      "With a `FeedbackProvider`, it plays a tick each second in the last 5 seconds, and the time bumps. Pass `tickFrom` to change how many, or `cue={false}` to stay silent.",
+      "Give people a way to pause or get more time when the content needs it. A timer is stressful, so keep it for quizzes that are meant to be fast.",
+    ],
+    api: [
+      {
+        name: "Countdown",
+        description: "The timer. It renders a `div` with the `timer` role.",
+        props: [
+          {
+            name: "value",
+            type: "number",
+            description:
+              "Required. Seconds left. Your app lowers it as time passes.",
+          },
+          {
+            name: "max",
+            type: "number",
+            description:
+              "Required. The full time in seconds. The ring is full at `max`.",
+          },
+          {
+            name: "variant",
+            type: '"ring" | "text"',
+            default: '"ring"',
+            description:
+              "`ring` drains a progress ring with the time in the middle. `text` shows the time in a pill with a stopwatch.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg"',
+            default: '"md"',
+            description: "The size of the ring: 64px, 128px, or 176px.",
+          },
+          {
+            name: "tone",
+            type: '"primary" | "success" | "warning" | "info" | "xp" | "streak"',
+            default: '"primary"',
+            description: "The color of the ring while there is time.",
+          },
+          {
+            name: "warningAt",
+            type: "number",
+            default: "a quarter of `max`",
+            description: "Seconds left when it turns to the warning color.",
+          },
+          {
+            name: "tickFrom",
+            type: "number",
+            default: "5",
+            description:
+              "The last seconds that tick and bump the time. Pass `0` for none.",
+          },
+          {
+            name: "announceAt",
+            type: "number[]",
+            default: "[60, 30, 10]",
+            description:
+              "Seconds left when screen readers hear the time. They also hear when the time runs out.",
+          },
+          {
+            name: "getAnnouncement",
+            type: "(seconds: number) => string",
+            description:
+              'What screen readers hear. By default, "10 seconds left", and "Time\'s up" at zero. Pass it to translate the words.',
+          },
+          {
+            name: "label",
+            type: "ReactNode",
+            description:
+              "A visible label that names the timer: under the ring, or before the time in the pill. Without it, pass `aria-label`.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a tick in the last seconds. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "onComplete",
+            type: "() => void",
+            description: "Called once when the time runs out on screen.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "Has the `timer` role, named by `label` or `aria-label`. Screen readers read the time when people move to it.",
+      'A timer is not live, so screen readers do not hear every second. A polite live region outside it says the time at `announceAt`, and "Time\'s up" at zero.',
+      "The ring is hidden from screen readers. The time in the middle is the text they read.",
+      "The warning color comes with the time itself, so the change does not rely on color alone.",
+      "With reduced motion, the ring moves without the spring and the time does not bump.",
+      "Timed content is hard for many people. WCAG 2.2.1 asks that people can turn a time limit off, change it, or extend it, unless the limit is essential, as in a timed quiz.",
+    ],
+  },
   "date-picker": {
     anatomy: `<Field>
   <FieldLabel />
@@ -3336,6 +3442,127 @@ const docs = {
       "The group has the `radiogroup` role, and each option has the `radio` role.",
       "Label the group with `aria-labelledby`, and wrap each `Radio` in a `label` with its text.",
       "With reduced motion, the dot appears without the spring.",
+    ],
+  },
+  rating: {
+    demos: ["rating", "rating-read-only", "rating-icon"],
+    item: "rating",
+    lede: "Stars that people press to rate, such as a lesson. Each star sinks into its edge, and the stars up to the chosen one fill. A read-only mode shows an average.",
+    notes: [
+      'Name the rating with `aria-labelledby` that points at the question, such as "Rate this lesson", or with `aria-label`.',
+      "It is a radio group: people pick one rating and cannot clear it. Arrow keys move between the stars and pick them.",
+      'Pass `readOnly` with an average such as `4.3` to show a rating that people cannot change. It fills part of a star, and screen readers hear "Rated 4.3 out of 5". Show the number and the count of ratings next to it.',
+      'Use `size="sm"` for a read-only rating in a list or a card. Keep `md` for a rating people press, so each star is a 48px target.',
+      'Pass any icon as `icon`. It fills with `currentColor`. Give it `stroke="var(--rating-stroke)"` for the outline, and set `--rating-fill` and `--rating-edge` on the rating for its colors.',
+      "It plays a pop when the rating changes. Pass `cue={false}` to turn it off.",
+    ],
+    baseUi: "radio-group",
+    api: [
+      {
+        name: "Rating",
+        baseUi: "RadioGroup",
+        props: [
+          {
+            name: "value",
+            type: "number | null",
+            description:
+              "The rating, when you control it. `null` is no rating. In read-only mode it can be a fraction.",
+          },
+          {
+            name: "defaultValue",
+            type: "number",
+            description:
+              "The rating at the start, when the rating controls itself.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: number, details) => void",
+            description:
+              "Called with the new rating when the person picks one.",
+          },
+          {
+            name: "max",
+            type: "number",
+            default: "5",
+            description: "The number of stars, and the highest rating.",
+          },
+          {
+            name: "readOnly",
+            type: "boolean",
+            default: "false",
+            description:
+              "Shows a rating that people cannot change, such as an average. It renders one image, not radios.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md"',
+            default: '"md"',
+            description: "24px stars, or 40px stars in 48px targets.",
+          },
+          {
+            name: "icon",
+            type: "ReactNode",
+            default: "a star",
+            description:
+              "The icon for each item. It fills with `currentColor` and can outline with `var(--rating-stroke)`.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a pop when the rating changes. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "getItemLabel",
+            type: "(value: number, max: number) => string",
+            description:
+              'The name of each star. By default, "1 star" and "3 stars". Pass it to translate the words.',
+          },
+          {
+            name: "getValueLabel",
+            type: "(value: number, max: number) => string",
+            description:
+              'The name of a read-only rating. By default, "Rated 4.3 out of 5".',
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims the stars and stops changes.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description: "The field name, when the rating is part of a form.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowRight ArrowDown",
+        action:
+          "Moves to the next star and picks it. In right-to-left text, ArrowLeft moves to the next star.",
+      },
+      {
+        keys: "ArrowLeft ArrowUp",
+        action: "Moves to the previous star and picks it.",
+      },
+      { keys: "Space", action: "Picks the focused star." },
+      {
+        keys: "Tab",
+        action:
+          "Moves focus into the rating, to the picked star, and then out of it.",
+      },
+    ],
+    accessibility: [
+      'The rating has the `radiogroup` role, and each star has the `radio` role with a name such as "3 stars".',
+      "Name the rating with `aria-labelledby` or `aria-label`.",
+      'A read-only rating is one image with a name such as "Rated 4.3 out of 5", so screen readers do not read five separate stars.',
+      "Empty stars have an outline, so the rating does not rely on color alone.",
+      "The stars fill from the start side, so they mirror in right-to-left text.",
+      "With reduced motion, the stars fill without the spring and the chosen star does not bump.",
     ],
   },
   "segmented-control": {
