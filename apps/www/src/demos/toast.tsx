@@ -22,7 +22,7 @@ export const Demo = () => (
         toast({
           description: "Check your connection.",
           title: "Could not save",
-          type: "error",
+          type: "destructive",
         });
       }}
     >

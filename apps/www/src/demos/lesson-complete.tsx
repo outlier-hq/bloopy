@@ -24,7 +24,7 @@ export const Demo = () => {
         description: "Get over 90% right in a lesson.",
         icon: <Target />,
         title: "Sharp shooter",
-        tone: "bubblegum",
+        color: "bubblegum",
       }}
       className="h-full"
       onContinue={() => {

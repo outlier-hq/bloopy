@@ -20,7 +20,7 @@ export const Demo = () => (
           <PaginationLink href="?page=1">1</PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="?page=2" isActive>
+          <PaginationLink href="?page=2" active>
             2
           </PaginationLink>
         </PaginationItem>

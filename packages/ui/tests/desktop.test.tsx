@@ -90,12 +90,12 @@ const Pages = ({ page }: { page: number }) => (
         <PaginationPrevious href="?page=0" disabled={page === 1} />
       </PaginationItem>
       <PaginationItem>
-        <PaginationLink href="?page=1" isActive={page === 1}>
+        <PaginationLink href="?page=1" active={page === 1}>
           1
         </PaginationLink>
       </PaginationItem>
       <PaginationItem>
-        <PaginationLink href="?page=2" isActive={page === 2}>
+        <PaginationLink href="?page=2" active={page === 2}>
           2
         </PaginationLink>
       </PaginationItem>

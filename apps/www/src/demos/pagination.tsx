@@ -53,7 +53,7 @@ export const Demo = () => {
             ) : (
               <PaginationLink
                 href={`?page=${item}`}
-                isActive={item === page}
+                active={item === page}
                 onClick={goTo(item)}
               >
                 {item}

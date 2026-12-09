@@ -31,6 +31,18 @@ Create `packages/ui/src/components/<name>.tsx`.
 
 `switch.tsx` is a small example that uses all of these.
 
+### Name the props
+
+Use the same name for the same idea in every component. A test in `tests/api.test.ts` checks the first three rules.
+
+- **Booleans** have no `is` prefix: `active`, `disabled`, `unlocked`, not `isActive`.
+- **Semantic colors** go in `tone` (or `variant` on a button-like part, as shadcn does). Use these names: `primary`, `neutral`, `success`, `warning`, `info`, `destructive`, `xp`, and `streak`. Red is always `destructive`, never `error` or `danger`. The quiet gray is `neutral`, never `muted`. A component may offer fewer names, but not other names for the same color.
+- **Palette colors** go in `color` and use the palette names: `grape`, `bubblegum`, `tangerine`, `lemon`, `mint`, and `sky`, as in `Mascot` and `Achievement`.
+- **Sizes** are `sm`, `md`, and `lg`. `md` is the default, except for a button that sits inside another component, such as `CarouselNext`, which defaults to `sm`.
+- **Shape and layout** go in `variant`, such as `segments` or `dots` on `Steps`.
+- **State** that people can control takes `value`, `defaultValue`, and `onValueChange`, or `open`, `defaultOpen`, and `onOpenChange`, as Base UI does. An overlay that only code opens, such as `Celebration`, may take `open` alone.
+- **Counts** start from 1 when people see them, such as `step` on `Steps` and `page` on `Pagination`, and from 0 when they are indexes, such as `onIndexChange` on `Carousel`.
+
 ## 3. Export it
 
 Export the component and its prop types from `packages/ui/src/index.ts`.

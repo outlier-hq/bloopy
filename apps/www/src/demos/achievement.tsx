@@ -21,24 +21,24 @@ const Moon = () => (
 export const Demo = () => (
   <div className="flex w-full max-w-md flex-col gap-6">
     <div className="flex justify-center gap-4">
-      <AchievementBadge icon={<Star />} tone="lemon" size="lg" />
-      <AchievementBadge icon={<Bolt />} tone="sky" size="lg" />
+      <AchievementBadge icon={<Star />} color="lemon" size="lg" />
+      <AchievementBadge icon={<Bolt />} color="sky" size="lg" />
       <AchievementBadge
         icon={<Moon />}
-        tone="grape"
+        color="grape"
         size="lg"
         unlocked={false}
       />
     </div>
     <Achievement
       icon={<Bolt />}
-      tone="sky"
+      color="sky"
       title="Speedy"
       description="Finish a lesson in under 2 minutes."
     />
     <Achievement
       icon={<Moon />}
-      tone="grape"
+      color="grape"
       title="Night owl"
       description="Practice after 10 PM on 5 days."
       unlocked={false}

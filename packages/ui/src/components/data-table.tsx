@@ -779,7 +779,7 @@ export const DataTablePagination = ({
               <PaginationLink
                 render={renderPageButton}
                 aria-label={`Page ${item.page + 1}`}
-                isActive={item.page === pageIndex}
+                active={item.page === pageIndex}
                 onClick={() => {
                   table.setPageIndex(item.page);
                 }}

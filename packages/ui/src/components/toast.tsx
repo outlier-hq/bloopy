@@ -6,7 +6,13 @@ import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import type { FeedbackCue } from "../lib/feedback.tsx";
 
-export type ToastType = "default" | "success" | "error" | "info" | "reward";
+export type ToastType =
+  | "default"
+  | "success"
+  | "warning"
+  | "destructive"
+  | "info"
+  | "reward";
 
 interface ToastData {
   /** Replaces the default icon in the bubble. */
@@ -41,7 +47,7 @@ const styles: Record<
     bubble: "bg-primary text-primary-foreground",
     icon: <path d="M12 7v6m0 4h.01" />,
   },
-  error: {
+  destructive: {
     bubble: "bg-destructive text-destructive-foreground",
     cue: "error",
     icon: <path d="M7 7l10 10M17 7 7 17" />,
@@ -64,6 +70,10 @@ const styles: Record<
     bubble: "bg-success text-success-foreground",
     cue: "success",
     icon: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  },
+  warning: {
+    bubble: "bg-warning text-warning-foreground",
+    icon: <path d="M12 4 3 20h18L12 4Zm0 6v4m0 3h.01" />,
   },
 };
 

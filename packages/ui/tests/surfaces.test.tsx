@@ -145,6 +145,18 @@ describe("surfaces and overlays", () => {
     await expect(screen.findByText("Correct!")).resolves.toBeTruthy();
   });
 
+  it("shows warning and destructive toasts", async () => {
+    render(<Toaster />);
+
+    act(() => {
+      toast({ title: "Low on hearts", type: "warning" });
+      toast({ title: "Wrong answer", type: "destructive" });
+    });
+
+    await expect(screen.findByText("Low on hearts")).resolves.toBeTruthy();
+    await expect(screen.findByText("Wrong answer")).resolves.toBeTruthy();
+  });
+
   it("marks the current tab bar item as the page", () => {
     render(
       <TabBar aria-label="Main">

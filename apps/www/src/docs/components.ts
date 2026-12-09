@@ -222,7 +222,7 @@ const docs = {
             description: "Required. The icon on the medal.",
           },
           {
-            name: "tone",
+            name: "color",
             type: '"grape" | "bubblegum" | "tangerine" | "lemon" | "mint" | "sky"',
             default: '"grape"',
             description: "The candy color of an unlocked medal.",
@@ -252,7 +252,7 @@ const docs = {
             description: "Required. The icon on the medal.",
           },
           {
-            name: "tone",
+            name: "color",
             type: '"grape" | "bubblegum" | "tangerine" | "lemon" | "mint" | "sky"',
             default: '"grape"',
             description: "The candy color of an unlocked medal.",
@@ -5298,7 +5298,7 @@ const docs = {
     notes: [
       "Use it to move through the pages of a long list or a `Table`. For a feed, load more as people scroll instead.",
       "Show the first page, the last page, and one page on each side of the current one. Put a `PaginationEllipsis` in each gap.",
-      "Mark the current page with `isActive`. Turn off Previous on the first page and Next on the last with `disabled`.",
+      "Mark the current page with `active`. Turn off Previous on the first page and Next on the last with `disabled`.",
       "When the pagination is narrower than 32rem, as on a phone, the page links and ellipses hide, and `PaginationStatus` shows. Always add a `PaginationStatus`.",
       "Previous and Next show only their arrows until there is room for their text. Screen readers always read the text.",
       'Each link is an `a`. Pass `render={<Link to="..." />}` to use your router\'s link.',
@@ -5326,7 +5326,7 @@ const docs = {
           "A link to one page, as a round button. It renders an `a` and takes its props.",
         props: [
           {
-            name: "isActive",
+            name: "active",
             type: "boolean",
             default: "false",
             description:
@@ -5355,7 +5355,7 @@ const docs = {
       {
         name: "PaginationPrevious",
         description:
-          "The link to the page before, with an arrow toward the start. It takes the props of `PaginationLink`, except `isActive`.",
+          "The link to the page before, with an arrow toward the start. It takes the props of `PaginationLink`, except `active`.",
         props: [
           {
             name: "children",
@@ -5368,7 +5368,7 @@ const docs = {
       {
         name: "PaginationNext",
         description:
-          "The link to the page after, with an arrow toward the end. It takes the props of `PaginationLink`, except `isActive`.",
+          "The link to the page after, with an arrow toward the end. It takes the props of `PaginationLink`, except `active`.",
         props: [
           {
             name: "children",
@@ -7323,8 +7323,8 @@ const docs = {
         props: [
           {
             name: "variant",
-            type: '"muted" | "primary" | "success" | "warning" | "info" | "destructive"',
-            default: '"muted"',
+            type: '"neutral" | "primary" | "success" | "warning" | "info" | "destructive"',
+            default: '"neutral"',
             description: "The color.",
           },
           {
@@ -7794,10 +7794,10 @@ const docs = {
           },
           {
             name: "type",
-            type: '"default" | "success" | "error" | "info" | "reward"',
+            type: '"default" | "success" | "warning" | "destructive" | "info" | "reward"',
             default: '"default"',
             description:
-              "The icon and its color. `success`, `error`, and `reward` also play a cue.",
+              "The icon and its color. `success`, `destructive`, and `reward` also play a cue.",
           },
           {
             name: "icon",

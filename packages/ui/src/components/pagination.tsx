@@ -48,7 +48,7 @@ export const PaginationItem = (props: ComponentProps<"li">) => (
 
 export type PaginationLinkProps = useRender.ComponentProps<"a"> & {
   /** Marks the current page. It fills the link and sets `aria-current="page"`. */
-  isActive?: boolean;
+  active?: boolean;
   /** Turns the link off, such as Previous on the first page. It drops the `href`. */
   disabled?: boolean;
   /** The feedback cue to play on press. Pass `false` for none. */
@@ -63,7 +63,7 @@ interface LinkBaseProps extends PaginationLinkProps {
 const LinkBase = ({
   className,
   kind,
-  isActive = false,
+  active = false,
   disabled = false,
   cue,
   render,
@@ -76,10 +76,10 @@ const LinkBase = ({
     defaultTagName: "a",
     props: mergeProps<"a">(
       {
-        "aria-current": isActive ? "page" : undefined,
+        "aria-current": active ? "page" : undefined,
         "aria-disabled": disabled ? true : undefined,
         className: cn(
-          buttonStyles({ variant: isActive ? "primary" : "secondary" }),
+          buttonStyles({ variant: active ? "primary" : "secondary" }),
           "min-w-12 rounded-full px-3 tabular-nums",
           className
         ),
@@ -124,7 +124,7 @@ const Arrow = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export type PaginationArrowProps = Omit<PaginationLinkProps, "isActive"> & {
+export type PaginationArrowProps = Omit<PaginationLinkProps, "active"> & {
   /** The text next to the arrow. It shows when there is room, and screen readers always read it. */
   children?: ReactNode;
 };

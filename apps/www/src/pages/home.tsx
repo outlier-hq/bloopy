@@ -214,10 +214,14 @@ const Gallery = () => {
         </div>
       </Card>
       <Card className="flex-row flex-wrap items-center justify-center gap-4">
-        <AchievementBadge icon={<StarIcon />} tone="lemon" />
-        <AchievementBadge icon={<GemIcon />} tone="sky" />
-        <AchievementBadge icon={<HeartIcon />} tone="bubblegum" />
-        <AchievementBadge icon={<RocketIcon />} tone="grape" unlocked={false} />
+        <AchievementBadge icon={<StarIcon />} color="lemon" />
+        <AchievementBadge icon={<GemIcon />} color="sky" />
+        <AchievementBadge icon={<HeartIcon />} color="bubblegum" />
+        <AchievementBadge
+          icon={<RocketIcon />}
+          color="grape"
+          unlocked={false}
+        />
       </Card>
       <Card className="flex-row flex-wrap items-center justify-center gap-3">
         <IconButton aria-label="Like" variant="destructive">
