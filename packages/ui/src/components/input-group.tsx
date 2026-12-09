@@ -137,8 +137,14 @@ export type PasswordInputProps = Omit<InputGroupInputProps, "type"> & {
   showLabel?: string;
   /** The text of the button while the password shows. */
   hideLabel?: string;
-  /** The name of the button for screen readers. It stays the same; `aria-pressed` tells the state. */
-  toggleLabel?: string;
+  /** The name of the button for screen readers while the password is hidden. It starts with the button text. */
+  showAriaLabel?: string;
+  /** The name of the button for screen readers while the password shows. It starts with the button text. */
+  hideAriaLabel?: string;
+  /** What screen readers hear after the password shows. */
+  shownMessage?: string;
+  /** What screen readers hear after the password hides again. */
+  hiddenMessage?: string;
 };
 
 /**
@@ -149,11 +155,16 @@ export const PasswordInput = ({
   className,
   showLabel = "Show",
   hideLabel = "Hide",
-  toggleLabel = "Show password",
+  showAriaLabel = "Show password",
+  hideAriaLabel = "Hide password",
+  shownMessage = "Your password is visible",
+  hiddenMessage = "Your password is hidden",
   disabled,
   ...props
 }: PasswordInputProps) => {
   const [visible, setVisible] = useState(false);
+  // Empty until the first press, so screen readers hear nothing on load.
+  const [message, setMessage] = useState("");
 
   // The caret to put back after the input changes type.
   const caret = useRef<{
@@ -183,8 +194,9 @@ export const PasswordInput = ({
       />
       <InputGroupAddon>
         <InputGroupButton
-          aria-label={toggleLabel}
-          aria-pressed={visible}
+          // The name changes with the text (as GOV.UK does), so the visible
+          // word is always part of the name (WCAG 2.5.3, label in name).
+          aria-label={visible ? hideAriaLabel : showAriaLabel}
           disabled={disabled}
           cue={false}
           className="min-w-15"
@@ -203,12 +215,16 @@ export const PasswordInput = ({
               };
             }
 
-            setVisible((current) => !current);
+            setMessage(visible ? hiddenMessage : shownMessage);
+            setVisible(!visible);
           }}
         >
           {visible ? hideLabel : showLabel}
         </InputGroupButton>
       </InputGroupAddon>
+      <output aria-live="polite" className="sr-only">
+        {message}
+      </output>
     </InputGroup>
   );
 };

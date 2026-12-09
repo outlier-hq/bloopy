@@ -2649,11 +2649,31 @@ const docs = {
             description: "The button text while the password shows.",
           },
           {
-            name: "toggleLabel",
+            name: "showAriaLabel",
             type: "string",
             default: '"Show password"',
             description:
-              "The name of the button for screen readers. It stays the same, and `aria-pressed` tells whether the password shows.",
+              "The name of the button for screen readers while the password is hidden. Start it with the button text.",
+          },
+          {
+            name: "hideAriaLabel",
+            type: "string",
+            default: '"Hide password"',
+            description:
+              "The name of the button for screen readers while the password shows. Start it with the button text.",
+          },
+          {
+            name: "shownMessage",
+            type: "string",
+            default: '"Your password is visible"',
+            description: "What screen readers hear after the password shows.",
+          },
+          {
+            name: "hiddenMessage",
+            type: "string",
+            default: '"Your password is hidden"',
+            description:
+              "What screen readers hear after the password hides again.",
           },
           {
             name: "disabled",
@@ -2702,7 +2722,7 @@ const docs = {
     ],
     accessibility: [
       "The input takes its name from the `FieldLabel`. Icons and text in addons are decoration, so give the input a label that says what to type.",
-      'The "Show" button keeps the name "Show password" and sets `aria-pressed`, so screen readers announce it as a toggle that is on or off.',
+      'The button\'s name changes with its text, from "Show password" to "Hide password", so the visible word is always part of the name. A status message says whether the password is visible. This follows the GOV.UK password input.',
       '`SearchInput` is a native `type="search"` input, so it has the `searchbox` role, and phones show a search key.',
       "The clear button returns focus to the input, so keyboard users do not lose their place.",
     ],

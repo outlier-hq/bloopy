@@ -76,10 +76,7 @@ describe("input group", () => {
 
     const toggle = screen.getByRole("button", { name: "Show password" });
 
-    expect([input.type, toggle.getAttribute("aria-pressed")]).toStrictEqual([
-      "password",
-      "false",
-    ]);
+    expect(input.type).toBe("password");
 
     input.focus();
     input.setSelectionRange(2, 2);
@@ -88,20 +85,25 @@ describe("input group", () => {
     expect({
       caret: input.selectionStart,
       focused: document.activeElement === input,
-      pressed: toggle.getAttribute("aria-pressed"),
+      name: toggle.getAttribute("aria-label"),
+      status: screen.getByRole("status").textContent,
       text: toggle.textContent,
       type: input.type,
     }).toStrictEqual({
       caret: 2,
       focused: true,
-      pressed: "true",
+      name: "Hide password",
+      status: "Your password is visible",
       text: "Hide",
       type: "text",
     });
 
     await userEvent.click(toggle);
 
-    expect(input.type).toBe("password");
+    expect([input.type, screen.getByRole("status").textContent]).toStrictEqual([
+      "password",
+      "Your password is hidden",
+    ]);
   });
 
   it("toggles the password from the keyboard", async () => {
