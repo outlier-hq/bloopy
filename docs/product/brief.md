@@ -77,7 +77,11 @@ Shipped on 2026-12-09: Select, Textarea, Number stepper, Segmented control, Acco
 
 ## v0.3 scope
 
-The "Should" list from section 5 of the [UI library landscape](ui-library-landscape.md) (founder, 2026-12-09):
+Shipped on 2026-12-09: a fix for the press animation, and polish for touch targets, contrast, and motion after a UI audit.
+
+## v0.4 scope
+
+Shipped on 2026-12-09. It is the "Should" list from section 5 of the [UI library landscape](ui-library-landscape.md) (founder, 2026-12-09):
 
 - **Controls:** OTP field, and a pressable Chip and Toggle button.
 - **Overlays:** Alert dialog, and a Menu that shows as a sheet on phones.
