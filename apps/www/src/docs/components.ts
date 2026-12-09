@@ -696,6 +696,118 @@ const docs = {
       'For a bare count, add hidden text, such as `<span className="sr-only">unread</span>`.',
     ],
   },
+  breadcrumb: {
+    anatomy: `<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink />
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <Menu>
+        <MenuTrigger render={<BreadcrumbEllipsis />} />
+        <MenuContent />
+      </Menu>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage />
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>`,
+    demos: ["breadcrumb", "breadcrumb-collapsed"],
+    item: "breadcrumb",
+    lede: "The trail of pages above the current one, such as Courses › Spanish › Unit 2. Each page is a small pill that tints on hover.",
+    notes: [
+      "Use it on desktop screens that sit deep in a tree, such as a lesson inside a unit inside a course. On a phone, a `TopAppBar` with a Back button is usually better.",
+      "End the trail with a `BreadcrumbPage` for the current page. It is not a link.",
+      "For a long trail, keep the first page and the last two, and put the rest behind a `BreadcrumbEllipsis` that opens a `Menu`, as in the second example. On a phone the menu is a sheet.",
+      'Pass `render={<Link to="..." />}` to `BreadcrumbLink` to use your router\'s link.',
+      "The chevrons point the way the trail reads, so they flip in right to left. The trail wraps onto a second line instead of scrolling sideways.",
+    ],
+    api: [
+      {
+        name: "Breadcrumb",
+        description:
+          'The landmark. It renders a `nav` named "Breadcrumb" and takes its props. Pass `aria-label` to name it in another language.',
+        props: [],
+      },
+      {
+        name: "BreadcrumbList",
+        description:
+          "The ordered list of pages. It renders an `ol` and wraps when it runs out of room.",
+        props: [],
+      },
+      {
+        name: "BreadcrumbItem",
+        description: "One page. It renders an `li`.",
+        props: [],
+      },
+      {
+        name: "BreadcrumbLink",
+        description:
+          "A page above the current one. It renders an `a`, and sinks a little when pressed.",
+        props: [
+          {
+            name: "render",
+            type: "ReactElement",
+            description:
+              'Renders your router\'s link, such as `<Link to="/courses" />`.',
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "BreadcrumbPage",
+        description:
+          'The current page. It renders a `span` with `aria-current="page"`.',
+        props: [],
+      },
+      {
+        name: "BreadcrumbSeparator",
+        description:
+          "The chevron between two pages. It renders an `li` that screen readers skip. Pass children to use another mark.",
+        props: [],
+      },
+      {
+        name: "BreadcrumbEllipsis",
+        baseUi: "Button",
+        description:
+          "Stands in for the hidden middle of a long trail. Use it as a menu trigger: `<MenuTrigger render={<BreadcrumbEllipsis />} />`.",
+        props: [
+          {
+            name: "aria-label",
+            type: "string",
+            default: '"Show more pages"',
+            description: "The name of the button, for screen readers.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action: "Moves focus through the links and the ellipsis button.",
+      },
+      { keys: "Enter", action: "Follows the link that has focus." },
+      {
+        keys: "Enter Space",
+        action: "On the ellipsis, opens the menu of hidden pages.",
+      },
+    ],
+    accessibility: [
+      'The trail is a `nav` named "Breadcrumb", so screen reader users can jump to it, and an ordered list, so they hear how many pages it has.',
+      'The current page has `aria-current="page"`.',
+      "The separators are hidden from screen readers, so they hear only the pages.",
+      'The ellipsis is a button named "Show more pages". Its menu takes its name from it.',
+    ],
+  },
   button: {
     demos: ["button", "button-sizes"],
     item: "button",
@@ -2081,6 +2193,226 @@ const docs = {
       "The chosen option has a check mark, not only a tint. Every button has a touch area of at least 44 pixels.",
     ],
   },
+  "command-palette": {
+    anatomy: `<CommandPalette>
+  <CommandPaletteTrigger />
+  <CommandPaletteContent>
+    <CommandPaletteInput />
+    <CommandPaletteEmpty />
+    <CommandPaletteList>
+      <CommandPaletteGroup>
+        <CommandPaletteGroupLabel />
+        <CommandPaletteCollection>
+          <CommandPaletteItem />
+        </CommandPaletteCollection>
+      </CommandPaletteGroup>
+    </CommandPaletteList>
+    <CommandPaletteFooter />
+  </CommandPaletteContent>
+</CommandPalette>`,
+    demos: ["command-palette"],
+    item: "command-palette",
+    lede: "Search for any action, such as New lesson or Dark mode. People type to filter the commands and press Enter to run one. It is a dialog on a desktop and a bottom sheet on a phone.",
+    notes: [
+      "Use it in a desktop app with many actions or pages, as a shortcut. Keep each action reachable without it too.",
+      "Pass the commands to `CommandPaletteContent` as `items`. For groups, pass `{ value, items }` objects, and render each group with `CommandPaletteGroup` and `CommandPaletteCollection`, as in the example.",
+      "For objects, pass `itemToStringValue`, so the search matches the label. Pass each object as the item's `value`.",
+      "Run the command in the item's `onClick`. Enter runs the highlighted command too. Picking a command closes the palette. Pass `closeOnClick={false}` to keep it open.",
+      "To open it with Ctrl K, or ⌘ K on a Mac, control it with `open` and listen for the keys on `document`, as in the example. Show the shortcut on the trigger with a `KbdGroup`.",
+      "Show a command's own shortcut at the end of its row with a `KbdGroup`. Hide shortcuts on touch screens with `pointer-coarse:hidden`.",
+      "On a phone (a screen narrower than 640px, or a touch screen shorter than 500px) it is a tall bottom sheet. Pass `sheet` or `sheet={false}` to choose yourself.",
+    ],
+    baseUi: "autocomplete",
+    api: [
+      {
+        name: "CommandPalette",
+        description:
+          "Holds the open state, and picks the dialog or the sheet. It renders nothing.",
+        props: [
+          {
+            name: "open",
+            type: "boolean",
+            description: "Whether the palette is open, when you control it.",
+          },
+          {
+            name: "defaultOpen",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the palette starts open, when it controls itself.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean) => void",
+            description: "Called when the palette opens or closes.",
+          },
+          {
+            name: "sheet",
+            type: "boolean",
+            description:
+              "Shows the palette as a bottom sheet (`true`) or a dialog (`false`). By default it is a sheet on phones and a dialog elsewhere.",
+          },
+        ],
+      },
+      {
+        name: "CommandPaletteTrigger",
+        baseUi: "Dialog.Trigger",
+        description:
+          "Opens the palette. Pass `render={<Button />}` to make it a Bloopy button.",
+        props: [],
+      },
+      {
+        name: "CommandPaletteContent",
+        baseUi: "Autocomplete.Root",
+        description:
+          "The palette: a raised card near the top of the screen, or a bottom sheet. It holds the search, and takes the props of Base UI Autocomplete.",
+        props: [
+          {
+            name: "items",
+            type: "Item[] | { value, items: Item[] }[]",
+            description: "The commands, flat or in groups.",
+          },
+          {
+            name: "itemToStringValue",
+            type: "(item: Item) => string",
+            description:
+              "The text the search matches, for commands that are objects.",
+          },
+          {
+            name: "filter",
+            type: "(item, query) => boolean",
+            description: "Your own matching, such as fuzzy search.",
+          },
+          {
+            name: "limit",
+            type: "number",
+            description: "The most commands to show at once.",
+          },
+          {
+            name: "aria-label",
+            type: "string",
+            default: '"Command palette"',
+            description: "The name of the dialog, for screen readers.",
+          },
+        ],
+      },
+      {
+        name: "CommandPaletteInput",
+        baseUi: "Autocomplete.Input",
+        description:
+          "The search input, with a magnifier. It has focus when the palette opens, and its text is 16px, so iOS does not zoom in.",
+        props: [
+          {
+            name: "aria-label",
+            type: "string",
+            default: '"Search commands"',
+            description: "The name of the input, for screen readers.",
+          },
+          {
+            name: "placeholder",
+            type: "string",
+            description: 'A hint, such as "Search for a command".',
+          },
+        ],
+      },
+      {
+        name: "CommandPaletteList",
+        baseUi: "Autocomplete.List",
+        description:
+          "The list of matching commands. Pass a function as its child to render each command or group. In a dialog it scrolls under the input.",
+        props: [],
+      },
+      {
+        name: "CommandPaletteEmpty",
+        baseUi: "Autocomplete.Empty",
+        description:
+          'The message when nothing matches. It says "No commands match that. Try another word." unless you pass children.',
+        props: [],
+      },
+      {
+        name: "CommandPaletteGroup",
+        baseUi: "Autocomplete.Group",
+        description: "A group of commands. Pass the group's `items`.",
+        props: [],
+      },
+      {
+        name: "CommandPaletteGroupLabel",
+        baseUi: "Autocomplete.GroupLabel",
+        description:
+          "A small muted heading over a group. It names the group for screen readers.",
+        props: [],
+      },
+      {
+        name: "CommandPaletteCollection",
+        baseUi: "Autocomplete.Collection",
+        description:
+          "Renders the matching commands of a group. Pass a function as its child.",
+        props: [],
+      },
+      {
+        name: "CommandPaletteItem",
+        baseUi: "Autocomplete.Item",
+        description:
+          "One command: a big row with an optional icon, a label, and a shortcut. The highlighted command is tinted.",
+        props: [
+          {
+            name: "value",
+            type: "Item",
+            description: "Required. The command this row shows.",
+          },
+          {
+            name: "onClick",
+            type: "(event) => void",
+            description: "Runs the command.",
+          },
+          {
+            name: "closeOnClick",
+            type: "boolean",
+            default: "true",
+            description: "Closes the palette when the command is picked.",
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "CommandPaletteFooter",
+        description:
+          "A strip of keyboard hints under the list: Move, Pick, and Close. Pass children for your own. It hides on touch screens.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Ctrl+K ⌘+K",
+        action: "Opens the palette, when your app listens for it.",
+      },
+      {
+        keys: "ArrowDown ArrowUp",
+        action: "Moves the highlight to the next or previous command.",
+      },
+      {
+        keys: "Enter",
+        action: "Runs the highlighted command and closes the palette.",
+      },
+      {
+        keys: "Esc",
+        action: "Closes the palette. Focus goes back to where it was.",
+      },
+    ],
+    accessibility: [
+      'The palette is a modal dialog named "Command palette". Focus moves to the search input when it opens and stays inside until it closes.',
+      "The input is a combobox, and the list is a listbox of options, so screen readers announce the highlighted command as people move.",
+      "A group's label names the group for screen readers.",
+      "A hidden Close button lets screen reader users on touch screens leave without picking.",
+      "With reduced motion, the dialog appears without the pop, and the sheet slides without the spring.",
+    ],
+  },
   confetti: {
     demos: ["confetti"],
     item: "confetti",
@@ -2133,6 +2465,77 @@ const docs = {
     accessibility: [
       "The confetti draws on a canvas that is hidden from screen readers and lets clicks pass through.",
       "It does nothing when the person prefers reduced motion, so do not put information only in the confetti.",
+    ],
+  },
+  "context-menu": {
+    anatomy: `<ContextMenu>
+  <ContextMenuTrigger />
+  <ContextMenuContent>
+    <MenuItem />
+    <MenuSeparator />
+    <MenuItem />
+  </ContextMenuContent>
+</ContextMenu>`,
+    demos: ["context-menu"],
+    item: "context-menu",
+    lede: "A menu that opens where people right-click, or where they long-press on a touch screen. It looks and feels like `Menu`.",
+    notes: [
+      "Use it as a shortcut for the actions of one thing, such as a lesson card or a photo. Offer the same actions in a visible `Menu` too, because people may not know to right-click or long-press.",
+      "Fill it with the `Menu` parts: `MenuItem`, `MenuSeparator`, `MenuGroup`, and `MenuGroupLabel`. Items take the same `variant`, `closeOnClick`, and `cue`.",
+      "It opens at the pointer on every screen, also on phones. A long press on the trigger does not select text or show the browser's own menu.",
+    ],
+    baseUi: "context-menu",
+    api: [
+      {
+        name: "ContextMenu",
+        baseUi: "ContextMenu.Root",
+        description: "Holds the state of the menu. It renders nothing.",
+        props: [
+          {
+            name: "open",
+            type: "boolean",
+            description: "Whether the menu is open, when you control it.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean, details) => void",
+            description: "Called when the menu opens or closes.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Lets the browser's own menu open instead.",
+          },
+        ],
+      },
+      {
+        name: "ContextMenuTrigger",
+        baseUi: "ContextMenu.Trigger",
+        description:
+          "The area that opens the menu on right-click or long press. It renders a `div`. Style it as the thing it stands for, such as a card.",
+        props: [],
+      },
+      {
+        name: "ContextMenuContent",
+        baseUi: "ContextMenu.Popup",
+        description:
+          "The list: the same raised card as `MenuContent`, which springs open at the pointer.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowDown ArrowUp",
+        action: "Moves to the next or previous item.",
+      },
+      { keys: "Enter Space", action: "Picks the item and closes the menu." },
+      { keys: "Esc", action: "Closes the menu." },
+    ],
+    accessibility: [
+      "The popup has the `menu` role, and each item the `menuitem` role, as in `Menu`.",
+      "A context menu is hard to find for keyboard, screen reader, and touch users. Never make it the only way to an action.",
+      "With reduced motion, the menu appears without the pop.",
     ],
   },
   countdown: {
@@ -2912,6 +3315,40 @@ const docs = {
       "With reduced motion, the row does not shake, and a lost heart turns gray without popping off.",
     ],
   },
+  kbd: {
+    anatomy: `<KbdGroup>
+  <Kbd />
+  <Kbd />
+</KbdGroup>`,
+    demos: ["kbd"],
+    item: "kbd",
+    lede: "A keyboard key, such as Esc, as a small chunky key on a solid edge. Group keys for a shortcut, such as Ctrl K.",
+    notes: [
+      "Use it to show a shortcut next to an action, in a `MenuItem`, a `CommandPaletteItem`, or a tooltip. Push it to the end of a row with `ms-auto`.",
+      "Write the key as it is printed on the keyboard: `Ctrl`, `Shift`, `Enter`, `K`. Macs use symbols, such as ⌘ for Command.",
+      "Give a symbol a hidden name, as in the example, so screen readers say Command and not the symbol's name.",
+      "Hide shortcuts on touch screens, which have no keys, with `pointer-coarse:hidden`.",
+      "It does not press. To make a key that people press, use `Button`.",
+    ],
+    api: [
+      {
+        name: "Kbd",
+        description: "One key. It renders a `kbd` and takes its props.",
+        props: [],
+      },
+      {
+        name: "KbdGroup",
+        description:
+          "Keys pressed together. It renders a `kbd` around the keys, as HTML marks a shortcut.",
+        props: [],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "It renders `kbd`, the HTML element for keyboard input. A group nests the keys in one more `kbd`.",
+      "Screen readers read the key's text. Add a hidden name to a symbol, such as ⌘ or ↑.",
+    ],
+  },
   leaderboard: {
     anatomy: `<Leaderboard>
   <LeaderboardItem />
@@ -3549,6 +3986,267 @@ const docs = {
       'Give an icon trigger an `aria-label`, such as "Lesson options". It names the menu too.',
       "A group's label names the group for screen readers.",
       "With reduced motion, the dropdown appears without the pop, and the sheet slides without the spring bounce.",
+    ],
+  },
+  menubar: {
+    anatomy: `<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger />
+    <MenubarContent>
+      <MenuItem />
+      <MenuSeparator />
+      <MenuItem />
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>`,
+    demos: ["menubar"],
+    item: "menubar",
+    lede: "A bar of menus at the top of a desktop app, such as File, Edit, and View. Each menu looks like `Menu`, and the arrow keys move along the bar.",
+    notes: [
+      "Use it in a desktop app with many commands, such as an editor. For a few actions, use one `Menu` behind a button.",
+      "Fill each `MenubarContent` with the `Menu` parts: `MenuItem`, `MenuSeparator`, `MenuGroup`, and `MenuGroupLabel`.",
+      "Show a command's shortcut at the end of its item with a `KbdGroup` and `ms-auto`.",
+      "Its menus always drop down, also on phones, because the bar keeps them in a row. On a phone, prefer a `Menu`, which becomes a sheet.",
+      "Once one menu is open, moving the pointer to the next trigger opens that menu.",
+    ],
+    baseUi: "menubar",
+    api: [
+      {
+        name: "Menubar",
+        baseUi: "Menubar",
+        description: "The bar: a raised card that holds the menus in a row.",
+        props: [
+          {
+            name: "orientation",
+            type: '"horizontal" | "vertical"',
+            default: '"horizontal"',
+            description: "Lays the menus out in a row or a column.",
+          },
+          {
+            name: "loopFocus",
+            type: "boolean",
+            default: "true",
+            description: "Moves focus from the last menu back to the first.",
+          },
+        ],
+      },
+      {
+        name: "MenubarMenu",
+        baseUi: "Menu.Root",
+        description:
+          "One menu in the bar. It takes the props of `Menu`, except `sheet`.",
+        props: [],
+      },
+      {
+        name: "MenubarTrigger",
+        baseUi: "Menu.Trigger",
+        description:
+          'The name of a menu, such as "File". It sinks a little when pressed and is tinted while its menu is open.',
+        props: [
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "MenubarContent",
+        baseUi: "Menu.Popup",
+        description:
+          "The list under a trigger. It is `MenuContent`, and takes its `side`, `align`, and `sideOffset`.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowRight ArrowLeft",
+        action:
+          "Moves to the next or previous menu. With a menu open, opens the next one instead.",
+      },
+      {
+        keys: "Enter Space ArrowDown",
+        action: "Opens the menu and moves to its first item.",
+      },
+      {
+        keys: "ArrowDown ArrowUp",
+        action: "In a menu, moves to the next or previous item.",
+      },
+      { keys: "Enter Space", action: "Picks the item and closes the menu." },
+      {
+        keys: "Esc",
+        action: "Closes the menu. Focus goes back to its trigger.",
+      },
+    ],
+    accessibility: [
+      "The bar has the `menubar` role, and each trigger the `menuitem` role, with `aria-haspopup` and `aria-expanded`.",
+      "Only one trigger is in the tab order. The arrow keys move between them, as in a desktop app.",
+      "Arrow keys follow the reading direction in right to left, inside a `DirectionProvider`.",
+      "With reduced motion, the menus appear without the pop.",
+    ],
+  },
+  "navigation-menu": {
+    anatomy: `<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger />
+      <NavigationMenuContent>
+        <NavigationMenuLink />
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink />
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>`,
+    demos: ["navigation-menu"],
+    item: "navigation-menu",
+    lede: "The links of a site header, such as Courses and Pricing. A trigger opens a panel of links that springs open below it, and the panel glides and resizes as people move to the next trigger.",
+    notes: [
+      "Use it in the header of a website or a desktop app. On a phone, show the same links in a `Sidebar` or a `Sheet` behind a menu button, and hide the navigation menu.",
+      "In a panel, give each `NavigationMenuLink` a title in a `span` and a short description in a second `span`. Lay several out in a grid, as in the example.",
+      'For a page with no panel, such as Pricing, put a `NavigationMenuLink` with `variant="trigger"` in its own item. It looks like a trigger.',
+      "Pass `active` to the link of the current page.",
+      'Pass `render={<Link to="..." />}` to `NavigationMenuLink` to use your router\'s link.',
+      "A panel opens on hover and on press. Picking a link does not close it unless you pass `closeOnClick`.",
+    ],
+    baseUi: "navigation-menu",
+    api: [
+      {
+        name: "NavigationMenu",
+        baseUi: "NavigationMenu.Root",
+        description:
+          "The menu. It renders a `nav`, and the floating panel that shows the open item's content. Give it an `aria-label`.",
+        props: [
+          {
+            name: "align",
+            type: '"start" | "center" | "end"',
+            default: '"start"',
+            description: "How the panel lines up with its trigger.",
+          },
+          {
+            name: "sideOffset",
+            type: "number",
+            default: "10",
+            description:
+              "The gap between the trigger and the panel, in pixels.",
+          },
+          {
+            name: "value",
+            type: "string | null",
+            description: "The open item, when you control it.",
+          },
+          {
+            name: "delay",
+            type: "number",
+            default: "50",
+            description:
+              "How long the pointer rests on a trigger before its panel opens, in milliseconds.",
+          },
+        ],
+      },
+      {
+        name: "NavigationMenuList",
+        baseUi: "NavigationMenu.List",
+        description: "The row of items. It renders a `ul`.",
+        props: [],
+      },
+      {
+        name: "NavigationMenuItem",
+        baseUi: "NavigationMenu.Item",
+        description:
+          "One item: a trigger with its content, or a single link. It renders an `li`.",
+        props: [],
+      },
+      {
+        name: "NavigationMenuTrigger",
+        baseUi: "NavigationMenu.Trigger",
+        description:
+          "Opens the panel of its item. It sinks a little when pressed, is tinted while open, and its chevron flips.",
+        props: [
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "NavigationMenuContent",
+        baseUi: "NavigationMenu.Content",
+        description:
+          "The links of an item. They show in the panel. It is as wide as the screen on a phone, and fits its links on a desktop.",
+        props: [],
+      },
+      {
+        name: "NavigationMenuLink",
+        baseUi: "NavigationMenu.Link",
+        description: "A link to a page. It sinks a little when pressed.",
+        props: [
+          {
+            name: "variant",
+            type: '"default" | "trigger"',
+            default: '"default"',
+            description:
+              "`default` is a row in a panel, with a title and a description. `trigger` is a link in the row itself, and looks like a trigger.",
+          },
+          {
+            name: "active",
+            type: "boolean",
+            default: "false",
+            description: "Marks the current page. It is tinted.",
+          },
+          {
+            name: "closeOnClick",
+            type: "boolean",
+            default: "false",
+            description: "Closes the panel when the link is picked.",
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            description:
+              'Renders your router\'s link, such as `<Link to="/pricing" />`.',
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter Space",
+        action: "On a trigger, opens or closes its panel.",
+      },
+      {
+        keys: "ArrowRight ArrowLeft",
+        action:
+          "Moves to the next or previous trigger or link in the row, and between the links in an open panel.",
+      },
+      {
+        keys: "Tab Shift+Tab",
+        action:
+          "From an open trigger, moves into its panel and through its links.",
+      },
+      {
+        keys: "Esc",
+        action: "Closes the panel. Focus goes back to its trigger.",
+      },
+    ],
+    accessibility: [
+      'The menu is a `nav`. Name it with `aria-label`, such as "Site", so screen reader users can tell it from other navigation.',
+      "Each trigger is a button with `aria-expanded`.",
+      'The link of the current page has `aria-current="page"` when you pass `active`.',
+      "With reduced motion, the panel appears and changes size at once, without the spring.",
     ],
   },
   meter: {
@@ -5190,6 +5888,176 @@ const docs = {
       "Focus moves into the sheet when it opens, and goes back to the trigger when it closes.",
       "A swipe is not the only way out. Esc and a tap on the backdrop also close it. Put a `SheetClose` in the sheet for screen reader users on touch screens.",
       "With reduced motion, the sheet slides without the spring bounce.",
+    ],
+  },
+  sidebar: {
+    anatomy: `<SidebarProvider>
+  <Sidebar>
+    <SidebarHeader />
+    <SidebarContent>
+      <SidebarGroup>
+        <SidebarItem />
+      </SidebarGroup>
+    </SidebarContent>
+    <SidebarFooter />
+  </Sidebar>
+  <main>
+    <SidebarTrigger />
+  </main>
+</SidebarProvider>`,
+    demos: ["sidebar"],
+    item: "sidebar",
+    lede: "A side panel for the main navigation of a desktop app. On a wide screen it is a raised card on the start side that collapses to icons. On a phone it is a sheet that slides in from the start side.",
+    notes: [
+      "Wrap the page in `SidebarProvider`, with the `Sidebar` first and your `main` after it. Give the provider a height, such as `min-h-svh` for a whole page.",
+      "Put a `SidebarTrigger` in the header of your page. It collapses and expands the sidebar on a wide screen, and opens the sheet on a phone (a screen narrower than 640px, or a touch screen shorter than 500px).",
+      "Give each `SidebarItem` an `icon`, so it still shows when the sidebar collapses. A tooltip names a collapsed item.",
+      'Pass `active` to the item of the current page. Pass `render={<Link to="..." />}` to use your router\'s link. Picking an item on a phone closes the sheet.',
+      "Use `useSidebar()` in your own parts, such as a header that hides its text when the sidebar collapses, as in the example.",
+      "On a phone app with three to five sections, a `TabBar` is easier to reach than a sidebar.",
+    ],
+    api: [
+      {
+        name: "SidebarProvider",
+        description:
+          "Holds the state of the sidebar, and lays it out next to your page in a row. It renders a `div`.",
+        props: [
+          {
+            name: "open",
+            type: "boolean",
+            description:
+              "Whether the sidebar is expanded on a wide screen, when you control it.",
+          },
+          {
+            name: "defaultOpen",
+            type: "boolean",
+            default: "true",
+            description:
+              "Whether the sidebar starts expanded on a wide screen, when it controls itself.",
+          },
+          {
+            name: "onOpenChange",
+            type: "(open: boolean) => void",
+            description:
+              "Called when the sidebar expands or collapses on a wide screen.",
+          },
+        ],
+      },
+      {
+        name: "Sidebar",
+        baseUi: "Drawer",
+        description:
+          'The panel. It renders a `nav` named "Main", in a raised card on a wide screen and in a sheet on a phone. People swipe the sheet toward the start side to close it.',
+        props: [
+          {
+            name: "aria-label",
+            type: "string",
+            default: '"Main"',
+            description: "The name of the navigation, and of the sheet.",
+          },
+        ],
+      },
+      {
+        name: "SidebarHeader",
+        description: "The top of the sidebar, such as the app's logo and name.",
+        props: [],
+      },
+      {
+        name: "SidebarContent",
+        description:
+          "The middle of the sidebar. It scrolls when the groups are long.",
+        props: [],
+      },
+      {
+        name: "SidebarGroup",
+        description: "A list of related items, with an optional heading.",
+        props: [
+          {
+            name: "label",
+            type: "ReactNode",
+            description:
+              'A small heading over the group, such as "Learn". It names the group for screen readers, and hides visually when the sidebar collapses.',
+          },
+        ],
+      },
+      {
+        name: "SidebarItem",
+        description:
+          "One link: a big row that sinks a little when pressed. The current page is tinted. It renders an `a` in an `li`.",
+        props: [
+          {
+            name: "icon",
+            type: "ReactNode",
+            description:
+              "An icon before the label. It stays when the sidebar collapses.",
+          },
+          {
+            name: "active",
+            type: "boolean",
+            default: "false",
+            description: 'Marks the current page with `aria-current="page"`.',
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            description:
+              'Renders your router\'s link, such as `<Link to="/home" />`.',
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "SidebarFooter",
+        description: "The bottom of the sidebar, such as the person's avatar.",
+        props: [],
+      },
+      {
+        name: "SidebarTrigger",
+        baseUi: "Button",
+        description:
+          "A round ghost button that collapses and expands the sidebar, or opens its sheet on a phone.",
+        props: [
+          {
+            name: "aria-label",
+            type: "string",
+            default: '"Sidebar"',
+            description:
+              "The name of the button. Screen readers also hear whether the sidebar is expanded.",
+          },
+        ],
+      },
+      {
+        name: "useSidebar",
+        description:
+          "Returns `open`, `collapsed`, `phone`, `setOpen`, and `toggle` from the nearest `SidebarProvider`.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      { keys: "Tab Shift+Tab", action: "Moves through the items." },
+      { keys: "Enter", action: "Follows the item that has focus." },
+      {
+        keys: "Enter Space",
+        action:
+          "On the trigger, collapses or expands the sidebar, or opens the sheet.",
+      },
+      {
+        keys: "Esc",
+        action: "On a phone, closes the sheet. Focus goes back to the trigger.",
+      },
+    ],
+    accessibility: [
+      'The sidebar is a `nav` named "Main", so screen reader users can jump to it.',
+      'Each group with a `label` is a named group, and the current page has `aria-current="page"`.',
+      "A collapsed item keeps its name for screen readers, and shows it in a tooltip on hover and focus.",
+      "The trigger has `aria-expanded` and `aria-controls`. On a phone, the sheet is a modal dialog with a hidden Close button for screen reader users on touch screens.",
+      "With reduced motion, the sidebar collapses at once, and the sheet slides without the spring.",
     ],
   },
   skeleton: {

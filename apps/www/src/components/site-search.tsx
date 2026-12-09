@@ -43,6 +43,11 @@ export const SiteSearch = () => {
     void loadResults();
 
     const onKeyDown = (event: KeyboardEvent) => {
+      // A demo on the page can take a key first, as the command palette demo takes Ctrl K.
+      if (event.defaultPrevented) {
+        return;
+      }
+
       if (event.key === "k" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
         setOpen((value) => !value);

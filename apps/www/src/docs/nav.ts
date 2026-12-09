@@ -112,6 +112,13 @@ export const docGroups: DocGroup[] = [
   },
   {
     links: [
+      { slug: "sidebar", title: "Sidebar" },
+      { slug: "command-palette", title: "Command palette" },
+      { slug: "navigation-menu", title: "Navigation menu" },
+      { slug: "menubar", title: "Menubar" },
+      { slug: "context-menu", title: "Context menu" },
+      { slug: "breadcrumb", title: "Breadcrumb" },
+      { slug: "kbd", title: "Kbd" },
       { slug: "table", title: "Table" },
       { slug: "pagination", title: "Pagination" },
       { slug: "toolbar", title: "Toolbar" },

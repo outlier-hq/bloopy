@@ -432,6 +432,62 @@ export const registry = {
       files: ["src/components/menu.tsx"],
     },
     {
+      name: "context-menu",
+      type: "registry:ui",
+      title: "Context menu",
+      description:
+        "A menu that opens on right-click or long press, with the look of Menu.",
+      files: ["src/components/context-menu.tsx"],
+    },
+    {
+      name: "menubar",
+      type: "registry:ui",
+      title: "Menubar",
+      description:
+        "A bar of menus at the top of a desktop app, such as File, Edit, and View.",
+      files: ["src/components/menubar.tsx"],
+    },
+    {
+      name: "navigation-menu",
+      type: "registry:ui",
+      title: "Navigation menu",
+      description:
+        "Site header links with pressable triggers that open springy panels of links.",
+      files: ["src/components/navigation-menu.tsx"],
+    },
+    {
+      name: "breadcrumb",
+      type: "registry:ui",
+      title: "Breadcrumb",
+      description:
+        "The trail of pages above the current one, with a menu for a long middle.",
+      files: ["src/components/breadcrumb.tsx"],
+    },
+    {
+      name: "kbd",
+      type: "registry:ui",
+      title: "Kbd",
+      description:
+        "A chunky keyboard key, and a group for shortcuts such as Ctrl K.",
+      files: ["src/components/kbd.tsx"],
+    },
+    {
+      name: "sidebar",
+      type: "registry:ui",
+      title: "Sidebar",
+      description:
+        "A side panel for a desktop app that collapses to icons and becomes a sheet on a phone.",
+      files: ["src/components/sidebar.tsx"],
+    },
+    {
+      name: "command-palette",
+      type: "registry:ui",
+      title: "Command palette",
+      description:
+        "Search for any action, in a dialog on a desktop and a bottom sheet on a phone.",
+      files: ["src/components/command-palette.tsx"],
+    },
+    {
       name: "tab-bar",
       type: "registry:ui",
       title: "Tab bar",
