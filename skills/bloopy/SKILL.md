@@ -62,6 +62,7 @@ Use the table in `DESIGN.md`. The choices that agents get wrong most:
 - Desktop data that only shows is a `Table` with `Pagination`. Data that people sort, search, or select is a `DataTable` from `useDataTable`. On a phone, a table scrolls sideways inside its card, so prefer a `List` when it has more than three columns.
 - A desktop app navigates with a `Sidebar`, which becomes a sheet on phones. Search for any action is a `CommandPalette`. Show shortcuts with `Kbd`.
 - Code that people read or copy, such as a step in a coding lesson, is a `CodeBlock` with a `CodeBlockCopyButton`. Pass its `language`, such as `"python"`, so it gets colors.
+- A split view that people resize is a `ResizablePanelGroup` of `ResizablePanel`s with a `ResizableHandle` between each pair. Use it on a desktop or a tablet. On a phone, show one panel and open the other in a `Sheet`.
 
 ## Rules
 

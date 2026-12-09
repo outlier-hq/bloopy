@@ -5768,6 +5768,185 @@ const docs = {
       "With reduced motion, the stars fill without the spring and the chosen star does not bump.",
     ],
   },
+  resizable: {
+    anatomy: `<ResizablePanelGroup>
+  <ResizablePanel />
+  <ResizableHandle />
+  <ResizablePanel />
+</ResizablePanelGroup>`,
+    demos: ["resizable", "resizable-vertical", "resizable-nested"],
+    item: "resizable",
+    lede: "Panels side by side or stacked, with a line between them that people drag. Its chunky grip sinks onto its edge while you drag it, and springs back when you let go.",
+    notes: [
+      "Use it on a desktop or a tablet, for a split view such as a lesson list next to a lesson, or a sentence above its notes.",
+      'On a phone there is no room for two panels. Show one panel at a time, open the second in a `Sheet`, or stack them with `orientation="vertical"`. Do not make people drag a thin line with a finger to read a screen.',
+      "The group fills its parent, so give the parent a size, such as `h-80`. Put a `ResizableHandle` between each pair of panels. Panels and handles must be direct children of the group.",
+      'Sizes take units: `defaultSize="30%"`, `minSize="200px"`, or `maxSize="20rem"`. A number is in pixels, and a string without a unit is a percentage. Give every panel a `minSize`, so no panel gets too small to read.',
+      "Pass `withHandle` to show the grip. Without it, the handle is a plain line that darkens on hover. Use the grip when people need to find the handle, and the plain line between panels people rarely resize.",
+      "Pass `collapsible` and `collapsedSize` to a panel to let people hide it by dragging past its `minSize`. Enter on a handle hides or shows the panel on its left, or above it.",
+      "Nest a group in a panel to split it the other way. Each group sets its own `orientation`.",
+      "To remember the sizes, use `useDefaultLayout` from `react-resizable-panels`, and pass its `defaultLayout` and `onLayoutChanged` to the group. Give each panel an `id`.",
+      "Resizable is built on react-resizable-panels 4, and takes all of its props. Bloopy keeps the names that shadcn uses.",
+    ],
+    api: [
+      {
+        name: "ResizablePanelGroup",
+        description:
+          "Lays out the panels in a row or a column. It renders react-resizable-panels `Group`, and fills its parent.",
+        props: [
+          {
+            name: "orientation",
+            type: '"horizontal" | "vertical"',
+            default: '"horizontal"',
+            description:
+              "Side by side, or stacked. Side by side, the first panel sits at the start side.",
+          },
+          {
+            name: "defaultLayout",
+            type: "Record<string, number>",
+            description:
+              "The size of each panel by `id`, in percent, such as a layout saved by `useDefaultLayout`.",
+          },
+          {
+            name: "onLayoutChanged",
+            type: "(layout, meta) => void",
+            description:
+              "Called after people resize, when they let go of the handle. Save the layout here.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Turns off resizing for the whole group.",
+          },
+          {
+            name: "resizeTargetMinimumSize",
+            type: "{ coarse: number; fine: number }",
+            default: "{ coarse: 44, fine: 40 }",
+            description:
+              "The size, in pixels, of the area around each handle that starts a drag, for a finger and for a mouse. It matches the `hit-area` of the handle.",
+          },
+        ],
+      },
+      {
+        name: "ResizablePanel",
+        description:
+          "One panel. It renders react-resizable-panels `Panel`. `className` styles the box inside it, which scrolls when its content does not fit.",
+        props: [
+          {
+            name: "defaultSize",
+            type: "number | string",
+            description:
+              'The size it starts at, such as `"30%"`. Without it, the panels share the space.',
+          },
+          {
+            name: "minSize",
+            type: "number | string",
+            default: '"0%"',
+            description: "The smallest size people can drag it to.",
+          },
+          {
+            name: "maxSize",
+            type: "number | string",
+            default: '"100%"',
+            description: "The largest size people can drag it to.",
+          },
+          {
+            name: "collapsible",
+            type: "boolean",
+            default: "false",
+            description:
+              "Lets people hide the panel by dragging past its `minSize`.",
+          },
+          {
+            name: "collapsedSize",
+            type: "number | string",
+            default: '"0%"',
+            description: "The size of the panel when it is hidden.",
+          },
+          {
+            name: "id",
+            type: "string",
+            description:
+              "Names the panel in a saved layout. Give one to every panel when you save the layout.",
+          },
+          {
+            name: "panelRef",
+            type: "Ref<PanelImperativeHandle>",
+            description:
+              "Resize, collapse, or expand the panel from code, for example from a button.",
+          },
+        ],
+      },
+      {
+        name: "ResizableHandle",
+        description:
+          "The line between two panels, with the `separator` role. It renders react-resizable-panels `Separator`.",
+        props: [
+          {
+            name: "withHandle",
+            type: "boolean",
+            default: "false",
+            description:
+              "Shows a chunky grip in the middle of the line. It sinks while people drag it.",
+          },
+          {
+            name: "aria-label",
+            type: "string",
+            description:
+              'Names the handle for screen readers, such as "Resize the lesson list".',
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Stops this handle from resizing its panels.",
+          },
+          {
+            name: "disableDoubleClick",
+            type: "boolean",
+            default: "false",
+            description:
+              "Stops a double-click from putting the panels back to their default sizes.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Tab", action: "Moves focus to the next handle." },
+      {
+        keys: "ArrowLeft ArrowRight",
+        action:
+          "Moves a handle between side-by-side panels the way the arrow points, in right to left too.",
+      },
+      {
+        keys: "ArrowUp ArrowDown",
+        action: "Moves a handle between stacked panels.",
+      },
+      {
+        keys: "Home End",
+        action:
+          "Makes the panel on the left of the handle, or above it, as small or as big as it can be.",
+      },
+      {
+        keys: "Enter",
+        action:
+          "Hides or shows the panel on the left of the handle, or above it, when that panel is `collapsible`.",
+      },
+      {
+        keys: "F6",
+        action:
+          "Moves focus to the next handle in the group. Shift+F6 moves back.",
+      },
+    ],
+    accessibility: [
+      "Each handle has the `separator` role, as in the WAI-ARIA window splitter pattern. Its `aria-valuenow` is the size of the panel on its left, or above it, in percent, with `aria-valuemin`, `aria-valuemax`, and `aria-controls` for that panel. In right-to-left text, that is the panel after the handle.",
+      'Name each handle with `aria-label`, such as "Resize the lesson list", so screen readers say what it resizes.',
+      "The line looks thin, but it has a hit area of 40px, or 44px on touch screens. The focus ring shows at once when you tab to it.",
+      "Side by side, the first panel sits at the start side in right-to-left text, and the arrow keys and drags move the handle the way they point. When the direction from `DirectionProvider` changes, the group mounts again to follow it, so the state inside its panels starts over.",
+      "With reduced motion, the grip sinks and comes back without the spring.",
+    ],
+  },
   "scroll-area": {
     demos: ["scroll-area"],
     item: "scroll-area",
