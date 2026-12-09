@@ -11,7 +11,7 @@ This guide is the complete path for a new public component. Replace `<name>` wit
 
 ## 1. Check that it belongs in Bloopy
 
-- Read the [product brief](../product/brief.md). Bloopy is for mobile apps and playful consumer products, not dashboards or admin tools.
+- Read the [product brief](../product/brief.md). Bloopy is mobile first, for playful consumer products. Desktop and dashboard parts are welcome when they keep the same playful style.
 - Read the "Pick the right component" table in `DESIGN.md`. Do not add a component that an existing one already covers.
 - Open a GitHub issue first, so the design can be discussed before the code.
 

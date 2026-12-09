@@ -7,7 +7,7 @@ updated: 2026-12-09
 
 # UI library landscape
 
-This document compares Bloopy v0.1 with other React UI libraries. It covers which components they have, their features, and how complete their docs are. It ends with a proposal for v0.2.
+This document compares Bloopy v0.1 with other React UI libraries. It covers which components they have, their features, and how complete their docs are. Section 5 is the proposal for v0.2. Section 6 is a second audit, against Bloopy 0.7.0, with a proposal for v0.8.
 
 ## Method
 
@@ -315,6 +315,111 @@ v0.5 shipped swipe actions, pull to refresh, combobox, and the date picker. v0.6
 
 Not planned: data table, sidebar, navigation menu, menubar, context menu, command palette, resizable panels, tree view, charts, a Figma kit, versioned docs, and "open in a sandbox". They serve dashboards, the brief rules them out, or the founder dropped them (versioned docs and the sandbox, 2026-12-09).
 
+The founder lifted the dashboard rule on 2026-12-09. Section 6 brings the dashboard and desktop parts back into scope. A Figma kit, versioned docs, and "open in a sandbox" stay dropped.
+
+## 6. Second audit, for v0.8
+
+After v0.7, the "Later" list held only the theme editor. Sections 1 to 5 compared Bloopy v0.1 with eleven libraries. This section compares Bloopy 0.7.0 with the libraries closest to it: the ones built on Base UI and the shadcn registry, plus Supabase's registry of blocks.
+
+### Method
+
+- Research date: 2026-12-09, from the primary sources listed under "Second audit" in [sources](#sources).
+- shadcn's `llms.txt` was out of date on that day. It omits the chat components, Questionnaire, Code Block, and Trace. The table uses the live [components index][shadcn-components] instead.
+- Bloopy facts come from `packages/ui/src/index.ts` at 0.7.0: 53 component files and one block.
+
+Library codes:
+
+| Code | Library | What it is |
+| --- | --- | --- |
+| sh | shadcn/ui | 66 components. Base UI is its default since July 2026 ([changelog][shadcn-changelog]). |
+| BU | Base UI | 37 unstyled components ([llms.txt][baseui-llms]) |
+| Ku | Kumo | Cloudflare's library on Base UI: 46 components, charts, and 3 blocks ([llms.txt][kumo-llms]) |
+| coss | coss ui | Cal.com's library on Base UI: 55 components and 531 "particles" ([llms.txt][coss-llms]) |
+| Supa | Supabase Library | 19 shadcn-compatible blocks for auth, storage, realtime, and chat ([index][supa-ui]) |
+
+### What they all have and Bloopy lacks
+
+Legend: ✓ = has it. ~ = close equivalent. · = not found.
+
+| Item | sh | BU | Ku | coss | Supa | Fits Bloopy? | Why |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Inline alert (callout, banner) | ✓ Alert | · | ✓ Banner | ✓ Alert | · | Yes | "You are offline", "No hearts left", tips in a lesson. Section 2 named it as a fit for v0.2, but no release took it. |
+| Input group (start and end slots, password, search) | ✓ | ✓ parts | ✓ InputGroup, Sensitive Input | ✓ | · | Yes | Sign-in needs a password field with "show". Search needs an icon and a clear button. Password and search were also common in section 1. |
+| Collapsible | ✓ | ✓ | ✓ | ✓ | · | Yes | "Show more" on a tip or a lesson outline. Accordion is for a set of sections, not one. |
+| Separator | ✓ | ✓ | · | ✓ | · | Yes | Bloopy uses it inside `Menu` but does not export it. |
+| Form and fieldset | ~ Field | ✓ | · | ✓ | · | Yes | Sign-up and settings forms that submit, validate, and show server errors. Pairs with the form library guide, a docs gap since section 4. |
+| Checkbox group | · | ✓ | · | ✓ | · | Yes | "Select all" and a group label. Small, on Base UI. |
+| Avatar group (stack) | · | · | · | · | ✓ Realtime avatar stack | Yes | "3 friends are learning this." Social proof is a core gamified pattern. |
+| Chat message and bubble | ✓ Message, Bubble, Attachment | · | · | ✓ Chat, Composer | ✓ Realtime chat | Yes, as a speech bubble | shadcn added chat components in June 2026 ([changelog][shadcn-chat]). Bloopy's take: the mascot speaks, and a tutor explains an answer. Not a full chat app. |
+| Multi-step question flow | ✓ Questionnaire | · | · | · | · | Yes, as answer feedback | Bloopy's demo quiz builds the "Check, then Correct or Wrong, then Continue" panel in the site (`apps/www/src/demo-app/lesson.tsx`), not in the library. It is the most gamified screen part, and nobody can install it. |
+| Table | ✓ | · | ✓ | ✓ | · | Yes, two ways | A plain `Table` for desktop screens, and a `Leaderboard`, the gamified table: rank, avatar, name, XP, and the current person highlighted. 8bitcn has a leaderboard block (section 1). |
+| More than one theme | ✓ presets Luma, Sera, Rhea, and `shadcn create` ([changelog][shadcn-changelog]) | · | ✓ `data-theme` and a theme generator ([colors][kumo-colors]) | · | · | Yes | The theme editor was low value because Bloopy has one theme. With two or three presets, the editor has something to edit. |
+| Free blocks | ✓ | · | ✓ 3 | ✓ 531 particles | ✓ 19 | Some | Every library here gives blocks away. The founder plans to sell most blocks and give some away. The scheme is not decided (2026-12-09). |
+
+### Desktop and dashboard parts
+
+Sections 2 and 5 ruled these out, because the brief said "not dashboards or admin tools". On 2026-12-09 the founder lifted that rule: Bloopy stays mobile first, and desktop and dashboard parts are welcome in the same playful style. So they are now in scope.
+
+| Item | sh | BU | Ku | coss | Needs a dependency? |
+| --- | --- | --- | --- | --- | --- |
+| Table | ✓ | · | ✓ | ✓ | No |
+| Pagination | ✓ | · | ✓ | ✓ | No |
+| Breadcrumb | ✓ | · | ✓ | ✓ | No |
+| Kbd | ✓ | · | · | ✓ | No |
+| Sidebar | ✓ | · | ✓ | ✓ | No |
+| Command palette | ✓ | · | ✓ | ✓ | No. coss builds it on Base UI Autocomplete and Dialog. |
+| Context menu | ✓ | ✓ | · | ✓ | No |
+| Menubar | ✓ | ✓ | · | · | No |
+| Navigation menu | ✓ | ✓ | · | · | No |
+| Toolbar | · | ✓ | ✓ | ✓ | No |
+| Preview card (hover card) | ✓ | ✓ | · | ✓ | No |
+| Scroll area | ✓ | ✓ | · | ✓ | No |
+| Meter | · | ✓ | ✓ | ✓ | No |
+| Data table (sorting, filters, column visibility) | ✓ | · | · | · | Yes: a table engine, such as TanStack Table |
+| Chart | ✓ | · | ✓ | · | Yes: a chart library. shadcn uses Recharts. |
+| Code block | ✓ | · | ✓ | · | Yes: a highlighter, such as Shiki |
+| Resizable panels | ✓ | · | · | · | Yes: a panel library |
+
+Parts with no dependency go in v0.8. Parts that add a dependency each need an ADR first, as the calendar did with [ADR-0004](../engineering/decision-records/0004-build-the-calendar-on-react-day-picker.md), so they wait for v0.10.
+
+Fits, but later:
+
+| Item | Seen in | Why later |
+| --- | --- | --- |
+| Autocomplete | BU, Ku, coss | `Combobox` covers most cases. |
+| Native select | sh | A native picker on phones. Wait for demand. |
+| File upload (dropzone) | Supa, and four libraries in section 1 | A profile photo. Wait for demand. |
+| Copy text | Ku Clipboard Text, coss `useCopyToClipboard` | An invite code. Small, wait for demand. |
+| Infinite scroll | Supa infinite query, Ionic | A feed. Needs a pattern for loading, not a component. |
+| Button group | sh, Ku, coss Group | `SegmentedControl` covers choices. |
+| Machine-readable component registry | Ku ([registry][kumo-registry]) | Props, variants, and examples as JSON for agents. Bloopy already has Markdown per page and an agent skill. |
+| Trace, table of contents, tree view, typography, and aspect ratio | sh, Ku | Niche. Wait for demand. |
+
+### Proposal for v0.8
+
+Fill the gaps that every Base UI library shares, promote the lesson patterns from the demo into the library, and add the desktop parts that need no dependency. No item adds a dependency.
+
+| Item | Type | Builds on |
+| --- | --- | --- |
+| Alert | Component | Tokens, optional `Mascot` |
+| Input group, with a password field and a search field | Component | Base UI Input and its InputGroup parts |
+| Collapsible and Separator | Component | Base UI Collapsible and Separator |
+| Form, Fieldset, and Checkbox group, plus a forms guide (React Hook Form and TanStack Form) | Component and docs | Base UI Form, Fieldset, and Checkbox Group |
+| Avatar group | Component | `Avatar` |
+| Speech bubble | Component | Tokens, `Mascot` |
+| Answer feedback | Component | Moved from the demo quiz, with sound and haptics through `useFeedback` |
+| Leaderboard | Component | `List`, `Avatar`, `NumberTicker` |
+| Table, Pagination, Breadcrumb, and Kbd | Component | Tokens, `buttonStyles` |
+| Sidebar | Component | `Sheet` on phones, so it slides in from the start side |
+| Command palette | Component | Base UI Autocomplete and `Dialog` |
+| Context menu, Menubar, and Navigation menu | Component | Base UI, with the look of `Menu` |
+| Toolbar, Preview card, Scroll area, and Meter | Component | Base UI |
+
+After v0.8:
+
+- **v0.9:** two theme presets as `registry:theme` items, and the theme editor that switches and tunes them. New palettes are design work that the founder should see first, so they get their own release.
+- **v0.10:** data table, chart, code block, and resizable panels. Each adds a dependency, so each starts with an ADR.
+
 ## Sources
 
 Component indexes:
@@ -461,3 +566,23 @@ Features and guides:
 [chakra-mcp]: https://chakra-ui.com/docs/get-started/ai/mcp-server
 [chakra-skills]: https://chakra-ui.com/docs/get-started/ai/skills
 [chakra-testing]: https://chakra-ui.com/docs/components/concepts/testing
+
+Second audit (section 6):
+
+- `shadcn-components`: <https://ui.shadcn.com/docs/components>
+- `shadcn-changelog`: <https://ui.shadcn.com/docs/changelog>
+- `shadcn-chat`: <https://ui.shadcn.com/docs/changelog/2026-06-chat-components>
+- `kumo-llms`: <https://kumo-ui.com/llms.txt>
+- `kumo-colors`: <https://kumo-ui.com/colors.md>
+- `kumo-registry`: <https://kumo-ui.com/registry.md>
+- `coss-llms`: <https://coss.com/ui/llms.txt>
+- `supa-ui`: <https://supabase.com/ui>
+
+[shadcn-components]: https://ui.shadcn.com/docs/components
+[shadcn-changelog]: https://ui.shadcn.com/docs/changelog
+[shadcn-chat]: https://ui.shadcn.com/docs/changelog/2026-06-chat-components
+[kumo-llms]: https://kumo-ui.com/llms.txt
+[kumo-colors]: https://kumo-ui.com/colors.md
+[kumo-registry]: https://kumo-ui.com/registry.md
+[coss-llms]: https://coss.com/ui/llms.txt
+[supa-ui]: https://supabase.com/ui

@@ -30,8 +30,8 @@ References:
 
 ## Audience and verticals
 
-- Mobile apps and playful consumer web products.
-- Not formal dashboards or admin tools.
+- Mobile apps and playful consumer web products come first.
+- Desktop and dashboard parts are welcome too, such as a table, a sidebar, or a command palette, in the same playful style (founder, 2026-12-09). Bloopy is not a formal admin kit.
 - Market: global.
 
 Outlier records Bloopy in its company product registry: lifecycle stage `development`, strategic priority `medium` (founder, 2026-12-09).
@@ -129,6 +129,36 @@ v0.7 takes the last component row of the "Later" list in section 5 of the [UI li
 
 The theme editor stays on the "Later" list. Bloopy has one theme, so the value is still low.
 
+## v0.8 scope
+
+Proposed. Waiting for the founder.
+
+A second audit compared Bloopy 0.7.0 with shadcn/ui, Base UI, Kumo, coss ui, and the Supabase Library. See section 6 of the [UI library landscape](ui-library-landscape.md). Every library built on Base UI has parts that Bloopy lacks, the best lesson patterns live only in the demo quiz, and the desktop parts are now in scope. v0.8 covers all three. No item adds a dependency.
+
+Gaps that every Base UI library shares, and the lesson kit:
+
+- **Alert:** a message inside a screen, such as "You are offline" or "No hearts left", in the info, success, warning, and danger tones. It can show Bloop and an action.
+- **Input group:** an icon or a button at the start or end of an `Input`. It ships a password field with a "Show" button and a search field with a clear button.
+- **Collapsible and Separator:** "Show more" for one section, and the divider that `Menu` already uses, from Base UI.
+- **Form, Fieldset, and Checkbox group:** forms that submit, validate, and show server errors, on Base UI. A new guide shows them with React Hook Form and TanStack Form.
+- **Avatar group:** a stack of avatars with a "+3" count, for "3 friends are learning this".
+- **Speech bubble:** Bloop, or a tutor, says something. It points at the speaker and mirrors right to left.
+- **Answer feedback:** the panel that slides up after "Check": right or wrong, why, and "Continue", with sound and haptics. It moves from the demo quiz into the library.
+- **Leaderboard:** the gamified table. Rows show rank, avatar, name, and XP, and the current person stands out. It builds on `List`.
+
+Desktop and dashboard parts, each with the press and the candy palette:
+
+- **Table, Pagination, Breadcrumb, and Kbd.**
+- **Sidebar:** a side panel on a desktop that becomes a `Sheet` on a phone.
+- **Command palette:** search for any action, on Base UI Autocomplete and `Dialog`.
+- **Context menu, Menubar, and Navigation menu:** on Base UI, with the look of `Menu`.
+- **Toolbar, Preview card, Scroll area, and Meter:** on Base UI.
+
+After v0.8:
+
+- **v0.9:** two theme presets and the theme editor, so the editor has more than one theme to edit.
+- **v0.10:** data table, chart, code block, and resizable panels. Each adds a dependency, so each starts with an ADR.
+
 ## v1 scope
 
 These wait for v1 (founder, 2026-12-09):
@@ -140,7 +170,7 @@ These wait for v1 (founder, 2026-12-09):
 ## Business model
 
 - **Free (MIT):** components, the reward kit, and one sample block (`lesson-complete`) that shows what blocks are.
-- **Paid, later:** blocks and templates, for example onboarding flows, paywalls, streak and progress screens, and mobile web app starters.
+- **Paid, later:** blocks and templates, for example onboarding flows, paywalls, streak and progress screens, and mobile web app starters. Most blocks will be paid, and some may be free. The scheme is not decided yet (founder, 2026-12-09).
 - **Not sold:** a Figma kit.
 
 Prices and launch dates: TBD.
