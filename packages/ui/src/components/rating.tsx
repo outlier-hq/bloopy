@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { RadioGroup } from "./radio-group.tsx";
 import type { RadioGroupProps } from "./radio-group.tsx";
@@ -127,12 +128,6 @@ const ChunkyIcon = ({
   </span>
 );
 
-const starLabel = (value: number) =>
-  value === 1 ? "1 star" : `${value} stars`;
-
-const ratedLabel = (value: number, max: number) =>
-  `Rated ${Math.round(value * 10) / 10} out of ${max}`;
-
 /** How much of the icon at `index` (from 0) a value fills, from 0 to 1. */
 const fillAt = (value: number, index: number) =>
   Math.min(Math.max(value - index, 0), 1);
@@ -166,7 +161,7 @@ export type RatingProps = Omit<
    * and screen readers read it as one image named by `getValueLabel`.
    */
   readOnly?: boolean;
-  /** The name of each item, for screen readers. By default, "3 stars". Pass it to translate the words. */
+  /** The name of each item, for screen readers. By default, "3 stars", in the language of the `LocaleProvider`. */
   getItemLabel?: (value: number, max: number) => string;
   /** The name of a read-only rating. By default, "Rated 4.3 out of 5". */
   getValueLabel?: (value: number, max: number) => string;
@@ -187,10 +182,13 @@ export const Rating = ({
   icon = star,
   size = "md",
   readOnly = false,
-  getItemLabel = starLabel,
-  getValueLabel = ratedLabel,
+  getItemLabel: getItemLabelProp,
+  getValueLabel: getValueLabelProp,
   ...props
 }: RatingProps) => {
+  const { messages } = useLocale();
+  const getItemLabel = getItemLabelProp ?? messages.rating.item;
+  const getValueLabel = getValueLabelProp ?? messages.rating.value;
   const pressProps = usePress(false);
   const [uncontrolled, setUncontrolled] = useState(defaultValue ?? null);
   // Counts each pick, so the chosen star bumps once per pick and not when the rating appears.

@@ -1,6 +1,6 @@
 import { useDirection } from "@base-ui/react/direction-provider";
 import { mergeProps } from "@base-ui/react/merge-props";
-import { createContext, use, useEffect, useRef } from "react";
+import { createContext, use, useEffect, useMemo, useRef } from "react";
 import type { ButtonHTMLAttributes } from "react";
 import { DayPicker } from "react-day-picker";
 import type {
@@ -13,6 +13,8 @@ import type {
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
+import type { Messages } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { buttonStyles } from "./button.tsx";
 
@@ -139,25 +141,31 @@ const CalendarDayButton = ({
 
 /*
  * The name of a day, such as "Sunday, November 29, 2026". DayPicker's own name says "29th", which
- * does not contain the "29" that people see, so voice control cannot match it (WCAG 2.5.3).
+ * does not contain the "29" that people see, so voice control cannot match it (WCAG 2.5.3). The
+ * date follows DayPicker's `locale` when the calendar has one, and the `LocaleProvider` otherwise.
  */
-const labelDayButton: Labels["labelDayButton"] = (date, modifiers, options) => {
-  let label = new Intl.DateTimeFormat(options?.locale?.code, {
-    dateStyle: "full",
-    numberingSystem: options?.numerals,
-    timeZone: options?.timeZone,
-  }).format(date);
+const dayLabel =
+  (
+    words: Messages["calendar"],
+    locale: string | undefined
+  ): Labels["labelDayButton"] =>
+  (date, modifiers, options) => {
+    let label = new Intl.DateTimeFormat(locale ?? options?.locale?.code, {
+      dateStyle: "full",
+      numberingSystem: options?.numerals,
+      timeZone: options?.timeZone,
+    }).format(date);
 
-  if (modifiers.today) {
-    label = `Today, ${label}`;
-  }
+    if (modifiers.today) {
+      label = words.today(label);
+    }
 
-  if (modifiers.selected) {
-    label = `${label}, selected`;
-  }
+    if (modifiers.selected) {
+      label = words.selected(label);
+    }
 
-  return label;
-};
+    return label;
+  };
 
 export type CalendarProps = DayPickerProps & {
   /** The feedback cue to play when a day is pressed. Pass `false` for none. */
@@ -180,6 +188,14 @@ export const Calendar = ({
   ...props
 }: CalendarProps) => {
   const direction = useDirection();
+  const { locale, messages } = useLocale();
+  // DayPicker's own `locale` wins over the provider, so the day names match the month.
+  const dayLocale = props.locale === undefined ? locale : undefined;
+
+  const labelDayButton = useMemo(
+    () => dayLabel(messages.calendar, dayLocale),
+    [messages.calendar, dayLocale]
+  );
 
   return (
     <CalendarCueContext value={cue}>

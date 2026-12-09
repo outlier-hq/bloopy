@@ -4,6 +4,7 @@ import { useRef } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { buttonStyles } from "./button.tsx";
 
@@ -64,12 +65,14 @@ const PlusIcon = () => (
 export const NumberStepper = ({
   className,
   "aria-label": ariaLabel,
-  decrementLabel = "Decrease",
-  incrementLabel = "Increase",
+  decrementLabel,
+  incrementLabel,
   cue = true,
   onValueChange,
+  locale,
   ...props
 }: NumberStepperProps) => {
+  const { locale: providerLocale, messages } = useLocale();
   const { play } = useFeedback();
   const pressProps = usePress(false);
   const lastTick = useRef(0);
@@ -84,6 +87,7 @@ export const NumberStepper = ({
   return (
     <BaseNumberField.Root
       className={cn("flex w-fit flex-col gap-2", className)}
+      locale={locale ?? providerLocale}
       onValueChange={(value, details) => {
         // At most one tick every 40ms, so holding a button does not buzz.
         if (
@@ -102,7 +106,9 @@ export const NumberStepper = ({
       <BaseNumberField.Group className="flex items-center gap-3">
         <BaseNumberField.Decrement
           className={buttonClass}
-          {...mergeProps(pressProps, { "aria-label": decrementLabel })}
+          {...mergeProps(pressProps, {
+            "aria-label": decrementLabel ?? messages.numberStepper.decrement,
+          })}
         >
           <MinusIcon />
         </BaseNumberField.Decrement>
@@ -118,7 +124,9 @@ export const NumberStepper = ({
         />
         <BaseNumberField.Increment
           className={buttonClass}
-          {...mergeProps(pressProps, { "aria-label": incrementLabel })}
+          {...mergeProps(pressProps, {
+            "aria-label": incrementLabel ?? messages.numberStepper.increment,
+          })}
         >
           <PlusIcon />
         </BaseNumberField.Increment>

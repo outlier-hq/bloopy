@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 import { Avatar } from "./avatar.tsx";
 import {
   List,
@@ -46,9 +47,9 @@ export type LeaderboardItemProps = Omit<ComponentProps<"li">, "children"> & {
   current?: boolean;
   /** A second line under the name, such as "12 day streak". */
   description?: ReactNode;
-  /** The word after the number. Translate it with your app. */
+  /** The word after the number. It comes from the `LocaleProvider` by default. */
   unit?: string;
-  /** Formats the XP, for example `"de-DE"`. The default is the browser's locale. */
+  /** Formats the XP, for example `"de-DE"`. The default is the `LocaleProvider`'s, then the browser's. */
   locale?: string;
 };
 
@@ -63,11 +64,12 @@ export const LeaderboardItem = ({
   src,
   current = false,
   description,
-  unit = "XP",
+  unit,
   locale,
   className,
   ...props
 }: LeaderboardItemProps) => {
+  const { messages } = useLocale();
   const medal = medals.at(rank - 1);
 
   return (
@@ -114,7 +116,7 @@ export const LeaderboardItem = ({
           cue={false}
           className="text-foreground text-base font-extrabold"
         />
-        <span>{unit}</span>
+        <span>{unit ?? messages.leaderboard.unit}</span>
       </ListItemEnd>
     </ListItem>
   );

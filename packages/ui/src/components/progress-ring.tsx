@@ -4,6 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 
 const tones = {
   primary: { edge: "stroke-primary-edge", fill: "stroke-primary" },
@@ -68,11 +69,14 @@ export const ProgressRing = ({
   label,
   children,
   cue = true,
-  completeLabel = "Goal complete",
+  completeLabel: completeLabelProp,
   getAriaValueText,
+  locale,
   ...props
 }: ProgressRingProps) => {
   const { play } = useFeedback();
+  const { locale: providerLocale, messages } = useLocale();
+  const completeLabel = completeLabelProp ?? messages.progressRing.complete;
 
   const filled =
     max <= min ? 1 : Math.min(Math.max((value - min) / (max - min), 0), 1);
@@ -132,8 +136,10 @@ export const ProgressRing = ({
         max={max}
         getAriaValueText={
           getAriaValueText ??
-          ((_formatted, current) => `${current ?? 0} of ${max}`)
+          ((_formatted, current) =>
+            messages.progressRing.value(current ?? 0, max))
         }
+        locale={locale ?? providerLocale}
         {...props}
       >
         <span className={cn("relative", sizes[size].ring)}>

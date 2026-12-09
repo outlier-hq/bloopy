@@ -1,0 +1,144 @@
+import type { Messages } from "../lib/locale.tsx";
+
+const rules = new Intl.PluralRules("de");
+const decimal = new Intl.NumberFormat("de", { maximumFractionDigits: 1 });
+
+/* A count and its noun, such as "1 Stern" or "3 Sterne". */
+const count = (value: number, one: string, other: string) =>
+  `${value} ${rules.select(value) === "one" ? one : other}`;
+
+/**
+ * German (`de`). Pass it to `LocaleProvider` as `messages`, with `locale="de"`. It wants review
+ * by a native speaker.
+ */
+export const deMessages: Messages = {
+  achievement: {
+    locked: ", gesperrt",
+    progress: "Fortschritt",
+    unlocked: ", freigeschaltet",
+  },
+  answerFeedback: { correct: "Richtig", incorrect: "Falsch" },
+  breadcrumb: { label: "Pfadnavigation", more: "Weitere Seiten anzeigen" },
+  calendar: {
+    selected: (day) => `${day}, ausgewählt`,
+    today: (day) => `Heute, ${day}`,
+  },
+  carousel: {
+    goTo: (slide) => `Zu Folie ${slide}`,
+    next: "Nächste Folie",
+    previous: "Vorherige Folie",
+    roleDescription: "Karussell",
+    slide: (slide, total) => `${slide} von ${total}`,
+    slideRoleDescription: "Folie",
+  },
+  celebration: { action: "Weiter" },
+  coachMarks: {
+    back: "Zurück",
+    done: "Fertig",
+    next: "Weiter",
+    skip: "Überspringen",
+  },
+  codeBlock: { copied: "Kopiert", copy: "Kopieren", text: "Text" },
+  combobox: {
+    clear: "Leeren",
+    empty: "Nichts gefunden. Versuch es mit einem anderen Wort.",
+    remove: "Entfernen",
+    showOptions: "Optionen anzeigen",
+  },
+  commandPalette: {
+    close: "Schließen",
+    downArrow: "Pfeil nach unten",
+    empty: "Kein Befehl passt. Versuch es mit einem anderen Wort.",
+    enterKey: "Enter",
+    escapeKey: "Esc",
+    label: "Befehlspalette",
+    move: "Navigieren",
+    pick: "Auswählen",
+    search: "Befehle suchen",
+    upArrow: "Pfeil nach oben",
+  },
+  countdown: {
+    timeLeft: ({ hours, minutes, seconds }) =>
+      `Noch ${[
+        hours > 0 ? count(hours, "Stunde", "Stunden") : "",
+        minutes > 0 ? count(minutes, "Minute", "Minuten") : "",
+        seconds > 0 ? count(seconds, "Sekunde", "Sekunden") : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}`,
+    timeUp: "Die Zeit ist um",
+  },
+  dataTable: {
+    columns: "Spalten",
+    empty: "Keine Ergebnisse.",
+    search: "Suchen",
+    selectAll: "Alle Zeilen auf dieser Seite auswählen",
+    selectRow: "Zeile auswählen",
+    selected: (selected, total) =>
+      `${selected} von ${count(total, "Zeile", "Zeilen")} ausgewählt`,
+    showColumns: "Spalten anzeigen",
+  },
+  datePicker: { placeholder: "Datum wählen", title: "Datum wählen" },
+  dialog: { close: "Schließen" },
+  hearts: {
+    label: "Leben",
+    value: (lives, max) => `${lives} von ${max} Leben`,
+  },
+  leaderboard: { unit: "XP" },
+  numberStepper: { decrement: "Verringern", increment: "Erhöhen" },
+  otpField: {
+    character: (index, length) => `Zeichen ${index} von ${length}`,
+  },
+  pagination: {
+    label: "Seitennavigation",
+    more: "Weitere Seiten",
+    next: "Weiter",
+    page: (page) => `Seite ${page}`,
+    previous: "Zurück",
+    status: (page, total) => `Seite ${page} von ${total}`,
+  },
+  passwordInput: {
+    hidden: "Dein Passwort ist verborgen",
+    hide: "Verbergen",
+    hidePassword: "Passwort verbergen",
+    show: "Zeigen",
+    showPassword: "Passwort zeigen",
+    shown: "Dein Passwort ist sichtbar",
+  },
+  progressRing: {
+    complete: "Ziel erreicht",
+    value: (value, max) => `${value} von ${max}`,
+  },
+  pullToRefresh: {
+    done: "Aktualisiert",
+    refresh: "Aktualisieren",
+    refreshing: "Wird aktualisiert",
+  },
+  rating: {
+    item: (value) => count(value, "Stern", "Sterne"),
+    value: (value, max) => `Bewertet mit ${decimal.format(value)} von ${max}`,
+  },
+  searchInput: { clear: "Suche leeren" },
+  sheet: { close: "Schließen" },
+  sidebar: { label: "Hauptnavigation", trigger: "Seitenleiste" },
+  spinner: { label: "Wird geladen" },
+  steps: {
+    done: ", erledigt",
+    step: (step, total) => `Schritt ${step} von ${total}`,
+  },
+  streak: {
+    counter: (days, active) =>
+      `Serie: ${count(days, "Tag", "Tage")}${active ? "" : ", heute noch offen"}`,
+    goalMet: "Ziel erreicht",
+    goalNotMet: "Ziel nicht erreicht",
+  },
+  toast: { dismiss: "Schließen", region: "Benachrichtigungen" },
+  xpBar: {
+    gain: (amount) => `+${amount} XP`,
+    gained: (amount, value, max) => `+${amount} XP, ${value} von ${max}`,
+    label: "Erfahrung",
+    level: (level) => `Level ${level}`,
+    levelLabel: (level) => `Erfahrung für Level ${level}`,
+    value: (value, max) => `${value} von ${max} XP`,
+  },
+};

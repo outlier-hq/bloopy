@@ -18,6 +18,24 @@ describe("the registry", () => {
     expect(components.filter((file) => !shipped.has(file))).toStrictEqual([]);
   });
 
+  it("ships every language pack as its own registry:lib item", () => {
+    const packs = registry.items.filter((item) =>
+      item.files.every((file) => file.startsWith("src/locales/"))
+    );
+
+    expect(
+      filesIn("src/locales").filter((file) => !shipped.has(file))
+    ).toStrictEqual([]);
+    expect(
+      packs.filter(
+        (item) =>
+          item.type !== "registry:lib" ||
+          item.files.length !== 1 ||
+          !item.name.startsWith("locale-")
+      )
+    ).toStrictEqual([]);
+  });
+
   it("ships every block as a registry:block item", () => {
     const blocks = new Set(
       registry.items

@@ -1,7 +1,8 @@
-import { Children } from "react";
+import { Children, useMemo } from "react";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 import { AvatarSizeContext, avatarSizes } from "./avatar.tsx";
 import type { AvatarSize } from "./avatar.tsx";
 
@@ -20,12 +21,6 @@ const longCounts: Record<AvatarSize, string> = {
   sm: "text-[0.5rem]",
   xl: "text-xl",
 };
-
-/* "+1204" would spill out of the circle, so large counts read "+1.2K". */
-const compact = new Intl.NumberFormat(undefined, {
-  maximumFractionDigits: 1,
-  notation: "compact",
-});
 
 export type AvatarGroupProps = Omit<ComponentProps<"div">, "aria-label"> & {
   /**
@@ -64,6 +59,18 @@ export const AvatarGroup = ({
 
   const shown =
     max === undefined ? avatars : avatars.slice(0, Math.max(1, max));
+
+  const { locale } = useLocale();
+
+  /* "+1204" would spill out of the circle, so large counts read "+1.2K". */
+  const compact = useMemo(
+    () =>
+      new Intl.NumberFormat(locale, {
+        maximumFractionDigits: 1,
+        notation: "compact",
+      }),
+    [locale]
+  );
 
   const rest = Math.max(0, (total ?? avatars.length) - shown.length);
   const count = `+${compact.format(rest)}`;

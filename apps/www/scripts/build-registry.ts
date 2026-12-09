@@ -13,8 +13,11 @@
  * become its registry dependencies.
  *
  * A theme preset (a `registry:theme` in `src/themes/`) ships only its `cssVars` and depends on
- * the Bloopy theme, so the shadcn CLI writes its tokens over the Bloopy ones. `bloopy.json`
- * installs every item except blocks and presets.
+ * the Bloopy theme, so the shadcn CLI writes its tokens over the Bloopy ones.
+ *
+ * A language pack (a `registry:lib` in `src/locales/`) lands in `lib/locales/`, and depends on the
+ * `locale` item through its import. `bloopy.json` installs every item except blocks, presets, and
+ * language packs.
  *
  *   vpx scripts/build-registry.ts
  */
@@ -70,6 +73,14 @@ interface Placement {
 /* Where a file lands in the user's project, how other files import it, and its file type. */
 const placement = (file: string, type: RegistryItemType): Placement => {
   const { base, name } = path.parse(file);
+
+  if (type === "registry:lib" && file.startsWith("src/locales/")) {
+    return {
+      importPath: `@/lib/locales/${name}`,
+      target: `lib/locales/${base}`,
+      type,
+    };
+  }
 
   if (type === "registry:lib") {
     return { importPath: `@/lib/${name}`, target: `lib/${base}`, type };
@@ -311,6 +322,10 @@ const variables = (block: CssBlock | undefined) =>
 
 const fonts = ["@fontsource-variable/fredoka", "@fontsource-variable/nunito"];
 
+/* A language pack is one language. People add the ones they want. */
+const isLanguagePack = (item: RegistrySourceItem) =>
+  item.files.every((file) => file.startsWith("src/locales/"));
+
 /* A theme preset changes some tokens of the Bloopy theme, so it installs on top of it. */
 const isPreset = (item: RegistrySourceItem) =>
   item.type === "registry:theme" &&
@@ -409,11 +424,14 @@ const items: RegistryItem[] = [
     description:
       "Every Bloopy component, the reward kit, sound and haptics, and the theme.",
     name: "bloopy",
-    // Blocks are whole screens, and presets replace the look. People add the ones they want.
+    // Blocks are whole screens, presets replace the look, and a language pack is one language.
+    // People add the ones they want.
     registryDependencies: registry.items
       .filter(
         (item: RegistrySourceItem) =>
-          item.type !== "registry:block" && !isPreset(item)
+          item.type !== "registry:block" &&
+          !isPreset(item) &&
+          !isLanguagePack(item)
       )
       .map((item) => itemUrl(item.name)),
     title: "Bloopy",

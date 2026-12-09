@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ComponentProps, ReactNode, RefObject } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 import { Button } from "./button.tsx";
 import { PopoverArrow, popoverPopupStyles } from "./popover.tsx";
 import { Steps } from "./steps.tsx";
@@ -92,11 +93,16 @@ export const CoachMarks = ({
   onOpenChange,
   onComplete,
   onStepChange,
-  nextLabel = "Next",
-  backLabel = "Back",
-  skipLabel = "Skip",
-  doneLabel = "Done",
+  nextLabel: nextLabelProp,
+  backLabel: backLabelProp,
+  skipLabel: skipLabelProp,
+  doneLabel: doneLabelProp,
 }: CoachMarksProps) => {
+  const { messages } = useLocale();
+  const nextLabel = nextLabelProp ?? messages.coachMarks.next;
+  const backLabel = backLabelProp ?? messages.coachMarks.back;
+  const skipLabel = skipLabelProp ?? messages.coachMarks.skip;
+  const doneLabel = doneLabelProp ?? messages.coachMarks.done;
   const [step, setStep] = useState(0);
   const [wasOpen, setWasOpen] = useState(open);
 

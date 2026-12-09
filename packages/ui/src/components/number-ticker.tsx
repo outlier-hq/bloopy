@@ -9,6 +9,7 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 
 export type NumberTickerProps = Omit<ComponentProps<"span">, "children"> & {
   /** The number to show. When it changes, the ticker counts to it. */
@@ -20,7 +21,10 @@ export type NumberTickerProps = Omit<ComponentProps<"span">, "children"> & {
   from?: number;
   /** How long one count takes, in milliseconds. */
   duration?: number;
-  /** The locale for `Intl.NumberFormat`, for example `"de-DE"`. The default is the browser's. */
+  /**
+   * The locale for `Intl.NumberFormat`, for example `"de-DE"`. The default is the `locale` of the
+   * `LocaleProvider`, and then the browser's.
+   */
   locale?: string;
   /**
    * Options for `Intl.NumberFormat`, for example `{ style: "percent" }`. Define the object outside
@@ -64,13 +68,15 @@ export const NumberTicker = ({
   value,
   from,
   duration = 900,
-  locale,
+  locale: localeProp,
   format,
   cue = true,
   className,
   ...props
 }: NumberTickerProps) => {
   const { play } = useFeedback();
+  const { locale: providerLocale } = useLocale();
+  const locale = localeProp ?? providerLocale;
 
   const reducedMotion = useSyncExternalStore(
     subscribeToReducedMotion,

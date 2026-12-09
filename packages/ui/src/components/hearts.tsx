@@ -4,6 +4,7 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 
 export type HeartProps = ComponentProps<"svg"> & {
   /** A full heart is candy red. An empty heart is gray. */
@@ -161,15 +162,18 @@ export const Hearts = ({
   variant = "row",
   size = "md",
   cue = true,
-  "aria-label": ariaLabel = "Lives",
+  "aria-label": ariaLabel,
   getAriaValueText,
+  locale,
   ...props
 }: HeartsProps) => {
   const { play } = useFeedback();
+  const { locale: providerLocale, messages } = useLocale();
   const lives = Math.min(Math.max(Math.round(value), 0), max);
 
   const valueText =
-    getAriaValueText ?? ((_formatted, current) => `${current} of ${max} lives`);
+    getAriaValueText ??
+    ((_formatted, current) => messages.hearts.value(current, max));
 
   // Remember the last count, and the latest change since the hearts appeared.
   const [previous, setPrevious] = useState(lives);
@@ -200,8 +204,9 @@ export const Hearts = ({
         value={lives}
         min={0}
         max={max}
-        aria-label={ariaLabel}
+        aria-label={ariaLabel ?? messages.hearts.label}
         getAriaValueText={valueText}
+        locale={locale ?? providerLocale}
         className={cn("inline-flex items-center", className)}
         {...props}
       >

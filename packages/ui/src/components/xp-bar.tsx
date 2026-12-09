@@ -4,6 +4,7 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 
 export type XpBarProps = Omit<ComponentProps<"div">, "children"> & {
   /** XP earned in the current level. */
@@ -34,6 +35,7 @@ export const XpBar = ({
   ...props
 }: XpBarProps) => {
   const { play } = useFeedback();
+  const { locale, messages } = useLocale();
   const previous = useRef(value);
   const [gain, setGain] = useState<Gain>();
 
@@ -71,8 +73,8 @@ export const XpBar = ({
             />
           </svg>
           <span className="font-display text-xp-foreground relative pt-0.5 text-sm font-semibold">
-            <span className="sr-only">Level </span>
-            {level}
+            <span className="sr-only">{messages.xpBar.level(level)}</span>
+            <span aria-hidden="true">{level}</span>
           </span>
         </span>
       )}
@@ -80,9 +82,12 @@ export const XpBar = ({
         value={clamped}
         max={max}
         aria-label={
-          level === undefined ? "Experience" : `Level ${level} experience`
+          level === undefined
+            ? messages.xpBar.label
+            : messages.xpBar.levelLabel(level)
         }
-        getAriaValueText={() => `${clamped} of ${max} XP`}
+        getAriaValueText={() => messages.xpBar.value(clamped, max)}
+        locale={locale}
         className="relative flex-1"
       >
         <BaseProgress.Track className="bg-muted relative h-5 w-full overflow-hidden rounded-full shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)] rtl:-scale-x-100">
@@ -115,7 +120,9 @@ export const XpBar = ({
           different, so a second +10 XP is announced too.
         */}
         <span aria-live="polite" className="sr-only">
-          {gain === undefined ? "" : `+${gain.amount} XP, ${clamped} of ${max}`}
+          {gain === undefined
+            ? ""
+            : messages.xpBar.gained(gain.amount, clamped, max)}
         </span>
         {gain === undefined ? null : (
           <span
@@ -124,7 +131,7 @@ export const XpBar = ({
             // `unicode-bidi: plaintext` keeps "+10 XP" in order on a right-to-left page.
             className="animate-rise motion-reduce:animate-fade bg-xp text-xp-foreground pointer-events-none absolute end-0 -top-8 rounded-full px-2.5 py-0.5 text-sm font-extrabold shadow-[0_3px_0_0_var(--xp-edge)] [unicode-bidi:plaintext]"
           >
-            +{gain.amount} XP
+            {messages.xpBar.gain(gain.amount)}
           </span>
         )}
       </BaseProgress.Root>

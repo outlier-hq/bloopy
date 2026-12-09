@@ -105,6 +105,8 @@ export default defineConfig(({ command }) => ({
       "@/components": path.join(ui, "blocks"),
       "@/hooks/use-press": path.join(ui, "lib/use-press.ts"),
       "@/lib/feedback": path.join(ui, "lib/feedback.tsx"),
+      "@/lib/locale": path.join(ui, "lib/locale.tsx"),
+      "@/lib/locales": path.join(ui, "locales"),
       "@/lib/utils": path.join(ui, "lib/cn.ts"),
     },
   },

@@ -19,6 +19,7 @@ import type {
 } from "recharts";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 
 /**
  * Names and colors each series of a chart, by its data key. A color is any CSS color, usually a
@@ -218,10 +219,13 @@ const TooltipLabel = ({
 };
 
 /** A value in the reader's number format. A range shows both ends. */
-const formatValue = (value: NonNullable<TooltipPayloadEntry["value"]>) =>
+const formatValue = (
+  value: NonNullable<TooltipPayloadEntry["value"]>,
+  locale: string | undefined
+) =>
   [value]
     .flat()
-    .map((part) => part.toLocaleString())
+    .map((part) => part.toLocaleString(locale))
     .join("–");
 
 export type ChartTooltipProps = ComponentProps<typeof Tooltip>;
@@ -306,6 +310,8 @@ const TooltipRow = ({
   color,
   nestedLabel,
 }: TooltipRowProps) => {
+  const { locale } = useLocale();
+
   const series = seriesOf(
     config,
     item,
@@ -345,7 +351,7 @@ const TooltipRow = ({
         </div>
         {item.value === undefined ? null : (
           <span className="font-extrabold tabular-nums">
-            {formatValue(item.value)}
+            {formatValue(item.value, locale)}
           </span>
         )}
       </div>

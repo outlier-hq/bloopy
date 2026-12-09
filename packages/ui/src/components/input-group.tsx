@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import type { ComponentProps, MouseEvent, SyntheticEvent } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 import { Button } from "./button.tsx";
 import type { ButtonProps } from "./button.tsx";
 
@@ -153,15 +154,23 @@ export type PasswordInputProps = Omit<InputGroupInputProps, "type"> & {
  */
 export const PasswordInput = ({
   className,
-  showLabel = "Show",
-  hideLabel = "Hide",
-  showAriaLabel = "Show password",
-  hideAriaLabel = "Hide password",
-  shownMessage = "Your password is visible",
-  hiddenMessage = "Your password is hidden",
+  showLabel: showLabelProp,
+  hideLabel: hideLabelProp,
+  showAriaLabel: showAriaLabelProp,
+  hideAriaLabel: hideAriaLabelProp,
+  shownMessage: shownMessageProp,
+  hiddenMessage: hiddenMessageProp,
   disabled,
   ...props
 }: PasswordInputProps) => {
+  const { messages } = useLocale();
+  const words = messages.passwordInput;
+  const showLabel = showLabelProp ?? words.show;
+  const hideLabel = hideLabelProp ?? words.hide;
+  const showAriaLabel = showAriaLabelProp ?? words.showPassword;
+  const hideAriaLabel = hideAriaLabelProp ?? words.hidePassword;
+  const shownMessage = shownMessageProp ?? words.shown;
+  const hiddenMessage = hiddenMessageProp ?? words.hidden;
   const [visible, setVisible] = useState(false);
   // Empty until the first press, so screen readers hear nothing on load.
   const [message, setMessage] = useState("");
@@ -267,7 +276,7 @@ const SearchIcon = () => (
  */
 export const SearchInput = ({
   className,
-  clearLabel = "Clear search",
+  clearLabel,
   value,
   defaultValue,
   disabled,
@@ -276,6 +285,7 @@ export const SearchInput = ({
   ...props
 }: SearchInputProps) => {
   const [ownText, setOwnText] = useState(String(defaultValue ?? ""));
+  const { messages } = useLocale();
   const text = value === undefined ? ownText : String(value);
 
   return (
@@ -313,7 +323,7 @@ export const SearchInput = ({
         <InputGroupAddon>
           <button
             type="button"
-            aria-label={clearLabel}
+            aria-label={clearLabel ?? messages.searchInput.clear}
             className={cn(
               "focus-ring hit-area text-muted-foreground relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full [-webkit-tap-highlight-color:transparent]",
               "hover:bg-muted hover:text-foreground active:scale-90",

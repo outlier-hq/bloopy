@@ -4,6 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { buttonStyles } from "./button.tsx";
 
@@ -16,15 +17,19 @@ export type PaginationProps = ComponentProps<"nav">;
  */
 export const Pagination = ({
   className,
-  "aria-label": ariaLabel = "Pagination",
+  "aria-label": ariaLabel,
   ...props
-}: PaginationProps) => (
-  <nav
-    aria-label={ariaLabel}
-    className={cn("@container flex w-full justify-center", className)}
-    {...props}
-  />
-);
+}: PaginationProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <nav
+      aria-label={ariaLabel ?? messages.pagination.label}
+      className={cn("@container flex w-full justify-center", className)}
+      {...props}
+    />
+  );
+};
 
 /** The row of items. It renders a `ul`. */
 export const PaginationContent = ({
@@ -139,44 +144,60 @@ const ArrowLabel = ({ children }: { children: ReactNode }) => (
 /** The link to the page before. The arrow points toward the start. */
 export const PaginationPrevious = ({
   className,
-  children = "Previous",
+  children,
   ...props
-}: PaginationArrowProps) => (
-  <LinkBase kind="step" className={cn(arrowStyles, className)} {...props}>
-    <Arrow />
-    <ArrowLabel>{children}</ArrowLabel>
-  </LinkBase>
-);
+}: PaginationArrowProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <LinkBase kind="step" className={cn(arrowStyles, className)} {...props}>
+      <Arrow />
+      <ArrowLabel>
+        {children === undefined ? messages.pagination.previous : children}
+      </ArrowLabel>
+    </LinkBase>
+  );
+};
 
 /** The link to the page after. The arrow points toward the end. */
 export const PaginationNext = ({
   className,
-  children = "Next",
+  children,
   ...props
-}: PaginationArrowProps) => (
-  <LinkBase kind="step" className={cn(arrowStyles, className)} {...props}>
-    <ArrowLabel>{children}</ArrowLabel>
-    <Arrow className="-scale-x-100 rtl:scale-x-100" />
-  </LinkBase>
-);
+}: PaginationArrowProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <LinkBase kind="step" className={cn(arrowStyles, className)} {...props}>
+      <ArrowLabel>
+        {children === undefined ? messages.pagination.next : children}
+      </ArrowLabel>
+      <Arrow className="-scale-x-100 rtl:scale-x-100" />
+    </LinkBase>
+  );
+};
 
 /** Stands for the pages that the row skips. Screen readers read "More pages". */
 export const PaginationEllipsis = ({
   className,
   ...props
-}: ComponentProps<"span">) => (
-  <span
-    data-page=""
-    className={cn(
-      "text-muted-foreground flex size-12 items-center justify-center text-lg font-extrabold",
-      className
-    )}
-    {...props}
-  >
-    <span aria-hidden="true">…</span>
-    <span className="sr-only">More pages</span>
-  </span>
-);
+}: ComponentProps<"span">) => {
+  const { messages } = useLocale();
+
+  return (
+    <span
+      data-page=""
+      className={cn(
+        "text-muted-foreground flex size-12 items-center justify-center text-lg font-extrabold",
+        className
+      )}
+      {...props}
+    >
+      <span aria-hidden="true">…</span>
+      <span className="sr-only">{messages.pagination.more}</span>
+    </span>
+  );
+};
 
 export type PaginationStatusProps = ComponentProps<"li"> & {
   /** The current page, from 1. */
@@ -195,14 +216,18 @@ export const PaginationStatus = ({
   total,
   children,
   ...props
-}: PaginationStatusProps) => (
-  <li
-    className={cn(
-      "text-muted-foreground px-2 text-base font-extrabold whitespace-nowrap tabular-nums @lg:hidden",
-      className
-    )}
-    {...props}
-  >
-    {children ?? `Page ${page} of ${total}`}
-  </li>
-);
+}: PaginationStatusProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <li
+      className={cn(
+        "text-muted-foreground px-2 text-base font-extrabold whitespace-nowrap tabular-nums @lg:hidden",
+        className
+      )}
+      {...props}
+    >
+      {children ?? messages.pagination.status(page, total)}
+    </li>
+  );
+};

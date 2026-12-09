@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { PropsBase } from "react-day-picker";
 
 import { cn } from "../lib/cn.ts";
+import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { useSheetQuery } from "../lib/use-sheet-query.ts";
 import { Calendar } from "./calendar.tsx";
@@ -52,7 +53,10 @@ export interface DatePickerProps {
   title?: string;
   /** Stops people from opening the calendar. */
   disabled?: boolean;
-  /** The language of the date on the trigger, such as `"en-GB"`. It defaults to the browser's. */
+  /**
+   * The language of the date on the trigger, such as `"en-GB"`. It defaults to the `locale` of the
+   * `LocaleProvider`, and then to the browser's.
+   */
   locale?: Intl.LocalesArgument;
   /** How the trigger formats the date. */
   formatOptions?: Intl.DateTimeFormatOptions;
@@ -216,10 +220,10 @@ export const DatePicker = ({
   open: openProp,
   defaultOpen = false,
   onOpenChange,
-  placeholder = "Pick a date",
-  title = "Pick a date",
+  placeholder: placeholderProp,
+  title: titleProp,
   disabled = false,
-  locale,
+  locale: localeProp,
   formatOptions = defaultFormat,
   sheet,
   cue = true,
@@ -233,6 +237,14 @@ export const DatePicker = ({
   const popupRef = useRef<HTMLDivElement>(null);
   const [value, setValue] = useControllable(valueProp, defaultValue);
   const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
+  const { locale: providerLocale, messages } = useLocale();
+  const locale = localeProp ?? providerLocale;
+  const title = titleProp ?? messages.datePicker.title;
+
+  const placeholder =
+    placeholderProp === undefined
+      ? messages.datePicker.placeholder
+      : placeholderProp;
 
   const format = useMemo(
     () => new Intl.DateTimeFormat(locale, formatOptions),
@@ -287,7 +299,7 @@ export const DatePicker = ({
           <SheetTitle>{title}</SheetTitle>
           <div className="mx-auto w-full max-w-sm">{calendar}</div>
           {/* Swiping and the backdrop are hard to reach with a screen reader on a touch screen. */}
-          <SheetClose className="sr-only">Close</SheetClose>
+          <SheetClose className="sr-only">{messages.sheet.close}</SheetClose>
         </SheetContent>
       </Sheet>
     );

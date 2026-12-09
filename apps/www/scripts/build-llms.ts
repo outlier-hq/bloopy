@@ -258,6 +258,7 @@ const text = [
   "- Only things people press look pressable. Use `Button`, `Choice`, or the `chunky` utility for them.",
   "- Keep sound and haptics off unless the person turns them on.",
   '- For a right-to-left app, set `dir="rtl"` on `html` and wrap the app in `DirectionProvider` from `@/components/ui/direction`. Use logical classes such as `ps-4` and `text-start`.',
+  `- Components speak English by default. For another language, add its pack, such as \`${install("locale-id")}\`, and wrap the app in \`<LocaleProvider locale="id" messages={idMessages}>\` from \`@/lib/locale\`. Packs: \`locale-id\`, \`locale-es\`, \`locale-pt-br\`, \`locale-fr\`, \`locale-de\`, \`locale-ja\`, \`locale-zh-cn\`, and \`locale-ar\`. A component's own prop still wins over the pack.`,
   "",
   "## Docs",
   "",

@@ -3,6 +3,8 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { useLocale } from "../lib/locale.tsx";
+import type { Messages } from "../lib/locale.tsx";
 import { ProgressRing } from "./progress-ring.tsx";
 import type { ProgressRingTone } from "./progress-ring.tsx";
 
@@ -19,27 +21,15 @@ const formatTime = (seconds: number) => {
     : `${minutes}:${pad(rest)}`;
 };
 
-const unit = (count: number, word: string) =>
-  `${count} ${word}${count === 1 ? "" : "s"}`;
-
 /** What screen readers hear: "1 minute 30 seconds left", and "Time's up" at zero. */
-const announce = (seconds: number) => {
-  if (seconds <= 0) {
-    return "Time's up";
-  }
-
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  const rest = seconds % 60;
-
-  const parts = [
-    hours > 0 ? unit(hours, "hour") : "",
-    minutes > 0 ? unit(minutes, "minute") : "",
-    rest > 0 ? unit(rest, "second") : "",
-  ].filter(Boolean);
-
-  return `${parts.join(" ")} left`;
-};
+const announce = (words: Messages["countdown"], seconds: number) =>
+  seconds <= 0
+    ? words.timeUp
+    : words.timeLeft({
+        hours: Math.floor(seconds / 3600),
+        minutes: Math.floor((seconds % 3600) / 60),
+        seconds: seconds % 60,
+      });
 
 const defaultAnnounceAt = [60, 30, 10];
 
@@ -201,7 +191,7 @@ export const Countdown = ({
   warningAt,
   tickFrom = 5,
   announceAt = defaultAnnounceAt,
-  getAnnouncement = announce,
+  getAnnouncement: getAnnouncementProp,
   label,
   cue = true,
   onComplete,
@@ -211,6 +201,11 @@ export const Countdown = ({
 }: CountdownProps) => {
   const labelId = useId();
   const seconds = Math.max(Math.ceil(value), 0);
+  const { messages } = useLocale();
+
+  const getAnnouncement =
+    getAnnouncementProp ??
+    ((left: number) => announce(messages.countdown, left));
 
   const { announcement, ticking } = useClock({
     announceAt,

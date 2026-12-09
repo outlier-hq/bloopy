@@ -637,6 +637,32 @@ export type {
   FeedbackProviderProps,
 } from "./lib/feedback.tsx";
 
+export { LocaleProvider, enMessages, useLocale } from "./lib/locale.tsx";
+
+export type {
+  DeepPartial,
+  Duration,
+  Locale,
+  LocaleProviderProps,
+  Messages,
+} from "./lib/locale.tsx";
+
+export { arMessages } from "./locales/ar.ts";
+
+export { deMessages } from "./locales/de.ts";
+
+export { esMessages } from "./locales/es.ts";
+
+export { frMessages } from "./locales/fr.ts";
+
+export { idMessages } from "./locales/id.ts";
+
+export { jaMessages } from "./locales/ja.ts";
+
+export { ptBRMessages } from "./locales/pt-br.ts";
+
+export { zhCNMessages } from "./locales/zh-cn.ts";
+
 export { usePress } from "./lib/use-press.ts";
 
 export { useSheetQuery } from "./lib/use-sheet-query.ts";
