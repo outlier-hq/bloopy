@@ -265,6 +265,138 @@ const check = () => {
   </>
 );
 
+interface Source {
+  title: string;
+  href: string;
+  by: string;
+  takes: string;
+}
+
+const sources: Source[] = [
+  {
+    by: "Rauno Freiberg",
+    href: "https://interfaces.rauno.me",
+    takes: "interactions, focus, forms, and layout",
+    title: "Web Interface Guidelines",
+  },
+  {
+    by: "Vercel",
+    href: "https://vercel.com/design/guidelines",
+    takes: "interactions, focus, forms, layout, and performance",
+    title: "Web Interface Guidelines",
+  },
+  {
+    by: "Rauno Freiberg",
+    href: "https://rauno.me/craft/interaction-design",
+    takes: "gestures, and responding to what people mean to do",
+    title: "Invisible Details of Interaction Design",
+  },
+  {
+    by: "Jakub Krehel",
+    href: "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+    takes: "hit areas, nested corners, balanced text, and calm exits",
+    title: "Details that make interfaces feel better",
+  },
+  {
+    by: "Jakub Krehel",
+    href: "https://oklch.fyi",
+    takes: "OKLCH colors, contrast, and dark mode",
+    title: "oklch.fyi",
+  },
+  {
+    by: "Emil Kowalski",
+    href: "https://emilkowal.ski/ui/great-animations",
+    takes: "easing, duration, what to animate, and reduced motion",
+    title: "Great animations",
+  },
+  {
+    by: "Emil Kowalski",
+    href: "https://emilkowal.ski/ui/good-vs-great-animations",
+    takes: "when an animation helps, and when to leave it out",
+    title: "Good vs great animations",
+  },
+];
+
+const linkClass =
+  "focus-ring text-primary-ink rounded font-bold underline underline-offset-2";
+
+const Principles = () => (
+  <>
+    <P>
+      Bloopy follows the interface guidelines that these design engineers
+      publish. We take their principles, not their code or their look. Read them
+      for the full reasoning. They do not maintain or endorse Bloopy.
+    </P>
+    <ul className="flex max-w-2xl flex-col gap-3">
+      {sources.map((source) => (
+        <li key={source.href} className="flex gap-3 leading-relaxed">
+          <span
+            aria-hidden="true"
+            className="bg-primary mt-2 size-2 shrink-0 rounded-full"
+          />
+          <span>
+            <a href={source.href} className={linkClass}>
+              {source.title}
+            </a>{" "}
+            by {source.by}: {source.takes}.
+          </span>
+        </li>
+      ))}
+    </ul>
+    <P>
+      We also compare components with patterns that have proven themselves:
+      Sonner for toasts, Vaul for sheets, cmdk for command menus, and shadcn/ui
+      for how components fit together.
+    </P>
+
+    <H2>Press and touch</H2>
+    <List
+      items={[
+        "A press sinks at once and springs back on release, with a mouse, a finger, and Space or Enter.",
+        "Every control has a hit area of at least 44px on touch screens. Small controls keep their look and grow an invisible area with `hit-area`.",
+        "A touch plays its sound when the finger lifts. A touch that turns into a scroll stays silent.",
+      ]}
+    />
+
+    <H2>Motion</H2>
+    <List
+      items={[
+        "Only `transform` and `opacity` animate, so motion stays smooth on phones.",
+        "Popups start at 90% scale from their trigger, and leave faster than they came.",
+        "Moving from one tooltip to the next shows it at once, without a second animation.",
+        "Rewards move when they change, not each time they appear.",
+        "With reduced motion, nothing slides, bounces, or shakes.",
+      ]}
+    />
+
+    <H2>Color</H2>
+    <List
+      items={[
+        "Every color is OKLCH, so light and dark steps are even across hues.",
+        "Text has 4.5:1 contrast. The focus ring and the edges of controls have 3:1, in light and dark mode.",
+        "The focus ring shows at once, without a transition.",
+      ]}
+    />
+
+    <H2>Shape and type</H2>
+    <List
+      items={[
+        "Corners nest. A card's radius is the radius of the controls inside plus its padding.",
+        "Titles balance their lines, so no line ends with one lonely word.",
+        "Numbers that change use even-width digits, so the text around them does not move.",
+      ]}
+    />
+
+    <H2>Check your own screens</H2>
+    <P>
+      The repository has the full rules in <Code>DESIGN.md</Code>, and a review
+      checklist in <Code>docs/engineering/adding-a-component.md</Code>. Check
+      each screen in a browser, with a mouse, a finger, a keyboard, and reduced
+      motion, at phone width and in dark mode.
+    </P>
+  </>
+);
+
 const ForAgents = () => (
   <>
     <P>
@@ -302,6 +434,11 @@ const guidePages = {
     body: ForAgents,
     lede: "Everything an AI agent needs to build with Bloopy and keep the style right.",
     title: "For AI agents",
+  },
+  principles: {
+    body: Principles,
+    lede: "The interface guidelines Bloopy follows, and the design engineers we learned them from.",
+    title: "Principles",
   },
   "getting-started": {
     body: GettingStarted,

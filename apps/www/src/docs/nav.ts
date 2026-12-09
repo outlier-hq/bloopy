@@ -17,6 +17,7 @@ export const docGroups: DocGroup[] = [
   {
     links: [
       { slug: "getting-started", title: "Getting started" },
+      { slug: "principles", title: "Principles" },
       { slug: "theme", title: "Theme" },
       { slug: "sound-and-haptics", title: "Sound and haptics" },
       { slug: "for-agents", title: "For AI agents" },
