@@ -31,6 +31,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Pick one answer in a quiz or a big list | `ChoiceGroup` and `Choice` | `RadioGroup` |
 | Pick one option in a form | `RadioGroup` and `Radio` | `ChoiceGroup` |
 | Let people rate something, such as a lesson | `Rating` | A `RadioGroup` of numbers, or a row of `IconButton`s |
+| Ask a quick question and show what everyone answered, such as a class vote | `Poll` with `PollOption`s | A `ChoiceGroup` with bars you draw yourself |
 | Show an average rating | `Rating` with `readOnly` | Star icons with no accessible name |
 | Turn a setting on or off right away | `Switch` | `Checkbox` |
 | Tick an item in a form that people submit | `Checkbox` | `Switch` |
@@ -49,6 +50,9 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Enter free text with suggestions, such as a city or a username | `Autocomplete` | A `Combobox`, which makes people pick from the list |
 | Pick one day in a form, such as a start date | `Field`, `FieldLabel`, and `DatePicker` | An `Input` with `type="date"`, or a `Calendar` in your own `Popover` |
 | Show a month on the page to pick a day or a range of days | `Calendar` | A grid of `Button`s |
+| Let people add a file, such as a profile photo or homework | `Field`, `FieldLabel`, and `FileUpload` with `FileUploadTrigger` | A bare `<input type="file">`, or a drop zone that only works with a drag |
+| Pick a color, such as an avatar or a team color | `ColorPicker` | `<input type="color">`, or a row of colored `Button`s |
+| Show a color people picked | `ColorSwatch` | A colored `div` with no name |
 | Pick one of two to four short options that apply right away | `SegmentedControl` and `Segment` | `Tabs` or a row of `Button`s |
 | Turn a few options on or off, each on its own, such as text styles or list filters | `ToggleGroup` and `ToggleGroupItem` | A `SegmentedControl`, which keeps exactly one on, or `ToggleButton`s with your own group state |
 | Pick any number of short options, such as topics | `ChipGroup` and `Chip` | A list of `Checkbox`es, or `Badge`s with `onClick` |

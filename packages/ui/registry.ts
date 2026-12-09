@@ -183,6 +183,22 @@ export const registry = {
       files: ["src/components/otp-field.tsx"],
     },
     {
+      name: "file-upload",
+      type: "registry:ui",
+      title: "File upload",
+      description:
+        "A drop zone with a big button that opens the file dialog, drag and drop on a desktop, checks for type, size, and count, and a list of files with thumbnails, progress, and remove buttons.",
+      files: ["src/components/file-upload.tsx"],
+    },
+    {
+      name: "color-picker",
+      type: "registry:ui",
+      title: "Color picker",
+      description:
+        "Big round swatches in the palette colors, with a check on the picked one, optional hue, saturation, and lightness sliders, and a hex field. Also a ColorSwatch to show a color.",
+      files: ["src/components/color-picker.tsx"],
+    },
+    {
       name: "number-stepper",
       type: "registry:ui",
       title: "Number stepper",
@@ -281,6 +297,14 @@ export const registry = {
       description:
         "People ranked by XP in chunky rows, with medals for the top three, the current person highlighted, and promotion and demotion zones.",
       files: ["src/components/leaderboard.tsx"],
+    },
+    {
+      name: "poll",
+      type: "registry:ui",
+      title: "Poll",
+      description:
+        "A question people vote on with one tap. Then a bar for each option fills to its share with a spring, with the percentage, the count, and a check on their own vote.",
+      files: ["src/components/poll.tsx"],
     },
     {
       name: "swipe-actions",

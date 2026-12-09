@@ -1017,3 +1017,55 @@ export type {
 export { InfiniteScroll } from "./components/infinite-scroll.tsx";
 
 export type { InfiniteScrollProps } from "./components/infinite-scroll.tsx";
+
+export {
+  FileUpload,
+  FileUploadDropzone,
+  FileUploadError,
+  FileUploadItem,
+  FileUploadList,
+  FileUploadTrigger,
+  formatFileSize,
+  useFileUpload,
+} from "./components/file-upload.tsx";
+
+export type {
+  FileUploadChange,
+  FileUploadDropzoneProps,
+  FileUploadErrorProps,
+  FileUploadItemProps,
+  FileUploadLimits,
+  FileUploadListProps,
+  FileUploadProps,
+  FileUploadRejection,
+  FileUploadRejectionReason,
+  FileUploadTriggerProps,
+} from "./components/file-upload.tsx";
+
+export {
+  ColorPicker,
+  ColorSwatch,
+  colorPickerSwatches,
+  normalizeHex,
+} from "./components/color-picker.tsx";
+
+export type {
+  ColorPickerLabels,
+  ColorPickerProps,
+  ColorPickerSwatch,
+  ColorSwatchProps,
+} from "./components/color-picker.tsx";
+
+export {
+  Poll,
+  PollOption,
+  PollQuestion,
+  PollTotal,
+} from "./components/poll.tsx";
+
+export type {
+  PollOptionProps,
+  PollProps,
+  PollQuestionProps,
+  PollTotalProps,
+} from "./components/poll.tsx";
