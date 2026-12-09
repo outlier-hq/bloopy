@@ -60,5 +60,18 @@ The site, the docs page, and `llms.txt` all read the same data.
 
 1. Run `vp run changeset` and pick a minor change for `@bloopy/ui`.
 2. Run `vp run ready` and `vp run build`.
-3. Run `vp run dev` and check the docs page in light and dark mode, at phone width, with a keyboard, and with reduced motion.
+3. Run `vp run dev` and review the docs page with the checklist below.
 4. Open a pull request with a Conventional Commits title, for example `feat(ui): add swipe action`. Add a screenshot or a recording of the component.
+
+## Review checklist
+
+Check each item in the browser, not only in the code. Each rule names where it comes from.
+
+- **Press.** It sinks on press and springs back on release with a mouse, a finger, and Space or Enter. A touch that becomes a scroll plays no cue. ([Rauno, Invisible details of interaction design](https://rauno.me/craft/interaction-design))
+- **Targets.** Every control is at least 44px tall, or has `hit-area`. ([Jakub Krehel, Details that make interfaces feel better](https://jakub.kr/writing/details-that-make-interfaces-feel-better))
+- **Focus.** Tab reaches every control, and the ring shows at once. ([Vercel, Web Interface Guidelines](https://vercel.com/design/guidelines))
+- **Contrast.** Text has 4.5:1, and the focus ring and control edges have 3:1, in light and dark mode. ([oklch.fyi](https://oklch.fyi))
+- **Motion.** Only `transform` and `opacity` animate. Overlays start at 90% scale from their trigger and leave faster than they came. Durations use tokens. ([Emil Kowalski, Great animations](https://emilkowal.ski/ui/great-animations))
+- **Reduced motion.** With reduced motion on, nothing slides, bounces, or shakes. ([Emil Kowalski, Good vs great animations](https://emilkowal.ski/ui/good-vs-great-animations))
+- **Layout.** Nothing spills or scrolls sideways at 390px. Numbers that change do not move the text around them. ([Vercel, Web Interface Guidelines](https://vercel.com/design/guidelines))
+- **Shape and type.** Corners nest around the controls inside, and titles do not end with one lonely word. ([Jakub Krehel](https://jakub.kr/writing/details-that-make-interfaces-feel-better))

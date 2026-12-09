@@ -71,6 +71,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 - Use the candy hues (`grape`, `bubblegum`, `tangerine`, `lemon`, `mint`, `sky`, `cherry`) for decoration, such as medals and mascot colors. Use roles for meaning.
 - Keep `xp` (lemon) for XP and `streak` (tangerine) for streaks, so they mean the same thing everywhere.
 - Do not add colors. To rebrand, change the role tokens in CSS.
+- Keep contrast: 4.5:1 for text, and 3:1 for the focus ring (`--ring`) and the edges of controls (`--input`). Card edges (`--border`) are decoration and may stay soft. Check a new token pair before you use it.
 
 ## Shape and depth
 
@@ -78,12 +79,14 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 - Do not hardcode press depth, radii, or shadows. Use `--press-depth`, the `rounded-*` scale, and `chunky`.
 - Do not add drop shadows or gradients. Depth comes from the solid edge and the top shine.
 - Keep corners round. Do not use `rounded-none` or `rounded-sm` on Bloopy surfaces.
+- Nest corners. A surface that holds controls has the control radius plus its padding, as `Card` and `DialogContent` do: `rounded-[calc(var(--radius-lg)+1.25rem)]` with `p-5`.
 
 ## Type
 
 - Use `font-display` (Fredoka) for headings and big numbers. Use the default `font-sans` (Nunito) for everything else.
 - Use bold and extra bold weights for labels. Use semibold for body text.
 - Do not use all caps, except for small eyebrow labels above a heading.
+- Give titles `text-balance` and descriptions `text-pretty`, so a line never ends with one lonely word.
 
 ## Motion
 
@@ -107,6 +110,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 - Keep both off by default. Turn them on with `<FeedbackProvider sound haptics>` only from a setting the person controls.
 - Do not play a cue on page load or on scroll. Play cues only in response to what the person does.
 - Use the built-in cues. Components already play them, so do not call `play()` from a `Button`'s `onClick` as well.
+- Give a custom pressable element `usePress`. On touch screens it plays the cue when the finger lifts, so a scroll that starts on the element stays silent.
 
 ## Touch and layout
 
@@ -125,6 +129,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 - Label groups (`RadioGroup`, `ChoiceGroup`) with `aria-labelledby` or `aria-label`.
 - Pass `label` to a `Mascot` that means something, and leave it out when it is decoration.
 - Do not rely on color alone. A wrong answer also shakes and says "Not quite".
+- Use the `focus-ring` utility for focus. The ring shows at once. Do not give a utility that sits next to `chunky` a `transition-property`, because the last one wins and the press stops animating.
 
 ## Writing
 
