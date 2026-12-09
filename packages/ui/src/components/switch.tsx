@@ -54,7 +54,9 @@ export const Switch = ({
           "data-checked:translate-x-6",
           // Stretch from 24px to 28px toward the middle while pressed. Scale and translate keep the
           // animation on the compositor, where a width change would lay out the page each frame.
-          "group-data-pressed/switch:translate-x-0.5 group-data-pressed/switch:scale-x-[1.1667] group-data-pressed/switch:data-checked:translate-x-5.5"
+          "group-data-pressed/switch:translate-x-0.5 group-data-pressed/switch:scale-x-[1.1667] group-data-pressed/switch:data-checked:translate-x-5.5",
+          // In a right-to-left layout the thumb starts on the right, so it moves the other way.
+          "rtl:group-data-pressed/switch:-translate-x-0.5 rtl:data-checked:-translate-x-6 rtl:group-data-pressed/switch:data-checked:-translate-x-5.5"
         )}
       />
     </BaseSwitch.Root>

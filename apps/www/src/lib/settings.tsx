@@ -1,6 +1,8 @@
 import { createContext, use, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 
+import { DirectionProvider } from "@/components/ui/direction";
+import type { Direction } from "@/components/ui/direction";
 import { FeedbackProvider } from "@/lib/feedback";
 
 type ThemeSetting = "light" | "dark" | "system";
@@ -12,6 +14,8 @@ interface Settings {
   setSound: (sound: boolean) => void;
   haptics: boolean;
   setHaptics: (haptics: boolean) => void;
+  direction: Direction;
+  setDirection: (direction: Direction) => void;
 }
 
 const SettingsContext = createContext<Settings | undefined>(undefined);
@@ -41,11 +45,23 @@ const readTheme = (): ThemeSetting => {
 
 const prefersDark = () => window.matchMedia("(prefers-color-scheme: dark)");
 
-/** The site settings: color theme, sound, and haptics. It also turns on Bloopy feedback. */
+/**
+ * The site settings: color theme, sound, haptics, and reading direction. It also turns on Bloopy
+ * feedback and gives Bloopy components the direction.
+ */
 export const SettingsProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setTheme] = useState(readTheme);
   const [sound, setSound] = useState(() => read("sound") === "on");
   const [haptics, setHaptics] = useState(() => read("haptics") !== "off");
+
+  const [direction, setDirection] = useState<Direction>(() =>
+    read("direction") === "rtl" ? "rtl" : "ltr"
+  );
+
+  // The html element carries `dir`, so popups that render outside the app mirror too.
+  useEffect(() => {
+    document.documentElement.dir = direction;
+  }, [direction]);
 
   useEffect(() => {
     const media = prefersDark();
@@ -66,7 +82,14 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
 
   const value = useMemo<Settings>(
     () => ({
+      direction,
       haptics,
+      setDirection: (next) => {
+        // Flip the page before React renders, so tab indicators measure the mirrored layout.
+        document.documentElement.dir = next;
+        setDirection(next);
+        write("direction", next);
+      },
       setHaptics: (next) => {
         setHaptics(next);
         write("haptics", next ? "on" : "off");
@@ -82,14 +105,16 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
       sound,
       theme,
     }),
-    [theme, sound, haptics]
+    [theme, sound, haptics, direction]
   );
 
   return (
     <SettingsContext value={value}>
-      <FeedbackProvider sound={sound} haptics={haptics}>
-        {children}
-      </FeedbackProvider>
+      <DirectionProvider direction={direction}>
+        <FeedbackProvider sound={sound} haptics={haptics}>
+          {children}
+        </FeedbackProvider>
+      </DirectionProvider>
     </SettingsContext>
   );
 };

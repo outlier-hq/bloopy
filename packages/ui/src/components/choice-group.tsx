@@ -49,7 +49,7 @@ export const Choice = ({
       value={value}
       data-status={status}
       className={cn(
-        "group/choice chunky focus-ring border-border bg-card text-card-foreground flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-base font-bold",
+        "group/choice chunky focus-ring border-border bg-card text-card-foreground flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-3 text-start text-base font-bold",
         "hover:bg-muted [--chunky-shine:transparent]",
         "data-checked:border-primary data-checked:bg-primary-soft data-checked:text-primary-ink data-checked:[--chunky-edge:var(--primary)]",
         "data-[status=correct]:border-success-edge data-[status=correct]:bg-success-soft data-[status=correct]:text-success-ink data-[status=correct]:[--chunky-edge:var(--success-edge)]",

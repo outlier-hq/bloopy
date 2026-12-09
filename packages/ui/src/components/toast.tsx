@@ -106,7 +106,7 @@ const ToastItem = ({
         "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']"
       )}
     >
-      <BaseToast.Content className="flex items-center gap-3 overflow-hidden p-3 pr-2 transition-opacity duration-200 data-behind:opacity-0 data-expanded:opacity-100">
+      <BaseToast.Content className="flex items-center gap-3 overflow-hidden p-3 pe-2 transition-opacity duration-200 data-behind:opacity-0 data-expanded:opacity-100">
         <span
           aria-hidden="true"
           className={cn(

@@ -20,6 +20,7 @@ export const docGroups: DocGroup[] = [
       { slug: "principles", title: "Principles" },
       { slug: "theme", title: "Theme" },
       { slug: "sound-and-haptics", title: "Sound and haptics" },
+      { slug: "right-to-left", title: "Right to left" },
       { slug: "for-agents", title: "For AI agents" },
     ],
     title: "Start",
@@ -74,6 +75,10 @@ export const docGroups: DocGroup[] = [
       { slug: "mascot", title: "Mascot" },
     ],
     title: "Reward kit",
+  },
+  {
+    links: [{ slug: "lesson-complete", title: "Lesson complete" }],
+    title: "Blocks",
   },
 ];
 

@@ -21,7 +21,7 @@ const Table = ({
   <div className="border-border max-w-full overflow-x-auto rounded-xl border-2">
     <table
       className={cn(
-        "w-full border-collapse text-left text-sm",
+        "w-full border-collapse text-start text-sm",
         wide && "min-w-xl"
       )}
     >

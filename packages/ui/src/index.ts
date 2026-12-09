@@ -234,6 +234,13 @@ export { Switch } from "./components/switch.tsx";
 
 export type { SwitchProps } from "./components/switch.tsx";
 
+export { DirectionProvider, useDirection } from "./components/direction.tsx";
+
+export type {
+  Direction,
+  DirectionProviderProps,
+} from "./components/direction.tsx";
+
 export { FeedbackProvider, useFeedback } from "./lib/feedback.tsx";
 
 export type {

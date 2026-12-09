@@ -18,6 +18,7 @@
     "types": ["vite/client", "node"],
     "paths": {
       "@/components/ui/*": ["../../packages/ui/src/components/*"],
+      "@/components/*": ["../../packages/ui/src/blocks/*"],
       "@/hooks/use-press": ["../../packages/ui/src/lib/use-press.ts"],
       "@/lib/feedback": ["../../packages/ui/src/lib/feedback.tsx"],
       "@/lib/utils": ["../../packages/ui/src/lib/cn.ts"]

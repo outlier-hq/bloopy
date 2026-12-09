@@ -54,6 +54,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Add a small burst of joy | `confetti()` | `Celebration` |
 | Fill a screen or list that has nothing in it yet | `EmptyState` | A bare `Mascot` and a line of text |
 | Cheer someone on | `Mascot` | A stock illustration |
+| Show the end of a lesson | The `lesson-complete` block | A `Celebration` on top of the lesson |
 
 ## Buttons
 
@@ -119,7 +120,14 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 - Put the main action at the bottom of the screen on phones, where thumbs reach.
 - Use `Sheet` for overlays on phones and `TabBar` for app navigation.
 - Keep inputs at 16px text, so iOS does not zoom in.
-- Respect safe areas. `Sheet`, `TabBar`, and `Toaster` already do.
+- Respect safe areas. `Sheet`, `TabBar`, `Toaster`, and the `lesson-complete` block already do.
+
+## Right to left
+
+- For Arabic, Hebrew, Persian, or Urdu, set `dir="rtl"` on the `html` element and wrap the app in `DirectionProvider direction="rtl"` from `@/components/ui/direction`. Both are needed: `dir` mirrors the layout, and the provider makes arrow keys follow the reading direction.
+- Use logical classes in your own UI: `ps-4`, `me-2`, `start-0`, `end-0`, `text-start`. Not `pl-4`, `mr-2`, `left-0`, or `text-left`.
+- Flip icons that point, such as arrows, with `rtl:-scale-x-100`.
+- Keep code and other left-to-right text in an element with `dir="ltr"`.
 
 ## Accessibility
 

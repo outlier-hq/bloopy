@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { Link, usePath } from "../lib/router.tsx";
 import { useSettings } from "../lib/settings.tsx";
 import {
+  DirectionIcon,
   GitHubIcon,
   MenuIcon,
   MoonIcon,
@@ -60,6 +61,34 @@ const SoundToggle = () => {
   );
 };
 
+const DirectionToggle = () => {
+  const { direction, setDirection } = useSettings();
+  const rtl = direction === "rtl";
+
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <IconButton
+            aria-label="Right-to-left layout"
+            aria-pressed={rtl}
+            variant={rtl ? "soft" : "ghost"}
+            size="sm"
+            onClick={() => {
+              setDirection(rtl ? "ltr" : "rtl");
+            }}
+          />
+        }
+      >
+        <DirectionIcon />
+      </TooltipTrigger>
+      <TooltipContent>
+        {rtl ? "Right to left is on" : "Right to left is off"}
+      </TooltipContent>
+    </Tooltip>
+  );
+};
+
 const ThemeToggle = () => {
   const { setTheme } = useSettings();
 
@@ -93,14 +122,14 @@ const menuItem = cn(
   "justify-start"
 );
 
-/** The sticky site header: logo, links, and the sound and theme settings. */
+/** The sticky site header: logo, links, and the sound, direction, and theme settings. */
 export const SiteHeader = () => {
   const path = usePath();
 
   return (
     <header className="border-border bg-background/85 sticky top-0 z-40 border-b-2 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4">
-        <Logo className="mr-auto" />
+        <Logo className="me-auto" />
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {links.map((link) => (
             <Link
@@ -114,6 +143,7 @@ export const SiteHeader = () => {
           ))}
         </nav>
         <SoundToggle />
+        <DirectionToggle />
         <ThemeToggle />
         <span className="hidden md:inline-flex">
           <GitHubLink />

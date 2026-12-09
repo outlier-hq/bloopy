@@ -24,6 +24,7 @@ Create `packages/ui/src/components/<name>.tsx`.
 - Merge class names with `cn` from `src/lib/cn.ts`, and accept a `className` prop.
 - Give pressable parts the press with `usePress` from `src/lib/use-press.ts`. Combine its props with `mergeProps` from Base UI.
 - Play sounds and haptics through `useFeedback` from `src/lib/feedback.tsx`. Add a `cue` prop when people may want to turn the cue off. Feedback stays off until the app adds a `FeedbackProvider`.
+- Use logical sides, so the component mirrors in a right-to-left layout: `ps-4` and `pe-4`, `ms-2` and `me-2`, `start-0` and `end-0`, `text-start`, and `rounded-s-lg`, not `pl-`, `pr-`, `left-`, `right-`, or `text-left`. A `translate-x` that moves toward one side needs an `rtl:` variant that moves the other way, as in `switch.tsx`. A test in `tests/direction.test.tsx` fails on physical sides. When a physical side is on purpose, add it to that test's list with the reason.
 - Design for touch: targets at least 44px tall, and 48px for default controls. A control that looks smaller, such as a checkbox, gets the `hit-area` utility. Respect safe areas in anything fixed to the screen edge.
 - Respect reduced motion. The reduced-motion tokens shorten transitions, but they do not stop keyframe animations, because Tailwind inlines each `animate-*` value. Put `motion-reduce:animate-none`, or a calmer animation such as `motion-reduce:animate-fade`, next to every `animate-*` class that moves something. Check the component with reduced motion turned on.
 - Write a short JSDoc comment on the component and on each prop that is not obvious.
@@ -75,3 +76,14 @@ Check each item in the browser, not only in the code. Each rule names where it c
 - **Reduced motion.** With reduced motion on, nothing slides, bounces, or shakes. ([Emil Kowalski, Good vs great animations](https://emilkowal.ski/ui/good-vs-great-animations))
 - **Layout.** Nothing spills or scrolls sideways at 390px. Numbers that change do not move the text around them. ([Vercel, Web Interface Guidelines](https://vercel.com/design/guidelines))
 - **Shape and type.** Corners nest around the controls inside, and titles do not end with one lonely word. ([Jakub Krehel](https://jakub.kr/writing/details-that-make-interfaces-feel-better))
+- **Right to left.** Turn on right to left with the arrows button in the site header. The component mirrors, and arrow keys follow the reading direction. ([Base UI, Direction Provider](https://base-ui.com/react/utils/direction-provider))
+
+## Add a block
+
+A block is a whole screen built only from Bloopy components, such as `lesson-complete`. See [Distribution](distribution.md#decisions) for how it ships.
+
+1. Create `packages/ui/src/blocks/<name>.tsx`. Import components with relative paths, as components do. Do not export it from `src/index.ts`.
+2. Add a `registry:block` item to `packages/ui/registry.ts`. The registry test fails when a block is missing.
+3. Add tests in `packages/ui/tests/blocks.test.tsx`.
+4. Add a demo in `apps/www/src/demos/<name>.tsx` that imports the block from `@/components/<name>`, an entry in `apps/www/src/docs/blocks.ts`, and a link in the "Blocks" group of `apps/www/src/docs/nav.ts`. The page shows the demo in a phone frame.
+5. Check it at 390px and on desktop, in light and dark mode, and right to left.

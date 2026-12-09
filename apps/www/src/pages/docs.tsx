@@ -14,8 +14,9 @@ import { cn } from "@/lib/utils";
 import { CodeBlock, installCommand } from "../components/code-block.tsx";
 import { DemoFrame } from "../components/demo-frame.tsx";
 import { BookIcon } from "../components/icons.tsx";
-import { H1, H2, Inline, Lede, List } from "../components/prose.tsx";
+import { Code, H1, H2, Inline, Lede, List, P } from "../components/prose.tsx";
 import { ApiReference, KeyboardTable } from "../components/reference.tsx";
+import { blockDocs } from "../docs/blocks.ts";
 import { componentDocs } from "../docs/components.ts";
 import { docGroups, docLinks } from "../docs/nav.ts";
 import { Link } from "../lib/router.tsx";
@@ -163,6 +164,59 @@ const ComponentPage = ({ slug }: { slug: string }) => {
   );
 };
 
+const linkClass =
+  "focus-ring text-primary-ink rounded font-bold underline underline-offset-2";
+
+const BlockPage = ({ slug }: { slug: string }) => {
+  const doc = blockDocs.get(slug);
+  const title = docLinks.find((link) => link.slug === slug)?.title ?? slug;
+
+  if (doc === undefined) {
+    return null;
+  }
+
+  return (
+    <>
+      <header className="flex flex-col gap-3">
+        <H1>{title}</H1>
+        <Lede>
+          <Inline text={doc.lede} />
+        </Lede>
+        <a
+          href={`${import.meta.env.BASE_URL}docs/${slug}.md`}
+          className={cn(linkClass, "w-fit text-sm")}
+        >
+          View this page as Markdown
+        </a>
+      </header>
+      <DemoFrame name={doc.demo} phone />
+      <H2>Install</H2>
+      <P>
+        One command adds the screen to <Code>components/{doc.item}.tsx</Code>,
+        together with every component it uses.
+      </P>
+      <CodeBlock language="shell" code={installCommand(doc.item)} />
+      <H2>Built from</H2>
+      <ul className="flex flex-wrap gap-2">
+        {doc.uses.map((use) => (
+          <li key={use}>
+            <Link
+              to={`/docs/${use}`}
+              className={buttonStyles({ size: "sm", variant: "secondary" })}
+            >
+              {docLinks.find((link) => link.slug === use)?.title ?? use}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <H2>Use it well</H2>
+      <List items={doc.notes} />
+      <H2 id="accessibility">Accessibility</H2>
+      <List items={doc.accessibility} />
+    </>
+  );
+};
+
 const NotFound = () => (
   <header className="flex flex-col gap-3">
     <H1>Page not found</H1>
@@ -196,6 +250,8 @@ export const DocsPage = ({ slug }: { slug: string }) => {
     );
   } else if (componentDocs.has(slug)) {
     content = <ComponentPage slug={slug} />;
+  } else if (blockDocs.has(slug)) {
+    content = <BlockPage slug={slug} />;
   }
 
   return (
@@ -209,6 +265,7 @@ export const DocsPage = ({ slug }: { slug: string }) => {
           {componentDocs.has(slug) ? (
             <Badge tone="neutral">Component</Badge>
           ) : null}
+          {blockDocs.has(slug) ? <Badge tone="neutral">Block</Badge> : null}
         </div>
         {content}
         <Pager slug={slug} />

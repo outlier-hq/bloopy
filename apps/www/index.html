@@ -27,8 +27,12 @@
             matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.classList.toggle("dark", dark);
         document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        // The same for the reading direction, so the layout does not jump.
+        if (localStorage.getItem("bloopy:direction") === "rtl") {
+          document.documentElement.dir = "rtl";
+        }
       } catch {
-        // Storage is blocked. The app sets the theme when it loads.
+        // Storage is blocked. The app sets the theme and direction when it loads.
       }
     </script>
   </head>

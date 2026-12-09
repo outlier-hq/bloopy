@@ -43,7 +43,7 @@ export const DialogContent = ({
         {showClose ? (
           <BaseDialog.Close
             aria-label="Close"
-            className="focus-ring hit-area text-muted-foreground hover:bg-muted absolute top-4 right-4 flex size-10 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90"
+            className="focus-ring hit-area text-muted-foreground hover:bg-muted absolute end-4 top-4 flex size-10 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90"
           >
             <svg
               viewBox="0 0 24 24"
@@ -69,7 +69,7 @@ export const DialogTitle = ({
 }: WithClassName<ComponentProps<typeof BaseDialog.Title>>) => (
   <BaseDialog.Title
     className={cn(
-      "font-display pr-10 text-2xl leading-tight font-semibold text-balance",
+      "font-display pe-10 text-2xl leading-tight font-semibold text-balance",
       className
     )}
     {...props}

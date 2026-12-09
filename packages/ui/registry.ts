@@ -1,13 +1,19 @@
 /**
  * The source of the Bloopy shadcn registry. Each item lists the files it ships.
- * apps/www/scripts/build-registry.ts turns it into public/r/*.json. Add every new component here.
+ * apps/www/scripts/build-registry.ts turns it into public/r/*.json. Add every new component and
+ * block here.
  */
 
+/**
+ * `registry:block` is a whole screen built from Bloopy components, such as `lesson-complete`.
+ * Its source lives in `src/blocks/`, and it installs into `components/`, next to `components/ui/`.
+ */
 export type RegistryItemType =
   | "registry:theme"
   | "registry:lib"
   | "registry:hook"
-  | "registry:ui";
+  | "registry:ui"
+  | "registry:block";
 
 export interface RegistrySourceItem {
   name: string;
@@ -266,6 +272,22 @@ export const registry = {
       title: "Celebration",
       description: "A full-screen moment with confetti for big wins.",
       files: ["src/components/celebration.tsx"],
+    },
+    {
+      name: "direction",
+      type: "registry:ui",
+      title: "Direction",
+      description:
+        "DirectionProvider, which turns on right-to-left keys and layout for every component.",
+      files: ["src/components/direction.tsx"],
+    },
+    {
+      name: "lesson-complete",
+      type: "registry:block",
+      title: "Lesson complete",
+      description:
+        "A lesson-complete screen: Bloop cheers, confetti bursts, the stats count up, the XP bar fills, the streak grows, and a big Continue button waits at the bottom.",
+      files: ["src/blocks/lesson-complete.tsx"],
     },
   ],
 } satisfies { homepage: string; name: string; items: RegistrySourceItem[] };

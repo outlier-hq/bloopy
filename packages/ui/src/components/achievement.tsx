@@ -79,7 +79,7 @@ export const AchievementBadge = ({
       {unlocked ? null : (
         <span
           aria-hidden="true"
-          className="bg-card text-muted-foreground absolute right-0.5 bottom-0.5 flex size-6 items-center justify-center rounded-full shadow-[0_2px_0_0_var(--border)] [&_svg]:size-3.5"
+          className="bg-card text-muted-foreground absolute end-0.5 bottom-0.5 flex size-6 items-center justify-center rounded-full shadow-[0_2px_0_0_var(--border)] [&_svg]:size-3.5"
         >
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10Zm2.5 0h5V8a2.5 2.5 0 0 0-5 0Z" />

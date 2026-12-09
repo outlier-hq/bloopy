@@ -1,5 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
+import { cn } from "@/lib/utils";
+
 /* Chunky site icons: a 24px grid, thick round strokes. */
 
 type IconProps = ComponentProps<"svg">;
@@ -58,9 +60,17 @@ export const GitHubIcon = (props: IconProps) => (
   </svg>
 );
 
-export const ArrowRightIcon = (props: IconProps) => (
-  <Icon {...props}>
+/** Points forward: to the right, or to the left in a right-to-left layout. */
+export const ArrowRightIcon = ({ className, ...props }: IconProps) => (
+  <Icon className={cn("rtl:-scale-x-100", className)} {...props}>
     <path d="M5 12h14M13 6l6 6-6 6" />
+  </Icon>
+);
+
+/** Two arrows that point opposite ways, for the reading direction. */
+export const DirectionIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4" />
   </Icon>
 );
 
