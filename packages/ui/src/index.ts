@@ -147,6 +147,7 @@ export {
   FieldError,
   FieldLabel,
   Input,
+  Textarea,
 } from "./components/field.tsx";
 
 export type {
@@ -155,11 +156,47 @@ export type {
   FieldLabelProps,
   FieldProps,
   InputProps,
+  TextareaProps,
 } from "./components/field.tsx";
+
+export { NumberStepper } from "./components/number-stepper.tsx";
+
+export type { NumberStepperProps } from "./components/number-stepper.tsx";
 
 export { Radio, RadioGroup } from "./components/radio-group.tsx";
 
 export type { RadioGroupProps, RadioProps } from "./components/radio-group.tsx";
+
+export { Segment, SegmentedControl } from "./components/segmented-control.tsx";
+
+export type {
+  SegmentProps,
+  SegmentedControlProps,
+} from "./components/segmented-control.tsx";
+
+export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "./components/select.tsx";
+
+export type {
+  SelectContentProps,
+  SelectGroupLabelProps,
+  SelectGroupProps,
+  SelectItemProps,
+  SelectLabelProps,
+  SelectProps,
+  SelectSeparatorProps,
+  SelectTriggerProps,
+  SelectValueProps,
+} from "./components/select.tsx";
 
 export { Slider } from "./components/slider.tsx";
 

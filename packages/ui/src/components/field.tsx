@@ -76,3 +76,30 @@ export const Input = ({ className, ...props }: InputProps) => (
     {...props}
   />
 );
+
+export type TextareaProps = WithClassName<ComponentProps<"textarea">>;
+
+/**
+ * A text box for longer answers, in the same soft well as `Input`. It grows with its text up to
+ * a limit, in browsers that support `field-sizing`. Elsewhere, people can drag it taller.
+ */
+export const Textarea = ({ className, rows = 3, ...props }: TextareaProps) => (
+  <BaseField.Control
+    render={
+      <textarea
+        rows={rows}
+        className={cn(
+          "border-input bg-card text-foreground block max-h-80 min-h-28 w-full min-w-0 resize-y rounded-lg border-2 px-4 py-3 text-base leading-snug font-semibold",
+          "field-sizing-content supports-[field-sizing:content]:resize-none",
+          "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150",
+          "placeholder:text-muted-foreground/80 placeholder:font-semibold",
+          "focus:border-primary outline-none focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_var(--ring)]",
+          "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
+          "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed",
+          className
+        )}
+        {...props}
+      />
+    }
+  />
+);

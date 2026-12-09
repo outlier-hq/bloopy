@@ -1,0 +1,128 @@
+import { mergeProps } from "@base-ui/react/merge-props";
+import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
+import { useRef } from "react";
+
+import { cn } from "../lib/cn.ts";
+import { useFeedback } from "../lib/feedback.tsx";
+import { usePress } from "../lib/use-press.ts";
+import { buttonStyles } from "./button.tsx";
+
+/* Typing a number is not a step, so it plays no cue. */
+const stepReasons = new Set<string>([
+  "increment-press",
+  "decrement-press",
+  "keyboard",
+  "wheel",
+  "scrub",
+]);
+
+export type NumberStepperProps = Omit<
+  BaseNumberField.Root.Props,
+  "className" | "aria-label"
+> & {
+  className?: string;
+  /** Names the number when there is no visible label. Inside a `Field`, use `FieldLabel`. */
+  "aria-label"?: string;
+  /** The accessible name of the minus button. */
+  decrementLabel?: string;
+  /** The accessible name of the plus button. */
+  incrementLabel?: string;
+  /** Plays a tick at each step. Needs a FeedbackProvider. */
+  cue?: boolean;
+};
+
+const MinusIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={4}
+    strokeLinecap="round"
+    aria-hidden="true"
+  >
+    <path d="M5.5 12h13" />
+  </svg>
+);
+
+const PlusIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={4}
+    strokeLinecap="round"
+    aria-hidden="true"
+  >
+    <path d="M12 5.5v13M5.5 12h13" />
+  </svg>
+);
+
+/**
+ * A number with big round minus and plus buttons on each side. Each button sinks when pressed,
+ * and turns gray at `min` or `max`. Hold a button to keep stepping.
+ */
+export const NumberStepper = ({
+  className,
+  "aria-label": ariaLabel,
+  decrementLabel = "Decrease",
+  incrementLabel = "Increase",
+  cue = true,
+  onValueChange,
+  ...props
+}: NumberStepperProps) => {
+  const { play } = useFeedback();
+  const pressProps = usePress(false);
+  const lastTick = useRef(0);
+
+  const buttonClass = cn(
+    buttonStyles({ size: "icon", variant: "soft" }),
+    "touch-manipulation [&_svg]:size-5",
+    // At min or max, Base UI disables the button without data-disabled.
+    "disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed disabled:[--chunky-edge:var(--border)] disabled:[--chunky-shine:transparent]"
+  );
+
+  return (
+    <BaseNumberField.Root
+      className={cn("flex w-fit flex-col gap-2", className)}
+      onValueChange={(value, details) => {
+        // At most one tick every 40ms, so holding a button does not buzz.
+        if (
+          cue &&
+          stepReasons.has(details.reason) &&
+          details.event.timeStamp - lastTick.current > 40
+        ) {
+          lastTick.current = details.event.timeStamp;
+          play("tick");
+        }
+
+        onValueChange?.(value, details);
+      }}
+      {...props}
+    >
+      <BaseNumberField.Group className="flex items-center gap-3">
+        <BaseNumberField.Decrement
+          className={buttonClass}
+          {...mergeProps(pressProps, { "aria-label": decrementLabel })}
+        >
+          <MinusIcon />
+        </BaseNumberField.Decrement>
+        <BaseNumberField.Input
+          aria-label={ariaLabel}
+          className={cn(
+            "border-input bg-card text-foreground font-display h-12 w-20 min-w-0 rounded-lg border-2 px-2 text-center text-2xl font-semibold tabular-nums",
+            "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150",
+            "focus:border-primary outline-none focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_var(--ring)]",
+            "data-invalid:border-destructive data-invalid:bg-destructive-soft",
+            "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed"
+          )}
+        />
+        <BaseNumberField.Increment
+          className={buttonClass}
+          {...mergeProps(pressProps, { "aria-label": incrementLabel })}
+        >
+          <PlusIcon />
+        </BaseNumberField.Increment>
+      </BaseNumberField.Group>
+    </BaseNumberField.Root>
+  );
+};

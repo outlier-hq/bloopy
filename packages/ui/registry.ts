@@ -57,10 +57,34 @@ export const registry = {
     {
       name: "field",
       type: "registry:ui",
-      title: "Field and Input",
+      title: "Field, Input, and Textarea",
       description:
-        "A labeled field with a description and an error, and a text input in a soft well.",
+        "A labeled field with a description and an error, and a text input and a textarea in a soft well.",
       files: ["src/components/field.tsx"],
+    },
+    {
+      name: "select",
+      type: "registry:ui",
+      title: "Select",
+      description:
+        "A select in a soft well that opens a raised list of big options, with a check mark that pops in.",
+      files: ["src/components/select.tsx"],
+    },
+    {
+      name: "number-stepper",
+      type: "registry:ui",
+      title: "Number stepper",
+      description:
+        "A number with big chunky minus and plus buttons, and a tick at each step.",
+      files: ["src/components/number-stepper.tsx"],
+    },
+    {
+      name: "segmented-control",
+      type: "registry:ui",
+      title: "Segmented control",
+      description:
+        "A pill of segments where one is chosen, with a bubble that springs to it.",
+      files: ["src/components/segmented-control.tsx"],
     },
     {
       name: "checkbox",
