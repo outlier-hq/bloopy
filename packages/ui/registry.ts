@@ -344,6 +344,22 @@ export const registry = {
       files: ["src/components/tab-bar.tsx"],
     },
     {
+      name: "top-app-bar",
+      type: "registry:ui",
+      title: "Top app bar",
+      description:
+        "The bar at the top of a phone screen, with a back button, a title, and actions. It shows an edge once content scrolls under it.",
+      files: ["src/components/top-app-bar.tsx"],
+    },
+    {
+      name: "fab",
+      type: "registry:ui",
+      title: "Floating action button",
+      description:
+        "One big round button for the main action of a screen. It floats above the content and keeps clear of the home indicator.",
+      files: ["src/components/fab.tsx"],
+    },
+    {
       name: "mascot",
       type: "registry:ui",
       title: "Mascot",

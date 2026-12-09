@@ -187,6 +187,24 @@ export { TabBar, TabBarItem } from "./components/tab-bar.tsx";
 
 export type { TabBarItemProps, TabBarProps } from "./components/tab-bar.tsx";
 
+export {
+  TopAppBar,
+  TopAppBarEnd,
+  TopAppBarStart,
+  TopAppBarTitle,
+} from "./components/top-app-bar.tsx";
+
+export type {
+  TopAppBarEndProps,
+  TopAppBarProps,
+  TopAppBarStartProps,
+  TopAppBarTitleProps,
+} from "./components/top-app-bar.tsx";
+
+export { Fab } from "./components/fab.tsx";
+
+export type { FabProps } from "./components/fab.tsx";
+
 export { Tabs, TabsList, TabsPanel, TabsTab } from "./components/tabs.tsx";
 
 export type {

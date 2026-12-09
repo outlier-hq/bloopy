@@ -47,6 +47,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Name an icon control | `Tooltip` | `Popover` |
 | Show detail people read or use | `Popover` | `Tooltip` |
 | Offer extra actions behind a button, such as Share and Report | `Menu` | A `Popover` of buttons, or a `Sheet` you open only on phones |
+| Offer a few actions on one thing as an action sheet, on every screen | `Menu` with `sheet` | A `Sheet` full of `Button`s |
 | Show a list of things people open, such as messages or lessons | `List` with `ListItemButton` or `ListItemLink` | A stack of `Card`s or `Button`s |
 | Offer quick actions on a list row, such as Archive and Delete | `SwipeItem` and `SwipeAction` in a `List` | A row of small icon buttons on every row |
 | Let people load new content at the top of a feed | `PullToRefresh` | A Refresh button alone, or the browser's own pull to refresh |
@@ -54,6 +55,8 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Show a phone sheet at half height that people can drag to full | `Sheet` with `snapPoints={[0.5, 1]}` | Two sheets of different heights |
 | Confirm that something happened | `toast()` | A `Dialog` |
 | Navigate a phone app | `TabBar` and `TabBarItem` | `Tabs` |
+| Show the title of a phone screen, with Back and a few actions | `TopAppBar` | A `div` with a heading and buttons |
+| Float the one main action of a phone screen, such as New lesson | `Fab` | A fixed `Button`, or more than one `Fab` |
 | Switch between views of the same thing | `Tabs` | `TabBar` |
 | Show a status or a count | `Badge` | A small `Button` or a `Chip` |
 | Hold the place of content that is loading | `Skeleton` | A `Spinner` in the middle of an empty card |
@@ -134,10 +137,11 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 - Design for a phone first. Make targets at least 44px tall. The default controls are 48px.
 - For a control that must look smaller than 44px, such as a checkbox or a close button, add the `hit-area` utility. It grows the area people can hit to 44px on touch screens (40px with a mouse) without changing the look.
 - Put the main action at the bottom of the screen on phones, where thumbs reach.
-- Use `Sheet` for overlays on phones and `TabBar` for app navigation.
+- Use `Sheet` for overlays on phones and `TabBar` for app navigation. Put a `TopAppBar` at the top of each screen.
+- Use at most one `Fab` per screen. Above a `TabBar`, set `--fab-offset` so it does not cover the bar.
 - A gesture is a shortcut, never the only way. `SwipeAction`s are buttons in the tab order, and `PullToRefresh` has a Refresh button for the keyboard. Keep the same rule in your own gestures. See [docs/design/gestures.md](docs/design/gestures.md).
 - Keep inputs at 16px text, so iOS does not zoom in.
-- Respect safe areas. `Sheet`, `TabBar`, `Toaster`, and the `lesson-complete` block already do.
+- Respect safe areas. `Sheet`, `TabBar`, `TopAppBar`, `Fab`, `Toaster`, and the `lesson-complete` block already do.
 
 ## Right to left
 
