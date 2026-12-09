@@ -22,7 +22,15 @@ import {
   FileUpload,
   FileUploadList,
   HoldButton,
+  Indicator,
   InfiniteScroll,
+  Link,
+  PointsCounter,
+  SkipLink,
+  StatChange,
+  Timeline,
+  TimelineDot,
+  TimelineItem,
   Poll,
   PollOption,
   PollTotal,
@@ -223,6 +231,57 @@ describe(LocaleProvider, () => {
       screen.getAllByRole("navigation", { name: "Di halaman ini" }).length
     ).toBeGreaterThan(0);
     expect(screen.getByText("1.235 suara")).toBeTruthy();
+  });
+
+  it("names the links and indicators in Indonesian", () => {
+    render(
+      <Indonesian>
+        <SkipLink />
+        <Link href="https://example.com" external>
+          Pusat bantuan
+        </Link>
+        <Indicator count={3} />
+        <Indicator count={250} />
+      </Indonesian>
+    );
+
+    expect(
+      screen.getByRole("link", { name: "Langsung ke konten" })
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("link", {
+        name: /^Pusat bantuan ?\(buka di tab baru\)$/u,
+      })
+    ).toBeTruthy();
+    expect(screen.getByText("3 baru")).toBeTruthy();
+    expect(screen.getByText("Lebih dari 99 baru")).toBeTruthy();
+  });
+
+  it("names the stats, points, and timeline in Indonesian", () => {
+    render(
+      <Indonesian>
+        <PointsCounter value={1250} icon={null} cue={false} />
+        <dl>
+          <StatChange trend="down">-3 minggu ini</StatChange>
+        </dl>
+        <Timeline>
+          <TimelineItem state="done">
+            <TimelineDot />
+          </TimelineItem>
+          <TimelineItem state="upcoming">
+            <TimelineDot />
+          </TimelineItem>
+        </Timeline>
+      </Indonesian>
+    );
+
+    expect(screen.getByRole("status", { name: "1.250 poin" })).toBeTruthy();
+    expect(screen.getByRole("definition").textContent).toBe(
+      "Turun -3 minggu ini"
+    );
+    expect(
+      screen.getAllByRole("listitem").map((item) => item.textContent)
+    ).toStrictEqual(["Selesai", "Akan datang"]);
   });
 
   it("names the close button of a dialog", () => {

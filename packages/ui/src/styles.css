@@ -621,6 +621,189 @@
   }
 }
 
+/*
+ * Safe areas: the space that the notch, the rounded corners, and the home indicator take on a
+ * phone. They are 0 until the page sets `viewport-fit=cover` in its viewport meta tag.
+ * `--safe-start` and `--safe-end` follow the reading direction, so they swap in right to left.
+ * Use the variables in your own `calc()`, or the utilities below.
+ */
+@layer base {
+  html,
+  [dir="ltr"] {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-start: env(safe-area-inset-left, 0px);
+    --safe-end: env(safe-area-inset-right, 0px);
+  }
+
+  [dir="rtl"] {
+    --safe-start: env(safe-area-inset-right, 0px);
+    --safe-end: env(safe-area-inset-left, 0px);
+  }
+}
+
+/*
+ * Padding, margin, and position utilities for safe areas: `pb-safe` is the bottom inset, and
+ * `pb-safe-offset-4` is the bottom inset plus `--spacing(4)`. The sides are `p`, `px`, `py`,
+ * `pt`, `pb`, `ps`, and `pe` for padding, `mt`, `mb`, `ms`, and `me` for margin, and `inset`,
+ * `top`, `bottom`, `start`, and `end` for position.
+ */
+@utility p-safe {
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  padding-inline-start: var(--safe-start);
+  padding-inline-end: var(--safe-end);
+}
+
+@utility p-safe-offset-* {
+  padding-top: calc(var(--safe-top) + var(--spacing) * --value(number));
+  padding-bottom: calc(var(--safe-bottom) + var(--spacing) * --value(number));
+  padding-inline-start: calc(
+    var(--safe-start) + var(--spacing) * --value(number)
+  );
+  padding-inline-end: calc(var(--safe-end) + var(--spacing) * --value(number));
+}
+
+@utility px-safe {
+  padding-inline-start: var(--safe-start);
+  padding-inline-end: var(--safe-end);
+}
+
+@utility px-safe-offset-* {
+  padding-inline-start: calc(
+    var(--safe-start) + var(--spacing) * --value(number)
+  );
+  padding-inline-end: calc(var(--safe-end) + var(--spacing) * --value(number));
+}
+
+@utility py-safe {
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+@utility py-safe-offset-* {
+  padding-top: calc(var(--safe-top) + var(--spacing) * --value(number));
+  padding-bottom: calc(var(--safe-bottom) + var(--spacing) * --value(number));
+}
+
+@utility pt-safe {
+  padding-top: var(--safe-top);
+}
+
+@utility pt-safe-offset-* {
+  padding-top: calc(var(--safe-top) + var(--spacing) * --value(number));
+}
+
+@utility pb-safe {
+  padding-bottom: var(--safe-bottom);
+}
+
+@utility pb-safe-offset-* {
+  padding-bottom: calc(var(--safe-bottom) + var(--spacing) * --value(number));
+}
+
+@utility ps-safe {
+  padding-inline-start: var(--safe-start);
+}
+
+@utility ps-safe-offset-* {
+  padding-inline-start: calc(
+    var(--safe-start) + var(--spacing) * --value(number)
+  );
+}
+
+@utility pe-safe {
+  padding-inline-end: var(--safe-end);
+}
+
+@utility pe-safe-offset-* {
+  padding-inline-end: calc(var(--safe-end) + var(--spacing) * --value(number));
+}
+
+@utility mt-safe {
+  margin-top: var(--safe-top);
+}
+
+@utility mt-safe-offset-* {
+  margin-top: calc(var(--safe-top) + var(--spacing) * --value(number));
+}
+
+@utility mb-safe {
+  margin-bottom: var(--safe-bottom);
+}
+
+@utility mb-safe-offset-* {
+  margin-bottom: calc(var(--safe-bottom) + var(--spacing) * --value(number));
+}
+
+@utility ms-safe {
+  margin-inline-start: var(--safe-start);
+}
+
+@utility ms-safe-offset-* {
+  margin-inline-start: calc(
+    var(--safe-start) + var(--spacing) * --value(number)
+  );
+}
+
+@utility me-safe {
+  margin-inline-end: var(--safe-end);
+}
+
+@utility me-safe-offset-* {
+  margin-inline-end: calc(var(--safe-end) + var(--spacing) * --value(number));
+}
+
+@utility inset-safe {
+  top: var(--safe-top);
+  bottom: var(--safe-bottom);
+  inset-inline-start: var(--safe-start);
+  inset-inline-end: var(--safe-end);
+}
+
+@utility inset-safe-offset-* {
+  top: calc(var(--safe-top) + var(--spacing) * --value(number));
+  bottom: calc(var(--safe-bottom) + var(--spacing) * --value(number));
+  inset-inline-start: calc(
+    var(--safe-start) + var(--spacing) * --value(number)
+  );
+  inset-inline-end: calc(var(--safe-end) + var(--spacing) * --value(number));
+}
+
+@utility top-safe {
+  top: var(--safe-top);
+}
+
+@utility top-safe-offset-* {
+  top: calc(var(--safe-top) + var(--spacing) * --value(number));
+}
+
+@utility bottom-safe {
+  bottom: var(--safe-bottom);
+}
+
+@utility bottom-safe-offset-* {
+  bottom: calc(var(--safe-bottom) + var(--spacing) * --value(number));
+}
+
+@utility start-safe {
+  inset-inline-start: var(--safe-start);
+}
+
+@utility start-safe-offset-* {
+  inset-inline-start: calc(
+    var(--safe-start) + var(--spacing) * --value(number)
+  );
+}
+
+@utility end-safe {
+  inset-inline-end: var(--safe-end);
+}
+
+@utility end-safe-offset-* {
+  inset-inline-end: calc(var(--safe-end) + var(--spacing) * --value(number));
+}
+
 @media (pointer: coarse) {
   :root {
     --hit-size: 2.75rem;

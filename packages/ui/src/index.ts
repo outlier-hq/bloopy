@@ -1095,3 +1095,66 @@ export type {
   PollQuestionProps,
   PollTotalProps,
 } from "./components/poll.tsx";
+
+export { Link, linkStyles } from "./components/link.tsx";
+
+export type { LinkProps, LinkTone } from "./components/link.tsx";
+
+export { SkipLink } from "./components/skip-link.tsx";
+
+export type { SkipLinkProps } from "./components/skip-link.tsx";
+
+export { Indicator } from "./components/indicator.tsx";
+
+export type {
+  IndicatorPlacement,
+  IndicatorProps,
+  IndicatorTone,
+} from "./components/indicator.tsx";
+
+export {
+  Timeline,
+  TimelineContent,
+  TimelineDescription,
+  TimelineDot,
+  TimelineItem,
+  TimelineTime,
+  TimelineTitle,
+} from "./components/timeline.tsx";
+
+export type {
+  TimelineContentProps,
+  TimelineDescriptionProps,
+  TimelineDotProps,
+  TimelineItemProps,
+  TimelineProps,
+  TimelineState,
+  TimelineTimeProps,
+  TimelineTitleProps,
+  TimelineTone,
+} from "./components/timeline.tsx";
+
+export {
+  Stat,
+  StatChange,
+  StatGroup,
+  StatLabel,
+  StatValue,
+} from "./components/stat.tsx";
+
+export type {
+  StatChangeProps,
+  StatGroupProps,
+  StatLabelProps,
+  StatProps,
+  StatTone,
+  StatValueProps,
+} from "./components/stat.tsx";
+
+export { PointsCounter } from "./components/points-counter.tsx";
+
+export type {
+  PointsCounterColor,
+  PointsCounterProps,
+  PointsCounterTone,
+} from "./components/points-counter.tsx";

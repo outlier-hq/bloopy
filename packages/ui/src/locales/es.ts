@@ -125,12 +125,18 @@ export const esMessages: Messages = {
     value: (lives, max) => `${lives} de ${count(max, "vida", "vidas")}`,
   },
   holdButton: { hold: "Mantén pulsado" },
+  indicator: {
+    count: (value) => count(value, "nuevo", "nuevos"),
+    dot: "Nuevo",
+    overflow: (max) => `Más de ${max} nuevos`,
+  },
   infiniteScroll: {
     end: "Has llegado al final",
     loadMore: "Cargar más",
     loading: "Cargando más",
   },
   leaderboard: { unit: "XP" },
+  link: { newTab: "(se abre en una pestaña nueva)" },
   numberStepper: { decrement: "Disminuir", increment: "Aumentar" },
   otpField: {
     character: (index, length) => `Carácter ${index} de ${length}`,
@@ -150,6 +156,10 @@ export const esMessages: Messages = {
     show: "Mostrar",
     showPassword: "Mostrar contraseña",
     shown: "Tu contraseña está visible",
+  },
+  pointsCounter: {
+    label: (value, formatted) =>
+      `${formatted} ${rules.select(value) === "one" ? "punto" : "puntos"}`,
   },
   poll: {
     votes: (value, formatted) =>
@@ -172,8 +182,10 @@ export const esMessages: Messages = {
   searchInput: { clear: "Borrar búsqueda" },
   sheet: { close: "Cerrar" },
   sidebar: { label: "Principal", trigger: "Barra lateral" },
+  skipLink: { label: "Saltar al contenido" },
   slideToConfirm: { loading: "Cargando" },
   spinner: { label: "Cargando" },
+  stat: { down: "Baja", up: "Sube" },
   steps: {
     done: ", completado",
     step: (step, total) => `Paso ${step} de ${total}`,
@@ -185,6 +197,11 @@ export const esMessages: Messages = {
     goalNotMet: "Meta no cumplida",
   },
   tableOfContents: { label: "En esta página" },
+  timeline: {
+    current: "Ahora",
+    done: "Hecho",
+    upcoming: "Próximamente",
+  },
   toast: { dismiss: "Cerrar", region: "Notificaciones" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

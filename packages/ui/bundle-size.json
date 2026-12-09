@@ -176,6 +176,10 @@
       "initial": 16500,
       "lazy": 0
     },
+    "indicator": {
+      "initial": 14400,
+      "lazy": 0
+    },
     "infinite-scroll": {
       "initial": 16700,
       "lazy": 0
@@ -190,6 +194,10 @@
     },
     "leaderboard": {
       "initial": 17900,
+      "lazy": 0
+    },
+    "link": {
+      "initial": 14200,
       "lazy": 0
     },
     "list": {
@@ -234,6 +242,10 @@
     },
     "pagination": {
       "initial": 14700,
+      "lazy": 0
+    },
+    "points-counter": {
+      "initial": 14800,
       "lazy": 0
     },
     "poll": {
@@ -300,6 +312,10 @@
       "initial": 10400,
       "lazy": 0
     },
+    "skip-link": {
+      "initial": 13900,
+      "lazy": 0
+    },
     "slide-to-confirm": {
       "initial": 25300,
       "lazy": 0
@@ -314,6 +330,10 @@
     },
     "spinner": {
       "initial": 11800,
+      "lazy": 0
+    },
+    "stat": {
+      "initial": 14500,
       "lazy": 0
     },
     "steps": {
@@ -346,6 +366,10 @@
     },
     "tabs": {
       "initial": 22600,
+      "lazy": 0
+    },
+    "timeline": {
+      "initial": 15000,
       "lazy": 0
     },
     "toast": {

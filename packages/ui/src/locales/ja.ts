@@ -102,12 +102,18 @@ export const jaMessages: Messages = {
     value: (lives, max) => `ライフ${max}個中${lives}個`,
   },
   holdButton: { hold: "長押ししてください" },
+  indicator: {
+    count: (value) => `新着${value}件`,
+    dot: "新着あり",
+    overflow: (max) => `新着${max}件以上`,
+  },
   infiniteScroll: {
     end: "最後まで表示しました",
     loadMore: "さらに読み込む",
     loading: "読み込み中",
   },
   leaderboard: { unit: "XP" },
+  link: { newTab: "（新しいタブで開きます）" },
   numberStepper: { decrement: "減らす", increment: "増やす" },
   otpField: {
     character: (index, length) => `${length}文字中${index}文字目`,
@@ -128,6 +134,7 @@ export const jaMessages: Messages = {
     showPassword: "パスワードを表示",
     shown: "パスワードを表示しています",
   },
+  pointsCounter: { label: (_value, formatted) => `${formatted}ポイント` },
   poll: {
     votes: (_count, formatted) => `${formatted}票`,
     yourVote: "あなたの票",
@@ -148,8 +155,10 @@ export const jaMessages: Messages = {
   searchInput: { clear: "検索をクリア" },
   sheet: { close: "閉じる" },
   sidebar: { label: "メイン", trigger: "サイドバー" },
+  skipLink: { label: "本文へスキップ" },
   slideToConfirm: { loading: "読み込み中" },
   spinner: { label: "読み込み中" },
+  stat: { down: "減少", up: "増加" },
   steps: {
     done: "、完了",
     step: (step, total) => `${total}ステップ中${step}ステップ目`,
@@ -160,6 +169,7 @@ export const jaMessages: Messages = {
     goalNotMet: "目標未達成",
   },
   tableOfContents: { label: "このページの内容" },
+  timeline: { current: "進行中", done: "完了", upcoming: "予定" },
   toast: { dismiss: "閉じる", region: "通知" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

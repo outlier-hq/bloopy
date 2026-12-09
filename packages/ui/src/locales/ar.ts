@@ -190,12 +190,18 @@ export const arMessages: Messages = {
     value: (lives, max) => `الأرواح: ${lives} من ${max}`,
   },
   holdButton: { hold: "اضغط مطوّلًا" },
+  indicator: {
+    count: (value) => `جديد: ${value}`,
+    dot: "جديد",
+    overflow: (max) => `جديد: أكثر من ${max}`,
+  },
   infiniteScroll: {
     end: "لقد وصلت إلى النهاية",
     loadMore: "تحميل المزيد",
     loading: "جارٍ تحميل المزيد",
   },
   leaderboard: { unit: "XP" },
+  link: { newTab: "(يُفتح في علامة تبويب جديدة)" },
   numberStepper: { decrement: "إنقاص", increment: "زيادة" },
   otpField: {
     character: (index, length) => `الحرف ${index} من ${length}`,
@@ -216,6 +222,7 @@ export const arMessages: Messages = {
     showPassword: "إظهار كلمة المرور",
     shown: "كلمة المرور ظاهرة",
   },
+  pointsCounter: { label: (_value, formatted) => `النقاط: ${formatted}` },
   poll: { votes: (value) => count(value, votes), yourVote: "صوتك" },
   progressRing: {
     complete: "تحقّق الهدف",
@@ -233,8 +240,10 @@ export const arMessages: Messages = {
   searchInput: { clear: "مسح البحث" },
   sheet: { close: "إغلاق" },
   sidebar: { label: "التنقّل الرئيسي", trigger: "الشريط الجانبي" },
+  skipLink: { label: "انتقل إلى المحتوى" },
   slideToConfirm: { loading: "جارٍ التحميل" },
   spinner: { label: "جارٍ التحميل" },
+  stat: { down: "انخفاض", up: "ارتفاع" },
   steps: {
     done: "، مكتملة",
     step: (step, total) => `الخطوة ${step} من ${total}`,
@@ -246,6 +255,11 @@ export const arMessages: Messages = {
     goalNotMet: "لم يتحقّق الهدف",
   },
   tableOfContents: { label: "في هذه الصفحة" },
+  timeline: {
+    current: "الآن",
+    done: "تمّ",
+    upcoming: "قادم",
+  },
   toast: { dismiss: "إغلاق", region: "الإشعارات" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

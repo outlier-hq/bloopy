@@ -124,12 +124,18 @@ export const deMessages: Messages = {
     value: (lives, max) => `${lives} von ${max} Leben`,
   },
   holdButton: { hold: "Gedrückt halten" },
+  indicator: {
+    count: (value) => `${value} neu`,
+    dot: "Neu",
+    overflow: (max) => `Mehr als ${max} neu`,
+  },
   infiniteScroll: {
     end: "Du hast das Ende erreicht",
     loadMore: "Mehr laden",
     loading: "Lädt mehr",
   },
   leaderboard: { unit: "XP" },
+  link: { newTab: "(öffnet in neuem Tab)" },
   numberStepper: { decrement: "Verringern", increment: "Erhöhen" },
   otpField: {
     character: (index, length) => `Zeichen ${index} von ${length}`,
@@ -149,6 +155,10 @@ export const deMessages: Messages = {
     show: "Zeigen",
     showPassword: "Passwort zeigen",
     shown: "Dein Passwort ist sichtbar",
+  },
+  pointsCounter: {
+    label: (value, formatted) =>
+      `${formatted} ${rules.select(value) === "one" ? "Punkt" : "Punkte"}`,
   },
   poll: {
     votes: (value, formatted) =>
@@ -171,8 +181,10 @@ export const deMessages: Messages = {
   searchInput: { clear: "Suche leeren" },
   sheet: { close: "Schließen" },
   sidebar: { label: "Hauptnavigation", trigger: "Seitenleiste" },
+  skipLink: { label: "Zum Inhalt springen" },
   slideToConfirm: { loading: "Lädt" },
   spinner: { label: "Wird geladen" },
+  stat: { down: "Gesunken", up: "Gestiegen" },
   steps: {
     done: ", erledigt",
     step: (step, total) => `Schritt ${step} von ${total}`,
@@ -184,6 +196,11 @@ export const deMessages: Messages = {
     goalNotMet: "Ziel nicht erreicht",
   },
   tableOfContents: { label: "Auf dieser Seite" },
+  timeline: {
+    current: "Jetzt",
+    done: "Erledigt",
+    upcoming: "Demnächst",
+  },
   toast: { dismiss: "Schließen", region: "Benachrichtigungen" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

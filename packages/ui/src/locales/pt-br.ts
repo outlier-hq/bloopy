@@ -125,12 +125,18 @@ export const ptBRMessages: Messages = {
     value: (lives, max) => `${lives} de ${count(max, "vida", "vidas")}`,
   },
   holdButton: { hold: "Toque e segure" },
+  indicator: {
+    count: (value) => count(value, "novo", "novos"),
+    dot: "Novo",
+    overflow: (max) => `Mais de ${max} novos`,
+  },
   infiniteScroll: {
     end: "Você chegou ao fim",
     loadMore: "Carregar mais",
     loading: "Carregando mais",
   },
   leaderboard: { unit: "XP" },
+  link: { newTab: "(abre em uma nova aba)" },
   numberStepper: { decrement: "Diminuir", increment: "Aumentar" },
   otpField: {
     character: (index, length) => `Caractere ${index} de ${length}`,
@@ -150,6 +156,10 @@ export const ptBRMessages: Messages = {
     show: "Mostrar",
     showPassword: "Mostrar senha",
     shown: "Sua senha está visível",
+  },
+  pointsCounter: {
+    label: (value, formatted) =>
+      `${formatted} ${rules.select(value) === "one" ? "ponto" : "pontos"}`,
   },
   poll: {
     votes: (value, formatted) =>
@@ -172,8 +182,10 @@ export const ptBRMessages: Messages = {
   searchInput: { clear: "Limpar busca" },
   sheet: { close: "Fechar" },
   sidebar: { label: "Principal", trigger: "Barra lateral" },
+  skipLink: { label: "Pular para o conteúdo" },
   slideToConfirm: { loading: "Carregando" },
   spinner: { label: "Carregando" },
+  stat: { down: "Caiu", up: "Subiu" },
   steps: {
     done: ", concluída",
     step: (step, total) => `Etapa ${step} de ${total}`,
@@ -185,6 +197,11 @@ export const ptBRMessages: Messages = {
     goalNotMet: "Meta não cumprida",
   },
   tableOfContents: { label: "Nesta página" },
+  timeline: {
+    current: "Agora",
+    done: "Concluído",
+    upcoming: "Em breve",
+  },
   toast: { dismiss: "Fechar", region: "Notificações" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,
