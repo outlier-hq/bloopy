@@ -3,6 +3,34 @@
  * page lists its demos by file name.
  */
 
+/** One prop in the API reference. */
+interface PropDoc {
+  name: string;
+  /** The TypeScript type, as people write it, for example `"sm" | "md" | "lg"`. */
+  type: string;
+  /** The default value as code, for example `"md"` or `true`. Leave it out when there is none. */
+  default?: string;
+  description: string;
+}
+
+/** One part that people import, such as `Button` or `SheetContent`. */
+export interface PartDoc {
+  name: string;
+  /** What the part is for. Use it for compound components. */
+  description?: string;
+  /** The Base UI part it wraps, for example `Switch.Root`. Its props pass through. */
+  baseUi?: string;
+  /** The props that Bloopy adds or changes, and the props people need most. */
+  props: PropDoc[];
+}
+
+/** One row of the keyboard table. */
+export interface KeyDoc {
+  /** The keys, for example `Space` or `ArrowUp ArrowDown`. Separate alternatives with a space. */
+  keys: string;
+  action: string;
+}
+
 export interface ComponentDoc {
   /** One or two sentences under the title. */
   lede: string;
@@ -12,6 +40,14 @@ export interface ComponentDoc {
   demos: string[];
   /** Short rules for using the component well. */
   notes: string[];
+  /** The Base UI docs page that the passthrough props come from, for example `switch`. */
+  baseUi?: string;
+  /** The API reference: one entry for each part people import. */
+  api?: PartDoc[];
+  /** The keys that work on the component. Leave it empty when the component does not take focus. */
+  keyboard?: KeyDoc[];
+  /** What screen reader and keyboard users get, and what the app must provide. */
+  accessibility?: string[];
 }
 
 const docs = {
@@ -53,6 +89,91 @@ const docs = {
       "Pass `block` to fill the width, for example at the bottom of a phone screen.",
       "Use `buttonStyles()` to style a link as a button.",
       "The press works with touch, mouse, and keyboard (Space and Enter).",
+    ],
+    baseUi: "button",
+    api: [
+      {
+        name: "Button",
+        baseUi: "Button",
+        props: [
+          {
+            name: "variant",
+            type: '"primary" | "secondary" | "soft" | "success" | "warning" | "info" | "destructive" | "ghost"',
+            default: '"primary"',
+            description: "The color and weight of the button.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"',
+            default: '"md"',
+            description:
+              "The height, padding, and press depth. The icon sizes are round.",
+          },
+          {
+            name: "block",
+            type: "boolean",
+            default: "false",
+            description:
+              "Stretches the button to the full width of its container.",
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Turns the button gray and stops presses.",
+          },
+        ],
+      },
+      {
+        name: "IconButton",
+        description:
+          "A round button that holds only an icon. It takes every `Button` prop except `size` and `block`.",
+        props: [
+          {
+            name: "aria-label",
+            type: "string",
+            description:
+              "Required. The accessible name, because an icon alone does not say what the button does.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg"',
+            default: '"md"',
+            description: "The diameter: 40, 48, or 56 pixels.",
+          },
+        ],
+      },
+      {
+        name: "buttonStyles",
+        description:
+          "A function that returns the button classes, for an element that is not a `Button`, such as a link.",
+        props: [
+          {
+            name: "options",
+            type: "{ variant?, size?, block? }",
+            description: "The same options as the `Button` props.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Space Enter",
+        action: "Presses the button. It sinks while the key is down.",
+      },
+      { keys: "Tab", action: "Moves focus to the next control." },
+    ],
+    accessibility: [
+      "Renders a native `button` element, so screen readers announce it as a button.",
+      "A disabled button stays in the tab order with `aria-disabled` when you pass `focusableWhenDisabled`.",
+      "Give an `IconButton` an `aria-label`. TypeScript requires it.",
     ],
   },
   card: {
@@ -188,6 +309,58 @@ const docs = {
     lede: "A pill with a knob that squishes as it slides.",
     notes: [
       "Use a switch for a setting that takes effect right away. In a form that people submit, use a checkbox.",
+    ],
+    baseUi: "switch",
+    api: [
+      {
+        name: "Switch",
+        baseUi: "Switch.Root",
+        props: [
+          {
+            name: "checked",
+            type: "boolean",
+            description: "Whether the switch is on, when you control it.",
+          },
+          {
+            name: "defaultChecked",
+            type: "boolean",
+            default: "false",
+            description:
+              "Whether the switch starts on, when it controls itself.",
+          },
+          {
+            name: "onCheckedChange",
+            type: "(checked: boolean, details) => void",
+            description: "Called when the switch turns on or off.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays the toggle sound when the switch changes. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims the switch and stops changes.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description: "The field name, when the switch is part of a form.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "Space", action: "Turns the switch on or off." },
+      { keys: "Tab", action: "Moves focus to the next control." },
+    ],
+    accessibility: [
+      "Has the `switch` role, and screen readers announce whether it is on.",
+      "Give it a name: wrap it in a `label` with its text, or pass `aria-label`.",
     ],
   },
   "tab-bar": {

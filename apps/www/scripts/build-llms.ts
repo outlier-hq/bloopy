@@ -2,11 +2,15 @@
  * Writes `public/llms.txt`: a plain-text map of Bloopy for AI agents. It lists every docs page,
  * and every component with its install command and its usage rules.
  * See https://llmstxt.org.
+ *
+ * It also writes `public/docs/<slug>.md`: each component page as Markdown, with its demos, API
+ * reference, keyboard table, and accessibility notes. `llms.txt` links to these files.
  */
-import { writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { componentDocs } from "../src/docs/components.ts";
+import type { ComponentDoc } from "../src/docs/components.ts";
 import { docGroups } from "../src/docs/nav.ts";
 
 const siteUrl = (
@@ -20,6 +24,111 @@ const install = (item: string) =>
 
 const guides = docGroups[0]?.links ?? [];
 
+const publicDir = path.resolve(import.meta.dirname, "../public");
+
+const demosDir = path.resolve(import.meta.dirname, "../src/demos");
+
+/** Escapes a value for a Markdown table cell. */
+const cell = (text: string) =>
+  text.replaceAll("|", "\\|").replaceAll("\n", " ");
+
+const code = (text: string) => `\`${cell(text)}\``;
+
+const pageMarkdown = (title: string, slug: string, doc: ComponentDoc) => {
+  const lines = [
+    `# ${title}`,
+    "",
+    `> ${doc.lede}`,
+    "",
+    `Web page: ${siteUrl}/docs/${slug}`,
+    "",
+    "## Install",
+    "",
+    "```sh",
+    install(doc.item),
+    "```",
+    "",
+    "## Use it well",
+    "",
+    ...doc.notes.map((note) => `- ${note}`),
+    "",
+  ];
+
+  for (const demo of doc.demos) {
+    const source = readFileSync(path.join(demosDir, `${demo}.tsx`), "utf-8");
+    lines.push(`## Example: ${demo}`, "", "```tsx", source.trim(), "```", "");
+  }
+
+  if (doc.api !== undefined) {
+    lines.push("## API reference", "");
+
+    for (const part of doc.api) {
+      lines.push(`### ${part.name}`, "");
+
+      if (part.description !== undefined) {
+        lines.push(part.description, "");
+      }
+
+      if (part.props.length > 0) {
+        lines.push(
+          "| Prop | Type | Default | Description |",
+          "| --- | --- | --- | --- |",
+          ...part.props.map(
+            (prop) =>
+              `| ${code(prop.name)} | ${code(prop.type)} | ${prop.default === undefined ? "-" : code(prop.default)} | ${cell(prop.description)} |`
+          ),
+          ""
+        );
+      }
+
+      if (part.baseUi !== undefined && doc.baseUi !== undefined) {
+        lines.push(
+          `It also takes every prop of Base UI [\`${part.baseUi}\`](https://base-ui.com/react/components/${doc.baseUi}).`,
+          ""
+        );
+      }
+    }
+  }
+
+  if (doc.keyboard !== undefined && doc.keyboard.length > 0) {
+    lines.push(
+      "## Keyboard",
+      "",
+      "| Key | Action |",
+      "| --- | --- |",
+      ...doc.keyboard.map(
+        (row) =>
+          `| ${row.keys.split(" ").map(code).join(" ")} | ${cell(row.action)} |`
+      ),
+      ""
+    );
+  }
+
+  if (doc.accessibility !== undefined) {
+    lines.push(
+      "## Accessibility",
+      "",
+      ...doc.accessibility.map((note) => `- ${note}`),
+      ""
+    );
+  }
+
+  return lines.join("\n");
+};
+
+mkdirSync(path.join(publicDir, "docs"), { recursive: true });
+
+for (const link of docGroups.flatMap((group) => group.links)) {
+  const doc = componentDocs.get(link.slug);
+
+  if (doc !== undefined) {
+    writeFileSync(
+      path.join(publicDir, "docs", `${link.slug}.md`),
+      pageMarkdown(link.title, link.slug, doc)
+    );
+  }
+}
+
 const components = docGroups.slice(1).flatMap((group) => [
   `\n### ${group.title}\n`,
   ...group.links.flatMap((link) => {
@@ -30,7 +139,7 @@ const components = docGroups.slice(1).flatMap((group) => [
     }
 
     return [
-      `#### [${link.title}](${siteUrl}/docs/${link.slug})\n`,
+      `#### [${link.title}](${siteUrl}/docs/${link.slug}.md)\n`,
       doc.lede,
       "",
       `Install: \`${install(doc.item)}\``,
@@ -61,6 +170,8 @@ const text = [
   "",
   "## Docs",
   "",
+  "Each component link below opens its docs page as Markdown, with examples, the API reference, keyboard keys, and accessibility notes. Drop `.md` from the link for the web page.",
+  "",
   `- [DESIGN.md](${repo}/blob/main/DESIGN.md): the full style rules. Read it before you build UI with Bloopy.`,
   ...guides.map((link) => `- [${link.title}](${siteUrl}/docs/${link.slug})`),
   `- [Registry index](${siteUrl}/r/registry.json): every registry item, for the shadcn CLI and MCP server.`,
@@ -74,6 +185,6 @@ const text = [
   "",
 ].join("\n");
 
-writeFileSync(path.resolve(import.meta.dirname, "../public/llms.txt"), text);
+writeFileSync(path.join(publicDir, "llms.txt"), text);
 
-console.log(`Wrote llms.txt for ${siteUrl}.`);
+console.log(`Wrote llms.txt and the Markdown pages for ${siteUrl}.`);
