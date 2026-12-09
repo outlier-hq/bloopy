@@ -1,5 +1,27 @@
 # @bloopy/ui
 
+## 0.5.0
+
+### Minor Changes
+
+- [#33](https://github.com/outlier-hq/bloopy/pull/33) [`357ebe0`](https://github.com/outlier-hq/bloopy/commit/357ebe02a60b5d18c123d565f3641f4cab9c0538) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add List, Swipe actions, and Pull to refresh, the first gestures in Bloopy.
+
+  - **List**: `List`, `ListItem`, `ListItemButton`, `ListItemLink`, `ListItemStart`, `ListItemContent`, `ListItemTitle`, `ListItemDescription`, and `ListItemEnd`. Chunky rows for an inbox, a list of lessons, or settings. `variant="grouped"` puts the rows in one card, and a pressed row tints and its content sinks a little. `variant="separate"` makes each row a chunky tile that sinks into its edge. Rows are at least 64px tall.
+  - **Swipe actions**: `SwipeItem`, `SwipeItemContent`, `SwipeActions`, and `SwipeAction`. Swipe a list row toward the start to show its `end` actions, or toward the end to show its `start` actions. Both mirror right to left. The row follows the finger, resists past its actions, and springs to the nearest rest point, with the speed of a flick taken into account. A tick plays at the point where the row opens. A vertical move scrolls as usual. The actions are buttons in the tab order: focusing one opens its side, Escape closes the row, and screen readers read the actions next to the row. One row stays open at a time in a `List`.
+  - **Pull to refresh**: `PullToRefresh`. A scroll area that people pull down from the top to load new content. A ring fills to the threshold, a tick plays, and a release springs the content to a spinner while `onRefresh` runs, then a pop plays. It uses `overscroll-behavior: contain` and cancels the touch while pulling, so the browser's own pull to refresh does not run as well. Keyboard and screen reader users get a Refresh button that shows on focus, `aria-busy`, and a live region. With reduced motion, the content stays still and the indicator shows in place.
+  - **Docs**: `docs/design/gestures.md` records the gesture design: thresholds, springs, cancelling, and scrolling.
+
+- [#31](https://github.com/outlier-hq/bloopy/pull/31) [`c00b188`](https://github.com/outlier-hq/bloopy/commit/c00b188cb953eb7c244e5ee5b472eb2d03df7a1c) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add Combobox.
+
+  - **Combobox**: an input that filters a long list as people type, such as a list of countries. The input sits in the same soft well as `Input`, with a clear button and a chunky chevron that sinks when pressed. The list is a raised card of big 48px options, with a check mark that pops in and a friendly message when nothing matches. It stays a dropdown on phones, because the on-screen keyboard leaves no room for a sheet. Parts: `Combobox`, `ComboboxInput`, `ComboboxContent`, `ComboboxList`, `ComboboxItem`, `ComboboxEmpty`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxCollection`, and `ComboboxSeparator`. Pass `multiple` and use `ComboboxChips`, `ComboboxChip`, `ComboboxChipsInput`, and `ComboboxValue` to pick several options, shown as chips that pop in. It plays a pop when the value changes. Built on Base UI Combobox.
+
+- [#32](https://github.com/outlier-hq/bloopy/pull/32) [`bd11abe`](https://github.com/outlier-hq/bloopy/commit/bd11abe8220d5ab1f2f66e3ecd86ae9c2a1b6b98) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add Calendar and Date picker.
+
+  - **Calendar**: `Calendar`. A month of big round 44px days, built on DayPicker (`react-day-picker` 10), which gives the grid its keyboard support and screen reader names. Each day sinks when pressed and plays the pop cue. The picked day pops up as a raised primary bubble, and today has a soft tint. The month buttons are chunky and sink when pressed, and the month name uses the display font. It supports `mode="single"`, `"multiple"`, and `"range"`, with a soft band behind a range. It reads the direction from `DirectionProvider`, so the arrows and the arrow keys mirror in right-to-left text. With reduced motion, the picked day appears without the pop.
+  - **Date picker**: `DatePicker`. A field in the same soft well as `Select`, with a chunky calendar button. It opens the calendar in a popover on a desktop and in a bottom sheet with a title on a phone. Pass `sheet` to choose the look yourself. Picking a day closes the calendar and plays the pop cue (`cue={false}` turns it off). It takes `value`, `defaultValue`, and `onValueChange`, a `placeholder`, `disabled`, `locale` and `formatOptions` for `Intl.DateTimeFormat`, `calendarProps`, and a `name` that submits the date as `YYYY-MM-DD`. In a `Field`, `FieldLabel` names it, and screen readers hear the label and the date.
+  - **useSheetQuery**: the phone check that `Menu` uses is now a shared hook, `useSheetQuery` (registry item `use-sheet-query`). Menu works as before.
+  - **Dependency**: the `calendar` registry item installs `react-day-picker`. See ADR-0004.
+
 ## 0.4.0
 
 ### Minor Changes
