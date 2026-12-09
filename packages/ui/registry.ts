@@ -189,6 +189,14 @@ export const registry = {
       files: ["src/components/dialog.tsx"],
     },
     {
+      name: "alert-dialog",
+      type: "registry:ui",
+      title: "Alert dialog",
+      description:
+        "A dialog that asks people to confirm an action they cannot undo, such as quitting a lesson.",
+      files: ["src/components/alert-dialog.tsx"],
+    },
+    {
       name: "sheet",
       type: "registry:ui",
       title: "Sheet",
@@ -215,6 +223,14 @@ export const registry = {
       title: "Popover",
       description: "A card bubble of extra content.",
       files: ["src/components/popover.tsx"],
+    },
+    {
+      name: "menu",
+      type: "registry:ui",
+      title: "Menu",
+      description:
+        "A list of big pressable actions. It drops down on a desktop and slides up as a bottom sheet on a phone.",
+      files: ["src/components/menu.tsx"],
     },
     {
       name: "tab-bar",

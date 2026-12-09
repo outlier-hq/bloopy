@@ -57,10 +57,12 @@ export const docGroups: DocGroup[] = [
   {
     links: [
       { slug: "dialog", title: "Dialog" },
+      { slug: "alert-dialog", title: "Alert dialog" },
       { slug: "sheet", title: "Sheet" },
       { slug: "toast", title: "Toast" },
       { slug: "tooltip", title: "Tooltip" },
       { slug: "popover", title: "Popover" },
+      { slug: "menu", title: "Menu" },
     ],
     title: "Overlays",
   },

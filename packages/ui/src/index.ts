@@ -98,6 +98,18 @@ export type {
 } from "./components/choice-group.tsx";
 
 export {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "./components/alert-dialog.tsx";
+
+export type { AlertDialogContentProps } from "./components/alert-dialog.tsx";
+
+export {
   Dialog,
   DialogClose,
   DialogContent,
@@ -108,6 +120,27 @@ export {
 } from "./components/dialog.tsx";
 
 export type { DialogContentProps } from "./components/dialog.tsx";
+
+export {
+  Menu,
+  MenuContent,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "./components/menu.tsx";
+
+export type {
+  MenuContentProps,
+  MenuGroupLabelProps,
+  MenuGroupProps,
+  MenuItemProps,
+  MenuItemVariant,
+  MenuProps,
+  MenuSeparatorProps,
+  MenuTriggerProps,
+} from "./components/menu.tsx";
 
 export {
   Popover,
