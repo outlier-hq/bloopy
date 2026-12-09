@@ -45,6 +45,8 @@ export const docGroups: DocGroup[] = [
       { slug: "combobox", title: "Combobox" },
       { slug: "autocomplete", title: "Autocomplete" },
       { slug: "date-picker", title: "Date picker" },
+      { slug: "date-field", title: "Date field" },
+      { slug: "time-picker", title: "Time picker" },
       { slug: "calendar", title: "Calendar" },
       { slug: "file-upload", title: "File upload" },
       { slug: "color-picker", title: "Color picker" },

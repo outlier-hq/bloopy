@@ -100,8 +100,33 @@ export const esMessages: Messages = {
       `${selected} de ${count(total, "fila seleccionada", "filas seleccionadas")}`,
     showColumns: "Mostrar columnas",
   },
-  datePicker: { placeholder: "Elige una fecha", title: "Elige una fecha" },
+  dateField: {
+    day: "Día",
+    incomplete: "Escribe el día, el mes y el año.",
+    invalid: "Escribe una fecha válida.",
+    month: "Mes",
+    tooEarly: (date) => `Escribe una fecha igual o posterior al ${date}.`,
+    tooLate: (date) => `Escribe una fecha igual o anterior al ${date}.`,
+    year: "Año",
+  },
+  datePicker: {
+    placeholder: "Elige una fecha",
+    presets: "Atajos",
+    rangeEnd: "Ahora elige el último día",
+    rangePlaceholder: "Elige las fechas",
+    rangeStart: "Elige el primer día",
+    rangeTitle: "Elige las fechas",
+    title: "Elige una fecha",
+  },
   dialog: { close: "Cerrar" },
+  fieldCount: {
+    limit: (max) =>
+      `Puedes escribir hasta ${count(max, "carácter", "caracteres")}.`,
+    over: (value) =>
+      `${rules.select(value) === "one" ? "Sobra" : "Sobran"} ${count(value, "carácter", "caracteres")}`,
+    remaining: (value) =>
+      `${rules.select(value) === "one" ? "Queda" : "Quedan"} ${count(value, "carácter", "caracteres")}`,
+  },
   fileUpload: {
     added: (name) => `Se añadió ${name}.`,
     addedMany: (value) =>
@@ -201,6 +226,14 @@ export const esMessages: Messages = {
     current: "Ahora",
     done: "Hecho",
     upcoming: "Próximamente",
+  },
+  timePicker: {
+    done: "Listo",
+    hours: "Horas",
+    minutes: "Minutos",
+    period: "a. m. o p. m.",
+    placeholder: "Elige una hora",
+    title: "Elige una hora",
   },
   toast: { dismiss: "Cerrar", region: "Notificaciones" },
   xpBar: {

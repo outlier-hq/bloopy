@@ -1,12 +1,15 @@
+"use client";
+
 import { Field as BaseField } from "@base-ui/react/field";
-import { useId, useMemo, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import { useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import type { ReactNode, RefObject } from "react";
 import type { PropsBase } from "react-day-picker";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { useSheetQuery } from "../lib/use-sheet-query.ts";
+import { Button } from "./button.tsx";
 import { Calendar } from "./calendar.tsx";
 import { PopoverContent, Popover, PopoverTrigger } from "./popover.tsx";
 import {
@@ -34,13 +37,21 @@ export type DatePickerCalendarProps = Omit<
   "mode" | "required" | "selected" | "onSelect" | "defaultMonth"
 >;
 
-export interface DatePickerProps {
-  /** The picked date, when you control it. `null` means no date yet. */
-  value?: Date | null;
-  /** The date it starts with, when it controls itself. */
-  defaultValue?: Date | null;
-  /** Called when people pick a day. */
-  onValueChange?: (value: Date) => void;
+/** A range of days, from the first to the last. Both days count. */
+export interface DatePickerRange {
+  from: Date;
+  to: Date;
+}
+
+/** A ready-made range that people pick with one press, such as "Last 7 days". */
+export interface DatePickerPreset {
+  /** The words on the button. */
+  label: ReactNode;
+  value: DatePickerRange;
+}
+
+/** The props that a single date and a range share. */
+interface DatePickerBaseProps {
   /** Whether the calendar is open, when you control it. */
   open?: boolean;
   /** Whether the calendar starts open, when it controls itself. */
@@ -67,7 +78,10 @@ export interface DatePickerProps {
   sheet?: boolean;
   /** Plays a pop when people pick a day. Needs a FeedbackProvider. */
   cue?: boolean;
-  /** Submits the date as `YYYY-MM-DD` with a form, under this name. */
+  /**
+   * Submits the date with a form, under this name: `YYYY-MM-DD`, or `YYYY-MM-DD/YYYY-MM-DD` for
+   * a range.
+   */
   name?: string;
   /** The id of the trigger. */
   id?: string;
@@ -78,6 +92,30 @@ export interface DatePickerProps {
    * a DayPicker `locale` to translate the month and the weekdays.
    */
   calendarProps?: DatePickerCalendarProps;
+}
+
+export interface DatePickerProps extends DatePickerBaseProps {
+  /** Picks one day. Pass `"range"` to pick a first and a last day. */
+  mode?: "single";
+  /** The picked date, when you control it. `null` means no date yet. */
+  value?: Date | null;
+  /** The date it starts with, when it controls itself. */
+  defaultValue?: Date | null;
+  /** Called when people pick a day. */
+  onValueChange?: (value: Date) => void;
+}
+
+export interface DatePickerRangeProps extends DatePickerBaseProps {
+  /** Picks a first and a last day. */
+  mode: "range";
+  /** The picked range, when you control it. `null` means no range yet. */
+  value?: DatePickerRange | null;
+  /** The range it starts with, when it controls itself. */
+  defaultValue?: DatePickerRange | null;
+  /** Called when people pick the last day of a range, or a preset. */
+  onValueChange?: (value: DatePickerRange) => void;
+  /** Ranges that people pick with one press, such as "Last 7 days". They sit beside the calendar. */
+  presets?: DatePickerPreset[];
 }
 
 const defaultFormat: Intl.DateTimeFormatOptions = { dateStyle: "medium" };
@@ -208,12 +246,85 @@ const dayToFocus = (popup: HTMLElement | null) =>
   popup?.querySelector<HTMLElement>('[role="gridcell"] button[tabindex="0"]') ??
   true;
 
-/**
- * A field for picking one day. The trigger sits in the same soft well as `Input` and `Select`.
- * It opens a calendar in a popover on a desktop and in a bottom sheet on a phone. Picking a day
- * closes the calendar and plays a pop. Put it in a `Field` with a `FieldLabel` to name it.
- */
-export const DatePicker = ({
+/* Two months side by side need a wide screen: at least 768px. */
+const wideQuery = "(min-width: 768px)";
+
+const subscribeToWide = (onChange: () => void) => {
+  const query = window.matchMedia(wideQuery);
+  query.addEventListener("change", onChange);
+
+  return () => {
+    query.removeEventListener("change", onChange);
+  };
+};
+
+const getWide = () => window.matchMedia(wideQuery).matches;
+
+const getServerWide = () => true;
+
+interface PickerShellProps {
+  sheet: boolean;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: string;
+  trigger: ReactNode;
+  hiddenInput: ReactNode;
+  popupRef: RefObject<HTMLDivElement | null>;
+  children: ReactNode;
+}
+
+/* The popover on a desktop, or the bottom sheet on a phone, that holds the calendar. */
+const PickerShell = ({
+  sheet,
+  open,
+  onOpenChange,
+  title,
+  trigger,
+  hiddenInput,
+  popupRef,
+  children,
+}: PickerShellProps) => {
+  const { messages } = useLocale();
+
+  const focusDay = () => dayToFocus(popupRef.current);
+
+  if (sheet) {
+    return (
+      <Sheet open={open} onOpenChange={onOpenChange}>
+        {trigger}
+        {hiddenInput}
+        <SheetContent ref={popupRef} initialFocus={focusDay}>
+          <SheetTitle>{title}</SheetTitle>
+          <div className="mx-auto w-full max-w-sm">{children}</div>
+          {/* Swiping and the backdrop are hard to reach with a screen reader on a touch screen. */}
+          <SheetClose className="sr-only">{messages.sheet.close}</SheetClose>
+        </SheetContent>
+      </Sheet>
+    );
+  }
+
+  return (
+    <Popover open={open} onOpenChange={onOpenChange}>
+      {trigger}
+      {hiddenInput}
+      <PopoverContent
+        ref={popupRef}
+        aria-label={title}
+        initialFocus={focusDay}
+        align="start"
+        className="max-w-[calc(100vw-1rem)] p-3"
+      >
+        {children}
+      </PopoverContent>
+    </Popover>
+  );
+};
+
+const hiddenInputFor = (name: string | undefined, value: string) =>
+  name !== undefined && <input type="hidden" name={name} value={value} />;
+
+/* One day: the original date picker. */
+const SingleDatePicker = ({
   value: valueProp,
   defaultValue = null,
   onValueChange,
@@ -239,7 +350,6 @@ export const DatePicker = ({
   const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
   const { locale: providerLocale, messages } = useLocale();
   const locale = localeProp ?? providerLocale;
-  const title = titleProp ?? messages.datePicker.title;
 
   const placeholder =
     placeholderProp === undefined
@@ -260,64 +370,278 @@ export const DatePicker = ({
     setOpen(false);
   };
 
-  const focusDay = () => dayToFocus(popupRef.current);
   const dateString = value === null ? "" : toDateString(value);
 
-  const trigger = (
-    <DatePickerTrigger
-      sheet={asSheet}
-      id={id}
-      disabled={disabled}
-      className={className}
-      dateString={dateString}
-      label={value === null ? placeholder : format.format(value)}
-    />
-  );
-
-  const hiddenInput = name !== undefined && (
-    <input type="hidden" name={name} value={dateString} />
-  );
-
-  const calendar = (
-    <Calendar
-      {...calendarProps}
-      mode="single"
-      required
-      selected={value ?? undefined}
-      defaultMonth={value ?? undefined}
-      onSelect={pick}
-      cue={cue && "pop"}
-    />
-  );
-
-  if (asSheet) {
-    return (
-      <Sheet open={open} onOpenChange={setOpen}>
-        {trigger}
-        {hiddenInput}
-        <SheetContent ref={popupRef} initialFocus={focusDay}>
-          <SheetTitle>{title}</SheetTitle>
-          <div className="mx-auto w-full max-w-sm">{calendar}</div>
-          {/* Swiping and the backdrop are hard to reach with a screen reader on a touch screen. */}
-          <SheetClose className="sr-only">{messages.sheet.close}</SheetClose>
-        </SheetContent>
-      </Sheet>
-    );
-  }
-
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      {trigger}
-      {hiddenInput}
-      <PopoverContent
-        ref={popupRef}
-        aria-label={title}
-        initialFocus={focusDay}
-        align="start"
-        className="max-w-[calc(100vw-1rem)] p-3"
-      >
-        {calendar}
-      </PopoverContent>
-    </Popover>
+    <PickerShell
+      sheet={asSheet}
+      open={open}
+      onOpenChange={setOpen}
+      title={titleProp ?? messages.datePicker.title}
+      popupRef={popupRef}
+      hiddenInput={hiddenInputFor(name, dateString)}
+      trigger={
+        <DatePickerTrigger
+          sheet={asSheet}
+          id={id}
+          disabled={disabled}
+          className={className}
+          dateString={dateString}
+          label={value === null ? placeholder : format.format(value)}
+        />
+      }
+    >
+      <Calendar
+        {...calendarProps}
+        mode="single"
+        required
+        selected={value ?? undefined}
+        defaultMonth={value ?? undefined}
+        onSelect={pick}
+        cue={cue && "pop"}
+      />
+    </PickerShell>
   );
 };
+
+/* A range while people pick it: the first day, and then the last. */
+interface RangeDraft {
+  from: Date;
+  to?: Date;
+}
+
+const sameRange = (a: DatePickerRange | null, b: DatePickerRange) =>
+  a !== null && sameDay(a.from, b.from) && sameDay(a.to, b.to);
+
+/* The range as an ISO 8601 interval, such as `2026-03-03/2026-03-09`. */
+const toRangeString = (range: DatePickerRange | null) =>
+  range === null ? "" : `${toDateString(range.from)}/${toDateString(range.to)}`;
+
+interface RangePresetsProps {
+  presets: DatePickerPreset[];
+  value: DatePickerRange | null;
+  sheet: boolean;
+  onPick: (range: DatePickerRange) => void;
+}
+
+/* The preset ranges: a row that scrolls on a phone, and a column at the start on a desktop. */
+const RangePresets = ({ presets, value, sheet, onPick }: RangePresetsProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <div
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- A fieldset would add a border and a legend; the group only names the buttons together.
+      role="group"
+      aria-label={messages.datePicker.presets}
+      className={cn(
+        "flex gap-2",
+        sheet
+          ? "-mx-1 [scrollbar-width:none] overflow-x-auto px-1 pt-1 pb-3"
+          : "border-border flex-col border-e-2 pe-3"
+      )}
+    >
+      {presets.map((preset) => {
+        const active = sameRange(value, preset.value);
+
+        return (
+          <Button
+            key={toRangeString(preset.value)}
+            type="button"
+            size="sm"
+            variant={active ? "soft" : "ghost"}
+            aria-pressed={active}
+            className={cn("shrink-0", !sheet && "justify-start")}
+            onClick={() => {
+              onPick(preset.value);
+            }}
+          >
+            {preset.label}
+          </Button>
+        );
+      })}
+    </div>
+  );
+};
+
+interface RangeCalendarProps {
+  draft: RangeDraft | null;
+  shown: RangeDraft | null;
+  twoMonths: boolean;
+  cue: boolean;
+  calendarProps: DatePickerCalendarProps | undefined;
+  onPick: (day: Date) => void;
+}
+
+/* The calendar of a range, with a hint that says which day the next press picks. */
+const RangeCalendar = ({
+  draft,
+  shown,
+  twoMonths,
+  cue,
+  calendarProps,
+  onPick,
+}: RangeCalendarProps) => {
+  const { messages } = useLocale();
+
+  return (
+    <div className="flex flex-col gap-2">
+      {/* An `output` is a polite status, so screen readers hear the hint change. */}
+      <output className="text-muted-foreground text-center text-sm font-bold">
+        {draft === null || draft.to !== undefined
+          ? messages.datePicker.rangeStart
+          : messages.datePicker.rangeEnd}
+      </output>
+      <Calendar
+        // Two months side by side would show the days between them twice.
+        showOutsideDays={!twoMonths}
+        {...calendarProps}
+        mode="range"
+        selected={shown ?? undefined}
+        defaultMonth={shown?.from}
+        numberOfMonths={twoMonths ? 2 : 1}
+        onSelect={(_range, day) => {
+          onPick(day);
+        }}
+        classNames={{
+          months: cn(
+            "relative flex gap-6",
+            twoMonths ? "flex-row gap-8" : "flex-col"
+          ),
+          ...calendarProps?.classNames,
+        }}
+        cue={cue && "pop"}
+      />
+    </div>
+  );
+};
+
+/* A first and a last day. The calendar stays open until people pick both. */
+const RangeDatePicker = ({
+  value: valueProp,
+  defaultValue = null,
+  onValueChange,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
+  placeholder: placeholderProp,
+  title: titleProp,
+  disabled = false,
+  locale: localeProp,
+  formatOptions = defaultFormat,
+  sheet,
+  cue = true,
+  name,
+  id,
+  className,
+  calendarProps,
+  presets,
+}: DatePickerRangeProps) => {
+  const phone = useSheetQuery(sheet === undefined);
+  const asSheet = sheet ?? phone;
+  const wide = useSyncExternalStore(subscribeToWide, getWide, getServerWide);
+  const popupRef = useRef<HTMLDivElement>(null);
+  const [value, setValue] = useControllable(valueProp, defaultValue);
+  const [draft, setDraft] = useState<RangeDraft | null>(null);
+  const { locale: providerLocale, messages } = useLocale();
+  const locale = localeProp ?? providerLocale;
+
+  // Each time the calendar opens, it starts from the picked range.
+  const [open, setOpen] = useControllable(openProp, defaultOpen, (next) => {
+    setDraft(null);
+    onOpenChange?.(next);
+  });
+
+  const placeholder =
+    placeholderProp === undefined
+      ? messages.datePicker.rangePlaceholder
+      : placeholderProp;
+
+  const format = useMemo(
+    () => new Intl.DateTimeFormat(locale, formatOptions),
+    [locale, formatOptions]
+  );
+
+  const commit = (range: DatePickerRange) => {
+    if (!sameRange(value, range)) {
+      setValue(range);
+      onValueChange?.(range);
+    }
+
+    setOpen(false);
+  };
+
+  // The first press starts a range. The second ends it, in either order.
+  const pick = (day: Date) => {
+    if (draft === null || draft.to !== undefined) {
+      setDraft({ from: day });
+
+      return;
+    }
+
+    commit(
+      day < draft.from
+        ? { from: day, to: draft.from }
+        : { from: draft.from, to: day }
+    );
+  };
+
+  const shown = draft ?? value;
+  const rangeString = toRangeString(value);
+
+  return (
+    <PickerShell
+      sheet={asSheet}
+      open={open}
+      onOpenChange={setOpen}
+      title={titleProp ?? messages.datePicker.rangeTitle}
+      popupRef={popupRef}
+      hiddenInput={hiddenInputFor(name, rangeString)}
+      trigger={
+        <DatePickerTrigger
+          sheet={asSheet}
+          id={id}
+          disabled={disabled}
+          className={className}
+          dateString={rangeString}
+          label={
+            value === null
+              ? placeholder
+              : format.formatRange(value.from, value.to)
+          }
+        />
+      }
+    >
+      <div className={cn("flex gap-3", asSheet && "flex-col")}>
+        {presets !== undefined && presets.length > 0 && (
+          <RangePresets
+            presets={presets}
+            value={value}
+            sheet={asSheet}
+            onPick={commit}
+          />
+        )}
+        <RangeCalendar
+          draft={draft}
+          shown={shown}
+          twoMonths={!asSheet && wide}
+          cue={cue}
+          calendarProps={calendarProps}
+          onPick={pick}
+        />
+      </div>
+    </PickerShell>
+  );
+};
+
+/**
+ * A field for picking one day, or a range with `mode="range"`. The trigger sits in the same soft
+ * well as `Input` and `Select`. It opens a calendar in a popover on a desktop and in a bottom
+ * sheet on a phone. Picking a day, or the last day of a range, closes the calendar and plays a
+ * pop. Put it in a `Field` with a `FieldLabel` to name it.
+ */
+export const DatePicker = (props: DatePickerProps | DatePickerRangeProps) =>
+  props.mode === "range" ? (
+    <RangeDatePicker {...props} />
+  ) : (
+    <SingleDatePicker {...props} />
+  );

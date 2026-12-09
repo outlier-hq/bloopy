@@ -126,12 +126,42 @@ export interface Messages {
     /** Such as "2 of 40 rows selected". */
     selected: (selected: number, total: number) => string;
   };
+  dateField: {
+    /** The labels of the three boxes. */
+    day: string;
+    month: string;
+    year: string;
+    /** The error when some boxes are empty. */
+    incomplete: string;
+    /** The error when the boxes do not make a real date, such as February 30. */
+    invalid: string;
+    /** The error before `min`. `date` is already formatted, such as "Jan 1, 1900". */
+    tooEarly: (date: string) => string;
+    /** The error after `max`. */
+    tooLate: (date: string) => string;
+  };
   datePicker: {
     placeholder: string;
     title: string;
+    /** The trigger and the title for a range of days. */
+    rangePlaceholder: string;
+    rangeTitle: string;
+    /** The hint above the calendar while people pick a range. */
+    rangeStart: string;
+    rangeEnd: string;
+    /** The name of the group of preset ranges, such as "Last 7 days". */
+    presets: string;
   };
   dialog: {
     close: string;
+  };
+  fieldCount: {
+    /** Read with the input, such as "You can enter up to 140 characters." */
+    limit: (max: number) => string;
+    /** What screen readers hear near the limit, such as "12 characters left". */
+    remaining: (count: number) => string;
+    /** What screen readers hear past the limit, such as "3 characters too many". */
+    over: (count: number) => string;
   };
   fileUpload: {
     /** One file of a type that is not allowed, such as "notes.exe is not a type of file you can add here." */
@@ -286,6 +316,17 @@ export interface Messages {
     /** Read in the dot of an event that has not happened yet. */
     upcoming: string;
   };
+  timePicker: {
+    placeholder: string;
+    title: string;
+    /** The names of the wheels. */
+    hours: string;
+    minutes: string;
+    /** The name of the AM and PM wheel, in languages with a 12-hour clock. */
+    period: string;
+    /** The button that closes the wheels. */
+    done: string;
+  };
   toast: {
     dismiss: string;
     /** The name of the area that holds the toasts. */
@@ -399,8 +440,31 @@ export const enMessages: Messages = {
       `${selected} of ${total} ${total === 1 ? "row" : "rows"} selected`,
     showColumns: "Show columns",
   },
-  datePicker: { placeholder: "Pick a date", title: "Pick a date" },
+  dateField: {
+    day: "Day",
+    incomplete: "Enter a day, a month, and a year.",
+    invalid: "Enter a real date.",
+    month: "Month",
+    tooEarly: (date) => `Enter a date on or after ${date}.`,
+    tooLate: (date) => `Enter a date on or before ${date}.`,
+    year: "Year",
+  },
+  datePicker: {
+    placeholder: "Pick a date",
+    presets: "Quick picks",
+    rangeEnd: "Now pick the last day",
+    rangePlaceholder: "Pick dates",
+    rangeStart: "Pick the first day",
+    rangeTitle: "Pick dates",
+    title: "Pick a date",
+  },
   dialog: { close: "Close" },
+  fieldCount: {
+    limit: (max) =>
+      `You can enter up to ${plural(max, "character", "characters")}.`,
+    over: (count) => `${plural(count, "character", "characters")} too many`,
+    remaining: (count) => `${plural(count, "character", "characters")} left`,
+  },
   fileUpload: {
     added: (name) => `Added ${name}.`,
     addedMany: (count) => `Added ${count} files.`,
@@ -492,6 +556,14 @@ export const enMessages: Messages = {
   },
   tableOfContents: { label: "On this page" },
   timeline: { current: "Now", done: "Done", upcoming: "Coming up" },
+  timePicker: {
+    done: "Done",
+    hours: "Hours",
+    minutes: "Minutes",
+    period: "AM or PM",
+    placeholder: "Pick a time",
+    title: "Pick a time",
+  },
   toast: { dismiss: "Dismiss", region: "Notifications" },
   xpBar: {
     gain: (amount) => `+${amount} XP`,

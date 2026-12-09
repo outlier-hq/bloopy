@@ -99,8 +99,32 @@ export const frMessages: Messages = {
       `${count(selected, "ligne sélectionnée", "lignes sélectionnées")} sur ${total}`,
     showColumns: "Afficher les colonnes",
   },
-  datePicker: { placeholder: "Choisir une date", title: "Choisir une date" },
+  dateField: {
+    day: "Jour",
+    incomplete: "Indiquez le jour, le mois et l’année.",
+    invalid: "Indiquez une date valide.",
+    month: "Mois",
+    tooEarly: (date) => `Indiquez une date à partir du ${date}.`,
+    tooLate: (date) => `Indiquez une date jusqu’au ${date}.`,
+    year: "Année",
+  },
+  datePicker: {
+    placeholder: "Choisir une date",
+    presets: "Raccourcis",
+    rangeEnd: "Choisissez maintenant le dernier jour",
+    rangePlaceholder: "Choisir les dates",
+    rangeStart: "Choisissez le premier jour",
+    rangeTitle: "Choisir les dates",
+    title: "Choisir une date",
+  },
   dialog: { close: "Fermer" },
+  fieldCount: {
+    limit: (max) =>
+      `Vous pouvez saisir jusqu’à ${count(max, "caractère", "caractères")}.`,
+    over: (value) => count(value, "caractère en trop", "caractères en trop"),
+    remaining: (value) =>
+      count(value, "caractère restant", "caractères restants"),
+  },
   fileUpload: {
     added: (name) => `${name} ajouté.`,
     addedMany: (value) =>
@@ -199,6 +223,14 @@ export const frMessages: Messages = {
     current: "En cours",
     done: "Terminé",
     upcoming: "À venir",
+  },
+  timePicker: {
+    done: "OK",
+    hours: "Heures",
+    minutes: "Minutes",
+    period: "AM ou PM",
+    placeholder: "Choisir une heure",
+    title: "Choisir une heure",
   },
   toast: { dismiss: "Fermer", region: "Notifications" },
   xpBar: {
