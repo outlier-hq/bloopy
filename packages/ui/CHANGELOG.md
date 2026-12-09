@@ -1,5 +1,26 @@
 # @bloopy/ui
 
+## 0.11.0
+
+### Minor Changes
+
+- [#57](https://github.com/outlier-hq/bloopy/pull/57) [`4e2892e`](https://github.com/outlier-hq/bloopy/commit/4e2892e91f6d786f36d658085dddee1813ef00c4) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Make prop names consistent before 1.0. These are breaking changes:
+
+  - `PaginationLink` takes `active` instead of `isActive`.
+  - `Achievement` and `AchievementBadge` take `color` instead of `tone`, and `AchievementTone` is now `AchievementColor`. `LessonComplete` takes `achievement.color`.
+  - The `toast` type `error` is now `destructive`, and there is a new `warning` type.
+  - The `SwipeAction` variant `muted` is now `neutral`, and it is the default.
+
+  A new test checks the naming rules in "Name the props" in `docs/engineering/adding-a-component.md`.
+
+### Patch Changes
+
+- [#59](https://github.com/outlier-hq/bloopy/pull/59) [`3b0b79a`](https://github.com/outlier-hq/bloopy/commit/3b0b79a30f9a9f746cef2f6d9936ca766147766b) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - `Calendar` names each day with the number people see, such as "Sunday, November 29, 2026" instead of "Sunday, November 29th, 2026", so voice control can match it (WCAG 2.5.3, Label in Name). Pass `labels.labelDayButton` to use your own names.
+
+- [#62](https://github.com/outlier-hq/bloopy/pull/62) [`9db4421`](https://github.com/outlier-hq/bloopy/commit/9db442183a229a842f1fe60f887439dfe7bde697) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - `CarouselContent`, the scroll area of `PullToRefresh`, and the results of `LessonComplete` take keyboard focus, so people can scroll them with the arrow keys in Safari too. Safari does not let the keyboard scroll an area that has nothing focusable in it.
+
+- [#62](https://github.com/outlier-hq/bloopy/pull/62) [`9db4421`](https://github.com/outlier-hq/bloopy/commit/9db442183a229a842f1fe60f887439dfe7bde697) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Registry items name each npm dependency with the version range Bloopy is built and tested with, such as `recharts@^3.11.3`, so the shadcn CLI no longer installs a new major version that could break the component.
+
 ## 0.10.0
 
 ### Minor Changes
