@@ -63,6 +63,8 @@ export const docGroups: DocGroup[] = [
       { slug: "spinner", title: "Spinner" },
       { slug: "tabs", title: "Tabs" },
       { slug: "tab-bar", title: "Tab bar" },
+      { slug: "top-app-bar", title: "Top app bar" },
+      { slug: "fab", title: "Floating action button" },
     ],
     title: "Layout and display",
   },

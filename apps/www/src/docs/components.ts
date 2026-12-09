@@ -1828,6 +1828,64 @@ const docs = {
       "With reduced motion, Bloop stops floating and blinking.",
     ],
   },
+  fab: {
+    demos: ["fab", "fab-extended"],
+    item: "fab",
+    lede: "One big round button for the main action of a screen, such as New lesson. It floats over the content and pops in when it appears.",
+    notes: [
+      "Use one per screen, for the action people take most, such as creating something. Do not use it for Back, Settings, or a destructive action.",
+      "It floats at the bottom end of the screen and keeps clear of the home indicator. Above a `TabBar`, set `--fab-offset` to the height of the bar, for example `[--fab-offset:5.5rem]` on the screen.",
+      "Give it a label when the icon alone could mean several things. A label makes a wide pill instead of a circle.",
+      'Pass `className="absolute"` to float it inside a box with `position: relative`, such as a phone frame, instead of the whole screen.',
+      "Leave room at the end of a scrolling list, so the button does not cover the last row.",
+    ],
+    baseUi: "button",
+    api: [
+      {
+        name: "Fab",
+        baseUi: "Button",
+        description:
+          "The button. It is a Bloopy `Button` and takes its props, such as `variant`, `cue`, and `onClick`.",
+        props: [
+          {
+            name: "icon",
+            type: "ReactNode",
+            description:
+              "Required. The icon, such as a plus. It shows at 28px.",
+          },
+          {
+            name: "children",
+            type: "ReactNode",
+            description:
+              "A short label next to the icon. Without it, the button is a circle and needs an `aria-label`.",
+          },
+          {
+            name: "aria-label",
+            type: "string",
+            description:
+              "The accessible name. Required when there is no label.",
+          },
+          {
+            name: "variant",
+            type: '"primary" | "secondary" | "soft" | "success" | "warning" | "info" | "destructive" | "ghost"',
+            default: '"primary"',
+            description: "The color, as on `Button`.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter Space",
+        action: "Presses the button. It sinks while the key is down.",
+      },
+    ],
+    accessibility: [
+      "It is a native `button`. A button with only an icon must have an `aria-label`, and TypeScript asks for one.",
+      "It comes after the content in the reading order, so put it after the content in the code. Screen readers and Tab reach it where it sits in the code, not where it floats.",
+      "With reduced motion, it appears without the pop.",
+    ],
+  },
   field: {
     anatomy: `<Field>
   <FieldLabel />
@@ -2210,12 +2268,13 @@ const docs = {
     <MenuItem />
   </MenuContent>
 </Menu>`,
-    demos: ["menu", "menu-sheet"],
+    demos: ["menu", "menu-sheet", "menu-action-sheet"],
     item: "menu",
     lede: "A list of actions behind a button. It drops down on a desktop and slides up as a bottom sheet on a phone, from the same code.",
     notes: [
       "Use it for the extra actions of a screen or a card, such as Share and Report. Keep the main action on the screen as a `Button`.",
       "On a phone (a screen narrower than 640px, or a touch screen shorter than 500px) the menu is a sheet with taller items, and people swipe it down to close it. Pass `sheet` or `sheet={false}` to choose the look yourself.",
+      "For an action sheet, pass `sheet`. The menu then slides up from the bottom on every screen, as in the third example. Use it for a few actions on one thing, such as a photo.",
       "Picking an item closes the menu. Pass `closeOnClick={false}` to keep it open.",
       'Mark an item that removes or ends something with `variant="destructive"`, and put it last, after a `MenuSeparator`.',
       "Group related items in a `MenuGroup` with a `MenuGroupLabel`.",
@@ -4474,6 +4533,66 @@ const docs = {
       "Screen readers do not read the tooltip. Give the trigger an `aria-label` with the same words.",
       "Tooltips do not open on touch screens, so do not hide important information in one.",
       "With reduced motion, the tooltip appears and goes away without the pop.",
+    ],
+  },
+  "top-app-bar": {
+    anatomy: `<TopAppBar>
+  <TopAppBarStart />
+  <TopAppBarTitle />
+  <TopAppBarEnd />
+</TopAppBar>`,
+    demos: ["top-app-bar"],
+    item: "top-app-bar",
+    lede: "The bar at the top of a phone screen, with a back button, a title, and actions. It shows an edge once the content scrolls under it.",
+    notes: [
+      "Put it first on the screen. It sticks to the top of the page, or of the scroll area it is in, and keeps clear of the notch.",
+      'Put a Back or menu button in `TopAppBarStart`, and one to three actions in `TopAppBarEnd`. Use `IconButton` with `variant="ghost"`, so the bar stays calm.',
+      "Keep the title short. A long title ends with an ellipsis.",
+      "Flip a back arrow in right to left with `rtl:-scale-x-100`.",
+      "Pair it with `TabBar` at the bottom for the frame of a phone app. Use `Fab` for the main action.",
+    ],
+    api: [
+      {
+        name: "TopAppBar",
+        description:
+          "The bar. It renders a `header` and takes its props. It sets `data-scrolled` while the content under it is scrolled.",
+        props: [],
+      },
+      {
+        name: "TopAppBarStart",
+        description: "Holds the back or menu button, at the start of the bar.",
+        props: [],
+      },
+      {
+        name: "TopAppBarTitle",
+        description:
+          "The name of the screen, in the middle of the bar. It renders an `h1`.",
+        props: [
+          {
+            name: "render",
+            type: "ReactElement",
+            description:
+              "Renders another element, such as `<h2 />` when the page already has an `h1`.",
+          },
+        ],
+      },
+      {
+        name: "TopAppBarEnd",
+        description: "Holds one to three actions, at the end of the bar.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action: "Moves focus through the actions, from start to end.",
+      },
+    ],
+    accessibility: [
+      "The bar is a `header`, so screen readers list it as the banner of the page when it is not inside an `article` or `section`.",
+      "The title is a heading, so screen reader users can jump to it.",
+      "Icon buttons in the bar need an `aria-label`, such as Back or Search.",
+      "The edge fades in without movement, so it is the same with reduced motion.",
     ],
   },
   "xp-bar": {
