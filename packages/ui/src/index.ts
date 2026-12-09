@@ -48,6 +48,17 @@ export { XpBar } from "./components/xp-bar.tsx";
 
 export type { XpBarProps } from "./components/xp-bar.tsx";
 
+export { ProgressRing } from "./components/progress-ring.tsx";
+
+export type {
+  ProgressRingProps,
+  ProgressRingTone,
+} from "./components/progress-ring.tsx";
+
+export { Heart, Hearts } from "./components/hearts.tsx";
+
+export type { HeartProps, HeartsProps } from "./components/hearts.tsx";
+
 export {
   Accordion,
   AccordionItem,
@@ -156,6 +167,10 @@ export type { PopoverContentProps } from "./components/popover.tsx";
 export { Progress } from "./components/progress.tsx";
 
 export type { ProgressProps, ProgressTone } from "./components/progress.tsx";
+
+export { Steps } from "./components/steps.tsx";
+
+export type { StepsProps } from "./components/steps.tsx";
 
 export {
   Sheet,

@@ -1164,6 +1164,89 @@ const docs = {
       "With reduced motion, errors appear without the shake.",
     ],
   },
+  hearts: {
+    demos: ["hearts"],
+    item: "hearts",
+    lede: "Lives, as plump candy hearts. When a life is lost, its heart pops off and the row shakes.",
+    notes: [
+      "Use it for lives that a wrong answer costs. For progress toward a goal, use the progress ring.",
+      'Pass `variant="compact"` for one heart and the count, which fits a top bar.',
+      "It plays the error cue when a life is lost. Pass `cue={false}` when the screen already plays one for the wrong answer.",
+      "Losing the last life is a gentle moment: show a sad mascot and a clear next step, such as a refill.",
+    ],
+    baseUi: "meter",
+    api: [
+      {
+        name: "Hearts",
+        baseUi: "Meter.Root",
+        props: [
+          {
+            name: "value",
+            type: "number",
+            description: "Required. Lives left.",
+          },
+          {
+            name: "max",
+            type: "number",
+            default: "5",
+            description: "Lives when full.",
+          },
+          {
+            name: "variant",
+            type: '"row" | "compact"',
+            default: '"row"',
+            description:
+              "`row` shows one heart per life. `compact` shows one heart and the count.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md"',
+            default: '"md"',
+            description: "The size of the hearts and the count.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays the error cue when a life is lost. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "aria-label",
+            type: "string",
+            default: '"Lives"',
+            description: "The name that screen readers read.",
+          },
+          {
+            name: "getAriaValueText",
+            type: "(formattedValue: string, value: number) => string",
+            description:
+              'The value that screen readers read. By default, "3 of 5 lives". Pass it to translate the words.',
+          },
+        ],
+      },
+      {
+        name: "Heart",
+        description:
+          "The heart icon alone. It renders an `svg` that is hidden from screen readers.",
+        props: [
+          {
+            name: "filled",
+            type: "boolean",
+            default: "true",
+            description: "A full heart is candy red. An empty heart is gray.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      'Has the `meter` role, with the name "Lives" and a value such as "3 of 5 lives".',
+      "Each change is read from a polite live region that stays in the page.",
+      "Empty hearts are gray with an outline, so the count does not rely on color alone.",
+      "With reduced motion, the row does not shake, and a lost heart turns gray without popping off.",
+    ],
+  },
   mascot: {
     demos: ["mascot"],
     item: "mascot",
@@ -1714,6 +1797,85 @@ const docs = {
       "Has the `progressbar` role, with its value, minimum, and maximum.",
       "Give it a name: pass `label` for a visible label, or pass `aria-label`.",
       "With reduced motion, the fill moves without the spring.",
+    ],
+  },
+  "progress-ring": {
+    demos: ["progress-ring", "progress-ring-sizes"],
+    item: "progress-ring",
+    lede: "A chunky ring for a daily goal. The fill springs around the ring, and the middle bumps when the goal is met.",
+    notes: [
+      "Use it for a daily or weekly goal. For progress through a lesson, use the progress bar.",
+      'Put an icon or a short count in the middle, such as "12/20". Keep it short, so it fits inside the ring.',
+      "Pass `label` for a visible label under the ring, or `aria-label` when there is none.",
+      "It plays the success cue when the ring fills on screen. Pass `cue={false}` to turn it off.",
+      "Pick a `tone` that matches what the ring counts: `xp` for XP, `streak` for days.",
+    ],
+    baseUi: "progress",
+    api: [
+      {
+        name: "ProgressRing",
+        baseUi: "Progress.Root",
+        props: [
+          {
+            name: "value",
+            type: "number",
+            description: "Required. The progress toward the goal.",
+          },
+          {
+            name: "max",
+            type: "number",
+            default: "100",
+            description: "The value of a full ring: the goal.",
+          },
+          {
+            name: "tone",
+            type: '"primary" | "success" | "warning" | "info" | "xp" | "streak"',
+            default: '"primary"',
+            description: "The color of the fill.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg"',
+            default: '"md"',
+            description:
+              "64px for a top bar, 128px for a card, and 176px for a goal screen.",
+          },
+          {
+            name: "label",
+            type: "ReactNode",
+            description:
+              "A visible label under the ring. Without it, pass `aria-label`.",
+          },
+          {
+            name: "children",
+            type: "ReactNode",
+            description:
+              "Content in the middle of the ring, such as an icon or a count.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays the success cue when the ring fills. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "completeLabel",
+            type: "string",
+            default: '"Goal complete"',
+            description: "What screen readers hear when the ring fills.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      'Has the `progressbar` role, with its value, minimum, and maximum, and a value such as "12 of 20". Pass `getAriaValueText` to change the words.',
+      "Give it a name: pass `label` for a visible label, or pass `aria-label`.",
+      "Screen readers skip the content in the middle, so keep the value in the name or the value text.",
+      'When the ring fills, a polite live region says "Goal complete".',
+      "The ring fills clockwise in both left-to-right and right-to-left text, like a clock.",
+      "With reduced motion, the fill moves without the spring and the middle does not bump.",
     ],
   },
   "radio-group": {
@@ -2358,6 +2520,57 @@ const docs = {
       '`StreakWeek` is a list. Each day says "Goal met" or "Goal not met" to screen readers.',
       'Screen readers do not hear which day is today, because only a ring marks it. If it matters, use a label such as "Today".',
       "With reduced motion, the flame does not wiggle and the count does not bump.",
+    ],
+  },
+  steps: {
+    demos: ["steps"],
+    item: "steps",
+    lede: "Progress through a short flow, such as onboarding: step 2 of 4. Steps fill with a spring, and the current one stands out.",
+    notes: [
+      "Use it for a flow of two to seven screens, such as onboarding or a sign-up. For a long lesson, use the progress bar.",
+      "`step` counts from 1, so `step={2}` with `count={4}` is step 2 of 4.",
+      "Use `segments` at the top of a full screen, and `dots` for a small carousel or a sheet.",
+      "Steps only show progress. Put the Back and Next buttons in the screen.",
+      'Show the step name or "Step 2 of 4" as text too, when people need to know where they are.',
+    ],
+    api: [
+      {
+        name: "Steps",
+        description: "A row of steps. It renders an `ol` and takes its props.",
+        props: [
+          {
+            name: "count",
+            type: "number",
+            description: "Required. The number of steps.",
+          },
+          {
+            name: "step",
+            type: "number",
+            description: "Required. The current step, counted from 1.",
+          },
+          {
+            name: "variant",
+            type: '"segments" | "dots"',
+            default: '"segments"',
+            description:
+              "`segments` is a row of bars that fill up. `dots` is a row of dots where the current one grows.",
+          },
+          {
+            name: "labels",
+            type: "string[]",
+            description:
+              'A name for each step, for screen readers. Without it, each step is "Step 1 of 4".',
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      'It is a list. Name it with `aria-label`, for example "Sign-up progress".',
+      'The current step has `aria-current="step"`. Steps before it say "done".',
+      "Pass `labels` so screen readers read the name of each step.",
+      "In right-to-left text, the steps run and fill from the right.",
+      "With reduced motion, the steps fill and grow without the spring.",
     ],
   },
   switch: {

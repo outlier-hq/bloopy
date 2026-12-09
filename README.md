@@ -73,9 +73,9 @@ Read the [getting started guide](https://outlier-hq.github.io/bloopy/docs/gettin
 | Group | Components |
 | --- | --- |
 | Controls | Button, IconButton, Field and Input, Textarea, Select, Checkbox, Radio group, Switch, Slider, Number stepper, Segmented control, Choice group |
-| Layout and display | Card, Accordion, Empty state, Badge, Avatar, Progress, Tabs, Tab bar |
+| Layout and display | Card, Accordion, Empty state, Badge, Avatar, Progress, Steps, Tabs, Tab bar |
 | Overlays | Dialog, Alert dialog, Sheet (with snap points), Toast, Tooltip, Popover, Menu (a sheet on phones) |
-| Reward kit | XP bar, Streak, Number ticker, Achievement, Celebration, Confetti, Mascot |
+| Reward kit | XP bar, Progress ring, Streak, Hearts, Number ticker, Achievement, Celebration, Confetti, Mascot |
 | Blocks | Lesson complete: a whole screen built from the components above |
 | Utilities | Direction provider, for right-to-left layouts |
 

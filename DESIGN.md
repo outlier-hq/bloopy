@@ -48,9 +48,12 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Switch between views of the same thing | `Tabs` | `TabBar` |
 | Show a status or a count | `Badge` | A small `Button` |
 | Show progress through a task | `Progress` | `XpBar` |
+| Show where people are in a short flow, such as onboarding | `Steps` | `Progress` or a "2/4" `Badge` |
+| Show progress toward a daily or weekly goal | `ProgressRing` | `Progress` or `XpBar` |
 | Show experience points | `XpBar` | `Progress` |
 | Count up XP, coins, or gems after a win | `NumberTicker` | A plain number that jumps |
 | Show days in a row | `StreakCounter` and `StreakWeek` | A `Badge` with a number |
+| Show lives that a wrong answer costs | `Hearts` | A row of icons or a `Badge` with a number |
 | Show a milestone | `Achievement` or `AchievementBadge` | A `Card` with an icon |
 | Mark a big win | `Celebration` | `confetti()` with no message |
 | Add a small burst of joy | `confetti()` | `Celebration` |
@@ -72,7 +75,7 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 - Put text on a soft tint with its `-ink` token: `bg-success-soft text-success-ink`.
 - Put text on a fill with its `-foreground` token: `bg-primary text-primary-foreground`.
 - Use the candy hues (`grape`, `bubblegum`, `tangerine`, `lemon`, `mint`, `sky`, `cherry`) for decoration, such as medals and mascot colors. Use roles for meaning.
-- Keep `xp` (lemon) for XP and `streak` (tangerine) for streaks, so they mean the same thing everywhere.
+- Keep `xp` (lemon) for XP, `streak` (tangerine) for streaks, and `heart` (cherry) for lives, so they mean the same thing everywhere.
 - Do not add colors. To rebrand, change the role tokens in CSS.
 - Keep contrast: 4.5:1 for text, and 3:1 for the focus ring (`--ring`) and the edges of controls (`--input`). Card edges (`--border`) are decoration and may stay soft. Check a new token pair before you use it.
 

@@ -204,6 +204,12 @@
   --streak-soft: var(--tangerine-soft);
   --streak-ink: var(--tangerine-ink);
 
+  --heart: var(--cherry);
+  --heart-foreground: oklch(1 0 0);
+  --heart-edge: var(--cherry-edge);
+  --heart-soft: var(--cherry-soft);
+  --heart-ink: var(--cherry-ink);
+
   /* The glossy highlight at the top of a raised fill. */
   --shine: oklch(1 0 0 / 0.3);
 }
@@ -363,12 +369,18 @@
   --color-streak-edge: var(--streak-edge);
   --color-streak-soft: var(--streak-soft);
   --color-streak-ink: var(--streak-ink);
+  --color-heart: var(--heart);
+  --color-heart-foreground: var(--heart-foreground);
+  --color-heart-edge: var(--heart-edge);
+  --color-heart-soft: var(--heart-soft);
+  --color-heart-ink: var(--heart-ink);
 
   --ease-spring: var(--spring);
   --ease-spring-soft: var(--spring-soft);
   --ease-smooth: var(--smooth);
 
   --animate-pop-in: pop-in var(--duration-enter) var(--spring) both;
+  --animate-pop-out: pop-out 600ms var(--smooth) both;
   --animate-wiggle: wiggle 500ms var(--smooth) both;
   --animate-shake: shake 400ms var(--smooth) both;
   --animate-blink: blink 4s infinite;
@@ -383,6 +395,19 @@
   from {
     opacity: 0;
     scale: 0.6;
+  }
+}
+
+/* A lost heart swells, floats up a little, and fades. */
+@keyframes pop-out {
+  30% {
+    opacity: 1;
+    scale: 1.3;
+  }
+  to {
+    opacity: 0;
+    scale: 1.5;
+    translate: 0 -10px;
   }
 }
 
