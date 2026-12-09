@@ -73,7 +73,7 @@ Not in v0.1: swipe actions, a select or combobox, a date picker, React Native, a
 
 ## v0.2 scope
 
-In progress: Select, Textarea, Number stepper, and Segmented control. A combobox is still deferred.
+In progress: Select, Textarea, Number stepper, and Segmented control. A combobox is still deferred. The full proposal is section 5 of the [UI library landscape](ui-library-landscape.md).
 
 ## Business model
 
