@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ComponentProps, ReactNode } from "react";
 
 import { Achievement } from "../components/achievement.tsx";
-import type { AchievementTone } from "../components/achievement.tsx";
+import type { AchievementColor } from "../components/achievement.tsx";
 import { Button } from "../components/button.tsx";
 import { Card } from "../components/card.tsx";
 import { confetti } from "../components/confetti.ts";
@@ -31,7 +31,7 @@ export interface LessonCompleteProps extends Omit<
     title: ReactNode;
     description?: ReactNode;
     icon: ReactNode;
-    tone?: AchievementTone;
+    color?: AchievementColor;
   };
   title?: ReactNode;
   description?: ReactNode;
@@ -211,7 +211,7 @@ export const LessonComplete = ({
               title={achievement.title}
               description={achievement.description}
               icon={achievement.icon}
-              tone={achievement.tone}
+              color={achievement.color}
             />
           </Card>
         )}

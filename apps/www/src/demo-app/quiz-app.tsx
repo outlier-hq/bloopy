@@ -213,7 +213,7 @@ const Quests = ({ progress }: { progress: Progress }) => (
     <Card className="gap-5 p-4">
       <Achievement
         icon={<StarIcon />}
-        tone="lemon"
+        color="lemon"
         title="Warm up"
         description="Finish 1 lesson"
         unlocked={progress.finished >= 1}
@@ -221,7 +221,7 @@ const Quests = ({ progress }: { progress: Progress }) => (
       />
       <Achievement
         icon={<BoltIcon />}
-        tone="sky"
+        color="sky"
         title="Triple play"
         description="Finish 3 lessons"
         unlocked={progress.finished >= 3}
@@ -229,7 +229,7 @@ const Quests = ({ progress }: { progress: Progress }) => (
       />
       <Achievement
         icon={<CheckIcon />}
-        tone="mint"
+        color="mint"
         title="Sharp mind"
         description="Get a perfect lesson"
         unlocked={progress.perfect >= 1}
@@ -281,22 +281,22 @@ const Profile = ({ progress }: { progress: Progress }) => {
         <div className="flex gap-3">
           <AchievementBadge
             icon={<StarIcon />}
-            tone="lemon"
+            color="lemon"
             unlocked={progress.finished >= 1}
           />
           <AchievementBadge
             icon={<BoltIcon />}
-            tone="sky"
+            color="sky"
             unlocked={progress.finished >= 3}
           />
           <AchievementBadge
             icon={<CheckIcon />}
-            tone="mint"
+            color="mint"
             unlocked={progress.perfect >= 1}
           />
           <AchievementBadge
             icon={<TrophyIcon />}
-            tone="bubblegum"
+            color="bubblegum"
             unlocked={false}
           />
         </div>

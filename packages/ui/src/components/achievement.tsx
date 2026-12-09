@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/cn.ts";
 import { Progress } from "./progress.tsx";
 
-export type AchievementTone =
+export type AchievementColor =
   | "grape"
   | "bubblegum"
   | "tangerine"
@@ -12,7 +12,7 @@ export type AchievementTone =
   | "mint"
   | "sky";
 
-const tones: Record<AchievementTone, string> = {
+const colors: Record<AchievementColor, string> = {
   bubblegum:
     "bg-bubblegum text-candy-foreground [--chunky-edge:var(--bubblegum-edge)]",
   grape: "bg-grape text-primary-foreground [--chunky-edge:var(--grape-edge)]",
@@ -23,9 +23,10 @@ const tones: Record<AchievementTone, string> = {
     "bg-tangerine text-candy-foreground [--chunky-edge:var(--tangerine-edge)]",
 };
 
-export type AchievementBadgeProps = ComponentProps<"span"> & {
+export type AchievementBadgeProps = Omit<ComponentProps<"span">, "color"> & {
   icon: ReactNode;
-  tone?: AchievementTone;
+  /** The candy color of an unlocked medal. */
+  color?: AchievementColor;
   unlocked?: boolean;
   size?: "md" | "lg";
 };
@@ -37,7 +38,7 @@ export type AchievementBadgeProps = ComponentProps<"span"> & {
  */
 export const AchievementBadge = ({
   icon,
-  tone = "grape",
+  color = "grape",
   unlocked = true,
   size = "md",
   className,
@@ -58,7 +59,7 @@ export const AchievementBadge = ({
         "chunky-static relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[38%] [--chunky-depth:5px]",
         size === "md" ? "size-16 [&_svg]:size-8" : "size-24 [&_svg]:size-12",
         unlocked
-          ? cn(tones[tone], justUnlocked && "animate-pop-in")
+          ? cn(colors[color], justUnlocked && "animate-pop-in")
           : "bg-muted text-muted-foreground [--chunky-edge:var(--border)] [--chunky-shine:transparent]",
         className
       )}
@@ -90,11 +91,15 @@ export const AchievementBadge = ({
   );
 };
 
-export type AchievementProps = Omit<ComponentProps<"div">, "title"> & {
+export type AchievementProps = Omit<
+  ComponentProps<"div">,
+  "title" | "color"
+> & {
   title: ReactNode;
   description?: ReactNode;
   icon: ReactNode;
-  tone?: AchievementTone;
+  /** The candy color of the medal once it is unlocked. */
+  color?: AchievementColor;
   unlocked?: boolean;
   /** Progress toward a locked achievement, from 0 to 1. */
   progress?: number;
@@ -105,14 +110,14 @@ export const Achievement = ({
   title,
   description,
   icon,
-  tone,
+  color,
   unlocked = false,
   progress,
   className,
   ...props
 }: AchievementProps) => (
   <div className={cn("flex items-center gap-4", className)} {...props}>
-    <AchievementBadge icon={icon} tone={tone} unlocked={unlocked} />
+    <AchievementBadge icon={icon} color={color} unlocked={unlocked} />
     <div className="flex min-w-0 flex-1 flex-col gap-1">
       <p className="font-extrabold">
         {title}

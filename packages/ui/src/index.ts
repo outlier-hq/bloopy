@@ -13,7 +13,7 @@ export { Achievement, AchievementBadge } from "./components/achievement.tsx";
 export type {
   AchievementBadgeProps,
   AchievementProps,
-  AchievementTone,
+  AchievementColor,
 } from "./components/achievement.tsx";
 
 export { Celebration } from "./components/celebration.tsx";

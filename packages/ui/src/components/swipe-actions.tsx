@@ -610,7 +610,7 @@ const actionVariants = {
   success: "bg-success text-success-foreground",
   warning: "bg-warning text-warning-foreground",
   info: "bg-info text-info-foreground",
-  muted: "bg-muted text-foreground",
+  neutral: "bg-muted text-foreground",
 } as const;
 
 export type SwipeActionVariant = keyof typeof actionVariants;
@@ -618,7 +618,7 @@ export type SwipeActionVariant = keyof typeof actionVariants;
 export type SwipeActionProps = WithClassName<
   ComponentProps<typeof BaseButton>
 > & {
-  /** The color. Use `destructive` for Delete, `success` for Done or Archive, `muted` for quiet actions. */
+  /** The color. Use `destructive` for Delete, `success` for Done or Archive, `neutral` for quiet actions. */
   variant?: SwipeActionVariant;
   /** Closes the row after the action runs. */
   closeOnClick?: boolean;
@@ -632,7 +632,7 @@ export type SwipeActionProps = WithClassName<
  */
 export const SwipeAction = ({
   className,
-  variant = "muted",
+  variant = "neutral",
   closeOnClick = true,
   cue,
   children,
