@@ -1,0 +1,53 @@
+---
+title: Releases and deploys
+status: draft
+owner: Outlier
+updated: 2026-12-09
+---
+
+# Releases and deploys
+
+This runbook explains how a change reaches people, and what to do when a deploy goes wrong.
+
+## Two separate pipelines
+
+| Pipeline | Workflow | Runs when | Result |
+| --- | --- | --- | --- |
+| Deploy | `.github/workflows/deploy-www.yml` | Every push to `main` | The site and the shadcn registry on GitHub Pages |
+| Release | `.github/workflows/release.yml` | Every push to `main` | A version, a changelog entry, a tag, and a GitHub Release for `@bloopy/ui` |
+
+A release does not control the deploy. The registry always serves the code on `main`, released or not. So merge to `main` only what is ready for people to install.
+
+## Release a version
+
+1. Each pull request that changes `packages/ui` adds a changeset. Run `vp run changeset` and write the entry for the people who use Bloopy.
+2. Merge the pull request when CI is green. Auto-merge is off on this repository, so merge by hand.
+3. The release workflow opens a pull request named "chore: version packages", or updates it. It collects every waiting changeset.
+4. Read the version and the changelog in that pull request. CI does not run on it, because a bot opened it. Its changes are only versions and changelogs.
+5. Merge it by hand. The release workflow then tags the version (for example `@bloopy/ui@0.1.0`) and creates a GitHub Release.
+
+The `www` app is not versioned. Changesets ignores it.
+
+## Deploy
+
+The deploy needs no action. Each push to `main` builds `apps/www` with `BLOOPY_URL` set and deploys `apps/www/dist` to GitHub Pages.
+
+To deploy again without a new commit, open **Actions → Deploy www → Run workflow** on `main`.
+
+## When something goes wrong
+
+| Problem | What to do |
+| --- | --- |
+| The deploy build fails | Run `BLOOPY_URL=https://outlier-hq.github.io/bloopy vp run build` in `apps/www` to see the error. Fix it in a pull request. |
+| A broken component or page is live | Revert the change in a pull request and merge it. The deploy runs again. |
+| A bad version was released | Do not delete the tag. Fix the problem and release a new version. |
+| The deploy job fails but the build works | Run the workflow again. Check the status of GitHub Pages and Actions. |
+
+## Change the site URL
+
+The registry, `llms.txt`, and the site base path all read `BLOOPY_URL`. To move the site, change `BLOOPY_URL` in `deploy-www.yml`. Install commands that use the old URL stop working, so tell people about the move. See [ADR-0003](decision-records/0003-host-on-github-pages-for-v0-1.md).
+
+## Secrets and personal data
+
+- The deploy and the release use only the built-in `GITHUB_TOKEN`. Bloopy has no other secrets. Secrets that come later go in Infisical, never in the repository.
+- Bloopy stores no personal data. The site has no accounts, forms, or analytics, and it loads its fonts from its own files.

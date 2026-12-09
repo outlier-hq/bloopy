@@ -32,3 +32,15 @@ jobs:
         run: vp run ready
       - name: Build
         run: vp run build
+
+  secret-scan:
+    name: Secret scan
+    runs-on: ${{ vars.RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: trufflesecurity/trufflehog@v3.100.1
+        with:
+          extra_args: --exclude-paths=.github/trufflehog-exclude-paths.txt

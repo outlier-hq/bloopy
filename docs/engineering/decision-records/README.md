@@ -1,0 +1,51 @@
+---
+title: Architecture decision records
+status: draft
+owner: Outlier
+updated: 2026-12-09
+---
+
+# Architecture decision records
+
+An architecture decision record (ADR) is a short document about one important decision: its context, the decision, the alternatives, and the consequences. ADRs tell future contributors and AI agents why Bloopy works the way it does.
+
+## When to write an ADR
+
+Write an ADR when a decision:
+
+- Is hard or expensive to reverse.
+- Chooses a main technology, provider, or distribution channel.
+- Changes what Bloopy ships or where it runs.
+
+Do not write an ADR for a small, reversible decision.
+
+## How to write an ADR
+
+1. Copy an existing ADR in this directory.
+2. Name the file `NNNN-short-title.md`. `NNNN` is the next number with four digits.
+3. Fill in the field table (Status, Date, Owner, Scope, Replaces, Replaced by) and the sections Context, Decision, Alternatives considered, and Consequences.
+4. Set the status to `proposed`. Only the founder sets an ADR to `approved`.
+5. Add the ADR to the index below.
+
+Do not change the decision in an approved ADR. Write a new ADR, set the old one to `deprecated`, and link the two.
+
+## Index
+
+| Number | Title | Status | Date |
+| --- | --- | --- | --- |
+| [ADR-0001](0001-build-on-base-ui-and-tailwind.md) | Build on Base UI and Tailwind CSS v4 | `proposed` | 2026-12-09 |
+| [ADR-0002](0002-ship-as-a-shadcn-registry.md) | Ship as a shadcn registry first | `proposed` | 2026-12-09 |
+| [ADR-0003](0003-host-on-github-pages-for-v0-1.md) | Host on GitHub Pages for v0.1 | `proposed` | 2026-12-09 |
+
+ADR-0001 to ADR-0003 were written on 2026-12-09, after the decisions. They record what the [product brief](../../product/brief.md) and [Distribution](../distribution.md) already say.
+
+## Company decisions that also apply
+
+Outlier records company-wide decisions in its company repository. These apply to Bloopy and need no ADR here:
+
+| Topic | Company decision |
+| --- | --- |
+| TypeScript tooling | Vite+ (Outlier ADR-0003) |
+| Secrets | Infisical is the only secret source (Outlier ADR-0004) |
+| Releases | Changesets in every repository (CD-0044) |
+| CI runners | GitHub Actions on Blacksmith runners, with the `RUNNER` repository variable as an override (CD-0054) |

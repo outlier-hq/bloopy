@@ -96,6 +96,18 @@ vp run ready        # format, lint, types, unused code, and tests
 vp run build        # build everything
 ```
 
+To add a component, follow [Add a component](docs/engineering/adding-a-component.md).
+
+## Project
+
+| | |
+| --- | --- |
+| Owner | Outlier |
+| Hosting | GitHub Pages. Each push to `main` deploys the site and the registry. See [Releases and deploys](docs/engineering/releases.md). |
+| Releases | Changesets. Each release of `@bloopy/ui` gets a tag and a [GitHub Release](https://github.com/outlier-hq/bloopy/releases). |
+| Issues | [GitHub Issues](https://github.com/outlier-hq/bloopy/issues) for bug reports and proposals |
+| Personal data | None. The site has no accounts, forms, or analytics. |
+
 ## License
 
 [MIT](LICENSE). Made by Outlier.

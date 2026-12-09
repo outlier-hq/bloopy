@@ -20,6 +20,8 @@ updated: 2026-12-09
 | Hosting | GitHub Pages at https://outlier-hq.github.io/bloopy, deployed by [`deploy-www.yml`](../../.github/workflows/deploy-www.yml) on each push to `main`. It needs no secrets. Moving to Cloudflare with Alchemy and Infisical, like other Outlier apps, is a follow-up: it needs a Cloudflare account token in Infisical and a Secret Sync for this repository. |
 | Agents | The site serves `llms.txt`, built by [`apps/www/scripts/build-llms.ts`](../../apps/www/scripts/build-llms.ts) from the docs content. The style rules are in [`DESIGN.md`](../../DESIGN.md). |
 
+The reasons for the channel and the host are in [ADR-0002](decision-records/0002-ship-as-a-shadcn-registry.md) and [ADR-0003](decision-records/0003-host-on-github-pages-for-v0-1.md).
+
 ## The site on a static host
 
 GitHub Pages serves files only. The site build copies `index.html` to a folder for each route (such as `docs/button/index.html`) and to `404.html`, so deep links load. The base path comes from `BLOOPY_URL`, so a custom domain needs only a new `BLOOPY_URL`.
