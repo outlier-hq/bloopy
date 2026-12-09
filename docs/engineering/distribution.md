@@ -38,9 +38,47 @@ GitHub Pages serves files only. The site build copies `index.html` to a folder f
 
 ## Things we learned from the shadcn CLI
 
-Tested on 2026-12-09 with shadcn 4.24.1 in a new Vite app after `shadcn init -d`.
+The [registry smoke test](#registry-smoke-test) checks these with the shadcn version that it pins.
 
 - The CLI replaces existing CSS variables only when the item you add is a `registry:theme` or `registry:style`. A theme that arrives as a dependency only adds new variables. So people install the theme first, or install `bloopy.json`, which is a style.
 - shadcn themes set every role, such as `--primary`, again in `.dark`. Bloopy sets roles once in `:root` as aliases (`--primary: var(--grape)`). The build copies these aliases into `cssVars.dark`, so they replace the shadcn values in dark mode too.
 - `shadcn init` creates its own `button.tsx`. Adding Bloopy's button asks before it overwrites the file. Pass `--overwrite` to skip the question.
-- Tested on 2026-12-09 with the shadcn CLI from npm in a new Vite app after `shadcn init -d --base base`: adding `lesson-complete.json` created `src/components/lesson-complete.tsx`, every component it uses in `components/ui/`, `lib/feedback.tsx`, and `hooks/use-press.ts`. The app then type checked and built.
+- Adding a block, such as `lesson-complete.json`, creates `src/components/lesson-complete.tsx`, every component it uses in `components/ui/`, `lib/feedback.tsx`, and `hooks/use-press.ts`.
+- With shadcn 4.24.1, `shadcn init` writes `lib/utils.ts` as `export { cn } from "cn"`. Bloopy components import `cn` from `@/lib/utils`, so they work with this file and with the older one that uses `clsx` and `tailwind-merge`.
+- Items list their npm dependencies without versions. The shadcn CLI installs the latest version of each, so a new major release of a dependency can break an install with no change here. The weekly smoke test run finds this.
+
+## Registry smoke test
+
+[`apps/www/scripts/smoke-registry.ts`](../../apps/www/scripts/smoke-registry.ts) proves that the registry installs with the real shadcn CLI, and that the app then type checks and builds. It:
+
+1. Starts a static server for `apps/www/public` on a free local port.
+2. Builds the registry with `BLOOPY_URL` set to that server.
+3. Creates a new app with `shadcn init --template vite --base base --preset nova`, and adds the `@bloopy` namespace to its `components.json`. The app imports every file in `components/`, `hooks/`, and `lib/`, so the build resolves every import.
+4. Runs each case in its own copy of the app: `shadcn add --yes --overwrite`, then `tsc -b` and `vite build`.
+
+| Case | What it adds |
+| --- | --- |
+| `everything` | `bloopy.json`, then each block and each theme preset, by URL, as the README says. |
+| Each block alone | `@bloopy/<block>`, so one command must bring everything that the block needs. |
+| Each item alone | `@bloopy/<item>`, with `--each` only, because it takes 10 to 15 minutes. |
+
+The script pins the shadcn CLI version (now 4.24.1). To move to a new version, change it in the script, run the test, and fix what breaks. The Vite template and the npm dependencies come from npm at their latest versions, as they do for people who install Bloopy.
+
+Run it from the repository root. It needs network access to npm.
+
+```sh
+vp run smoke-registry                     # everything, and each block (about 2 minutes)
+vp run smoke-registry --each              # also each item alone
+vp run smoke-registry --only=chart,table  # only these items, each alone
+vp run smoke-registry --keep              # keep the apps in the temp folder to look at them
+vp run smoke-registry --each --jobs=2     # run 2 cases at a time (the default is 3)
+```
+
+Each case copies the app with its `node_modules`, about 270 MB. The script copies it with `cp`, which makes a copy-on-write clone on APFS (macOS), Btrfs, and XFS, so the copy takes almost no space. On other file systems, lower `--jobs` when disk space is short. Each case deletes its app when it ends, unless you pass `--keep`.
+
+On failure it prints the failed command and its output for each case, and exits with code 1. Afterwards `apps/www/public/r/` links to the local server. `vp run dev` and `vp run build` build it again.
+
+CI runs it in [`registry-smoke.yml`](../../.github/workflows/registry-smoke.yml), apart from the `Ready` job:
+
+- On pull requests that change `packages/ui`, `apps/www/scripts`, `pnpm-workspace.yaml`, or `vite.config.ts`, and on each push to `main`: everything, and each block.
+- Each Monday, and by hand from the Actions tab: also each item alone.
