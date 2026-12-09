@@ -281,6 +281,100 @@ const docs = {
       "With reduced motion, the medal appears without the pop, and the shine does not show.",
     ],
   },
+  alert: {
+    anatomy: `<Alert>
+  <AlertIcon />
+  <AlertContent>
+    <AlertTitle />
+    <AlertDescription />
+  </AlertContent>
+  <AlertAction />
+</Alert>`,
+    demos: ["alert", "alert-mascot"],
+    item: "alert",
+    lede: 'A message inside a screen, such as "You are offline", "No hearts left", or a tip. It comes in four tones, with an icon or Bloop, and an optional action.',
+    notes: [
+      "Pick the tone by meaning: `info` for a tip, `success` for good news, `warning` for something people should know, and `destructive` for a problem that blocks them.",
+      "Say what happened in `AlertTitle`, and what to do next in `AlertDescription`.",
+      'Put one small button in `AlertAction`, such as "Retry". It sits at the end of the row and wraps under the text when the alert is narrow.',
+      "Use `AlertIcon` for most alerts. Use `AlertMascot` for a moment that matters to the person, such as no hearts left. Do not use both.",
+      "An alert stays on the screen. To confirm something that just happened, use `toast()`. To ask a question, use a `Dialog` or an `AlertDialog`.",
+    ],
+    api: [
+      {
+        name: "Alert",
+        description:
+          "The tinted card that holds the other parts. It renders a `div`, with no role.",
+        props: [
+          {
+            name: "tone",
+            type: '"info" | "success" | "warning" | "destructive"',
+            default: '"info"',
+            description: "The color, and so what the alert means.",
+          },
+          {
+            name: "role",
+            type: '"status" | "alert"',
+            description:
+              "Leave it out for an alert that is on the screen from the start. Pass `status` when the alert appears in response to something, and `alert` only when people must act at once.",
+          },
+        ],
+      },
+      {
+        name: "AlertIcon",
+        description:
+          "A round candy bubble with an icon that fits the tone. Pass an `svg` as children to use your own.",
+        props: [],
+      },
+      {
+        name: "AlertMascot",
+        description:
+          "Bloop, in a mood and a color that fit the tone. It takes the `Mascot` props.",
+        props: [
+          {
+            name: "mood",
+            type: '"happy" | "cheer" | "wow" | "sad" | "sleepy"',
+            description:
+              "The mood. By default it is `happy` for info, `cheer` for success, `wow` for a warning, and `sad` for destructive.",
+          },
+          {
+            name: "label",
+            type: "string",
+            description:
+              "Describes Bloop for screen readers. Leave it out when Bloop is decoration.",
+          },
+        ],
+      },
+      {
+        name: "AlertContent",
+        description:
+          "Holds the title and the description, and takes the space left in the row.",
+        props: [],
+      },
+      {
+        name: "AlertTitle",
+        description: "The short headline, in the tone's ink. It renders a `p`.",
+        props: [],
+      },
+      {
+        name: "AlertDescription",
+        description:
+          "One or two sentences about what happened and what to do next.",
+        props: [],
+      },
+      {
+        name: "AlertAction",
+        description: "Holds one or two small buttons at the end of the row.",
+        props: [],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      'An alert has no role by default, so screen readers read it in place, with the rest of the screen. Do not give an alert that is there from the start `role="alert"`: screen readers would interrupt people to read it.',
+      'When an alert appears in response to something, such as the connection dropping, pass `role="status"`, so screen readers read it when they are idle. Pass `role="alert"` only when people must act at once. Render the alert empty first, or keep it on the screen, so screen readers notice the change.',
+      "The icon and Bloop are decoration, so screen readers skip them. The title must say what the tone means, because color alone does not.",
+    ],
+  },
   "alert-dialog": {
     anatomy: `<AlertDialog>
   <AlertDialogTrigger />
@@ -389,6 +483,89 @@ const docs = {
       "With reduced motion, the alert dialog appears and goes away without the pop.",
     ],
   },
+  "answer-feedback": {
+    anatomy: `<AnswerFeedback>
+  <AnswerFeedbackTitle />
+  <AnswerFeedbackDescription />
+  <AnswerFeedbackAction />
+</AnswerFeedback>`,
+    demos: ["answer-feedback"],
+    item: "answer-feedback",
+    lede: 'The panel that slides up after people press "Check" in a lesson: right or wrong, why, and "Continue". It plays the success or the error cue.',
+    notes: [
+      'Render it in place of the "Check" button, at the bottom of the lesson screen. Give the screen `overflow-hidden`, so the panel slides up from its edge.',
+      'Keep the title short and kind: "Nice one!" or "Not quite". Put the right answer, or a fact to remember, in `AnswerFeedbackDescription`.',
+      "Mark the answers too: pass `status` to each `Choice`, so the wrong one shakes and the right one turns green.",
+      "It plays the success or the error cue when it appears. Do not play one yourself as well. Pass `cue={false}` to turn it off.",
+      'When people press "Continue", the panel goes away. Move focus to the next question, for example to its prompt with `tabIndex={-1}`.',
+      "It keeps clear of the home indicator on phones with a bottom safe area.",
+    ],
+    api: [
+      {
+        name: "AnswerFeedback",
+        description:
+          "The tinted panel, with the right or wrong icon. It renders a `div`.",
+        props: [
+          {
+            name: "status",
+            type: '"correct" | "incorrect"',
+            description:
+              "Required. Whether the answer was right. It sets the color, the icon, and the cue.",
+          },
+          {
+            name: "statusLabel",
+            type: "string",
+            default: '"Correct" or "Incorrect"',
+            description:
+              "What screen readers hear before the title. Translate it with your app.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays the success or the error cue when the panel appears. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "AnswerFeedbackTitle",
+        description: 'The verdict, such as "Nice one!". It renders a `p`.',
+        props: [],
+      },
+      {
+        name: "AnswerFeedbackDescription",
+        description: "Why: the right answer, or a fact to remember.",
+        props: [],
+      },
+      {
+        name: "AnswerFeedbackAction",
+        description:
+          'The button that moves on, usually "Continue". It is a large `Button` that fills the width, in the panel\'s color. It takes the `Button` props.',
+        props: [
+          {
+            name: "autoFocus",
+            type: "boolean",
+            default: "true",
+            description:
+              "Moves focus to the button when the panel appears, so Enter or Space continues.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter Space",
+        action: 'Presses "Continue", which has focus when the panel appears.',
+      },
+    ],
+    accessibility: [
+      'The "Check" button that people pressed goes away, so focus moves to "Continue" and does not get lost.',
+      'Screen readers read the result with the button: "Continue, button. Correct. Nice one! The answer is Lisbon." The word before the title comes from `statusLabel`.',
+      "The result does not rely on color: the icon and the title say it too.",
+      "With reduced motion, the panel fades in place instead of sliding up, and the icon does not pop.",
+    ],
+  },
   avatar: {
     demos: ["avatar"],
     item: "avatar",
@@ -429,6 +606,58 @@ const docs = {
       "The picture uses `name` as its alternative text.",
       "Without a picture, screen readers read the full name, not the initials.",
       "When the name already shows next to the avatar, pass `aria-hidden` so screen readers do not read it twice.",
+    ],
+  },
+  "avatar-group": {
+    demos: ["avatar-group"],
+    item: "avatar-group",
+    lede: 'A stack of overlapping avatars with a "+N" count, for "3 friends are learning this".',
+    notes: [
+      'Pass `label` always: one sentence that says what the group means, such as "5 friends are learning Spanish". Screen readers read it, and not each name.',
+      'Pass `max` to show a few avatars and a "+N" count for the rest. When you know more people than you have avatars for, pass `total` too.',
+      "Pass `size` to the group, not to each avatar. The count takes the same size.",
+      'Each avatar has a ring in the card color. On the page background, set `--avatar-ring`, for example `className="[--avatar-ring:var(--background)]"`.',
+      "It is not pressable. To open a list of the people, wrap it in a `Button` or a link with its own name.",
+    ],
+    api: [
+      {
+        name: "AvatarGroup",
+        description:
+          "It renders a `div` with the `img` role. Put `Avatar`s in it.",
+        props: [
+          {
+            name: "label",
+            type: "string",
+            description:
+              'Required. One sentence that screen readers read for the whole group, such as "3 friends are learning this".',
+          },
+          {
+            name: "max",
+            type: "number",
+            description:
+              'The most avatars to show. The rest become a "+N" count. It shows every avatar by default.',
+          },
+          {
+            name: "total",
+            type: "number",
+            description:
+              'How many people there are in all, when you pass only some of their avatars. The "+N" count shows the people with no avatar on screen.',
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg" | "xl"',
+            default: '"md"',
+            description:
+              "The size of every avatar in the group and of the count.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "The group is one image with one name, from `label`. Screen readers do not read each name or the count.",
+      "When the same sentence shows as text next to the group, pass `aria-hidden` to the group, so screen readers do not read it twice.",
+      "The overlap uses logical margins, so the stack runs from the right in a right-to-left layout.",
     ],
   },
   badge: {
@@ -2572,6 +2801,109 @@ const docs = {
       "With reduced motion, the row does not shake, and a lost heart turns gray without popping off.",
     ],
   },
+  leaderboard: {
+    anatomy: `<Leaderboard>
+  <LeaderboardItem />
+  <LeaderboardZone />
+  <LeaderboardItem />
+</Leaderboard>`,
+    demos: ["leaderboard"],
+    item: "leaderboard",
+    lede: "The gamified table: people ranked by XP in chunky rows. The top three get medals, and the current person's row stands out.",
+    notes: [
+      'Give the leaderboard a name with `aria-label`, such as "Ruby league".',
+      'Pass `current` to the row of the person who is looking. Name it "You", or show their own name.',
+      'Put a `LeaderboardZone` under the people who move up, and one above the people who move down. Say the rule in its label, such as "Top 3 move up".',
+      "When XP changes, the number counts to it, like a `NumberTicker`.",
+      'It is a `List`, so it takes `variant="separate"` for a stack of tiles.',
+    ],
+    api: [
+      {
+        name: "Leaderboard",
+        description:
+          "The list. It renders an `ol`, because the order means something. It takes the `List` props.",
+        props: [
+          {
+            name: "variant",
+            type: '"grouped" | "separate"',
+            default: '"grouped"',
+            description:
+              "`grouped` puts the rows in one card. `separate` makes each row its own tile.",
+          },
+        ],
+      },
+      {
+        name: "LeaderboardItem",
+        description:
+          "One row: the rank, the avatar, the name, and the XP. It renders an `li`.",
+        props: [
+          {
+            name: "rank",
+            type: "number",
+            description:
+              "Required. The person's place, from 1. The top three get a medal.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description:
+              "Required. The person's name. It also picks the avatar's color.",
+          },
+          {
+            name: "xp",
+            type: "number",
+            description:
+              "Required. Their XP. When it changes, the number counts to it.",
+          },
+          {
+            name: "src",
+            type: "string",
+            description:
+              "The avatar picture. Without it, the avatar shows initials.",
+          },
+          {
+            name: "current",
+            type: "boolean",
+            default: "false",
+            description:
+              "Marks the person who is looking. The row gets a grape tint and `aria-current`.",
+          },
+          {
+            name: "description",
+            type: "ReactNode",
+            description:
+              'A second line under the name, such as "12 day streak".',
+          },
+          {
+            name: "unit",
+            type: "string",
+            default: '"XP"',
+            description:
+              "The word after the number. Translate it with your app.",
+          },
+        ],
+      },
+      {
+        name: "LeaderboardZone",
+        description: "A labeled divider between rows. It renders a plain `li`.",
+        props: [
+          {
+            name: "tone",
+            type: '"promotion" | "demotion"',
+            description:
+              "Required. `promotion` is green with an up arrow. `demotion` is red with a down arrow.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "It is an ordered list with a name. Screen readers read each row as the rank, the name, and the XP. They skip the avatar, because the name is already there.",
+      'The current person\'s row has `aria-current="true"`. Its tint is not the only sign: name the row "You", or add a description.',
+      "Each zone is a plain list item, because an ordered list may only own list items. Screen readers read its label in place, between the rows it divides. Each row says its rank, so the extra items do not change the ranks people hear.",
+      "With reduced motion, a new XP value appears without counting.",
+    ],
+  },
   "input-group": {
     anatomy: `<InputGroup>
   <InputGroupAddon />
@@ -2757,6 +3089,12 @@ const docs = {
         description:
           "The list. It renders a `ul`, and keeps one swipe row open at a time.",
         props: [
+          {
+            name: "render",
+            type: "ReactElement",
+            description:
+              "Renders another element. Pass `<ol />` for a list whose order means something, as `Leaderboard` does.",
+          },
           {
             name: "variant",
             type: '"grouped" | "separate"',
@@ -4452,6 +4790,46 @@ const docs = {
       "Each thumb has the `slider` role, with its value, minimum, and maximum.",
       "Give each thumb a name: pass `thumbLabel`, pass `aria-labelledby` with the ID of a visible label, or put the slider in a `Field` with a `FieldLabel`.",
       "With reduced motion, the thumb grows without the spring.",
+    ],
+  },
+  "speech-bubble": {
+    demos: ["speech-bubble", "speech-bubble-below"],
+    item: "speech-bubble",
+    lede: "What Bloop, or a tutor, says: a round bubble with a tail that points at the speaker. It mirrors right to left.",
+    notes: [
+      "Put it next to a `Mascot` or an `Avatar`, in a row with `items-end`. Pass `side` for where the speaker is: `start`, `end`, or `bottom`.",
+      "`start` and `end` are logical sides. In a right-to-left layout the bubble and its tail swap sides with the row.",
+      'Use `tone="primary"` for a tip or a hint, and the default `neutral` for everything else.',
+      "Keep it short: one or two sentences. It is a speech bubble, not a chat app.",
+      "To use another color, set `--bubble` for the fill and `--bubble-edge` for the border, so the tail matches.",
+    ],
+    api: [
+      {
+        name: "SpeechBubble",
+        description: "It renders a `div` and takes its props.",
+        props: [
+          {
+            name: "side",
+            type: '"start" | "end" | "bottom"',
+            default: '"start"',
+            description:
+              "Where the speaker is, so the tail points at them. `bottom` is for a speaker under the bubble.",
+          },
+          {
+            name: "tone",
+            type: '"neutral" | "primary"',
+            default: '"neutral"',
+            description:
+              "`neutral` is a white card. `primary` is a soft grape tint.",
+          },
+        ],
+      },
+    ],
+    keyboard: [],
+    accessibility: [
+      "It is a plain `div`, so screen readers read its text in place. The tail is decoration.",
+      "When the text changes in response to what people do, such as a tutor's hint, put it in a live region, or move focus to it with `tabIndex={-1}`.",
+      "When the speaker is a `Mascot`, leave out its `label` unless the mascot says something the text does not.",
     ],
   },
   spinner: {

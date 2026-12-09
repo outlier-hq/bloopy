@@ -31,7 +31,7 @@ const listVariants = {
 
 export type ListVariant = keyof typeof listVariants;
 
-export type ListProps = ComponentProps<"ul"> & {
+export type ListProps = useRender.ComponentProps<"ul"> & {
   /**
    * `grouped` puts the rows in one card, divided by lines, as in an inbox or settings.
    * `separate` makes each row its own raised tile, as in a list of lessons.
@@ -46,6 +46,7 @@ export type ListProps = ComponentProps<"ul"> & {
 export const List = ({
   className,
   variant = "grouped",
+  render,
   ...props
 }: ListProps) => {
   const open = useRef<(() => void) | undefined>(undefined);
@@ -68,19 +69,27 @@ export const List = ({
     []
   );
 
-  return (
-    <ListContext value={context}>
-      <ul
-        data-variant={variant}
-        className={cn(
+  const state = useMemo(() => ({ variant }), [variant]);
+
+  // Pass `render={<ol />}` for a list whose order means something, such as a leaderboard.
+  const element = useRender({
+    defaultTagName: "ul",
+    props: mergeProps<"ul">(
+      {
+        className: cn(
           "group/list flex min-w-0 flex-col",
           listVariants[variant],
           className
-        )}
-        {...props}
-      />
-    </ListContext>
-  );
+        ),
+      },
+      props
+    ),
+    render,
+    // Sets `data-variant`, which the rows read to style themselves.
+    state,
+  });
+
+  return <ListContext value={context}>{element}</ListContext>;
 };
 
 /* The layout of a row. Shared by `ListItem`, `ListItemButton`, and `SwipeItemContent`. */

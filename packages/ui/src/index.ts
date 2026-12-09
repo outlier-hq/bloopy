@@ -79,7 +79,11 @@ export type {
 
 export { Avatar } from "./components/avatar.tsx";
 
-export type { AvatarProps } from "./components/avatar.tsx";
+export type { AvatarProps, AvatarSize } from "./components/avatar.tsx";
+
+export { AvatarGroup } from "./components/avatar-group.tsx";
+
+export type { AvatarGroupProps } from "./components/avatar-group.tsx";
 
 export { Badge } from "./components/badge.tsx";
 
@@ -104,6 +108,35 @@ export {
 
 export type { EmptyStateArtProps } from "./components/empty-state.tsx";
 
+export {
+  Alert,
+  AlertAction,
+  AlertContent,
+  AlertDescription,
+  AlertIcon,
+  AlertMascot,
+  AlertTitle,
+} from "./components/alert.tsx";
+
+export type {
+  AlertActionProps,
+  AlertContentProps,
+  AlertDescriptionProps,
+  AlertIconProps,
+  AlertMascotProps,
+  AlertProps,
+  AlertTitleProps,
+  AlertTone,
+} from "./components/alert.tsx";
+
+export { SpeechBubble } from "./components/speech-bubble.tsx";
+
+export type {
+  SpeechBubbleProps,
+  SpeechBubbleSide,
+  SpeechBubbleTone,
+} from "./components/speech-bubble.tsx";
+
 export { Choice, ChoiceGroup } from "./components/choice-group.tsx";
 
 export type {
@@ -111,6 +144,21 @@ export type {
   ChoiceProps,
   ChoiceStatus,
 } from "./components/choice-group.tsx";
+
+export {
+  AnswerFeedback,
+  AnswerFeedbackAction,
+  AnswerFeedbackDescription,
+  AnswerFeedbackTitle,
+} from "./components/answer-feedback.tsx";
+
+export type {
+  AnswerFeedbackActionProps,
+  AnswerFeedbackDescriptionProps,
+  AnswerFeedbackProps,
+  AnswerFeedbackStatus,
+  AnswerFeedbackTitleProps,
+} from "./components/answer-feedback.tsx";
 
 export {
   AlertDialog,
@@ -497,6 +545,19 @@ export type {
   ListProps,
   ListVariant,
 } from "./components/list.tsx";
+
+export {
+  Leaderboard,
+  LeaderboardItem,
+  LeaderboardZone,
+} from "./components/leaderboard.tsx";
+
+export type {
+  LeaderboardItemProps,
+  LeaderboardProps,
+  LeaderboardZoneProps,
+  LeaderboardZoneTone,
+} from "./components/leaderboard.tsx";
 
 export {
   SwipeAction,

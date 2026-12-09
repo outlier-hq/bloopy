@@ -56,6 +56,7 @@ Use the table in `DESIGN.md`. The choices that agents get wrong most:
 - XP is an `XpBar`, a daily goal is a `ProgressRing`, and task progress is a `Progress`.
 - A quiz timer is a `Countdown`: your app lowers its `value` each second. A rating is a `Rating`, and an average is a `Rating` with `readOnly`.
 - A big win is a `Celebration`. A small one is a reward `toast()`.
+- After "Check" in a lesson, show `AnswerFeedback` in place of the button. It plays the cue and moves focus, so do not do either yourself. A message that stays on a screen is an `Alert`, not a `toast()`.
 
 ## Rules
 

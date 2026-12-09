@@ -62,11 +62,14 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Let people open one of many answers or sections | `Accordion` | A list of `Card`s with a show-more button |
 | Show a phone sheet at half height that people can drag to full | `Sheet` with `snapPoints={[0.5, 1]}` | Two sheets of different heights |
 | Confirm that something happened | `toast()` | A `Dialog` |
+| Show a message inside a screen, such as "You are offline" or a tip | `Alert` | A `toast()` that people miss, or a `Card` with a colored border |
 | Navigate a phone app | `TabBar` and `TabBarItem` | `Tabs` |
 | Show the title of a phone screen, with Back and a few actions | `TopAppBar` | A `div` with a heading and buttons |
 | Float the one main action of a phone screen, such as New lesson | `Fab` | A fixed `Button`, or more than one `Fab` |
 | Switch between views of the same thing | `Tabs` | `TabBar` |
 | Show a status or a count | `Badge` | A small `Button` or a `Chip` |
+| Show a few of the people who do something, such as friends on a course | `AvatarGroup` with `max` | A row of `Avatar`s that each read their name |
+| Rank people by XP, as in a league | `Leaderboard` and `LeaderboardItem` | A `List` or a table you style by hand |
 | Hold the place of content that is loading | `Skeleton` | A `Spinner` in the middle of an empty card |
 | Show a short wait, such as saving | `Spinner` | A `Skeleton`, or text that says "Loading..." |
 | Show progress through a task | `Progress` | `XpBar` |
@@ -78,12 +81,14 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Count up XP, coins, or gems after a win | `NumberTicker` | A plain number that jumps |
 | Show days in a row | `StreakCounter` and `StreakWeek` | A `Badge` with a number |
 | Show lives that a wrong answer costs | `Hearts` | A row of icons or a `Badge` with a number |
+| Say if an answer in a lesson was right, and move on | `AnswerFeedback` in place of the "Check" button | A `toast()` or a `Dialog` |
 | Show the time left in a timed quiz or an offer | `Countdown` | A `ProgressRing` or a text that you update by hand |
 | Show a milestone | `Achievement` or `AchievementBadge` | A `Card` with an icon |
 | Mark a big win | `Celebration` | `confetti()` with no message |
 | Add a small burst of joy | `confetti()` | `Celebration` |
 | Fill a screen or list that has nothing in it yet | `EmptyState` | A bare `Mascot` and a line of text |
 | Cheer someone on | `Mascot` | A stock illustration |
+| Let Bloop, or a tutor, say something | `SpeechBubble` next to a `Mascot` or an `Avatar` | A `Card` or a `Tooltip` |
 | Show the end of a lesson | The `lesson-complete` block | A `Celebration` on top of the lesson |
 
 ## Buttons
