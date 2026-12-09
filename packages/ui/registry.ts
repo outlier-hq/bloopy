@@ -185,6 +185,30 @@ export const registry = {
       files: ["src/components/card.tsx"],
     },
     {
+      name: "list",
+      type: "registry:ui",
+      title: "List",
+      description:
+        "Chunky rows for an inbox, a list of lessons, or settings. Rows sink when pressed, in one card or as separate tiles.",
+      files: ["src/components/list.tsx"],
+    },
+    {
+      name: "swipe-actions",
+      type: "registry:ui",
+      title: "Swipe actions",
+      description:
+        "List rows that people swipe to show actions, such as Archive and Delete. The actions are buttons in the tab order, and the swipe mirrors right to left.",
+      files: ["src/components/swipe-actions.tsx"],
+    },
+    {
+      name: "pull-to-refresh",
+      type: "registry:ui",
+      title: "Pull to refresh",
+      description:
+        "A scroll area that people pull down to refresh, with a ring that fills, a springy release, and a Refresh button for the keyboard.",
+      files: ["src/components/pull-to-refresh.tsx"],
+    },
+    {
       name: "accordion",
       type: "registry:ui",
       title: "Accordion",

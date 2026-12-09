@@ -2012,6 +2012,144 @@ const docs = {
       "With reduced motion, the row does not shake, and a lost heart turns gray without popping off.",
     ],
   },
+  list: {
+    anatomy: `<List>
+  <ListItem>
+    <ListItemButton>
+      <ListItemStart />
+      <ListItemContent>
+        <ListItemTitle />
+        <ListItemDescription />
+      </ListItemContent>
+      <ListItemEnd />
+    </ListItemButton>
+  </ListItem>
+</List>`,
+    demos: ["list", "list-separate"],
+    item: "list",
+    lede: "Chunky rows for an inbox, a list of lessons, or settings. Rows that people press sink a little, and a list of tiles sinks each tile into its edge.",
+    notes: [
+      'Use `variant="grouped"` (the default) for rows that belong together, such as messages or settings. Use `variant="separate"` for a short list of big things, such as lessons.',
+      "Put `ListItemButton` in a row that runs an action, and `ListItemLink` in a row that goes to another page. Leave both out for a row that only shows something, or that holds its own control, such as a `Switch`.",
+      "Put an `Avatar` or an icon in `ListItemStart`, and a `Badge`, a time, or a chevron in `ListItemEnd`. Flip a chevron with `rtl:-scale-x-100`.",
+      "A row is at least 64px tall, so it is easy to hit on a phone.",
+      "To show actions when people swipe a row, use `SwipeItem` in place of `ListItem`. See Swipe actions.",
+    ],
+    baseUi: "button",
+    api: [
+      {
+        name: "List",
+        description:
+          "The list. It renders a `ul`, and keeps one swipe row open at a time.",
+        props: [
+          {
+            name: "variant",
+            type: '"grouped" | "separate"',
+            default: '"grouped"',
+            description:
+              "`grouped` puts the rows in one card, divided by lines. `separate` makes each row its own chunky tile.",
+          },
+        ],
+      },
+      {
+        name: "ListItem",
+        description:
+          "One row. It renders an `li`. Without a `ListItemButton` or `ListItemLink`, it lays out its parts as a plain row.",
+        props: [],
+      },
+      {
+        name: "ListItemButton",
+        baseUi: "Button",
+        description:
+          "Makes the whole row a button that sinks when pressed. In a `grouped` list it tints and its content sinks a little. In a `separate` list it is a chunky tile.",
+        props: [
+          {
+            name: "onClick",
+            type: "(event) => void",
+            description: "Runs the action.",
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "ListItemLink",
+        description:
+          "Makes the whole row a link, with the same press as `ListItemButton`. It renders an `a`.",
+        props: [
+          {
+            name: "href",
+            type: "string",
+            description: "Where the row goes.",
+          },
+          {
+            name: "render",
+            type: "ReactElement",
+            description:
+              'Renders your router\'s link instead of an `a`, for example `render={<Link to="/lessons/food" />}`.',
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none.",
+          },
+        ],
+      },
+      {
+        name: "ListItemStart",
+        description:
+          "Something at the start of the row, such as an `Avatar` or an icon. It renders a `div`.",
+        props: [],
+      },
+      {
+        name: "ListItemContent",
+        description:
+          "Holds the title and the description, and takes the space left in the row. It renders a `div`.",
+        props: [],
+      },
+      {
+        name: "ListItemTitle",
+        description:
+          "The main line. It renders a `p` and cuts long text with an ellipsis.",
+        props: [],
+      },
+      {
+        name: "ListItemDescription",
+        description:
+          "A muted second line, up to two lines long. It renders a `p`.",
+        props: [],
+      },
+      {
+        name: "ListItemEnd",
+        description:
+          "Something at the end of the row, such as a `Badge`, a time, or a chevron. It renders a `div`.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab Shift+Tab",
+        action: "Moves to the next or previous row that people press.",
+      },
+      {
+        keys: "Enter Space",
+        action: "Presses the row button. Enter follows a row link.",
+      },
+    ],
+    accessibility: [
+      "The list is a `ul` of `li` elements, so screen readers say how many rows there are. Give it an `aria-label` when the heading above it does not name it.",
+      "`ListItemButton` is a `button` and `ListItemLink` is an `a`. Their name is the text of the row, so keep the title first.",
+      "A control inside a plain row, such as a `Switch`, needs its own name. Point its `aria-labelledby` at the row's `ListItemTitle`.",
+      "Do not put a button inside a `ListItemButton`. A button cannot hold another control.",
+    ],
+  },
   mascot: {
     demos: ["mascot"],
     item: "mascot",
@@ -2775,6 +2913,79 @@ const docs = {
       'When the ring fills, a polite live region says "Goal complete".',
       "The ring fills clockwise in both left-to-right and right-to-left text, like a clock.",
       "With reduced motion, the fill moves without the spring and the middle does not bump.",
+    ],
+  },
+  "pull-to-refresh": {
+    demos: ["pull-to-refresh"],
+    item: "pull-to-refresh",
+    lede: "A scroll area that people pull down from the top to load new content. A ring fills as they pull, and the content springs to a spinner while it loads.",
+    notes: [
+      "`PullToRefresh` is the scroll area. Give it a height, such as `flex-1 min-h-0` between a top bar and a `TabBar`, or a fixed height.",
+      "Return a promise from `onRefresh`. The spinner shows until it settles, and for at least half a second, so a fast refresh does not flash.",
+      "Pull past 64px and let go to refresh. A shorter pull springs back. A tick plays at the threshold and a pop when the refresh is done, with a `FeedbackProvider`.",
+      "The scroll area uses `overscroll-behavior: contain`, and the pull cancels the touch, so the browser does not run its own pull to refresh as well.",
+      "If `onRefresh` rejects, the content springs back. Show the error yourself, for example with a `toast()`.",
+      "A mouse can pull too. The gesture design is in docs/design/gestures.md in the repository.",
+    ],
+    api: [
+      {
+        name: "PullToRefresh",
+        description:
+          "The scroll area, its indicator, a Refresh button for the keyboard, and a live region. It renders a `div` and takes its props.",
+        props: [
+          {
+            name: "onRefresh",
+            type: "() => Promise<unknown> | void",
+            description: "Loads new content. Required.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Stops the pull and removes the Refresh button.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a tick at the threshold and a pop when the refresh is done. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "refreshLabel",
+            type: "string",
+            default: '"Refresh"',
+            description: "The name of the Refresh button.",
+          },
+          {
+            name: "refreshingLabel",
+            type: "string",
+            default: '"Refreshing"',
+            description: "What screen readers announce while it refreshes.",
+          },
+          {
+            name: "doneLabel",
+            type: "string",
+            default: '"Updated"',
+            description:
+              "What screen readers announce when the refresh is done.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action:
+          "Moves to the Refresh button at the top, which shows while it has focus.",
+      },
+      { keys: "Enter Space", action: "Refreshes." },
+    ],
+    accessibility: [
+      "The pull is a shortcut. The Refresh button does the same for keyboard, switch, and screen reader users. It is visually hidden until it gets focus.",
+      'The scroll area has `aria-busy` while it refreshes, and a polite live region says "Refreshing" and then "Updated". Change the words with `refreshingLabel` and `doneLabel`.',
+      "The indicator is hidden from screen readers, so the live region speaks once.",
+      "With reduced motion, the content does not move. The indicator shows in place, and the spinner fades instead of hopping.",
     ],
   },
   "radio-group": {
@@ -3565,6 +3776,143 @@ const docs = {
       "Pass `labels` so screen readers read the name of each step.",
       "In right-to-left text, the steps run and fill from the right.",
       "With reduced motion, the steps fill and grow without the spring.",
+    ],
+  },
+  "swipe-actions": {
+    anatomy: `<List>
+  <SwipeItem>
+    <SwipeActions side="start">
+      <SwipeAction />
+    </SwipeActions>
+    <SwipeItemContent>
+      <ListItemButton />
+    </SwipeItemContent>
+    <SwipeActions side="end">
+      <SwipeAction />
+      <SwipeAction />
+    </SwipeActions>
+  </SwipeItem>
+</List>`,
+    demos: ["swipe-actions"],
+    item: "swipe-actions",
+    lede: "List rows that people swipe to show actions, such as Archive and Delete. The row follows the finger and springs open, and the actions are buttons that the keyboard reaches without swiping.",
+    notes: [
+      "Use `SwipeItem` in place of `ListItem` in a `List`. Put the row in `SwipeItemContent`, and the actions in `SwipeActions` on one or both sides.",
+      "Swiping toward the start shows the `end` actions. Swiping toward the end shows the `start` actions. In a right-to-left layout both mirror.",
+      "Let go past half the width of the actions to open them. A quick flick opens or closes from a shorter distance. A tick plays where the row opens, with a `FeedbackProvider`.",
+      "Tap the row, press outside it, or press Escape to close it. Pressing an action closes it too, unless you pass `closeOnClick={false}`.",
+      "Every swipe action must also be somewhere else people can find it, such as the screen that the row opens. Swiping is a shortcut.",
+      'Use at most three actions on a side, with short labels and an icon. Put the most used action next to the row, and use `variant="destructive"` for Delete.',
+      "There is no full swipe that runs an action by itself. A delete that is easy to trigger by mistake needs an undo first.",
+    ],
+    baseUi: "button",
+    api: [
+      {
+        name: "SwipeItem",
+        description:
+          "A row that swipes. It renders an `li` and holds the open side.",
+        props: [
+          {
+            name: "open",
+            type: '"start" | "end" | null',
+            description: "The side whose actions show, when you control it.",
+          },
+          {
+            name: "defaultOpen",
+            type: '"start" | "end" | null',
+            default: "null",
+            description:
+              "The side that starts open, when the row controls itself.",
+          },
+          {
+            name: "onOpenChange",
+            type: '(open: "start" | "end" | null) => void',
+            description: "Called when the row opens a side or closes.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description:
+              "Stops the swipe. The actions stay reachable with the keyboard.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a tick where the row opens. Needs a `FeedbackProvider`.",
+          },
+        ],
+      },
+      {
+        name: "SwipeItemContent",
+        description:
+          "The part that moves. Put a `ListItemButton` in it, or the parts of a plain row. It renders a `div`.",
+        props: [],
+      },
+      {
+        name: "SwipeActions",
+        description:
+          "A group of actions on one side, under the row. They show in the order you write them, which is also the tab order.",
+        props: [
+          {
+            name: "side",
+            type: '"start" | "end"',
+            description: "The side the actions sit on. Required.",
+          },
+        ],
+      },
+      {
+        name: "SwipeAction",
+        baseUi: "Button",
+        description:
+          "One action: a tall colored button with an icon over a short label. Its content sinks when pressed.",
+        props: [
+          {
+            name: "variant",
+            type: '"muted" | "primary" | "success" | "warning" | "info" | "destructive"',
+            default: '"muted"',
+            description: "The color.",
+          },
+          {
+            name: "onClick",
+            type: "(event) => void",
+            description: "Runs the action.",
+          },
+          {
+            name: "closeOnClick",
+            type: "boolean",
+            default: "true",
+            description: "Closes the row after the action runs.",
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"press"',
+            description:
+              "The feedback cue to play on press. Pass `false` for none.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab Shift+Tab",
+        action:
+          "Moves from the row to its actions. The side of the focused action opens, so it is never hidden. Focus that leaves the row closes it.",
+      },
+      { keys: "Enter Space", action: "Runs the focused action." },
+      {
+        keys: "Escape",
+        action: "Closes the row and moves focus back to it.",
+      },
+    ],
+    accessibility: [
+      "The actions are buttons in the page, next to the row. Screen readers and keyboards reach them without the gesture, and nothing is hidden from them.",
+      'Give each `SwipeAction` a text label, not only an icon, so it has a name. Screen readers read it after the row, for example "Maya Chen, button. Archive, button".',
+      "The gesture starts only on a mostly sideways move, so a vertical swipe still scrolls the page.",
+      "With reduced motion, the row moves to its rest point with a short ease instead of a spring.",
     ],
   },
   switch: {
