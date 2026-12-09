@@ -1,5 +1,11 @@
 # @bloopy/ui
 
+## 0.6.0
+
+### Minor Changes
+
+- [#37](https://github.com/outlier-hq/bloopy/pull/37) [`c9e1bc9`](https://github.com/outlier-hq/bloopy/commit/c9e1bc939161877e8388f4cd26ad4f385dd59746) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add `TopAppBar`, the bar at the top of a phone screen with a back button, a title, and actions. It shows an edge once content scrolls under it. Add `Fab`, a floating action button for the main action of a screen, with an optional label and `--fab-offset` to lift it above a tab bar. The Menu page gains an action sheet example.
+
 ## 0.5.0
 
 ### Minor Changes
