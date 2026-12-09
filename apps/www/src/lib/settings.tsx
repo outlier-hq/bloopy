@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import { DirectionProvider } from "@/components/ui/direction";
 import type { Direction } from "@/components/ui/direction";
 import { FeedbackProvider } from "@/lib/feedback";
-import { LocaleProvider } from "@/lib/locale";
+import { LocaleProvider, enMessages } from "@/lib/locale";
+import type { Messages } from "@/lib/locale";
 
 import { findLanguage } from "./languages.ts";
 import type { Language } from "./languages.ts";
@@ -117,6 +118,31 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     findLanguage(read("language"))
   );
 
+  // The words of the chosen language, loaded on demand. Until a pack arrives, the components keep
+  // the language they had, so the locale and the words always change together.
+  const [words, setWords] = useState<{ code: string; messages: Messages }>({
+    code: "en",
+    messages: enMessages,
+  });
+
+  useEffect(() => {
+    let current = true;
+
+    const load = async () => {
+      const messages = await language.load();
+
+      if (current) {
+        setWords({ code: language.code, messages });
+      }
+    };
+
+    void load();
+
+    return () => {
+      current = false;
+    };
+  }, [language]);
+
   useEffect(() => {
     const media = prefersDark();
 
@@ -184,7 +210,7 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
   return (
     <SettingsContext value={value}>
       <DirectionProvider direction={direction}>
-        <LocaleProvider locale={language.code} messages={language.messages}>
+        <LocaleProvider locale={words.code} messages={words.messages}>
           <FeedbackProvider sound={sound} haptics={haptics}>
             {children}
           </FeedbackProvider>

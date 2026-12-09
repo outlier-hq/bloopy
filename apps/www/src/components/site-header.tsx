@@ -1,12 +1,6 @@
+import { Suspense, lazy } from "react";
+
 import { IconButton, buttonStyles } from "@/components/ui/button";
-import {
-  Menu,
-  MenuContent,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuItem,
-  MenuTrigger,
-} from "@/components/ui/menu";
 import {
   Sheet,
   SheetClose,
@@ -21,7 +15,6 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
-import { languages } from "../lib/languages.ts";
 import { Link, usePath } from "../lib/router.tsx";
 import { useSettings } from "../lib/settings.tsx";
 import {
@@ -102,49 +95,28 @@ const DirectionToggle = () => {
   );
 };
 
-/* The language of the components in the demos. Arabic also turns right to left on. */
-const LanguageMenu = () => {
-  const { language, setLanguage } = useSettings();
+/*
+ * The language menu loads on its own, so Base UI's menu stays out of the main bundle. Until it
+ * arrives, the same button shows without the menu.
+ */
+const LanguageMenu = lazy(async () => {
+  const { LanguageMenu: Menu } = await import("./language-menu.tsx");
+
+  return { default: Menu };
+});
+
+const LanguageMenuPlaceholder = () => {
+  const { language } = useSettings();
 
   return (
-    <Menu>
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <MenuTrigger
-              render={
-                <IconButton
-                  aria-label="Component language"
-                  variant={language.code === "en" ? "ghost" : "soft"}
-                  size="sm"
-                />
-              }
-            />
-          }
-        >
-          <LanguageIcon />
-        </TooltipTrigger>
-        <TooltipContent>Components speak {language.name}</TooltipContent>
-      </Tooltip>
-      <MenuContent align="end">
-        <MenuGroup>
-          <MenuGroupLabel>Component language</MenuGroupLabel>
-          {languages.map((item) => (
-            <MenuItem
-              key={item.code}
-              lang={item.code}
-              aria-current={item.code === language.code ? "true" : undefined}
-              className="aria-[current=true]:text-primary-ink aria-[current=true]:font-extrabold"
-              onClick={() => {
-                setLanguage(item.code);
-              }}
-            >
-              {item.name}
-            </MenuItem>
-          ))}
-        </MenuGroup>
-      </MenuContent>
-    </Menu>
+    <IconButton
+      aria-label="Component language"
+      variant={language.code === "en" ? "ghost" : "soft"}
+      size="sm"
+      disabled
+    >
+      <LanguageIcon />
+    </IconButton>
   );
 };
 
@@ -203,7 +175,9 @@ export const SiteHeader = () => {
         </nav>
         <SiteSearch />
         <SoundToggle />
-        <LanguageMenu />
+        <Suspense fallback={<LanguageMenuPlaceholder />}>
+          <LanguageMenu />
+        </Suspense>
         <DirectionToggle />
         <ThemeToggle />
         <span className="hidden md:inline-flex">
