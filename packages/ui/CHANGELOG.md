@@ -1,5 +1,11 @@
 # @bloopy/ui
 
+## 0.9.0
+
+### Minor Changes
+
+- [#50](https://github.com/outlier-hq/bloopy/pull/50) [`75619d0`](https://github.com/outlier-hq/bloopy/commit/75619d0bfba8cbf6b46ef7012e8ec750cd343b75) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add five theme presets as `registry:theme` items: Blueberry, Lagoon, Licorice, Sorbet, and Toffee (`theme-blueberry`, `theme-lagoon`, and so on). They install on top of the Bloopy theme. The site gets a theme editor at `/themes`: pick a preset, make any candy the primary color, tune the roundness and press depth, and copy the CSS.
+
 ## 0.8.0
 
 ### Minor Changes
