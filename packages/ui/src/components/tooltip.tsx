@@ -49,7 +49,7 @@ export const TooltipContent = ({
         {...props}
       >
         {children}
-        <BaseTooltip.Arrow className="data-[side=bottom]:top-[-7px] data-[side=left]:right-[-7px] data-[side=left]:rotate-90 data-[side=right]:left-[-7px] data-[side=right]:-rotate-90 data-[side=top]:bottom-[-7px] data-[side=top]:rotate-180">
+        <BaseTooltip.Arrow className="data-[side=bottom]:top-[-7px] data-[side=inline-end]:start-[-7px] data-[side=inline-end]:-rotate-90 data-[side=inline-start]:end-[-7px] data-[side=inline-start]:rotate-90 data-[side=left]:right-[-7px] data-[side=left]:rotate-90 data-[side=right]:left-[-7px] data-[side=right]:-rotate-90 data-[side=top]:bottom-[-7px] data-[side=top]:rotate-180 rtl:data-[side=inline-end]:rotate-90 rtl:data-[side=inline-start]:-rotate-90">
           <svg
             width="16"
             height="8"

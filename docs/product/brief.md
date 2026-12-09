@@ -98,7 +98,7 @@ These wait for v1 (founder, 2026-12-09):
 
 ## Business model
 
-- **Free (MIT):** components and the reward kit.
+- **Free (MIT):** components, the reward kit, and one sample block (`lesson-complete`) that shows what blocks are.
 - **Paid, later:** blocks and templates, for example onboarding flows, paywalls, streak and progress screens, and mobile web app starters.
 - **Not sold:** a Figma kit.
 

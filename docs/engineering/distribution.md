@@ -16,7 +16,8 @@ updated: 2026-12-09
 | Source | [`packages/ui/registry.ts`](../../packages/ui/registry.ts) lists each item and its files. A test fails when a component is missing from it. |
 | Build | [`apps/www/scripts/build-registry.ts`](../../apps/www/scripts/build-registry.ts) runs before every site build and dev server. The output in `apps/www/public/r/` is not committed. |
 | Links | Items link to each other by absolute URL. The build reads `BLOOPY_URL`. The default is the production site. |
-| Install everything | `bloopy.json` is a `registry:style` item that depends on every item. |
+| Install everything | `bloopy.json` is a `registry:style` item that depends on every item except blocks. |
+| Blocks | A block is a whole screen built only from Bloopy components, such as `lesson-complete`. Its source lives in `packages/ui/src/blocks/`, and it is not exported from `src/index.ts`, because it is an example screen that people copy and change, not part of the component API. It ships as a `registry:block` item. People add blocks one at a time, so `bloopy.json` leaves them out. `lesson-complete` is free, to show what blocks are before paid blocks ship. |
 | Hosting | GitHub Pages at https://outlier-hq.github.io/bloopy, deployed by [`deploy-www.yml`](../../.github/workflows/deploy-www.yml) on each push to `main`. It needs no secrets. Bloopy moves to Cloudflare with Alchemy and Infisical, like other Outlier apps, at v1, together with a custom domain (founder, 2026-12-09). The move needs a Cloudflare account token in Infisical and a Secret Sync for this repository. |
 | Agents | The site serves `llms.txt`, built by [`apps/www/scripts/build-llms.ts`](../../apps/www/scripts/build-llms.ts) from the docs content. The style rules are in [`DESIGN.md`](../../DESIGN.md). |
 
@@ -31,6 +32,7 @@ GitHub Pages serves files only. The site build copies `index.html` to a folder f
 - Relative imports become shadcn aliases: components to `@/components/ui/<name>`, `src/lib/feedback.tsx` to `@/lib/feedback`, `src/lib/use-press.ts` to `@/hooks/use-press`, and `src/lib/cn.ts` to `@/lib/utils`. The shadcn CLI creates `lib/utils.ts` with the same `cn`.
 - npm dependencies come from the imports. React is a peer and is not listed.
 - Every item depends on `theme.json`.
+- A block's files ship as `registry:component` with a path in `components/`, such as `components/lesson-complete.tsx`. The shadcn CLI puts them in the `components` alias, next to `components/ui/`, so they need no `target`. A `target` is required only for `registry:file` and `registry:page` files. The components a block imports become its `registryDependencies`, so one command installs the screen and everything it uses.
 - `theme.json` comes from `packages/ui/src/styles.css`: `:root` becomes `cssVars.light`, `.dark` becomes `cssVars.dark`, `@theme inline` becomes `cssVars.theme`, and keyframes, utilities, and the reduced-motion query go into `css`. It also adds the Nunito and Fredoka font packages and their `@import`s.
 
 ## Things we learned from the shadcn CLI
@@ -40,3 +42,4 @@ Tested on 2026-12-09 with shadcn 4.24.1 in a new Vite app after `shadcn init -d`
 - The CLI replaces existing CSS variables only when the item you add is a `registry:theme` or `registry:style`. A theme that arrives as a dependency only adds new variables. So people install the theme first, or install `bloopy.json`, which is a style.
 - shadcn themes set every role, such as `--primary`, again in `.dark`. Bloopy sets roles once in `:root` as aliases (`--primary: var(--grape)`). The build copies these aliases into `cssVars.dark`, so they replace the shadcn values in dark mode too.
 - `shadcn init` creates its own `button.tsx`. Adding Bloopy's button asks before it overwrites the file. Pass `--overwrite` to skip the question.
+- Tested on 2026-12-09 with the shadcn CLI from npm in a new Vite app after `shadcn init -d --base base`: adding `lesson-complete.json` created `src/components/lesson-complete.tsx`, every component it uses in `components/ui/`, `lib/feedback.tsx`, and `hooks/use-press.ts`. The app then type checked and built.

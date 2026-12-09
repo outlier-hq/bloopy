@@ -32,7 +32,7 @@ export const App = () => (
     <TooltipProvider>
       <a
         href="#main"
-        className="focus-ring bg-primary text-primary-foreground sr-only z-50 rounded-lg px-4 py-2 font-extrabold focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="focus-ring bg-primary text-primary-foreground sr-only z-50 rounded-lg px-4 py-2 font-extrabold focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
       >
         Skip to content
       </a>

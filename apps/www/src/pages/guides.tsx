@@ -1,8 +1,15 @@
+import { useState } from "react";
 import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import type { Direction } from "@/components/ui/direction";
+import { Progress } from "@/components/ui/progress";
+import { Segment, SegmentedControl } from "@/components/ui/segmented-control";
+import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsList, TabsTab } from "@/components/ui/tabs";
+import { XpBar } from "@/components/ui/xp-bar";
 import { useFeedback } from "@/lib/feedback";
 import type { FeedbackCue } from "@/lib/feedback";
 
@@ -397,6 +404,101 @@ const Principles = () => (
   </>
 );
 
+const DirectionPreview = () => {
+  const { direction, setDirection } = useSettings();
+  const [xp, setXp] = useState(40);
+
+  return (
+    <Card className="gap-6">
+      <SegmentedControl<Direction>
+        aria-label="Reading direction"
+        value={direction}
+        onValueChange={setDirection}
+      >
+        <Segment value="ltr">Left to right</Segment>
+        <Segment value="rtl">Right to left</Segment>
+      </SegmentedControl>
+      <XpBar level={3} value={xp} max={100} />
+      <Progress label="Lesson" showValue value={60} />
+      <Slider defaultValue={30} thumbLabel="Volume" />
+      <Tabs defaultValue="learn">
+        <TabsList>
+          <TabsTab value="learn">Learn</TabsTab>
+          <TabsTab value="practice">Practice</TabsTab>
+          <TabsTab value="shop">Shop</TabsTab>
+        </TabsList>
+      </Tabs>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <label className="flex items-center gap-3 font-extrabold">
+          <Switch defaultChecked />
+          Sound
+        </label>
+        <Button
+          variant="secondary"
+          onClick={() => {
+            setXp((value) => (value >= 100 ? 10 : value + 10));
+          }}
+        >
+          Add 10 XP
+        </Button>
+      </div>
+    </Card>
+  );
+};
+
+const RightToLeft = () => (
+  <>
+    <P>
+      Bloopy mirrors for languages that read right to left, such as Arabic,
+      Hebrew, Persian, and Urdu. Bars fill from the right, switches turn on to
+      the left, and arrow keys follow the reading direction.
+    </P>
+    <H2>Try it</H2>
+    <P>
+      This turns the whole site right to left, like the arrows button in the
+      header. Drag the slider and use the arrow keys on the tabs.
+    </P>
+    <DirectionPreview />
+    <H2>Set it up</H2>
+    <P>Add the direction provider:</P>
+    <CodeBlock language="shell" code={installCommand("direction")} />
+    <P>
+      Then set the direction in two places: <Code>dir</Code> on the{" "}
+      <Code>html</Code> element, and a <Code>DirectionProvider</Code> around
+      your app.
+    </P>
+    <CodeBlock
+      code={`// index.html: <html lang="ar" dir="rtl">
+
+import { DirectionProvider } from "@/components/ui/direction";
+
+export const App = () => (
+  <DirectionProvider direction="rtl">
+    {/* your app */}
+  </DirectionProvider>
+);`}
+    />
+    <List
+      items={[
+        "`dir` mirrors the layout. It sits on the `html` element so that it also reaches dialogs, sheets, toasts, and popovers, which render at the end of the page.",
+        "`DirectionProvider` tells Base UI the direction, so arrow keys move sliders, tabs, and radios the right way, and popups place `inline-start` and `inline-end` sides correctly.",
+      ]}
+    />
+    <H2>Build your own</H2>
+    <List
+      items={[
+        "Use logical classes: `ps-4` and `pe-4`, `ms-2` and `me-2`, `start-0` and `end-0`, `text-start`, and `rounded-s-lg`. They follow the reading direction.",
+        "A `translate-x` moves the same way in both directions. Add an `rtl:` variant that moves the other way, as `Switch` does.",
+        "Flip icons that point, such as arrows, with `rtl:-scale-x-100`. Leave icons of real things, such as a clock, as they are.",
+        'Pass `side="inline-start"` or `side="inline-end"` to a tooltip or popover to place it by reading direction.',
+        'Set `dir="ltr"` on code and other text that always reads left to right.',
+        "To switch direction while the app runs, change `dir` on `html` first, then the provider, so the tab and segment pills measure the mirrored layout.",
+        'Set the direction once, on `html`. Tailwind\'s `rtl:` variant matches anything inside a right-to-left element, so a `dir="ltr"` box inside a right-to-left page still gets `rtl:` styles.',
+      ]}
+    />
+  </>
+);
+
 const ForAgents = () => (
   <>
     <P>
@@ -434,6 +536,11 @@ const guidePages = {
     body: ForAgents,
     lede: "Everything an AI agent needs to build with Bloopy and keep the style right.",
     title: "For AI agents",
+  },
+  "right-to-left": {
+    body: RightToLeft,
+    lede: "Mirror every component for languages that read right to left.",
+    title: "Right to left",
   },
   principles: {
     body: Principles,

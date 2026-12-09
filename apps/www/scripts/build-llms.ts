@@ -4,11 +4,14 @@
  * See https://llmstxt.org.
  *
  * It also writes `public/docs/<slug>.md`: each component page as Markdown, with its demos, API
- * reference, keyboard table, and accessibility notes. `llms.txt` links to these files.
+ * reference, keyboard table, and accessibility notes, and each block page with its example and
+ * the components it uses. `llms.txt` links to these files.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
+import { blockDocs } from "../src/docs/blocks.ts";
+import type { BlockDoc } from "../src/docs/blocks.ts";
 import { componentDocs } from "../src/docs/components.ts";
 import type { ComponentDoc } from "../src/docs/components.ts";
 import { docGroups } from "../src/docs/nav.ts";
@@ -112,20 +115,73 @@ const pageMarkdown = (title: string, slug: string, doc: ComponentDoc) => {
   return lines.join("\n");
 };
 
+const titleOf = (slug: string) =>
+  docGroups.flatMap((group) => group.links).find((link) => link.slug === slug)
+    ?.title ?? slug;
+
+const blockMarkdown = (title: string, slug: string, doc: BlockDoc) => {
+  const source = readFileSync(path.join(demosDir, `${doc.demo}.tsx`), "utf-8");
+
+  return [
+    `# ${title}`,
+    "",
+    `> ${doc.lede}`,
+    "",
+    `Web page: ${siteUrl}/docs/${slug}`,
+    "",
+    "## Install",
+    "",
+    `It installs into \`components/${doc.item}.tsx\`, with every component it uses.`,
+    "",
+    "```sh",
+    install(doc.item),
+    "```",
+    "",
+    "## Built from",
+    "",
+    ...doc.uses.map((use) => `- [${titleOf(use)}](${siteUrl}/docs/${use}.md)`),
+    "",
+    "## Use it well",
+    "",
+    ...doc.notes.map((note) => `- ${note}`),
+    "",
+    "## Example",
+    "",
+    "```tsx",
+    source.trim(),
+    "```",
+    "",
+    "## Accessibility",
+    "",
+    ...doc.accessibility.map((note) => `- ${note}`),
+    "",
+  ].join("\n");
+};
+
 mkdirSync(path.join(publicDir, "docs"), { recursive: true });
 
 for (const link of docGroups.flatMap((group) => group.links)) {
   const doc = componentDocs.get(link.slug);
+  const block = blockDocs.get(link.slug);
 
   if (doc !== undefined) {
     writeFileSync(
       path.join(publicDir, "docs", `${link.slug}.md`),
       pageMarkdown(link.title, link.slug, doc)
     );
+  } else if (block !== undefined) {
+    writeFileSync(
+      path.join(publicDir, "docs", `${link.slug}.md`),
+      blockMarkdown(link.title, link.slug, block)
+    );
   }
 }
 
-const components = docGroups.slice(1).flatMap((group) => [
+const componentGroups = docGroups
+  .slice(1)
+  .filter((group) => group.links.some((link) => componentDocs.has(link.slug)));
+
+const components = componentGroups.flatMap((group) => [
   `\n### ${group.title}\n`,
   ...group.links.flatMap((link) => {
     const doc = componentDocs.get(link.slug);
@@ -146,6 +202,26 @@ const components = docGroups.slice(1).flatMap((group) => [
   }),
 ]);
 
+const blocks = docGroups
+  .flatMap((group) => group.links)
+  .flatMap((link) => {
+    const doc = blockDocs.get(link.slug);
+
+    if (doc === undefined) {
+      return [];
+    }
+
+    return [
+      `### [${link.title}](${siteUrl}/docs/${link.slug}.md)\n`,
+      doc.lede,
+      "",
+      `Install: \`${install(doc.item)}\``,
+      "",
+      ...doc.notes.map((note) => `- ${note}`),
+      "",
+    ];
+  });
+
 const text = [
   "# Bloopy",
   "",
@@ -163,6 +239,7 @@ const text = [
   "- Use one `primary` button per screen.",
   "- Only things people press look pressable. Use `Button`, `Choice`, or the `chunky` utility for them.",
   "- Keep sound and haptics off unless the person turns them on.",
+  '- For a right-to-left app, set `dir="rtl"` on `html` and wrap the app in `DirectionProvider` from `@/components/ui/direction`. Use logical classes such as `ps-4` and `text-start`.',
   "",
   "## Docs",
   "",
@@ -174,6 +251,11 @@ const text = [
   "",
   "## Components",
   ...components,
+  "## Blocks",
+  "",
+  "Blocks are whole screens built only from Bloopy components. Each one installs into `components/` and pulls in the components it uses. `bloopy.json` does not include blocks: add the ones you want.",
+  "",
+  ...blocks,
   "## Optional",
   "",
   `- [Demo app](${siteUrl}/demo): a daily quiz app made only of Bloopy components.`,

@@ -1,3 +1,4 @@
+import { useDirection } from "@base-ui/react/direction-provider";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
@@ -68,6 +69,9 @@ export const SegmentedControl = <Value extends string = string>({
   const root = useRef<HTMLDivElement>(null);
   const [own, setOwn] = useState(defaultValue);
   const current = value ?? own;
+
+  // Render again when the reading direction changes, so the bubble moves to the mirrored segment.
+  useDirection();
 
   // Move the bubble after each render, because the chosen segment may have changed.
   useLayoutEffect(() => {

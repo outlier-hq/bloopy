@@ -8,6 +8,10 @@
  * Items link to each other by absolute URL. Set BLOOPY_URL to the site URL, without a trailing
  * slash, when the site is not at the default URL.
  *
+ * A block (`registry:block`) is a screen built from Bloopy components. Its files ship as
+ * `registry:component`, so the shadcn CLI puts them in `components/`, and the components it imports
+ * become its registry dependencies. `bloopy.json` installs every item except blocks.
+ *
  *   vpx scripts/build-registry.ts
  */
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -16,9 +20,14 @@ import path from "node:path";
 import { registry } from "@bloopy/ui/registry";
 import type { RegistryItemType, RegistrySourceItem } from "@bloopy/ui/registry";
 
+/* Block files ship as `registry:component`, which the shadcn CLI puts in the components folder. */
+type RegistryFileType =
+  | Exclude<RegistryItemType, "registry:block">
+  | "registry:component";
+
 interface RegistryFile {
   path: string;
-  type: RegistryItemType;
+  type: RegistryFileType;
   content?: string;
 }
 
@@ -48,19 +57,37 @@ const siteUrl = (
 
 const itemUrl = (name: string) => `${siteUrl}/r/${name}.json`;
 
-/* Where a file lands in the user's project, and how other files import it. */
-const placement = (file: string, type: RegistryItemType) => {
+interface Placement {
+  importPath: string;
+  target: string;
+  type: RegistryFileType;
+}
+
+/* Where a file lands in the user's project, how other files import it, and its file type. */
+const placement = (file: string, type: RegistryItemType): Placement => {
   const { base, name } = path.parse(file);
 
   if (type === "registry:lib") {
-    return { importPath: `@/lib/${name}`, target: `lib/${base}` };
+    return { importPath: `@/lib/${name}`, target: `lib/${base}`, type };
   }
 
   if (type === "registry:hook") {
-    return { importPath: `@/hooks/${name}`, target: `hooks/${base}` };
+    return { importPath: `@/hooks/${name}`, target: `hooks/${base}`, type };
   }
 
-  return { importPath: `@/components/ui/${name}`, target: `ui/${base}` };
+  if (type === "registry:block") {
+    return {
+      importPath: `@/components/${name}`,
+      target: `components/${base}`,
+      type: "registry:component",
+    };
+  }
+
+  return {
+    importPath: `@/components/ui/${name}`,
+    target: `ui/${base}`,
+    type: "registry:ui",
+  };
 };
 
 /* Each source file (absolute path), the item that ships it, and its import path. */
@@ -128,9 +155,11 @@ const buildFile = (item: RegistrySourceItem, file: string) => {
     }
   );
 
+  const { target, type } = placement(file, item.type);
+
   return {
     dependencies,
-    file: { content, path: placement(file, item.type).target, type: item.type },
+    file: { content, path: target, type },
     registryDependencies,
   };
 };
@@ -307,7 +336,10 @@ const items: RegistryItem[] = [
     description:
       "Every Bloopy component, the reward kit, sound and haptics, and the theme.",
     name: "bloopy",
-    registryDependencies: registry.items.map((item) => itemUrl(item.name)),
+    // Blocks are whole screens. People add the ones they want, one at a time.
+    registryDependencies: registry.items
+      .filter((item: RegistrySourceItem) => item.type !== "registry:block")
+      .map((item) => itemUrl(item.name)),
     title: "Bloopy",
     // A style, so the shadcn CLI replaces the existing theme variables instead of keeping them.
     type: "registry:style",

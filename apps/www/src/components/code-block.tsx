@@ -57,7 +57,8 @@ export const CodeBlock = ({
   const text = code.trim();
 
   return (
-    <div className={cn("relative min-w-0", className)}>
+    // Code reads left to right, also on a right-to-left page.
+    <div dir="ltr" className={cn("relative min-w-0", className)}>
       <pre className="border-border bg-muted/60 overflow-x-auto rounded-xl border-2 p-4 pr-20 font-mono text-[13px] leading-relaxed">
         <code>
           {language === "shell"

@@ -44,7 +44,7 @@ export const PopoverContent = ({
         {...props}
       >
         {children}
-        <BasePopover.Arrow className="data-[side=bottom]:top-[-11px] data-[side=left]:right-[-15px] data-[side=left]:rotate-90 data-[side=right]:left-[-15px] data-[side=right]:-rotate-90 data-[side=top]:bottom-[-11px] data-[side=top]:rotate-180">
+        <BasePopover.Arrow className="data-[side=bottom]:top-[-11px] data-[side=inline-end]:start-[-15px] data-[side=inline-end]:-rotate-90 data-[side=inline-start]:end-[-15px] data-[side=inline-start]:rotate-90 data-[side=left]:right-[-15px] data-[side=left]:rotate-90 data-[side=right]:left-[-15px] data-[side=right]:-rotate-90 data-[side=top]:bottom-[-11px] data-[side=top]:rotate-180 rtl:data-[side=inline-end]:rotate-90 rtl:data-[side=inline-start]:-rotate-90">
           <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true">
             <path d="M0 12c4 0 7-9 11-9s7 9 11 9Z" className="fill-popover" />
             <path

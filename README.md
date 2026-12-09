@@ -22,6 +22,7 @@ Bloopy is a chunky, bubbly React component library with a reward kit built in: s
 - **A press you can feel.** Every button, tile, and toggle sinks into its solid edge when you press it and springs back when you let go. It works with touch, mouse, and keyboard.
 - **A reward kit, built in.** XP bars, streaks, achievements, level-up celebrations, and confetti are real components, not something you build yourself.
 - **Made for thumbs.** Large targets, bottom sheets, a tab bar, and safe areas by default.
+- **Right to left.** Every component mirrors for Arabic, Hebrew, Persian, and Urdu.
 - **Sound and haptics, if you want them.** Tiny synthesized sounds and short vibrations, off by default.
 - **Easy for AI agents.** A shadcn registry, an [`llms.txt`](https://outlier-hq.github.io/bloopy/llms.txt), and [`DESIGN.md`](DESIGN.md) style rules.
 
@@ -75,6 +76,8 @@ Read the [getting started guide](https://outlier-hq.github.io/bloopy/docs/gettin
 | Layout and display | Card, Accordion, Empty state, Badge, Avatar, Progress, Tabs, Tab bar |
 | Overlays | Dialog, Sheet (with snap points), Toast, Tooltip, Popover |
 | Reward kit | XP bar, Streak, Number ticker, Achievement, Celebration, Confetti, Mascot |
+| Blocks | Lesson complete: a whole screen built from the components above |
+| Utilities | Direction provider, for right-to-left layouts |
 
 ## Repository
 

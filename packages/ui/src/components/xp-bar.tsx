@@ -85,10 +85,10 @@ export const XpBar = ({
         getAriaValueText={() => `${clamped} of ${max} XP`}
         className="relative flex-1"
       >
-        <BaseProgress.Track className="bg-muted relative h-5 w-full overflow-hidden rounded-full shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)]">
+        <BaseProgress.Track className="bg-muted relative h-5 w-full overflow-hidden rounded-full shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)] rtl:-scale-x-100">
           {/*
             The fill is as wide as the track, plus 2rem hidden on the left, and slides in with
-            `translate`, like the fill of Progress.
+            `translate`, like the fill of Progress. A right-to-left layout mirrors the track.
           */}
           <div
             aria-hidden="true"
@@ -121,7 +121,8 @@ export const XpBar = ({
           <span
             key={gain.id}
             aria-hidden="true"
-            className="animate-rise motion-reduce:animate-fade bg-xp text-xp-foreground pointer-events-none absolute -top-8 right-0 rounded-full px-2.5 py-0.5 text-sm font-extrabold shadow-[0_3px_0_0_var(--xp-edge)]"
+            // `unicode-bidi: plaintext` keeps "+10 XP" in order on a right-to-left page.
+            className="animate-rise motion-reduce:animate-fade bg-xp text-xp-foreground pointer-events-none absolute end-0 -top-8 rounded-full px-2.5 py-0.5 text-sm font-extrabold shadow-[0_3px_0_0_var(--xp-edge)] [unicode-bidi:plaintext]"
           >
             +{gain.amount} XP
           </span>

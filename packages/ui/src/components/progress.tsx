@@ -65,11 +65,12 @@ export const Progress = ({
           ) : null}
         </div>
       )}
-      <BaseProgress.Track className="bg-muted relative h-4 w-full overflow-hidden rounded-full shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)]">
+      <BaseProgress.Track className="bg-muted relative h-4 w-full overflow-hidden rounded-full shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)] rtl:-scale-x-100">
         {/*
         The fill is as wide as the track, plus 2rem hidden on the left. It slides in with
         `translate`, which the compositor animates without laying out the page. The hidden 2rem
-        covers the spring's overshoot, so no gap opens on the left.
+        covers the spring's overshoot, so no gap opens on the left. In a right-to-left layout the
+        track is mirrored, so the fill grows from the right.
       */}
         <div
           aria-hidden="true"

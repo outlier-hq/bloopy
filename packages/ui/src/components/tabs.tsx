@@ -1,3 +1,4 @@
+import { useDirection } from "@base-ui/react/direction-provider";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { ComponentProps } from "react";
 
@@ -38,18 +39,23 @@ export const Tabs = ({
 export type TabsListProps = WithClassName<ComponentProps<typeof BaseTabs.List>>;
 
 /** A soft well that holds the tabs. A raised pill slides to the active tab. */
-export const TabsList = ({ className, children, ...props }: TabsListProps) => (
-  <BaseTabs.List
-    className={cn(
-      "bg-muted relative z-0 flex w-full gap-1 rounded-xl p-1.5 pb-2.5 shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_94%)]",
-      className
-    )}
-    {...props}
-  >
-    {children}
-    <BaseTabs.Indicator className="chunky-static bg-card ease-spring absolute top-1.5 left-0 -z-1 h-[calc(100%-1rem)] w-(--active-tab-width) translate-x-(--active-tab-left) rounded-lg transition-[translate,width] duration-(--duration-release) [--chunky-depth:var(--press-depth-sm)] [--chunky-shine:transparent]" />
-  </BaseTabs.List>
-);
+export const TabsList = ({ className, children, ...props }: TabsListProps) => {
+  // Render again when the reading direction changes, so the pill measures the mirrored tabs.
+  useDirection();
+
+  return (
+    <BaseTabs.List
+      className={cn(
+        "bg-muted relative z-0 flex w-full gap-1 rounded-xl p-1.5 pb-2.5 shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_94%)]",
+        className
+      )}
+      {...props}
+    >
+      {children}
+      <BaseTabs.Indicator className="chunky-static bg-card ease-spring absolute top-1.5 left-0 -z-1 h-[calc(100%-1rem)] w-(--active-tab-width) translate-x-(--active-tab-left) rounded-lg transition-[translate,width] duration-(--duration-release) [--chunky-depth:var(--press-depth-sm)] [--chunky-shine:transparent]" />
+    </BaseTabs.List>
+  );
+};
 
 export type TabsTabProps = WithClassName<ComponentProps<typeof BaseTabs.Tab>>;
 

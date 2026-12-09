@@ -52,6 +52,8 @@ export default defineConfig(({ command }) => ({
     // Demos import Bloopy the way an app does after `shadcn add`.
     alias: {
       "@/components/ui": path.join(ui, "components"),
+      // Blocks install next to components/ui. This entry comes second, so ui imports match first.
+      "@/components": path.join(ui, "blocks"),
       "@/hooks/use-press": path.join(ui, "lib/use-press.ts"),
       "@/lib/feedback": path.join(ui, "lib/feedback.tsx"),
       "@/lib/utils": path.join(ui, "lib/cn.ts"),
