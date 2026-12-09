@@ -6,8 +6,10 @@
  * It also writes `public/docs/<slug>.md`: each component page as Markdown, with its demos, API
  * reference, keyboard table, and accessibility notes, and each block page with its example and
  * the components it uses. `llms.txt` links to these files.
+ *
+ * It also copies the changelog of `@bloopy/ui` to `public/changelog.md`.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { blockDocs } from "../src/docs/blocks.ts";
@@ -37,6 +39,12 @@ const cell = (text: string) =>
 
 const code = (text: string) => `\`${cell(text)}\``;
 
+/** The anatomy of a compound component as a JSX code block, with a heading or a label. */
+const anatomy = (doc: ComponentDoc, heading: string) =>
+  doc.anatomy === undefined
+    ? []
+    : [heading, "", "```tsx", doc.anatomy, "```", ""];
+
 const pageMarkdown = (title: string, slug: string, doc: ComponentDoc) => {
   const lines = [
     `# ${title}`,
@@ -51,6 +59,7 @@ const pageMarkdown = (title: string, slug: string, doc: ComponentDoc) => {
     install(doc.item),
     "```",
     "",
+    ...anatomy(doc, "## Anatomy"),
     "## Use it well",
     "",
     ...doc.notes.map((note) => `- ${note}`),
@@ -196,6 +205,7 @@ const components = componentGroups.flatMap((group) => [
       "",
       `Install: \`${install(doc.item)}\``,
       "",
+      ...anatomy(doc, "Anatomy:"),
       ...doc.notes.map((note) => `- ${note}`),
       "",
     ];
@@ -248,6 +258,7 @@ const text = [
   `- [DESIGN.md](${repo}/blob/main/DESIGN.md): the full style rules. Read it before you build UI with Bloopy.`,
   ...guides.map((link) => `- [${link.title}](${siteUrl}/docs/${link.slug})`),
   `- [Registry index](${siteUrl}/r/registry.json): every registry item, for the shadcn CLI and MCP server.`,
+  `- [Changelog](${siteUrl}/changelog.md): what changed in each release, newest first.`,
   "",
   "## Components",
   ...components,
@@ -265,4 +276,11 @@ const text = [
 
 writeFileSync(path.join(publicDir, "llms.txt"), text);
 
-console.log(`Wrote llms.txt and the Markdown pages for ${siteUrl}.`);
+copyFileSync(
+  path.resolve(import.meta.dirname, "../../../packages/ui/CHANGELOG.md"),
+  path.join(publicDir, "changelog.md")
+);
+
+console.log(
+  `Wrote llms.txt, the Markdown pages, and changelog.md for ${siteUrl}.`
+);

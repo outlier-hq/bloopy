@@ -36,6 +36,11 @@ export interface ComponentDoc {
   lede: string;
   /** The registry item to install. */
   item: string;
+  /**
+   * For a compound component: how its parts nest, as a JSX skeleton with no props, for example
+   * `<Card>` around `<CardHeader />`. Leave it out for a component with one part.
+   */
+  anatomy?: string;
   /** Demo file names in `src/demos`, without the extension. */
   demos: string[];
   /** Short rules for using the component well. */
@@ -52,6 +57,12 @@ export interface ComponentDoc {
 
 const docs = {
   accordion: {
+    anatomy: `<Accordion>
+  <AccordionItem>
+    <AccordionTrigger />
+    <AccordionPanel />
+  </AccordionItem>
+</Accordion>`,
     demos: ["accordion", "accordion-multiple"],
     item: "accordion",
     lede: "Questions that open to show their answers. Each header sinks when you press it, and its panel springs open.",
@@ -271,6 +282,16 @@ const docs = {
     ],
   },
   "alert-dialog": {
+    anatomy: `<AlertDialog>
+  <AlertDialogTrigger />
+  <AlertDialogContent>
+    <AlertDialogTitle />
+    <AlertDialogDescription />
+    <AlertDialogFooter>
+      <AlertDialogClose />
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>`,
     demos: ["alert-dialog"],
     item: "alert-dialog",
     lede: "A card that asks people to confirm something they cannot undo, such as quitting a lesson. People must pick an answer to close it.",
@@ -544,6 +565,14 @@ const docs = {
     ],
   },
   card: {
+    anatomy: `<Card>
+  <CardHeader>
+    <CardTitle />
+    <CardDescription />
+  </CardHeader>
+  <CardContent />
+  <CardFooter />
+</Card>`,
     demos: ["card"],
     item: "card",
     lede: "A soft, raised surface that groups content.",
@@ -746,6 +775,10 @@ const docs = {
     ],
   },
   chip: {
+    anatomy: `<ChipGroup>
+  <Chip />
+  <Chip />
+</ChipGroup>`,
     demos: ["chip"],
     item: "chip",
     lede: "Pills that people press to pick, such as topics to learn. Each chip sinks when you press it, and its plus turns into a check mark when it is on.",
@@ -859,6 +892,9 @@ const docs = {
     ],
   },
   "choice-group": {
+    anatomy: `<ChoiceGroup>
+  <Choice />
+</ChoiceGroup>`,
     demos: ["choice-group"],
     item: "choice-group",
     lede: "Big answer tiles for quizzes and pickers. It is a radio group, so it works with arrow keys.",
@@ -1017,6 +1053,16 @@ const docs = {
     ],
   },
   dialog: {
+    anatomy: `<Dialog>
+  <DialogTrigger />
+  <DialogContent>
+    <DialogTitle />
+    <DialogDescription />
+    <DialogFooter>
+      <DialogClose />
+    </DialogFooter>
+  </DialogContent>
+</Dialog>`,
     demos: ["dialog"],
     item: "dialog",
     lede: "A card that pops in over the page for a question that needs an answer.",
@@ -1117,6 +1163,12 @@ const docs = {
     ],
   },
   "empty-state": {
+    anatomy: `<EmptyState>
+  <EmptyStateArt />
+  <EmptyStateTitle />
+  <EmptyStateDescription />
+  <EmptyStateActions />
+</EmptyState>`,
     demos: ["empty-state", "empty-state-art"],
     item: "empty-state",
     lede: "What to show when there is nothing here yet: Bloop, a short title, what to do next, and a button to do it.",
@@ -1183,6 +1235,12 @@ const docs = {
     ],
   },
   field: {
+    anatomy: `<Field>
+  <FieldLabel />
+  <Input />
+  <FieldDescription />
+  <FieldError />
+</Field>`,
     demos: ["field"],
     item: "field",
     lede: "A text input with its label, a description, and errors. Errors shake once to get attention.",
@@ -1409,6 +1467,17 @@ const docs = {
     ],
   },
   menu: {
+    anatomy: `<Menu>
+  <MenuTrigger />
+  <MenuContent>
+    <MenuGroup>
+      <MenuGroupLabel />
+      <MenuItem />
+    </MenuGroup>
+    <MenuSeparator />
+    <MenuItem />
+  </MenuContent>
+</Menu>`,
     demos: ["menu", "menu-sheet"],
     item: "menu",
     lede: "A list of actions behind a button. It drops down on a desktop and slides up as a bottom sheet on a phone, from the same code.",
@@ -1755,6 +1824,15 @@ const docs = {
     ],
   },
   "otp-field": {
+    anatomy: `<Field>
+  <FieldLabel />
+  <OtpField>
+    <OtpFieldSlot />
+    <OtpFieldSeparator />
+    <OtpFieldSlot />
+  </OtpField>
+  <FieldError />
+</Field>`,
     demos: ["otp-field", "otp-field-grouped"],
     item: "otp-field",
     lede: "Big slots for a one-time code, such as a sign-in code from an email. The focused slot lifts, and the whole row shakes when the code is wrong.",
@@ -1861,6 +1939,14 @@ const docs = {
     ],
   },
   popover: {
+    anatomy: `<Popover>
+  <PopoverTrigger />
+  <PopoverContent>
+    <PopoverTitle />
+    <PopoverDescription />
+    <PopoverClose />
+  </PopoverContent>
+</Popover>`,
     demos: ["popover"],
     item: "popover",
     lede: "A bubble with a tail for extra detail next to its trigger.",
@@ -2098,6 +2184,9 @@ const docs = {
     ],
   },
   "radio-group": {
+    anatomy: `<RadioGroup>
+  <Radio />
+</RadioGroup>`,
     demos: ["radio-group"],
     item: "radio-group",
     lede: "A set of round options where only one can be on.",
@@ -2190,6 +2279,9 @@ const docs = {
     ],
   },
   "segmented-control": {
+    anatomy: `<SegmentedControl>
+  <Segment />
+</SegmentedControl>`,
     demos: ["segmented-control"],
     item: "segmented-control",
     lede: "A pill of segments where exactly one is chosen. A raised bubble springs to the segment you press.",
@@ -2283,6 +2375,19 @@ const docs = {
     ],
   },
   select: {
+    anatomy: `<Select>
+  <SelectLabel />
+  <SelectTrigger>
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectGroup>
+      <SelectGroupLabel />
+      <SelectItem />
+    </SelectGroup>
+    <SelectSeparator />
+  </SelectContent>
+</Select>`,
     demos: ["select", "select-groups"],
     item: "select",
     lede: "A soft well with a chunky chevron. It opens a raised card of big options, and a check mark pops in next to the one you pick.",
@@ -2464,6 +2569,14 @@ const docs = {
     ],
   },
   sheet: {
+    anatomy: `<Sheet>
+  <SheetTrigger />
+  <SheetContent>
+    <SheetTitle />
+    <SheetDescription />
+    <SheetClose />
+  </SheetContent>
+</Sheet>`,
     demos: ["sheet", "sheet-snap-points"],
     item: "sheet",
     lede: "A panel that slides up from the bottom. Swipe it down to close it.",
@@ -2922,6 +3035,9 @@ const docs = {
     ],
   },
   "tab-bar": {
+    anatomy: `<TabBar>
+  <TabBarItem />
+</TabBar>`,
     demos: ["tab-bar"],
     item: "tab-bar",
     lede: "The bottom navigation of a phone app. The active icon sits in a soft bubble.",
@@ -2984,6 +3100,12 @@ const docs = {
     ],
   },
   tabs: {
+    anatomy: `<Tabs>
+  <TabsList>
+    <TabsTab />
+  </TabsList>
+  <TabsPanel />
+</Tabs>`,
     demos: ["tabs"],
     item: "tabs",
     lede: "A pill of tabs with a bubble that springs to the active tab.",
@@ -3309,6 +3431,12 @@ const docs = {
     ],
   },
   tooltip: {
+    anatomy: `<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger />
+    <TooltipContent />
+  </Tooltip>
+</TooltipProvider>`,
     demos: ["tooltip"],
     item: "tooltip",
     lede: "A dark bubble that names a control. It shows on hover and on keyboard focus.",

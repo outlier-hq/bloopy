@@ -32,6 +32,8 @@ The `www` app is not versioned. Changesets ignores it.
 
 The deploy needs no action. Each push to `main` builds `apps/www` with `BLOOPY_URL` set and deploys `apps/www/dist` to GitHub Pages.
 
+The site's changelog page (`/changelog`) and `changelog.md` read `packages/ui/CHANGELOG.md` at build time. A release shows there after its "chore: version packages" pull request is merged and the deploy runs.
+
 To deploy again without a new commit, open **Actions → Deploy www → Run workflow** on `main`.
 
 ## When something goes wrong

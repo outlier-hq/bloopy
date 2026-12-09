@@ -148,6 +148,13 @@ const ComponentPage = ({ slug }: { slug: string }) => {
       ))}
       <H2>Install</H2>
       <CodeBlock language="shell" code={installCommand(doc.item)} />
+      {doc.anatomy === undefined ? null : (
+        <>
+          <H2 id="anatomy">Anatomy</H2>
+          <P>Import the parts and put them together like this.</P>
+          <CodeBlock code={doc.anatomy} />
+        </>
+      )}
       <H2>Use it well</H2>
       <List items={doc.notes} />
       <H2 id="api">API reference</H2>
