@@ -5,6 +5,9 @@ import { DirectionProvider } from "@/components/ui/direction";
 import type { Direction } from "@/components/ui/direction";
 import { FeedbackProvider } from "@/lib/feedback";
 
+import { pageCss, parseChoice, stringifyChoice } from "./theme.ts";
+import type { ThemeChoice } from "./theme.ts";
+
 type ThemeSetting = "light" | "dark" | "system";
 
 interface Settings {
@@ -16,6 +19,9 @@ interface Settings {
   setHaptics: (haptics: boolean) => void;
   direction: Direction;
   setDirection: (direction: Direction) => void;
+  /** The theme preset and the editor's tweaks. */
+  themeChoice: ThemeChoice;
+  setThemeChoice: (choice: ThemeChoice) => void;
 }
 
 const SettingsContext = createContext<Settings | undefined>(undefined);
@@ -43,16 +49,52 @@ const readTheme = (): ThemeSetting => {
   return value === "light" || value === "dark" ? value : "system";
 };
 
+const remove = (key: string) => {
+  try {
+    window.localStorage.removeItem(`bloopy:${key}`);
+  } catch {
+    // Nothing was stored.
+  }
+};
+
+/* index.html adds this element before the first paint, from the CSS stored here. */
+const applyThemeCss = (css: string) => {
+  let style = document.querySelector<HTMLStyleElement>("style#bloopy-theme");
+
+  if (style === null) {
+    style = document.createElement("style");
+    style.id = "bloopy-theme";
+    document.head.append(style);
+  }
+
+  style.textContent = css;
+
+  if (css === "") {
+    remove("theme-css");
+  } else {
+    write("theme-css", css);
+  }
+};
+
 const prefersDark = () => window.matchMedia("(prefers-color-scheme: dark)");
 
 /**
- * The site settings: color theme, sound, haptics, and reading direction. It also turns on Bloopy
- * feedback and gives Bloopy components the direction.
+ * The site settings: light or dark mode, the theme preset, sound, haptics, and reading direction.
+ * It also turns on Bloopy feedback and gives Bloopy components the direction.
  */
 export const SettingsProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setTheme] = useState(readTheme);
   const [sound, setSound] = useState(() => read("sound") === "on");
   const [haptics, setHaptics] = useState(() => read("haptics") !== "off");
+
+  const [themeChoice, setThemeChoice] = useState(() =>
+    parseChoice(read("theme-choice"))
+  );
+
+  // Write the CSS again on load too, in case a preset changed since it was stored.
+  useEffect(() => {
+    applyThemeCss(pageCss(themeChoice));
+  }, [themeChoice]);
 
   const [direction, setDirection] = useState<Direction>(() =>
     read("direction") === "rtl" ? "rtl" : "ltr"
@@ -102,10 +144,15 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
         setTheme(next);
         write("theme", next);
       },
+      setThemeChoice: (next) => {
+        setThemeChoice(next);
+        write("theme-choice", stringifyChoice(next));
+      },
       sound,
       theme,
+      themeChoice,
     }),
-    [theme, sound, haptics, direction]
+    [theme, sound, haptics, direction, themeChoice]
   );
 
   return (

@@ -1,3 +1,5 @@
+import { Suspense, lazy } from "react";
+
 import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -9,11 +11,22 @@ import { DemoPage } from "./pages/demo.tsx";
 import { DocsPage } from "./pages/docs.tsx";
 import { HomePage } from "./pages/home.tsx";
 
+// The theme editor is the only page that needs the registry data, so it loads on its own.
+const ThemesPage = lazy(async () => await import("./pages/themes.tsx"));
+
 const Page = () => {
   const path = usePath();
 
   if (path === "/demo") {
     return <DemoPage />;
+  }
+
+  if (path === "/themes") {
+    return (
+      <Suspense>
+        <ThemesPage />
+      </Suspense>
+    );
   }
 
   if (path === "/changelog") {
@@ -31,7 +44,7 @@ const Page = () => {
   return <HomePage />;
 };
 
-/** The Bloopy site: the landing page, the docs, the changelog, and the demo app. */
+/** The Bloopy site: the landing page, the docs, the theme editor, the changelog, and the demo app. */
 export const App = () => (
   <SettingsProvider>
     <TooltipProvider>

@@ -10,7 +10,11 @@
  *
  * A block (`registry:block`) is a screen built from Bloopy components. Its files ship as
  * `registry:component`, so the shadcn CLI puts them in `components/`, and the components it imports
- * become its registry dependencies. `bloopy.json` installs every item except blocks.
+ * become its registry dependencies.
+ *
+ * A theme preset (a `registry:theme` in `src/themes/`) ships only its `cssVars` and depends on
+ * the Bloopy theme, so the shadcn CLI writes its tokens over the Bloopy ones. `bloopy.json`
+ * installs every item except blocks and presets.
  *
  *   vpx scripts/build-registry.ts
  */
@@ -266,6 +270,30 @@ const variables = (block: CssBlock | undefined) =>
 
 const fonts = ["@fontsource-variable/fredoka", "@fontsource-variable/nunito"];
 
+/* A theme preset changes some tokens of the Bloopy theme, so it installs on top of it. */
+const isPreset = (item: RegistrySourceItem) =>
+  item.type === "registry:theme" &&
+  item.files.every((file) => file.startsWith("src/themes/"));
+
+const buildPreset = (item: RegistrySourceItem): RegistryItem => {
+  const source = item.files
+    .map((file) => readFileSync(path.join(ui, file), "utf-8"))
+    .join("\n");
+
+  const { ":root": light, ".dark": dark } = parseCss(
+    source.replaceAll(/\/\*[\s\S]*?\*\//gu, "")
+  ).blocks;
+
+  return {
+    cssVars: { dark: variables(dark), light: variables(light), theme: {} },
+    description: item.description,
+    name: item.name,
+    registryDependencies: [itemUrl("theme")],
+    title: item.title,
+    type: item.type,
+  };
+};
+
 const buildTheme = (item: RegistrySourceItem): RegistryItem => {
   const source = item.files
     .map((file) => readFileSync(path.join(ui, file), "utf-8"))
@@ -308,6 +336,10 @@ const buildTheme = (item: RegistrySourceItem): RegistryItem => {
 };
 
 const buildItem = (item: RegistrySourceItem): RegistryItem => {
+  if (isPreset(item)) {
+    return buildPreset(item);
+  }
+
   if (item.type === "registry:theme") {
     return buildTheme(item);
   }
@@ -336,9 +368,12 @@ const items: RegistryItem[] = [
     description:
       "Every Bloopy component, the reward kit, sound and haptics, and the theme.",
     name: "bloopy",
-    // Blocks are whole screens. People add the ones they want, one at a time.
+    // Blocks are whole screens, and presets replace the look. People add the ones they want.
     registryDependencies: registry.items
-      .filter((item: RegistrySourceItem) => item.type !== "registry:block")
+      .filter(
+        (item: RegistrySourceItem) =>
+          item.type !== "registry:block" && !isPreset(item)
+      )
       .map((item) => itemUrl(item.name)),
     title: "Bloopy",
     // A style, so the shadcn CLI replaces the existing theme variables instead of keeping them.

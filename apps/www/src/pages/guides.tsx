@@ -16,7 +16,9 @@ import type { FeedbackCue } from "@/lib/feedback";
 import { CodeBlock, installCommand } from "../components/code-block.tsx";
 import { DemoFrame } from "../components/demo-frame.tsx";
 import { Code, H2, List, P } from "../components/prose.tsx";
+import { Link } from "../lib/router.tsx";
 import { useSettings } from "../lib/settings.tsx";
+import { presets } from "../lib/theme.ts";
 
 export interface Guide {
   title: string;
@@ -137,18 +139,50 @@ const Theme = () => (
       ]}
     />
 
+    <H2>Presets</H2>
+    <P>
+      Lagoon (teal on sea-glass) and Sorbet (berry on cream) change the
+      surfaces, the primary color, and the shape, and keep everything else. Add
+      one after the Bloopy theme:
+    </P>
+    {presets
+      .filter((preset) => preset.item !== "theme")
+      .map((preset) => (
+        <CodeBlock
+          key={preset.item}
+          language="shell"
+          code={installCommand(preset.item)}
+        />
+      ))}
+    <P>
+      Try them, and tune the primary color, roundness, and press depth, in the{" "}
+      <Link
+        to="/themes"
+        className="focus-ring text-primary-ink rounded font-bold underline underline-offset-2"
+      >
+        theme editor
+      </Link>
+      . It gives you the CSS to paste.
+    </P>
+
     <H2>Make it yours</H2>
     <P>
       Change a role in your CSS to rebrand every component. For example, to make
-      the primary color sky blue:
+      the primary color sky blue. Sky is a bright candy, so its text is dark
+      ink, not white. Set <Code>.dark</Code> too, because a theme installed with
+      shadcn sets the roles again there.
     </P>
     <CodeBlock
       language="css"
-      code={`:root {
+      code={`:root,
+.dark {
   --primary: var(--sky);
+  --primary-foreground: var(--candy-foreground);
   --primary-edge: var(--sky-edge);
   --primary-soft: var(--sky-soft);
   --primary-ink: var(--sky-ink);
+  --accent: var(--sky-soft);
+  --accent-foreground: var(--sky-ink);
 }`}
     />
     <P>Three more tokens set the feel of the whole library:</P>

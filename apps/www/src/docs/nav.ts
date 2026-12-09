@@ -141,6 +141,7 @@ export const routes = [
   "/",
   "/changelog",
   "/demo",
+  "/themes",
   "/docs",
   ...docLinks.map((link) => `/docs/${link.slug}`),
 ];

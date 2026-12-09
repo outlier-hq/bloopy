@@ -40,6 +40,7 @@ npx shadcn@latest add @bloopy/lesson-complete   # a block: a whole screen
 ```
 
 - `@bloopy/bloopy` replaces the theme. When you add single components to a project that has another shadcn theme, add `@bloopy/theme` first, or the Bloopy colors do not win.
+- To change the look, add a theme preset after the theme: `@bloopy/theme-lagoon` or `@bloopy/theme-sorbet`. The theme editor at https://outlier-hq.github.io/bloopy/themes tunes the primary color, roundness, and press depth, and gives CSS to paste.
 - `-o` lets Bloopy replace the button that `shadcn init` made.
 - Components land in `@/components/ui`, the feedback provider in `@/lib/feedback`, and the press hook in `@/hooks/use-press`. Blocks land in `@/components`.
 - With the shadcn MCP server, search and add items from `@bloopy` instead of running the CLI by hand.

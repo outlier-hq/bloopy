@@ -1,0 +1,64 @@
+/*
+ * Lagoon: a Bloopy theme preset. A teal primary on cool sea-glass surfaces, a deep navy night,
+ * and slightly smaller corners.
+ *
+ * Load it after the Bloopy theme. It changes only the tokens below. The candy palette, the
+ * feedback roles, and the motion stay the same. A color it sets in `:root` it also sets in
+ * `.dark`, so the dark values of the base theme never show through.
+ */
+
+:root {
+  --radius: 0.75rem;
+
+  --candy-foreground: oklch(0.3 0.06 240);
+
+  --background: oklch(0.975 0.012 215);
+  --foreground: oklch(0.3 0.06 240);
+  --card: oklch(1 0 0);
+  --card-edge: oklch(0.88 0.032 215);
+  --popover: oklch(1 0 0);
+  --muted: oklch(0.94 0.02 215);
+  --muted-foreground: oklch(0.5 0.05 230);
+  --border: oklch(0.88 0.032 215);
+  --input: oklch(0.64 0.045 222);
+  --ring: oklch(0.58 0.12 205);
+  --overlay: oklch(0.25 0.05 240 / 0.4);
+  --knob: oklch(1 0 0);
+  --knob-edge: oklch(0.84 0.035 215);
+
+  --primary: oklch(0.525 0.115 205);
+  --primary-foreground: oklch(1 0 0);
+  --primary-edge: oklch(0.415 0.095 210);
+  --primary-soft: oklch(0.94 0.035 200);
+  --primary-ink: oklch(0.43 0.1 212);
+
+  --accent: oklch(0.94 0.035 200);
+  --accent-foreground: oklch(0.43 0.1 212);
+}
+
+.dark {
+  --candy-foreground: oklch(0.25 0.05 240);
+
+  --background: oklch(0.215 0.04 240);
+  --foreground: oklch(0.96 0.01 215);
+  --card: oklch(0.28 0.05 240);
+  --card-edge: oklch(0.17 0.035 240);
+  --popover: oklch(0.29 0.045 240);
+  --muted: oklch(0.31 0.04 240);
+  --muted-foreground: oklch(0.77 0.04 225);
+  --border: oklch(0.37 0.045 240);
+  --input: oklch(0.59 0.05 232);
+  --ring: oklch(0.74 0.11 200);
+  --overlay: oklch(0.1 0.03 240 / 0.6);
+  --knob: oklch(0.97 0.01 215);
+  --knob-edge: oklch(0.72 0.04 215);
+
+  --primary: oklch(0.53 0.105 205);
+  --primary-foreground: oklch(1 0 0);
+  --primary-edge: oklch(0.39 0.085 210);
+  --primary-soft: oklch(0.33 0.06 212);
+  --primary-ink: oklch(0.86 0.08 200);
+
+  --accent: oklch(0.33 0.06 212);
+  --accent-foreground: oklch(0.86 0.08 200);
+}

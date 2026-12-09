@@ -66,6 +66,12 @@ export const Lesson = () => (
 );
 ```
 
+To change the look, add a theme preset, Lagoon or Sorbet, or tune one in the [theme editor](https://outlier-hq.github.io/bloopy/themes):
+
+```sh
+npx shadcn@latest add https://outlier-hq.github.io/bloopy/r/theme-lagoon.json
+```
+
 Read the [getting started guide](https://outlier-hq.github.io/bloopy/docs/getting-started) for sound, haptics, and theming.
 
 ## Components
