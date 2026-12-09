@@ -2,51 +2,16 @@ import { Button as BaseButton } from "@base-ui/react/button";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { Separator as BaseSeparator } from "@base-ui/react/separator";
-import {
-  createContext,
-  use,
-  useId,
-  useMemo,
-  useSyncExternalStore,
-} from "react";
+import { createContext, use, useId, useMemo } from "react";
 import type { CSSProperties, ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
 import { usePress } from "../lib/use-press.ts";
+import { useSheetQuery } from "../lib/use-sheet-query.ts";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "./sheet.tsx";
 
 type WithClassName<T> = Omit<T, "className"> & { className?: string };
-
-/* A phone: a narrow screen, or a touch screen turned on its side. */
-const sheetQuery =
-  "(max-width: 639px), (pointer: coarse) and (max-height: 500px)";
-
-const subscribeToSheetQuery = (onChange: () => void) => {
-  const query = window.matchMedia(sheetQuery);
-  query.addEventListener("change", onChange);
-
-  return () => {
-    query.removeEventListener("change", onChange);
-  };
-};
-
-const getSheetQuery = () => window.matchMedia(sheetQuery).matches;
-
-/* The server cannot know the screen, so it renders the dropdown. */
-const getServerSheetQuery = () => false;
-
-const subscribeToNothing = () => () => {
-  // A menu with a fixed look does not watch the screen.
-};
-
-/* Whether the screen is a phone. It watches the screen only when `watch` is true. */
-const useSheetQuery = (watch: boolean) =>
-  useSyncExternalStore(
-    watch ? subscribeToSheetQuery : subscribeToNothing,
-    watch ? getSheetQuery : getServerSheetQuery,
-    getServerSheetQuery
-  );
 
 interface MenuContextValue {
   /** Whether the menu shows as a bottom sheet. */
