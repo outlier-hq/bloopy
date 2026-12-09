@@ -566,6 +566,254 @@ const docs = {
       "With reduced motion, the panel fades in place instead of sliding up, and the icon does not pop.",
     ],
   },
+  autocomplete: {
+    anatomy: `<Autocomplete>
+  <AutocompleteInput />
+  <AutocompleteContent>
+    <AutocompleteStatus />
+    <AutocompleteEmpty />
+    <AutocompleteList>
+      <AutocompleteItem />
+      <AutocompleteSeparator />
+      <AutocompleteGroup>
+        <AutocompleteGroupLabel />
+        <AutocompleteCollection>
+          <AutocompleteItem />
+        </AutocompleteCollection>
+      </AutocompleteGroup>
+    </AutocompleteList>
+  </AutocompleteContent>
+</Autocomplete>`,
+    demos: ["autocomplete", "autocomplete-async"],
+    item: "autocomplete",
+    lede: "A text input that suggests values as you type, such as a city or a username. The typed text is the value: pick a suggestion, or keep your own words.",
+    notes: [
+      "Pick the right control. Use `Autocomplete` for free text with hints, such as a city, a username, or a search. Use `Combobox` when people must pick one of the options in a list, such as a country. Use `Select` for a short, fixed list. Use `CommandPalette` to run actions or go to pages.",
+      "The value is a string: the text in the input. Read it with `value` and `onValueChange`, or with `name` in a form. Picking a suggestion puts its text in the input.",
+      "Put the autocomplete in a `Field` with a `FieldLabel`. The label names the input.",
+      "It looks like `Combobox`, and shares its parts: the soft well, the raised list, and the 48-pixel options. There is no chevron by default, because people type first. Pass `showTrigger` to `AutocompleteInput` to show every suggestion with one press.",
+      "For suggestions from a server, pass the results as `items` and `filter={null}`, and put “Searching…” or “3 people found” in `AutocompleteStatus`. Screen readers announce it.",
+      "Write the `AutocompleteEmpty` message so people know their own text still counts, such as “No city in our list matches. You can keep what you typed.”",
+      'Pass `mode="both"` to fill the rest of the highlighted suggestion into the input as people move through the list.',
+      "The list stays a dropdown on phones, because the on-screen keyboard leaves no room for a sheet.",
+    ],
+    baseUi: "autocomplete",
+    api: [
+      {
+        name: "Autocomplete",
+        baseUi: "Autocomplete.Root",
+        props: [
+          {
+            name: "items",
+            type: "Item[] | { value, items }[]",
+            description:
+              "The suggestions. Pass groups, each with `value` and `items`, to show headings.",
+          },
+          {
+            name: "value",
+            type: "string",
+            description: "The text in the input, when you control it.",
+          },
+          {
+            name: "defaultValue",
+            type: "string",
+            description:
+              "The text at first, when the autocomplete keeps its own state.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: string, details) => void",
+            description:
+              "Called when people type, clear the input, or pick a suggestion.",
+          },
+          {
+            name: "mode",
+            type: '"list" | "both" | "inline" | "none"',
+            default: '"list"',
+            description:
+              "`list` filters the suggestions. `both` also fills the highlighted suggestion into the input. `inline` and `none` keep every suggestion.",
+          },
+          {
+            name: "filter",
+            type: "((item, query) => boolean) | null",
+            description:
+              "Decides which suggestions match. Pass `null` when a server already filtered them.",
+          },
+          {
+            name: "itemToStringValue",
+            type: "(item) => string",
+            description:
+              "The text of an object suggestion, for the input and the form. Items with a `label` key need none.",
+          },
+          {
+            name: "autoHighlight",
+            type: "boolean",
+            default: "false",
+            description:
+              "Highlights the first match as people type, so Enter picks it.",
+          },
+          {
+            name: "submitOnItemClick",
+            type: "boolean",
+            default: "false",
+            description:
+              "Submits the form when people pick a suggestion, as in a search box.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a pop when people pick a suggestion. Typing plays nothing. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description:
+              "The field name, when the autocomplete is part of a form.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the input and stops the list from opening.",
+          },
+        ],
+      },
+      {
+        name: "AutocompleteInput",
+        description:
+          "The text input in a soft well, with a clear button. `className` goes on the well; other props go on the input.",
+        baseUi: "Autocomplete.Input",
+        props: [
+          {
+            name: "placeholder",
+            type: "string",
+            description: "Shown when the input is empty.",
+          },
+          {
+            name: "showClear",
+            type: "boolean",
+            default: "true",
+            description:
+              "Shows a button that clears the text. It appears only when there is text.",
+          },
+          {
+            name: "showTrigger",
+            type: "boolean",
+            default: "false",
+            description: "Shows the chevron button that opens the list.",
+          },
+          {
+            name: "clearLabel",
+            type: "string",
+            default: '"Clear"',
+            description: "The name of the clear button, for screen readers.",
+          },
+          {
+            name: "triggerLabel",
+            type: "string",
+            default: '"Show suggestions"',
+            description:
+              "The name of the chevron button, for screen readers. In a `Field`, the button takes the field's label instead.",
+          },
+        ],
+      },
+      {
+        name: "AutocompleteContent",
+        description:
+          "The popup: a raised card that springs open below the input. It is `ComboboxContent`.",
+        baseUi: "Autocomplete.Popup",
+        props: [
+          {
+            name: "side",
+            type: '"top" | "bottom"',
+            default: '"bottom"',
+            description: "The side of the input that the list opens on.",
+          },
+          {
+            name: "sideOffset",
+            type: "number",
+            default: "10",
+            description: "The gap between the input and the list, in pixels.",
+          },
+        ],
+      },
+      {
+        name: "AutocompleteList",
+        description:
+          "The scrolling list. Pass a function as its child to render each match.",
+        baseUi: "Autocomplete.List",
+        props: [],
+      },
+      {
+        name: "AutocompleteItem",
+        description:
+          "One suggestion: a big touch row. Picking it puts its text in the input.",
+        baseUi: "Autocomplete.Item",
+        props: [
+          {
+            name: "value",
+            type: "Item",
+            description: "The suggestion this row stands for.",
+          },
+        ],
+      },
+      {
+        name: "AutocompleteStatus",
+        description:
+          "A polite live region at the top of the list, for “Searching…” or the number of results. It hides when it is empty.",
+        baseUi: "Autocomplete.Status",
+        props: [],
+      },
+      {
+        name: "AutocompleteEmpty",
+        description: "The message that shows when no suggestion matches.",
+        baseUi: "Autocomplete.Empty",
+        props: [],
+      },
+      {
+        name: "AutocompleteGroup",
+        description:
+          "Groups suggestions under an `AutocompleteGroupLabel`. Render its items with `AutocompleteCollection`.",
+        baseUi: "Autocomplete.Group",
+        props: [],
+      },
+      {
+        name: "AutocompleteSeparator",
+        description: "A round line between groups.",
+        baseUi: "Autocomplete.Separator",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowDown ArrowUp",
+        action:
+          "Opens the list, then moves to the next or previous suggestion. Focus stays in the input.",
+      },
+      {
+        keys: "Enter",
+        action:
+          "Puts the highlighted suggestion in the input and closes the list. With no highlight, keeps the typed text.",
+      },
+      {
+        keys: "Escape",
+        action: "Closes the list. When the list is closed, clears the text.",
+      },
+      {
+        keys: "Home End",
+        action: "Moves the cursor to the start or end of the input.",
+      },
+    ],
+    accessibility: [
+      "The input is a combobox with `aria-autocomplete`, and the list is a listbox of options. Focus stays in the input while the arrow keys move a highlight through the list, so people can keep typing.",
+      "`AutocompleteStatus` and `AutocompleteEmpty` are live regions, so screen readers hear when results load or nothing matches.",
+      "Give the autocomplete a name with `FieldLabel`, or `aria-label` on `AutocompleteInput`.",
+      "The clear button is named with `clearLabel`. It is for pointers and touch; keyboard users press Escape.",
+      "The text is 16 pixels, so iOS does not zoom in, and each suggestion is 48 pixels tall.",
+    ],
+  },
   avatar: {
     demos: ["avatar"],
     item: "avatar",
@@ -903,6 +1151,65 @@ const docs = {
       "Renders a native `button` element, so screen readers announce it as a button.",
       "A disabled button stays in the tab order with `aria-disabled` when you pass `focusableWhenDisabled`.",
       "Give an `IconButton` an `aria-label`. TypeScript requires it.",
+    ],
+  },
+  "button-group": {
+    anatomy: `<ButtonGroup>
+  <Button />
+  <ButtonGroupSeparator />
+  <Button />
+</ButtonGroup>`,
+    demos: ["button-group", "button-group-split", "button-group-vertical"],
+    item: "button-group",
+    lede: "Related buttons joined into one chunky bar, such as Previous and Next, or a split button. The inner corners go square, and each button still sinks on its own.",
+    notes: [
+      "Use it for two or three actions that belong together, such as Previous and Next, or Zoom in and Zoom out.",
+      "For a split button, put the main action first, then a `ButtonGroupSeparator`, then a `MenuTrigger` that renders an icon `Button` with a chevron. Give the trigger an `aria-label`, such as “More ways to publish”.",
+      "Use one variant for every button in a group. `secondary` buttons share their border, so they need no separator. Filled buttons, such as `primary`, need a `ButtonGroupSeparator` between them.",
+      'Pass `orientation="vertical"` to stack the buttons, such as a zoom control.',
+      "The group mirrors in a right-to-left layout: the first button sits on the right.",
+      "To hold a set of tools that people move through with the arrow keys, use a `Toolbar`. To turn options on and off, use a `ToggleGroup`.",
+    ],
+    api: [
+      {
+        name: "ButtonGroup",
+        description:
+          "A `div` with the `group` role. Other props go on the `div`.",
+        props: [
+          {
+            name: "aria-label",
+            type: "string",
+            description:
+              "The name of the group, such as “Lessons”. Or pass `aria-labelledby`.",
+          },
+          {
+            name: "orientation",
+            type: '"horizontal" | "vertical"',
+            default: '"horizontal"',
+            description: "Lays the buttons in a row, or in a column.",
+          },
+        ],
+      },
+      {
+        name: "ButtonGroupSeparator",
+        description:
+          "A line between two filled buttons. It runs across the group: up and down in a row, side to side in a column.",
+        baseUi: "Separator",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action: "Moves to the next button. Each button is a stop.",
+      },
+      { keys: "Space Enter", action: "Presses the focused button." },
+    ],
+    accessibility: [
+      "Renders a `div` with the `group` role. Name it with `aria-label` or `aria-labelledby`, so screen readers say what the buttons are for.",
+      "Each button keeps its own name and tab stop. There is no roving focus, because the buttons run actions and do not share a state.",
+      "A focused button rises above its neighbors, so its whole focus ring shows.",
+      "An icon-only button in a group, such as the menu trigger of a split button, needs an `aria-label`.",
     ],
   },
   calendar: {
@@ -2975,6 +3282,108 @@ const docs = {
       "With reduced motion, the menu appears without the pop.",
     ],
   },
+  "copy-button": {
+    demos: ["copy-button", "copy-button-icon"],
+    item: "copy-button",
+    lede: "A chunky button that copies a value, such as an invite code or a link. It turns into a check and “Copied” for a moment, and plays the success cue.",
+    notes: [
+      "Pass the text to copy as `value`. Show the same text on the screen, so people can see what they copy, and select it by hand if the copy fails.",
+      'Use an icon size, such as `size="icon-sm"`, for a button with only an icon. `label` then becomes its name, so make it say what it copies, such as “Copy link”.',
+      "The browser can block the clipboard, for example on a page without HTTPS, or when people deny the permission. The button then shows “Couldn't copy” with a warning icon, plays the error cue, and tells screen readers.",
+      "The labels share one space, so the button keeps its width when the text changes.",
+      "Use `useCopyToClipboard` to copy from your own control. It returns `copy`, `state` (`idle`, `copied`, or `failed`), and `reset`.",
+      "`CodeBlockCopyButton` is a `CopyButton` that copies the code of its block.",
+    ],
+    api: [
+      {
+        name: "CopyButton",
+        description:
+          "A `Button`. Its other props, such as `variant` and `block`, pass through.",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            description: "The text to copy.",
+          },
+          {
+            name: "label",
+            type: "ReactNode",
+            default: '"Copy"',
+            description:
+              "The button text. With an icon size, it is the name screen readers hear.",
+          },
+          {
+            name: "copiedLabel",
+            type: "string",
+            default: '"Copied"',
+            description:
+              "The text after copying, which screen readers also announce.",
+          },
+          {
+            name: "failedLabel",
+            type: "string",
+            default: '"Couldn\'t copy"',
+            description:
+              "The text when the browser blocks the clipboard, which screen readers also announce.",
+          },
+          {
+            name: "variant",
+            type: "ButtonVariant",
+            default: '"secondary"',
+            description: "The same variants as `Button`.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"',
+            default: '"md"',
+            description:
+              "The same sizes as `Button`. The `icon` sizes show only the icon.",
+          },
+          {
+            name: "cue",
+            type: "FeedbackCue | false",
+            default: '"success"',
+            description:
+              "The cue to play once the text is on the clipboard. A failed copy plays `error`. Pass `false` for none. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "resetAfter",
+            type: "number",
+            default: "2000",
+            description:
+              "How long “Copied” or the failure shows, in milliseconds.",
+          },
+          {
+            name: "onCopyResult",
+            type: "(copied: boolean) => void",
+            description:
+              "Called after each copy, with `true` when the text is on the clipboard.",
+          },
+        ],
+      },
+      {
+        name: "useCopyToClipboard",
+        description:
+          "A hook that copies text and remembers how it went. `copy(text)` resolves to `true` when the text is on the clipboard. It returns `{ copy, state, reset }`.",
+        props: [
+          {
+            name: "resetAfter",
+            type: "number",
+            default: "2000",
+            description:
+              "How long `state` stays `copied` or `failed` before it goes back to `idle`, in milliseconds.",
+          },
+        ],
+      },
+    ],
+    keyboard: [{ keys: "Space Enter", action: "Copies the value." }],
+    accessibility: [
+      "After each copy, a polite live region says “Copied” or “Couldn't copy”, so screen reader users hear the result without moving focus.",
+      "A button with only an icon keeps the same name, such as “Copy link”, while the result is announced. The name does not flip to “Copied”.",
+      "The result shows as text and an icon, not only as a color.",
+      "With reduced motion, the check mark does not pop and the warning icon does not shake.",
+    ],
+  },
   countdown: {
     demos: ["countdown", "countdown-text"],
     item: "countdown",
@@ -4751,6 +5160,134 @@ const docs = {
       "Only one trigger is in the tab order. The arrow keys move between them, as in a desktop app.",
       "Arrow keys follow the reading direction in right to left, inside a `DirectionProvider`.",
       "With reduced motion, the menus appear without the pop.",
+    ],
+  },
+  "native-select": {
+    anatomy: `<NativeSelect>
+  <NativeSelectOption />
+  <NativeSelectOptGroup>
+    <NativeSelectOption />
+  </NativeSelectOptGroup>
+</NativeSelect>`,
+    demos: ["native-select", "native-select-form"],
+    item: "native-select",
+    lede: "The browser's own select, in the soft well of the `Select` trigger, with a chunky chevron. Phones open their own picker: a wheel on iOS and a sheet on Android.",
+    notes: [
+      "Use it on phones when the platform picker is better than a dropdown, such as a long list of time zones, or a value people scroll to with their thumb. Use it in forms that must work before JavaScript loads.",
+      "Use `Select` when you want the Bloopy list, with big options and check marks. Use `Combobox` when people would rather type to find an option.",
+      'Start with an option that has `value=""` and `disabled`, such as “Pick a time zone”. It shows in the gray placeholder color, and `required` then makes people pick a real option.',
+      "Group options under headings with `NativeSelectOptGroup` and its `label`.",
+      "Put it in a `Field` with a `name`. It takes the field's label, and shows `FieldError` when the browser's validation fails, as `Input` does.",
+      "The popup list is drawn by the browser, so it does not take the Bloopy style. It follows light and dark mode.",
+      "It picks one option. For several, use a `CheckboxGroup` or a `Combobox` with `multiple`.",
+    ],
+    api: [
+      {
+        name: "NativeSelect",
+        description:
+          "A `select` element. Inside a `Field`, it is a `Field.Control`. Other props go on the `select`.",
+        baseUi: "Field.Control",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            description: "The chosen option, when you control it.",
+          },
+          {
+            name: "defaultValue",
+            type: "string",
+            description:
+              "The option chosen at first, when the select keeps its own state.",
+          },
+          {
+            name: "onChange",
+            type: "(event) => void",
+            description: "Called when people pick an option.",
+          },
+          {
+            name: "required",
+            type: "boolean",
+            default: "false",
+            description:
+              "Makes people pick an option with a value before the form submits.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the select and stops it from opening.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a pop when the value changes. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "className",
+            type: "string",
+            description:
+              "Classes for the wrapper around the select and its chevron.",
+          },
+          {
+            name: "selectClassName",
+            type: "string",
+            description: "Classes for the `select` element itself.",
+          },
+        ],
+      },
+      {
+        name: "NativeSelectOption",
+        description: "An `option` element.",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            description: "The value the form gets when this option is chosen.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Stops people from picking the option.",
+          },
+        ],
+      },
+      {
+        name: "NativeSelectOptGroup",
+        description: "An `optgroup` element.",
+        props: [
+          {
+            name: "label",
+            type: "string",
+            description: "The heading of the group.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Space Enter ArrowDown",
+        action:
+          "Opens the browser's list. On macOS, Space and the arrow keys open it.",
+      },
+      {
+        keys: "ArrowUp ArrowDown",
+        action:
+          "Moves through the options. On Windows and Linux, this changes the value without opening the list.",
+      },
+      {
+        keys: "A-Z",
+        action: "Jumps to the next option that starts with the typed letter.",
+      },
+      { keys: "Escape", action: "Closes the list without a change." },
+    ],
+    accessibility: [
+      "It is a real `select`, so every screen reader, keyboard, and switch device knows it. Phones read it with their own picker.",
+      "Name it with `FieldLabel`, or with `aria-label` outside a `Field`.",
+      "In a `Field`, it gets `aria-invalid` and is tied to `FieldError` and `FieldDescription`.",
+      "The chevron is decoration, hidden from screen readers. The text is 16 pixels, so iOS does not zoom in.",
     ],
   },
   "navigation-menu": {
@@ -7912,6 +8449,132 @@ const docs = {
       "Renders a `button` with `aria-pressed`, so screen readers announce whether it is on.",
       "An icon-only toggle needs an `aria-label`.",
       "It sinks only while you hold it, so a button that is on does not look stuck.",
+    ],
+  },
+  "toggle-group": {
+    anatomy: `<ToggleGroup>
+  <ToggleGroupItem />
+</ToggleGroup>`,
+    demos: ["toggle-group", "toggle-group-filters", "toggle-group-vertical"],
+    item: "toggle-group",
+    lede: "A row of chunky toggle buttons for options that each turn on or off, such as Bold, Italic, and Underline, or the filters of a list.",
+    notes: [
+      "Use it for a few options that each turn on or off, such as text styles or filters. Pass `multiple` when any number may be on.",
+      "Without `multiple`, one item is on at a time, and pressing it again turns it off. To make people keep one choice on, such as a view of the same data, use a `SegmentedControl`.",
+      "Its items press like `ToggleButton`: white when off, filled with the group's `tone` when on, and an outline icon in them fills in.",
+      'For items with only an icon, pass `size="icon"` (or `icon-sm`, `icon-lg`) to the group, and give each item an `aria-label` that does not change, such as “Bold”. An item may set its own `size`.',
+      'Pass `orientation="vertical"` to stack the items. The arrow keys follow.',
+      "Inside a `Toolbar`, use `ToolbarToggleGroup` instead. To pick topics or tags, use `ChipGroup`.",
+    ],
+    baseUi: "toggle-group",
+    api: [
+      {
+        name: "ToggleGroup",
+        baseUi: "ToggleGroup",
+        props: [
+          {
+            name: "value",
+            type: "string[]",
+            description: "The items that are on, when you control them.",
+          },
+          {
+            name: "defaultValue",
+            type: "string[]",
+            description:
+              "The items that are on at first, when the group keeps its own state.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: string[], details) => void",
+            description: "Called when an item turns on or off.",
+          },
+          {
+            name: "multiple",
+            type: "boolean",
+            default: "false",
+            description: "Lets any number of items be on at once.",
+          },
+          {
+            name: "orientation",
+            type: '"horizontal" | "vertical"',
+            default: '"horizontal"',
+            description:
+              "Lays the items in a row that wraps, or in a column. The arrow keys follow.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"',
+            default: '"md"',
+            description:
+              "The size of every item. The `icon` sizes are round, for an icon alone.",
+          },
+          {
+            name: "tone",
+            type: '"primary" | "success" | "warning" | "info" | "destructive"',
+            default: '"primary"',
+            description: "The fill of the items that are on.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays the toggle sound when an item turns on or off. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out every item and stops presses.",
+          },
+        ],
+      },
+      {
+        name: "ToggleGroupItem",
+        description:
+          "One option. It is a `ToggleButton` that takes its size and tone from the group.",
+        baseUi: "Toggle",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            description:
+              "The value this item adds to the group while it is on.",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"',
+            description:
+              "The size of this item. It is the group's size by default.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the item and stops presses.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Tab",
+        action:
+          "Moves focus into the group, then out of it. The group is one stop.",
+      },
+      {
+        keys: "ArrowRight ArrowLeft",
+        action:
+          "Moves to the next or previous item in the reading direction. In a vertical group, use ArrowDown and ArrowUp.",
+      },
+      { keys: "Home End", action: "Moves to the first or last item." },
+      { keys: "Space Enter", action: "Turns the focused item on or off." },
+    ],
+    accessibility: [
+      "Renders a `group` of `button`s with `aria-pressed`, so screen readers announce whether each item is on.",
+      "Name the group with `aria-label` or `aria-labelledby`, such as “Text style”.",
+      "An icon-only item needs an `aria-label`.",
+      "An item that is on fills with color and its icon fills in, so the state does not rely on color alone. It sinks only while held, so an item that is on does not look stuck.",
     ],
   },
   toolbar: {

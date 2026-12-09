@@ -1,11 +1,4 @@
-import {
-  createContext,
-  use,
-  useEffect,
-  useMemo,
-  useReducer,
-  useState,
-} from "react";
+import { createContext, use, useEffect, useMemo, useReducer } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import type {
   HighlighterCore,
@@ -14,10 +7,9 @@ import type {
 } from "shiki/core";
 
 import { cn } from "../lib/cn.ts";
-import { useFeedback } from "../lib/feedback.tsx";
 import type { FeedbackCue } from "../lib/feedback.tsx";
-import { Button } from "./button.tsx";
-import type { ButtonProps } from "./button.tsx";
+import { CopyButton } from "./copy-button.tsx";
+import type { CopyButtonProps } from "./copy-button.tsx";
 import { DirectionProvider } from "./direction.tsx";
 import { ScrollArea } from "./scroll-area.tsx";
 
@@ -357,37 +349,10 @@ export const CodeBlockLanguage = ({
   );
 };
 
-const CopyIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2.5}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <rect x="8.5" y="8.5" width="12" height="12" rx="3" />
-    <path d="M15.5 8.5V6.5a3 3 0 0 0-3-3h-6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2" />
-  </svg>
-);
-
-const CheckIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={3}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    className="animate-pop-in motion-reduce:animate-none"
-  >
-    <path d="m5 12.5 4.5 4.5L19 7.5" />
-  </svg>
-);
-
-export type CodeBlockCopyButtonProps = Omit<ButtonProps, "children" | "cue"> & {
+export type CodeBlockCopyButtonProps = Omit<
+  CopyButtonProps,
+  "value" | "label" | "cue"
+> & {
   /** The text to copy. It is the code of the block by default. */
   value?: string;
   /** The feedback cue to play when the code is copied. Pass `false` for none. */
@@ -399,89 +364,28 @@ export type CodeBlockCopyButtonProps = Omit<ButtonProps, "children" | "cue"> & {
 };
 
 /**
- * A chunky button that copies the code. It turns into "Copied" for two seconds, plays a cue, and
- * tells screen readers.
+ * A `CopyButton` that copies the code. It turns into "Copied" for two seconds, plays a cue, and
+ * tells screen readers. When the browser blocks the clipboard, it says so, and people can still
+ * select the code.
  */
 export const CodeBlockCopyButton = ({
   value,
   cue = "pop",
-  label = "Copy",
-  copiedLabel = "Copied",
-  variant = "secondary",
   size = "sm",
   className,
-  onClick,
   ...props
 }: CodeBlockCopyButtonProps) => {
   const { code } = useCodeBlock("CodeBlockCopyButton");
-  const { play } = useFeedback();
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    let timer = 0;
-
-    if (copied) {
-      timer = window.setTimeout(() => {
-        setCopied(false);
-      }, 2000);
-    }
-
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [copied]);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(value ?? code);
-    } catch {
-      // The browser blocked the clipboard. People can still select the code.
-      return;
-    }
-
-    setCopied(true);
-
-    if (cue !== false) {
-      play(cue);
-    }
-  };
 
   return (
-    <>
-      <Button
-        data-slot="code-block-copy-button"
-        variant={variant}
-        size={size}
-        // The cue plays once the code is on the clipboard, not on press.
-        cue={false}
-        className={cn("ms-auto", className)}
-        onClick={(event) => {
-          onClick?.(event);
-          void copy();
-        }}
-        {...props}
-      >
-        {copied ? <CheckIcon /> : <CopyIcon />}
-        {/* Both labels take the same cell, so the button keeps its width when the text changes. */}
-        <span className="grid">
-          <span
-            aria-hidden={copied ? "true" : undefined}
-            className={cn("col-start-1 row-start-1", copied && "invisible")}
-          >
-            {label}
-          </span>
-          <span
-            aria-hidden={copied ? undefined : "true"}
-            className={cn("col-start-1 row-start-1", !copied && "invisible")}
-          >
-            {copiedLabel}
-          </span>
-        </span>
-      </Button>
-      <span aria-live="polite" className="sr-only">
-        {copied ? copiedLabel : ""}
-      </span>
-    </>
+    <CopyButton
+      data-slot="code-block-copy-button"
+      value={value ?? code}
+      cue={cue}
+      size={size}
+      className={cn("ms-auto", className)}
+      {...props}
+    />
   );
 };
 

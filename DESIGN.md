@@ -25,6 +25,8 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | --- | --- | --- |
 | Run an action | `Button` | A `div` with `onClick`, or a styled `a` |
 | Run an action with only an icon | `IconButton` with `aria-label` | `Button` with no text |
+| Join two or three related actions, such as Previous and Next, or a split button with a menu | `ButtonGroup`, with a `ButtonGroupSeparator` and a `MenuTrigger` for a split button | `Button`s in a `div` with no gap, or a `Toolbar` |
+| Copy a value, such as an invite code or a link | `CopyButton` | A `Button` with your own clipboard code and no message |
 | Go to another page | `a` or your router link, styled with `buttonStyles()` | `Button` with `onClick` that navigates |
 | Pick one answer in a quiz or a big list | `ChoiceGroup` and `Choice` | `RadioGroup` |
 | Pick one option in a form | `RadioGroup` and `Radio` | `ChoiceGroup` |
@@ -42,10 +44,13 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Enter a longer answer, such as a note | `Field`, `FieldLabel`, and `Textarea` | An `Input` |
 | Enter a one-time code, such as a sign-in code | `Field`, `FieldLabel`, and `OtpField` | Six separate `Input`s, or one `Input` |
 | Pick one option from five or more in a form | `Select` | `RadioGroup` with a long list |
+| Pick one option on a phone where the platform picker works better, or from a very long list such as time zones | `NativeSelect` in a `Field` | A `select` styled by hand, or a `Select` with 400 options |
 | Pick one option from a long list people search, such as a country | `Combobox` | A `Select` with 100 options |
+| Enter free text with suggestions, such as a city or a username | `Autocomplete` | A `Combobox`, which makes people pick from the list |
 | Pick one day in a form, such as a start date | `Field`, `FieldLabel`, and `DatePicker` | An `Input` with `type="date"`, or a `Calendar` in your own `Popover` |
 | Show a month on the page to pick a day or a range of days | `Calendar` | A grid of `Button`s |
 | Pick one of two to four short options that apply right away | `SegmentedControl` and `Segment` | `Tabs` or a row of `Button`s |
+| Turn a few options on or off, each on its own, such as text styles or list filters | `ToggleGroup` and `ToggleGroupItem` | A `SegmentedControl`, which keeps exactly one on, or `ToggleButton`s with your own group state |
 | Pick any number of short options, such as topics | `ChipGroup` and `Chip` | A list of `Checkbox`es, or `Badge`s with `onClick` |
 | Turn one thing on or off, such as a favorite | `ToggleButton` | A `Button` that swaps its variant, or a `Switch` |
 | Change a small count one step at a time | `NumberStepper` | `Slider` or an `Input` with `type="number"` |
@@ -110,6 +115,18 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Let people resize a split view on a desktop or tablet, such as a list next to its detail | `ResizablePanelGroup`, `ResizablePanel`, and `ResizableHandle` (one panel or a `Sheet` on phones) | A `div` you resize with your own pointer code, or panels people must drag on a phone |
 | Show a trend or compare amounts, such as XP each day this week | `ChartContainer` with `ChartBar`, `ChartLine`, or `ChartArea`, and a sentence or `Table` that says the same | A grid of `div`s as bars, or a chart with no text alternative |
 | Show one amount in a known range | `Meter` or `ProgressRing` | A chart with one bar |
+
+### Text and list pickers
+
+- `Autocomplete`: people type free text, and suggestions help them. The text is the value, such as a city or a username.
+- `Combobox`: people must pick one of the options in a long list, and typing finds it, such as a country.
+- `Select`: people pick one option from a short, fixed list. Use `NativeSelect` when the phone's own picker works better, or the list is very long and people know what they want.
+- `CommandPalette`: people search for an action or a page to go to, not a value.
+
+### Toggle group or segmented control
+
+- `ToggleGroup`: each option turns on or off on its own, such as Bold and Italic, or filters. With `multiple`, any number are on. Without it, one or none is on.
+- `SegmentedControl`: exactly one of a few options is chosen, such as one view or one difficulty. It never has none.
 
 ## Buttons
 

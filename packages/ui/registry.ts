@@ -731,6 +731,46 @@ export const registry = {
       files: ["src/components/resizable.tsx"],
     },
     {
+      name: "autocomplete",
+      type: "registry:ui",
+      title: "Autocomplete",
+      description:
+        "A text input in a soft well that suggests values as you type, such as a city or a username. The typed text is the value.",
+      files: ["src/components/autocomplete.tsx"],
+    },
+    {
+      name: "native-select",
+      type: "registry:ui",
+      title: "Native select",
+      description:
+        "The browser's own select in the soft well of the Select trigger, with a chunky chevron. Phones open their own picker.",
+      files: ["src/components/native-select.tsx"],
+    },
+    {
+      name: "toggle-group",
+      type: "registry:ui",
+      title: "Toggle group",
+      description:
+        "A row or column of chunky toggle buttons, with one or many on, such as text formatting or list filters.",
+      files: ["src/components/toggle-group.tsx"],
+    },
+    {
+      name: "button-group",
+      type: "registry:ui",
+      title: "Button group",
+      description:
+        "Buttons joined into one chunky bar, such as Previous and Next or a split button. Each button still sinks on its own.",
+      files: ["src/components/button-group.tsx"],
+    },
+    {
+      name: "copy-button",
+      type: "registry:ui",
+      title: "Copy button",
+      description:
+        "A chunky button that copies a value, turns into a check and “Copied”, plays the success cue, and says so when the browser blocks the clipboard.",
+      files: ["src/components/copy-button.tsx"],
+    },
+    {
       name: "lesson-complete",
       type: "registry:block",
       title: "Lesson complete",

@@ -879,3 +879,68 @@ export type {
   ChartXAxisProps,
   ChartYAxisProps,
 } from "./components/chart.tsx";
+
+export {
+  Autocomplete,
+  AutocompleteCollection,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteGroup,
+  AutocompleteGroupLabel,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+  AutocompleteSeparator,
+  AutocompleteStatus,
+} from "./components/autocomplete.tsx";
+
+export type {
+  AutocompleteCollectionProps,
+  AutocompleteContentProps,
+  AutocompleteEmptyProps,
+  AutocompleteGroupLabelProps,
+  AutocompleteGroupProps,
+  AutocompleteInputProps,
+  AutocompleteItemProps,
+  AutocompleteListProps,
+  AutocompleteProps,
+  AutocompleteSeparatorProps,
+  AutocompleteStatusProps,
+} from "./components/autocomplete.tsx";
+
+export {
+  NativeSelect,
+  NativeSelectOptGroup,
+  NativeSelectOption,
+} from "./components/native-select.tsx";
+
+export type {
+  NativeSelectOptGroupProps,
+  NativeSelectOptionProps,
+  NativeSelectProps,
+} from "./components/native-select.tsx";
+
+export { ToggleGroup, ToggleGroupItem } from "./components/toggle-group.tsx";
+
+export type {
+  ToggleGroupItemProps,
+  ToggleGroupProps,
+} from "./components/toggle-group.tsx";
+
+export {
+  ButtonGroup,
+  ButtonGroupSeparator,
+} from "./components/button-group.tsx";
+
+export type {
+  ButtonGroupProps,
+  ButtonGroupSeparatorProps,
+} from "./components/button-group.tsx";
+
+export { CopyButton, useCopyToClipboard } from "./components/copy-button.tsx";
+
+export type {
+  CopyButtonProps,
+  CopyState,
+  UseCopyToClipboardOptions,
+} from "./components/copy-button.tsx";
