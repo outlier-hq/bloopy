@@ -33,9 +33,9 @@ Do not change the decision in an approved ADR. Write a new ADR, set the old one 
 
 | Number | Title | Status | Date |
 | --- | --- | --- | --- |
-| [ADR-0001](0001-build-on-base-ui-and-tailwind.md) | Build on Base UI and Tailwind CSS v4 | `proposed` | 2026-12-09 |
-| [ADR-0002](0002-ship-as-a-shadcn-registry.md) | Ship as a shadcn registry first | `proposed` | 2026-12-09 |
-| [ADR-0003](0003-host-on-github-pages-for-v0-1.md) | Host on GitHub Pages for v0.1 | `proposed` | 2026-12-09 |
+| [ADR-0001](0001-build-on-base-ui-and-tailwind.md) | Build on Base UI and Tailwind CSS v4 | `approved` | 2026-12-09 |
+| [ADR-0002](0002-ship-as-a-shadcn-registry.md) | Ship as a shadcn registry first | `approved` | 2026-12-09 |
+| [ADR-0003](0003-host-on-github-pages-for-v0-1.md) | Host on GitHub Pages for v0.1 | `approved` | 2026-12-09 |
 | [ADR-0004](0004-build-the-calendar-on-react-day-picker.md) | Build the calendar on react-day-picker | `approved` | 2026-12-09 |
 | [ADR-0005](0005-build-the-data-table-on-tanstack-table-v9.md) | Build the data table on TanStack Table v9 | `approved` | 2026-12-09 |
 | [ADR-0006](0006-build-the-chart-on-recharts.md) | Build the chart on Recharts | `approved` | 2026-12-09 |
