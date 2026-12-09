@@ -919,6 +919,111 @@ const docs = {
       "With reduced motion, Bloop does not float or blink.",
     ],
   },
+  "number-stepper": {
+    demos: ["number-stepper"],
+    item: "number-stepper",
+    lede: "A number with big round minus and plus buttons. Each button sinks when you press it, and each step ticks when feedback is on.",
+    notes: [
+      "Use it for small counts that people change one step at a time, such as lessons a day. For a wide range, use a slider.",
+      "Pass `min` and `max`. The button at each end turns gray when the value gets there.",
+      "Press and hold a button to keep stepping.",
+      "Put it in a `Field` with a `FieldLabel`, or pass `aria-label`.",
+    ],
+    baseUi: "number-field",
+    api: [
+      {
+        name: "NumberStepper",
+        baseUi: "NumberField.Root",
+        props: [
+          {
+            name: "value",
+            type: "number | null",
+            description: "The number, when you control it.",
+          },
+          {
+            name: "defaultValue",
+            type: "number",
+            description:
+              "The number at first, when the stepper keeps its own state.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: number | null, details) => void",
+            description:
+              'Called when the number changes. `details.reason` says how, for example `"increment-press"` or `"keyboard"`.',
+          },
+          {
+            name: "min",
+            type: "number",
+            description: "The lowest number. The minus button turns gray here.",
+          },
+          {
+            name: "max",
+            type: "number",
+            description: "The highest number. The plus button turns gray here.",
+          },
+          {
+            name: "step",
+            type: "number",
+            default: "1",
+            description: "How much each press or arrow key changes the number.",
+          },
+          {
+            name: "aria-label",
+            type: "string",
+            description:
+              "Names the number when there is no visible label. Inside a `Field`, use `FieldLabel` instead.",
+          },
+          {
+            name: "decrementLabel",
+            type: "string",
+            default: '"Decrease"',
+            description: "The accessible name of the minus button.",
+          },
+          {
+            name: "incrementLabel",
+            type: "string",
+            default: '"Increase"',
+            description: "The accessible name of the plus button.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a tick at each step. Typing a number plays nothing. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the stepper and stops changes.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: "ArrowUp ArrowDown", action: "Adds or takes away one step." },
+      {
+        keys: "Shift+ArrowUp Shift+ArrowDown",
+        action: "Adds or takes away a large step (10 by default).",
+      },
+      {
+        keys: "Home End",
+        action: "Goes to `min` or `max`, when they are set.",
+      },
+      {
+        keys: "Tab",
+        action:
+          "Moves focus to the number. The minus and plus buttons are not in the tab order, because the arrow keys do the same thing.",
+      },
+    ],
+    accessibility: [
+      "The number is a text box that screen readers announce as a number field.",
+      'The buttons are named "Decrease" and "Increase". Change the names with `decrementLabel` and `incrementLabel`.',
+      "At `min` or `max`, the button at that end is disabled.",
+    ],
+  },
   popover: {
     demos: ["popover"],
     item: "popover",
@@ -1167,6 +1272,280 @@ const docs = {
       "The group has the `radiogroup` role, and each option has the `radio` role.",
       "Label the group with `aria-labelledby`, and wrap each `Radio` in a `label` with its text.",
       "With reduced motion, the dot appears without the spring.",
+    ],
+  },
+  "segmented-control": {
+    demos: ["segmented-control"],
+    item: "segmented-control",
+    lede: "A pill of segments where exactly one is chosen. A raised bubble springs to the segment you press.",
+    notes: [
+      "Use it for two to four short options that change a setting right away, such as a difficulty or a daily goal.",
+      "To switch between panels of content, use `Tabs`. For a long list, use a `Select`.",
+      "One segment always stays chosen. Pressing the chosen segment again does nothing.",
+      "Label it with `aria-label` or `aria-labelledby`.",
+    ],
+    baseUi: "toggle-group",
+    api: [
+      {
+        name: "SegmentedControl",
+        baseUi: "ToggleGroup",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            description: "The chosen segment, when you control it.",
+          },
+          {
+            name: "defaultValue",
+            type: "string",
+            description:
+              "The segment chosen at first, when the control keeps its own state.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: string, details) => void",
+            description:
+              "Called with the new segment. Bloopy passes one value, not the array that Base UI uses.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a pop when the segment changes. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "loopFocus",
+            type: "boolean",
+            default: "true",
+            description:
+              "Moves focus from the last segment back to the first with the arrow keys.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims every segment and stops changes.",
+          },
+        ],
+      },
+      {
+        name: "Segment",
+        description: "One segment.",
+        baseUi: "Toggle",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            description:
+              "Required. The value that the control reports when this segment is chosen.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Dims the segment and stops presses.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowLeft ArrowRight",
+        action: "Moves focus to the previous or next segment.",
+      },
+      { keys: "Home End", action: "Moves focus to the first or last segment." },
+      { keys: "Space Enter", action: "Chooses the focused segment." },
+      {
+        keys: "Tab",
+        action: "Moves focus into the control, and then to the next control.",
+      },
+    ],
+    accessibility: [
+      "The control is a group, and each segment is a toggle button. Screen readers announce whether a segment is pressed.",
+      "Give the group a name with `aria-label` or `aria-labelledby`.",
+      "The chosen segment does not rely on color alone. It also sits on a raised bubble.",
+    ],
+  },
+  select: {
+    demos: ["select", "select-groups"],
+    item: "select",
+    lede: "A soft well with a chunky chevron. It opens a raised card of big options, and a check mark pops in next to the one you pick.",
+    notes: [
+      "Pass `items` to `Select`, so the trigger shows the label of the chosen option and not its raw value.",
+      "In a `Field`, render the label as a `div`: `<FieldLabel nativeLabel={false} render={<div />}>`. Outside a `Field`, use `SelectLabel`.",
+      "The list drops below the trigger on every device and scrolls when it is long. Each option is 48 pixels tall, so it is easy to tap.",
+      "Use a select for five or more options. For two to four short options, a segmented control or a radio group shows every option at once.",
+    ],
+    baseUi: "select",
+    api: [
+      {
+        name: "Select",
+        baseUi: "Select.Root",
+        props: [
+          {
+            name: "items",
+            type: "Record<string, ReactNode> | { label, value }[]",
+            description:
+              "The labels of the options, so `SelectValue` can show the chosen label.",
+          },
+          {
+            name: "value",
+            type: "Value | null",
+            description: "The chosen value, when you control it.",
+          },
+          {
+            name: "defaultValue",
+            type: "Value | null",
+            description:
+              "The value chosen at first, when the select keeps its own state.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value: Value | null, details) => void",
+            description: "Called when someone picks an option.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a pop when the value changes. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description: "The field name, when the select is part of a form.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the trigger and stops it from opening.",
+          },
+        ],
+      },
+      {
+        name: "SelectTrigger",
+        description:
+          "The button that opens the list. It holds `SelectValue` and draws the chevron for you.",
+        baseUi: "Select.Trigger",
+        props: [],
+      },
+      {
+        name: "SelectValue",
+        description: "The chosen option's label inside the trigger.",
+        baseUi: "Select.Value",
+        props: [
+          {
+            name: "placeholder",
+            type: "ReactNode",
+            description: "Shown when nothing is chosen.",
+          },
+        ],
+      },
+      {
+        name: "SelectContent",
+        description: "The popup with the list of options.",
+        baseUi: "Select.Popup",
+        props: [
+          {
+            name: "side",
+            type: '"top" | "bottom" | "left" | "right"',
+            default: '"bottom"',
+            description: "The side of the trigger that the list opens on.",
+          },
+          {
+            name: "align",
+            type: '"start" | "center" | "end"',
+            default: '"start"',
+            description: "How the list lines up with the trigger.",
+          },
+          {
+            name: "sideOffset",
+            type: "number",
+            default: "10",
+            description: "The gap between the trigger and the list, in pixels.",
+          },
+          {
+            name: "alignItemWithTrigger",
+            type: "boolean",
+            default: "false",
+            description:
+              "Lays the list over the trigger so the chosen option lines up with the value, like a desktop select. Base UI never does this after a touch.",
+          },
+        ],
+      },
+      {
+        name: "SelectItem",
+        description: "One option, with its check mark.",
+        baseUi: "Select.Item",
+        props: [
+          {
+            name: "value",
+            type: "Value",
+            description:
+              "The value that the select reports when this option is chosen.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the option and stops it from being picked.",
+          },
+        ],
+      },
+      {
+        name: "SelectGroup",
+        description: "Groups related options.",
+        baseUi: "Select.Group",
+        props: [],
+      },
+      {
+        name: "SelectGroupLabel",
+        description: "A small heading above a group of options.",
+        baseUi: "Select.GroupLabel",
+        props: [],
+      },
+      {
+        name: "SelectSeparator",
+        description: "A line between groups.",
+        baseUi: "Select.Separator",
+        props: [],
+      },
+      {
+        name: "SelectLabel",
+        description:
+          "A visible label for a select outside a `Field`. Clicking it focuses the trigger.",
+        baseUi: "Select.Label",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Space Enter ArrowDown ArrowUp",
+        action: "Opens the list when the trigger has focus.",
+      },
+      {
+        keys: "ArrowDown ArrowUp",
+        action: "Moves to the next or previous option in the open list.",
+      },
+      { keys: "Home End", action: "Moves to the first or last option." },
+      {
+        keys: "Space Enter",
+        action: "Picks the highlighted option and closes the list.",
+      },
+      { keys: "Escape", action: "Closes the list without a change." },
+      {
+        keys: "A–Z",
+        action: "Jumps to the next option that starts with the typed letters.",
+      },
+    ],
+    accessibility: [
+      "The trigger is a combobox, and the list is a listbox of options. Screen readers announce the chosen option and the number of options.",
+      "Focus returns to the trigger when the list closes.",
+      "Give the select a name with `FieldLabel`, `SelectLabel`, or `aria-label` on `SelectTrigger`.",
+      "The chosen option has a check mark, not only a tint.",
     ],
   },
   sheet: {
@@ -1645,6 +2024,63 @@ const docs = {
       "The list has the `tablist` role, each tab has the `tab` role, and each panel has the `tabpanel` role.",
       "Each tab is linked to its panel, and screen readers announce which tab is selected.",
       "With reduced motion, the pill moves to the active tab without the spring.",
+    ],
+  },
+  textarea: {
+    demos: ["textarea"],
+    item: "field",
+    lede: "A text box for longer answers, in the same soft well as the input. It grows as you type.",
+    notes: [
+      "`Textarea` ships with `Field` and `Input`, so it installs with the `field` item.",
+      "Wrap it in a `Field` with a `FieldLabel`. Errors and descriptions work as they do for `Input`.",
+      "It starts three rows tall and grows up to 320 pixels, then scrolls. Browsers without `field-sizing` show a resize handle instead.",
+      "Text is 16 pixels, so phones do not zoom in when you tap it.",
+    ],
+    baseUi: "field",
+    api: [
+      {
+        name: "Textarea",
+        description:
+          "Takes every prop of a native `textarea`. Base UI's `Field.Control` renders it, so the field can label and validate it.",
+        props: [
+          {
+            name: "rows",
+            type: "number",
+            default: "3",
+            description:
+              "The starting height in lines. The box never gets shorter than 112 pixels.",
+          },
+          {
+            name: "placeholder",
+            type: "string",
+            description: "A hint shown while the box is empty.",
+          },
+          {
+            name: "required",
+            type: "boolean",
+            default: "false",
+            description:
+              "Shows the `valueMissing` error in `FieldError` when the box is empty on submit.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the box and stops typing.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "Enter",
+        action: "Starts a new line. It does not submit the form.",
+      },
+      { keys: "Tab", action: "Moves focus to the next control." },
+    ],
+    accessibility: [
+      "Renders a native `textarea`, so screen readers announce it as a multi-line text box.",
+      "Inside a `Field`, the label, description, and errors connect to it for screen readers.",
     ],
   },
   toast: {

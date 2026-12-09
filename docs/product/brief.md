@@ -71,6 +71,10 @@ Shipped in v0.1:
 
 Not in v0.1: swipe actions, a select or combobox, a date picker, React Native, an npm package, a custom domain, and paid templates.
 
+## v0.2 scope
+
+In progress: Select, Textarea, Number stepper, and Segmented control. A combobox is still deferred.
+
 ## Business model
 
 - **Free (MIT):** components and the reward kit.

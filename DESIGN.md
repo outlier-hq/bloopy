@@ -31,6 +31,10 @@ Components land in `@/components/ui`. The feedback provider is in `@/lib/feedbac
 | Turn a setting on or off right away | `Switch` | `Checkbox` |
 | Tick an item in a form that people submit | `Checkbox` | `Switch` |
 | Enter text | `Field`, `FieldLabel`, and `Input` | A bare `Input` without a label |
+| Enter a longer answer, such as a note | `Field`, `FieldLabel`, and `Textarea` | An `Input` |
+| Pick one option from five or more in a form | `Select` | `RadioGroup` with a long list |
+| Pick one of two to four short options that apply right away | `SegmentedControl` and `Segment` | `Tabs` or a row of `Button`s |
+| Change a small count one step at a time | `NumberStepper` | `Slider` or an `Input` with `type="number"` |
 | Ask a question that needs an answer | `Dialog` | A `Sheet` on desktop |
 | Show options or detail on a phone | `Sheet` | `Dialog` or `Popover` |
 | Name an icon control | `Tooltip` | `Popover` |
