@@ -8,6 +8,8 @@
     "dev": "vp run registry && vp dev",
     "build": "vp run registry && vp build",
     "preview": "vp preview",
+    "test:a11y": "vp test --project a11y",
+    "test:visual": "vp test --project visual",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -26,6 +28,9 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "axe-core": "catalog:",
+    "playwright": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",

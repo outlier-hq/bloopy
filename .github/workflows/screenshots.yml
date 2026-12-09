@@ -1,0 +1,36 @@
+# Makes new reference screenshots for the visual tests on the branch you pick, in the same
+# Playwright image as CI. Download the `screenshots` artifact, unzip it into
+# apps/www/tests/__screenshots__/, and commit it. See docs/engineering/browser-tests.md.
+name: Update screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Update screenshots
+    runs-on: ${{ vars.RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 20
+    container:
+      # Keep the tag equal to the `playwright` version in pnpm-workspace.yaml.
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version-file: .node-version
+          cache: true
+          run-install: false
+      - run: vp install --frozen-lockfile
+      # Start from an empty folder, so the artifact has no screenshots of removed demos.
+      - name: Make the reference screenshots
+        run: rm -rf tests/__screenshots__ && vp test --project visual --update
+        working-directory: apps/www
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: screenshots
+          path: apps/www/tests/__screenshots__/

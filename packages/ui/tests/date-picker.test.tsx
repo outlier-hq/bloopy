@@ -66,7 +66,7 @@ describe("calendar", () => {
     render(<Calendar mode="single" today={today} defaultMonth={today} />);
 
     expect(screen.getByRole("grid", { name: "December 2026" })).toBeTruthy();
-    expect(day(/^Today, Wednesday, December 9th, 2026/u)).toBeTruthy();
+    expect(day(/^Today, Wednesday, December 9, 2026/u)).toBeTruthy();
     expect(
       screen.getByRole("button", { name: "Go to the Next Month" })
     ).toBeTruthy();
@@ -75,14 +75,14 @@ describe("calendar", () => {
   it("moves focus between days with the arrow keys", async () => {
     render(<Calendar mode="single" today={today} defaultMonth={today} />);
 
-    day(/December 9th/u).focus();
+    day(/December 9,/u).focus();
     await userEvent.keyboard("{ArrowRight}");
 
-    expect(document.activeElement).toBe(day(/December 10th/u));
+    expect(document.activeElement).toBe(day(/December 10,/u));
 
     await userEvent.keyboard("{ArrowDown}");
 
-    expect(document.activeElement).toBe(day(/December 17th/u));
+    expect(document.activeElement).toBe(day(/December 17,/u));
   });
 
   it("picks a day, marks it selected, and plays the pop cue", async () => {
@@ -112,7 +112,7 @@ describe("calendar", () => {
       </FeedbackProvider>
     );
 
-    await userEvent.click(day(/December 14th/u));
+    await userEvent.click(day(/December 14,/u));
 
     expect(onSelect).toHaveBeenCalledWith(new Date(2026, 11, 14));
     expect(vibrate).toHaveBeenCalledWith(10);
@@ -132,10 +132,10 @@ describe("calendar", () => {
       "rtl"
     );
 
-    day(/December 9th/u).focus();
+    day(/December 9,/u).focus();
     await userEvent.keyboard("{ArrowLeft}");
 
-    expect(document.activeElement).toBe(day(/December 10th/u));
+    expect(document.activeElement).toBe(day(/December 10,/u));
   });
 });
 
@@ -182,7 +182,7 @@ describe("date picker", () => {
 
     expect(screen.getByRole("grid", { name: "December 2026" })).toBeTruthy();
     await waitFor(() => {
-      expect(document.activeElement).toBe(day(/December 9th/u));
+      expect(document.activeElement).toBe(day(/December 9,/u));
     });
 
     await userEvent.keyboard("{ArrowRight}{Enter}");
@@ -210,7 +210,7 @@ describe("date picker", () => {
     );
 
     await screen.findByRole("dialog");
-    await userEvent.click(day(/December 12th/u));
+    await userEvent.click(day(/December 12,/u));
 
     expect(vibrate).not.toHaveBeenCalled();
   });
@@ -224,7 +224,7 @@ describe("date picker", () => {
     await expect(
       screen.findByRole("grid", { name: "February 2027" })
     ).resolves.toBeTruthy();
-    await userEvent.click(day(/February 20th/u));
+    await userEvent.click(day(/February 20,/u));
 
     await waitFor(() => {
       expect(trigger.textContent).toContain("February 20");
@@ -240,7 +240,7 @@ describe("date picker", () => {
 
     expect(sheet.querySelector('[role="grid"]')).toBeTruthy();
 
-    await userEvent.click(day(/December 24th/u));
+    await userEvent.click(day(/December 24,/u));
 
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull();

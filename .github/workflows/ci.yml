@@ -51,6 +51,38 @@ jobs:
       - name: Check each component and the site's main chunk against its budget
         run: vp run size --site
 
+  browser-tests:
+    name: Browser tests
+    # Apart from Ready, so Ready stays fast. The Playwright image pins Chromium and the fonts, so
+    # screenshots match the reference images. See docs/engineering/browser-tests.md.
+    runs-on: ${{ vars.RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 20
+    container:
+      # Keep the tag equal to the `playwright` version in pnpm-workspace.yaml.
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version-file: .node-version
+          cache: true
+          run-install: false
+      - run: vp install --frozen-lockfile
+      - name: Accessibility (axe-core)
+        run: vp test --project a11y
+        working-directory: apps/www
+      - name: Visual regression
+        run: vp test --project visual
+        working-directory: apps/www
+      - name: Upload the failed screenshots and diffs
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: browser-test-failures
+          path: apps/www/.vitest/
+          if-no-files-found: ignore
+
   secret-scan:
     name: Secret scan
     runs-on: ${{ vars.RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}

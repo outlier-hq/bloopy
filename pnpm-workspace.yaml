@@ -20,12 +20,17 @@ catalog:
   "@types/react": ^19.3.3
   "@types/react-dom": ^19.3.0
   "@vitejs/plugin-react": ^6.3.1
+  # Must match the Vitest version that vite-plus bundles.
+  "@vitest/browser-playwright": 5.1.2
+  axe-core: ^4.14.1
   clsx: ^2.1.1
   jsdom: ^31.0.1
   knip: ^6.53.0
   oxfmt: ^0.82.0
   oxlint: ^1.97.0
   oxlint-tsgolint: ^7.0.2009
+  # Exact, because the browser tests run in the Playwright Docker image of this version.
+  playwright: 1.65.2
   react: ^19.3.1
   react-day-picker: ^10.0.2
   react-resizable-panels: ^4.27.2

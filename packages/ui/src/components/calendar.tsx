@@ -8,6 +8,7 @@ import type {
   ClassNames,
   DayButtonProps,
   DayPickerProps,
+  Labels,
 } from "react-day-picker";
 
 import { cn } from "../lib/cn.ts";
@@ -136,6 +137,28 @@ const CalendarDayButton = ({
   );
 };
 
+/*
+ * The name of a day, such as "Sunday, November 29, 2026". DayPicker's own name says "29th", which
+ * does not contain the "29" that people see, so voice control cannot match it (WCAG 2.5.3).
+ */
+const labelDayButton: Labels["labelDayButton"] = (date, modifiers, options) => {
+  let label = new Intl.DateTimeFormat(options?.locale?.code, {
+    dateStyle: "full",
+    numberingSystem: options?.numerals,
+    timeZone: options?.timeZone,
+  }).format(date);
+
+  if (modifiers.today) {
+    label = `Today, ${label}`;
+  }
+
+  if (modifiers.selected) {
+    label = `${label}, selected`;
+  }
+
+  return label;
+};
+
 export type CalendarProps = DayPickerProps & {
   /** The feedback cue to play when a day is pressed. Pass `false` for none. */
   cue?: FeedbackCue | false;
@@ -152,6 +175,7 @@ export const Calendar = ({
   components,
   cue = "pop",
   dir,
+  labels,
   showOutsideDays = true,
   ...props
 }: CalendarProps) => {
@@ -164,6 +188,7 @@ export const Calendar = ({
         showOutsideDays={showOutsideDays}
         className={cn("relative w-full min-w-77 select-none", className)}
         classNames={{ ...classNames, ...classNamesProp }}
+        labels={{ labelDayButton, ...labels }}
         components={{
           Chevron,
           DayButton: CalendarDayButton,

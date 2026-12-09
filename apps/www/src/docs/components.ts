@@ -1019,7 +1019,7 @@ const docs = {
       },
     ],
     accessibility: [
-      'The month is a `grid` named by its month, such as "December 2026". Each day is a button with a full name, such as "Today, Wednesday, December 9th, 2026, selected".',
+      'The month is a `grid` named by its month, such as "December 2026". Each day is a button with a full name, such as "Today, Wednesday, December 9, 2026, selected". The name holds the number people see, so voice control can match it.',
       "The month name is in a polite live region, so screen readers announce the new month after people press a month button.",
       'The month buttons have names, such as "Go to the Next Month". A button at the `startMonth` or `endMonth` limit is `aria-disabled`.',
       "The picked day is a raised bubble with a heavier weight, and today has a tint, so neither relies on color alone.",
