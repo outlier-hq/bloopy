@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@base-ui/react": "catalog:",
     "@bloopy/ui": "catalog:",
     "@fontsource-variable/fredoka": "catalog:",
     "@fontsource-variable/nunito": "catalog:",

@@ -25,7 +25,8 @@ export const usePath = () => useSyncExternalStore(subscribe, currentPath);
 /** The full URL path of a site path, with the base path. */
 const href = (to: string) => (to.startsWith("#") ? to : `${base}${to}`);
 
-const navigate = (to: string) => {
+/** Goes to a page of this site without a reload. */
+export const navigate = (to: string) => {
   window.history.pushState(null, "", href(to));
   window.dispatchEvent(new PopStateEvent("popstate"));
   window.scrollTo({ top: 0 });

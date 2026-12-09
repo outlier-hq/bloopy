@@ -97,6 +97,7 @@ export const docLinks = docGroups.flatMap((group) => group.links);
 /** Every route of the site, without the base path. */
 export const routes = [
   "/",
+  "/changelog",
   "/demo",
   "/docs",
   ...docLinks.map((link) => `/docs/${link.slug}`),

@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteHeader } from "./components/site-header.tsx";
 import { usePath } from "./lib/router.tsx";
 import { SettingsProvider } from "./lib/settings.tsx";
+import { ChangelogPage } from "./pages/changelog.tsx";
 import { DemoPage } from "./pages/demo.tsx";
 import { DocsPage } from "./pages/docs.tsx";
 import { HomePage } from "./pages/home.tsx";
@@ -13,6 +14,10 @@ const Page = () => {
 
   if (path === "/demo") {
     return <DemoPage />;
+  }
+
+  if (path === "/changelog") {
+    return <ChangelogPage />;
   }
 
   if (path === "/docs") {
@@ -26,7 +31,7 @@ const Page = () => {
   return <HomePage />;
 };
 
-/** The Bloopy site: the landing page, the docs, and the demo app. */
+/** The Bloopy site: the landing page, the docs, the changelog, and the demo app. */
 export const App = () => (
   <SettingsProvider>
     <TooltipProvider>

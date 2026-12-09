@@ -53,7 +53,8 @@ The site, the docs page, and `llms.txt` all read the same data.
 
 1. Add one or more demos in `apps/www/src/demos/<name>.tsx`. Each file exports `Demo` and imports the component from `@/components/ui/<name>`, as people will.
 2. Add an entry to `apps/www/src/docs/components.ts`: a lede, the registry item, the demo names, and short usage notes.
-3. Add a link to `apps/www/src/docs/nav.ts`, in the right group.
+   - A compound component, one with parts such as `Dialog` and `DialogContent`, also adds an `anatomy`: a JSX skeleton of how the parts nest, with no props. The docs page, its Markdown page, and `llms.txt` show it in an "Anatomy" section.
+3. Add a link to `apps/www/src/docs/nav.ts`, in the right group. Site search reads the same data, so the component is searchable without more work.
 4. Add a row to the "Pick the right component" table in `DESIGN.md` when the component changes which component people should pick.
 5. Add the component to the table in `README.md`.
 

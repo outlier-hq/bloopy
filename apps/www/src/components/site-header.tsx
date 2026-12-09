@@ -25,11 +25,13 @@ import {
   SunIcon,
 } from "./icons.tsx";
 import { Logo } from "./logo.tsx";
+import { SiteSearch } from "./site-search.tsx";
 
 const links = [
   { title: "Docs", to: "/docs" },
   { title: "Components", to: "/docs/button" },
   { title: "Demo", to: "/demo" },
+  { title: "Changelog", to: "/changelog" },
 ];
 
 const isDark = () => document.documentElement.classList.contains("dark");
@@ -122,7 +124,7 @@ const menuItem = cn(
   "justify-start"
 );
 
-/** The sticky site header: logo, links, and the sound, direction, and theme settings. */
+/** The sticky site header: logo, links, search, and the sound, direction, and theme settings. */
 export const SiteHeader = () => {
   const path = usePath();
 
@@ -142,6 +144,7 @@ export const SiteHeader = () => {
             </Link>
           ))}
         </nav>
+        <SiteSearch />
         <SoundToggle />
         <DirectionToggle />
         <ThemeToggle />
