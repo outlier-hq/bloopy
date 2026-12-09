@@ -12,12 +12,12 @@ updated: 2026-12-09
 | Topic | Decision |
 | --- | --- |
 | Channel | A shadcn registry, served by the site at `<site>/r/<name>.json`. |
-| npm | Not in v0.1. `@bloopy/ui` stays private for now. The founder decided on 2026-12-09 that Bloopy will also ship as an npm package later. The registry stays the main channel, because it gives people the source of a style library that they will change. Package name and timing: TBD. |
+| npm | At v1 (founder, 2026-12-09). Until then `@bloopy/ui` stays private. The registry stays the main channel, because it gives people the source of a style library that they will change. Package name: TBD. |
 | Source | [`packages/ui/registry.ts`](../../packages/ui/registry.ts) lists each item and its files. A test fails when a component is missing from it. |
 | Build | [`apps/www/scripts/build-registry.ts`](../../apps/www/scripts/build-registry.ts) runs before every site build and dev server. The output in `apps/www/public/r/` is not committed. |
 | Links | Items link to each other by absolute URL. The build reads `BLOOPY_URL`. The default is the production site. |
 | Install everything | `bloopy.json` is a `registry:style` item that depends on every item. |
-| Hosting | GitHub Pages at https://outlier-hq.github.io/bloopy, deployed by [`deploy-www.yml`](../../.github/workflows/deploy-www.yml) on each push to `main`. It needs no secrets. Moving to Cloudflare with Alchemy and Infisical, like other Outlier apps, is a follow-up: it needs a Cloudflare account token in Infisical and a Secret Sync for this repository. |
+| Hosting | GitHub Pages at https://outlier-hq.github.io/bloopy, deployed by [`deploy-www.yml`](../../.github/workflows/deploy-www.yml) on each push to `main`. It needs no secrets. Bloopy moves to Cloudflare with Alchemy and Infisical, like other Outlier apps, at v1, together with a custom domain (founder, 2026-12-09). The move needs a Cloudflare account token in Infisical and a Secret Sync for this repository. |
 | Agents | The site serves `llms.txt`, built by [`apps/www/scripts/build-llms.ts`](../../apps/www/scripts/build-llms.ts) from the docs content. The style rules are in [`DESIGN.md`](../../DESIGN.md). |
 
 The reasons for the channel and the host are in [ADR-0002](decision-records/0002-ship-as-a-shadcn-registry.md) and [ADR-0003](decision-records/0003-host-on-github-pages-for-v0-1.md).

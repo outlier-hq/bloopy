@@ -1,6 +1,6 @@
 ---
 title: "ADR-0003: Host on GitHub Pages for v0.1"
-status: proposed
+status: approved
 owner: Founder
 updated: 2026-12-09
 ---
@@ -9,7 +9,7 @@ updated: 2026-12-09
 
 | Field | Value |
 | --- | --- |
-| Status | `proposed`. It records a decision in the [product brief](../../product/brief.md) and [Distribution](../distribution.md). |
+| Status | `approved` by the founder on 2026-12-09. It records a decision in the [product brief](../../product/brief.md) and [Distribution](../distribution.md). |
 | Date | 2026-12-09 |
 | Owner | Founder |
 | Scope | Bloopy |
@@ -49,5 +49,6 @@ We will host the site and the registry on GitHub Pages at https://outlier-hq.git
 
 **Follow-up:**
 
+- The founder decided on 2026-12-09 to move to Cloudflare and a custom domain at v1, not before.
 - To move to Cloudflare: add a Cloudflare token to Infisical, add one Secret Sync for this repository, change `BLOOPY_URL`, and write an ADR that replaces this one.
-- Custom domain: TBD.
+- Custom domain: at v1. The name is TBD.

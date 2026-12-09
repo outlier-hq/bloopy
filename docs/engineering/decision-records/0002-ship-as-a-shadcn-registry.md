@@ -1,6 +1,6 @@
 ---
 title: "ADR-0002: Ship as a shadcn registry first"
-status: proposed
+status: approved
 owner: Founder
 updated: 2026-12-09
 ---
@@ -9,7 +9,7 @@ updated: 2026-12-09
 
 | Field | Value |
 | --- | --- |
-| Status | `proposed`. It records the founder decision of 2026-12-09 in [Distribution](../distribution.md). |
+| Status | `approved` by the founder on 2026-12-09. It records the founder decision of 2026-12-09 in [Distribution](../distribution.md). |
 | Date | 2026-12-09 |
 | Owner | Founder |
 | Scope | Bloopy |

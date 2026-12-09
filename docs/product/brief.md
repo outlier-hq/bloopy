@@ -52,9 +52,9 @@ Research on 2026-12-09 found many playful shadcn-style libraries, each with a lo
 | Primitives | Base UI (`@base-ui/react`) |
 | Styling | Tailwind CSS v4 with design tokens |
 | Platform | React first. React Native and other targets are possible later. Keep tokens independent of the platform. |
-| Distribution | A shadcn registry, served from the site. An npm package comes after v0.1 (founder, 2026-12-09). See [distribution](../engineering/distribution.md). |
+| Distribution | A shadcn registry, served from the site. An npm package ships at v1 (founder, 2026-12-09). See [distribution](../engineering/distribution.md). |
 | AI agents | The shadcn MCP server, `llms.txt`, and [`DESIGN.md`](../../DESIGN.md) so agents keep the style. |
-| Hosting | GitHub Pages for v0.1. Cloudflare with Alchemy and Infisical later. |
+| Hosting | GitHub Pages until v1. Cloudflare with Alchemy and Infisical, and a custom domain, at v1 (founder, 2026-12-09). |
 
 ## v0.1 scope
 
@@ -73,7 +73,28 @@ Not in v0.1: swipe actions, a select or combobox, a date picker, React Native, a
 
 ## v0.2 scope
 
-In progress: Select, Textarea, Number stepper, and Segmented control. A combobox is still deferred. The full proposal is section 5 of the [UI library landscape](ui-library-landscape.md).
+Shipped on 2026-12-09: Select, Textarea, Number stepper, Segmented control, Accordion, Empty state, Number ticker, and Sheet snap points. Every component page gained an API reference, a keyboard table, accessibility notes, and a Markdown copy linked from `llms.txt`. The proposal is section 5 of the [UI library landscape](ui-library-landscape.md).
+
+## v0.3 scope
+
+The "Should" list from section 5 of the [UI library landscape](ui-library-landscape.md) (founder, 2026-12-09):
+
+- **Controls:** OTP field, and a pressable Chip and Toggle button.
+- **Overlays:** Alert dialog, and a Menu that shows as a sheet on phones.
+- **Loading:** Skeleton and Spinner.
+- **Reward kit:** Progress ring and Hearts.
+- **Onboarding:** Steps.
+- **Blocks:** one free block, a lesson-complete screen.
+- **Global:** right-to-left layout through Base UI's Direction Provider.
+- **Site:** search, a changelog page, and anatomy for compound components.
+
+## v1 scope
+
+These wait for v1 (founder, 2026-12-09):
+
+- An npm package.
+- Hosting on Cloudflare with Alchemy and Infisical.
+- A custom domain.
 
 ## Business model
 
@@ -85,4 +106,4 @@ Prices and launch dates: TBD.
 
 ## Name
 
-Bloopy. The name suggests the soft "bloop" a chunky button makes and a possible blob mascot. GitHub: `outlier-hq/bloopy`. npm `bloopy` and `bloopy-ui` were free on 2026-12-09. Domains are not registered yet. The v0.1 site lives at https://outlier-hq.github.io/bloopy.
+Bloopy. The name suggests the soft "bloop" a chunky button makes and a possible blob mascot. GitHub: `outlier-hq/bloopy`. npm `bloopy` and `bloopy-ui` were free on 2026-12-09. Domains are not registered yet; a domain comes at v1. Until then the site lives at https://outlier-hq.github.io/bloopy.
