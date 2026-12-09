@@ -163,7 +163,11 @@ export const LessonComplete = ({
       )}
       {...props}
     >
-      <div className="flex min-h-0 flex-1 flex-col items-center gap-6 overflow-y-auto px-5 pt-[calc(env(safe-area-inset-top,0px)+2rem)] pb-6">
+      <div
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- A scroller must take focus, or Safari does not let the keyboard scroll it (axe `scrollable-region-focusable`).
+        tabIndex={0}
+        className="focus-ring flex min-h-0 flex-1 flex-col items-center gap-6 overflow-y-auto px-5 pt-[calc(env(safe-area-inset-top,0px)+2rem)] pb-6 focus-visible:-outline-offset-4"
+      >
         <div ref={art} className="animate-pop-in motion-reduce:animate-none">
           <Mascot mood="cheer" animated className="size-32" />
         </div>

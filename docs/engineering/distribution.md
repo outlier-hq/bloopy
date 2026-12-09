@@ -45,7 +45,7 @@ The [registry smoke test](#registry-smoke-test) checks these with the shadcn ver
 - `shadcn init` creates its own `button.tsx`. Adding Bloopy's button asks before it overwrites the file. Pass `--overwrite` to skip the question.
 - Adding a block, such as `lesson-complete.json`, creates `src/components/lesson-complete.tsx`, every component it uses in `components/ui/`, `lib/feedback.tsx`, and `hooks/use-press.ts`.
 - With shadcn 4.24.1, `shadcn init` writes `lib/utils.ts` as `export { cn } from "cn"`. Bloopy components import `cn` from `@/lib/utils`, so they work with this file and with the older one that uses `clsx` and `tailwind-merge`.
-- Items list their npm dependencies without versions. The shadcn CLI installs the latest version of each, so a new major release of a dependency can break an install with no change here. The weekly smoke test run finds this.
+- Items list each npm dependency with its range from the catalog in `pnpm-workspace.yaml`, such as `recharts@^3.11.3`. The shadcn CLI installs the newest release in that range, so a new major release of a dependency cannot break an install. The build fails when a component imports a package that the catalog does not list. To move to a new major version, change the catalog, then run the smoke test.
 
 ## Registry smoke test
 
@@ -62,7 +62,7 @@ The [registry smoke test](#registry-smoke-test) checks these with the shadcn ver
 | Each block alone | `@bloopy/<block>`, so one command must bring everything that the block needs. |
 | Each item alone | `@bloopy/<item>`, with `--each` only, because it takes 10 to 15 minutes. |
 
-The script pins the shadcn CLI version (now 4.24.1). To move to a new version, change it in the script, run the test, and fix what breaks. The Vite template and the npm dependencies come from npm at their latest versions, as they do for people who install Bloopy.
+The script pins the shadcn CLI version (now 4.24.1). To move to a new version, change it in the script, run the test, and fix what breaks. The Vite template comes from npm at its latest version, and the npm dependencies at the newest release in their catalog range, as they do for people who install Bloopy.
 
 Run it from the repository root. It needs network access to npm.
 

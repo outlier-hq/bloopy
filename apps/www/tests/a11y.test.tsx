@@ -21,33 +21,7 @@ interface Exception {
   reason: string;
 }
 
-/*
- * A scroller with nothing focusable in it fails `scrollable-region-focusable`, because Safari does
- * not let the keyboard scroll it. Chromium and Firefox make such a scroller focusable by
- * themselves. Making these scrollers tab stops changes how the keyboard moves through Bloopy, so it
- * is a design decision, not a test fix. Listed in the pull request that added these tests.
- */
-const scrollerReason =
-  "Scroller without focusable content: a design decision, see the comment above.";
-
-const exceptions: Exception[] = [
-  // The demos move the slides with the dots and the arrow buttons, which the keyboard reaches.
-  {
-    path: "/docs/carousel",
-    reason: scrollerReason,
-    rule: "scrollable-region-focusable",
-  },
-  {
-    path: "/docs/pull-to-refresh",
-    reason: scrollerReason,
-    rule: "scrollable-region-focusable",
-  },
-  {
-    path: "/docs/lesson-complete",
-    reason: scrollerReason,
-    rule: "scrollable-region-focusable",
-  },
-];
+const exceptions: Exception[] = [];
 
 /** The axe rule settings for a page: its exceptions turned off. */
 const rulesFor = ({ path, mode }: Visit) =>

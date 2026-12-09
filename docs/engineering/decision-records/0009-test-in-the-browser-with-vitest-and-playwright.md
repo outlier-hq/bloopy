@@ -1,6 +1,6 @@
 ---
 title: "ADR-0009: Test in the browser with Vitest browser mode and Playwright"
-status: proposed
+status: approved
 owner: Founder
 updated: 2026-12-09
 ---
@@ -9,7 +9,7 @@ updated: 2026-12-09
 
 | Field | Value |
 | --- | --- |
-| Status | `proposed` |
+| Status | `approved` |
 | Date | 2026-12-09 |
 | Owner | Founder |
 | Scope | Bloopy: accessibility and visual regression tests for the components and the site |
