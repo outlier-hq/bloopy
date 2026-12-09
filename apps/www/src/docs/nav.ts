@@ -32,6 +32,7 @@ export const docGroups: DocGroup[] = [
       { slug: "textarea", title: "Textarea" },
       { slug: "otp-field", title: "OTP field" },
       { slug: "select", title: "Select" },
+      { slug: "combobox", title: "Combobox" },
       { slug: "checkbox", title: "Checkbox" },
       { slug: "radio-group", title: "Radio group" },
       { slug: "switch", title: "Switch" },

@@ -998,6 +998,335 @@ const docs = {
       "With reduced motion, a wrong answer does not shake. The red color still marks it.",
     ],
   },
+  combobox: {
+    anatomy: `<Combobox>
+  <ComboboxInput />
+  <ComboboxContent>
+    <ComboboxEmpty />
+    <ComboboxList>
+      <ComboboxItem />
+      <ComboboxSeparator />
+      <ComboboxGroup>
+        <ComboboxGroupLabel />
+        <ComboboxCollection>
+          <ComboboxItem />
+        </ComboboxCollection>
+      </ComboboxGroup>
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
+
+<Combobox multiple>
+  <ComboboxChips>
+    <ComboboxValue>
+      <ComboboxChip />
+    </ComboboxValue>
+    <ComboboxChipsInput />
+  </ComboboxChips>
+  <ComboboxContent />
+</Combobox>`,
+    demos: ["combobox", "combobox-multiple", "combobox-groups"],
+    item: "combobox",
+    lede: "Type to find an option in a long list, such as a country. The input sits in a soft well with a chunky chevron, and the list is a raised card of big options that filters as you type.",
+    notes: [
+      "Use a combobox when the list is long enough that people would rather type than scroll, such as countries or languages. For a short list, use a select.",
+      "Pass `items` to `Combobox`, and render each one with a function inside `ComboboxList`. Only the items that match the typed text show.",
+      "Put the combobox in a `Field` with a `FieldLabel`. The label names the input.",
+      "Write a kind `ComboboxEmpty` message that says what to try next, such as “No country matches that. Try another spelling.”",
+      "The list stays a dropdown on phones too. The on-screen keyboard takes half the screen, so a sheet would cover the input. The list flips above the input when there is more room there, and each option is 48 pixels tall.",
+      "Pass `multiple` and use `ComboboxChips` to let people pick several options. Each pick becomes a chip with a remove button, and Backspace removes the last chip.",
+      "When the items are objects, give them `label` and `value` keys, or pass `itemToStringLabel`, so the input shows the label.",
+    ],
+    baseUi: "combobox",
+    api: [
+      {
+        name: "Combobox",
+        baseUi: "Combobox.Root",
+        props: [
+          {
+            name: "items",
+            type: "Item[] | { value, items }[]",
+            description:
+              "The options. Pass groups, each with `value` and `items`, to show headings.",
+          },
+          {
+            name: "value",
+            type: "Value | Value[] | null",
+            description: "The chosen value, when you control it.",
+          },
+          {
+            name: "defaultValue",
+            type: "Value | Value[] | null",
+            description:
+              "The value chosen at first, when the combobox keeps its own state.",
+          },
+          {
+            name: "onValueChange",
+            type: "(value, details) => void",
+            description: "Called when someone picks or clears an option.",
+          },
+          {
+            name: "multiple",
+            type: "boolean",
+            default: "false",
+            description: "Lets people pick several options, shown as chips.",
+          },
+          {
+            name: "cue",
+            type: "boolean",
+            default: "true",
+            description:
+              "Plays a pop when the value changes. Needs a `FeedbackProvider`.",
+          },
+          {
+            name: "autoHighlight",
+            type: "boolean",
+            default: "false",
+            description:
+              "Highlights the first match as people type, so Enter picks it.",
+          },
+          {
+            name: "name",
+            type: "string",
+            description: "The field name, when the combobox is part of a form.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the input and stops the list from opening.",
+          },
+        ],
+      },
+      {
+        name: "ComboboxInput",
+        description:
+          "The text input in a soft well, with a clear button and a chevron. `className` goes on the well; other props go on the input.",
+        baseUi: "Combobox.Input",
+        props: [
+          {
+            name: "placeholder",
+            type: "string",
+            description: "Shown when the input is empty.",
+          },
+          {
+            name: "showClear",
+            type: "boolean",
+            default: "true",
+            description:
+              "Shows a button that clears the value. It appears only when there is a value.",
+          },
+          {
+            name: "showTrigger",
+            type: "boolean",
+            default: "true",
+            description: "Shows the chevron button that opens the list.",
+          },
+          {
+            name: "clearLabel",
+            type: "string",
+            default: '"Clear"',
+            description: "The name of the clear button, for screen readers.",
+          },
+          {
+            name: "triggerLabel",
+            type: "string",
+            default: '"Show options"',
+            description:
+              "The name of the chevron button, for screen readers. In a `Field`, the button takes the field's label instead.",
+          },
+        ],
+      },
+      {
+        name: "ComboboxContent",
+        description:
+          "The popup that holds the empty message and the list. It springs open below the input.",
+        baseUi: "Combobox.Popup",
+        props: [
+          {
+            name: "side",
+            type: '"top" | "bottom"',
+            default: '"bottom"',
+            description: "The side of the input that the list opens on.",
+          },
+          {
+            name: "align",
+            type: '"start" | "center" | "end"',
+            default: '"start"',
+            description: "How the list lines up with the input.",
+          },
+          {
+            name: "sideOffset",
+            type: "number",
+            default: "10",
+            description: "The gap between the input and the list, in pixels.",
+          },
+        ],
+      },
+      {
+        name: "ComboboxList",
+        description:
+          "The scrolling list. Pass a function that renders one item, or one group.",
+        baseUi: "Combobox.List",
+        props: [
+          {
+            name: "children",
+            type: "(item, index) => ReactNode",
+            description: "Renders each item that matches the typed text.",
+          },
+        ],
+      },
+      {
+        name: "ComboboxItem",
+        description: "One option, with its check mark.",
+        baseUi: "Combobox.Item",
+        props: [
+          {
+            name: "value",
+            type: "Value",
+            description:
+              "The value that the combobox reports when this option is chosen. Pass the item itself.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Grays out the option and stops it from being picked.",
+          },
+        ],
+      },
+      {
+        name: "ComboboxEmpty",
+        description:
+          "The message that shows when nothing matches. Screen readers announce it.",
+        baseUi: "Combobox.Empty",
+        props: [
+          {
+            name: "children",
+            type: "ReactNode",
+            default: '"Nothing matches that. Try another word."',
+            description: "The message.",
+          },
+        ],
+      },
+      {
+        name: "ComboboxGroup",
+        description: "Groups related options under a heading.",
+        baseUi: "Combobox.Group",
+        props: [
+          {
+            name: "items",
+            type: "Item[]",
+            description:
+              "The items in this group. Render them with `ComboboxCollection`.",
+          },
+        ],
+      },
+      {
+        name: "ComboboxGroupLabel",
+        description: "A small heading above a group of options.",
+        baseUi: "Combobox.GroupLabel",
+        props: [],
+      },
+      {
+        name: "ComboboxCollection",
+        description: "Renders the items of a group that match the typed text.",
+        baseUi: "Combobox.Collection",
+        props: [],
+      },
+      {
+        name: "ComboboxSeparator",
+        description: "A line between groups.",
+        baseUi: "Combobox.Separator",
+        props: [],
+      },
+      {
+        name: "ComboboxChips",
+        description:
+          "The well of a `multiple` combobox. It holds the chips and the input, and grows onto more lines.",
+        baseUi: "Combobox.Chips",
+        props: [
+          {
+            name: "showTrigger",
+            type: "boolean",
+            default: "true",
+            description: "Shows the chevron button that opens the list.",
+          },
+          {
+            name: "triggerLabel",
+            type: "string",
+            default: '"Show options"',
+            description: "The name of the chevron button, for screen readers.",
+          },
+        ],
+      },
+      {
+        name: "ComboboxValue",
+        description:
+          "Gives you the chosen value. Pass a function that renders a chip for each chosen option.",
+        baseUi: "Combobox.Value",
+        props: [],
+      },
+      {
+        name: "ComboboxChip",
+        description:
+          "One chosen option, with a button that removes it. It pops in when it is added.",
+        baseUi: "Combobox.Chip",
+        props: [
+          {
+            name: "removeLabel",
+            type: "string",
+            default: '"Remove"',
+            description:
+              'The verb of the remove button. Screen readers hear it with the chip\'s text, for example "Remove Japan".',
+          },
+        ],
+      },
+      {
+        name: "ComboboxChipsInput",
+        description: "The text input inside `ComboboxChips`.",
+        baseUi: "Combobox.Input",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: "ArrowDown ArrowUp",
+        action:
+          "Opens the list, then moves to the next or previous option. Focus stays in the input.",
+      },
+      {
+        keys: "Enter",
+        action: "Picks the highlighted option and closes the list.",
+      },
+      {
+        keys: "Escape",
+        action:
+          "Closes the list. When the list is closed, clears the value and the typed text.",
+      },
+      {
+        keys: "Home End",
+        action: "Moves the cursor to the start or end of the input.",
+      },
+      {
+        keys: "Backspace",
+        action:
+          "In a `multiple` combobox with an empty input, removes the last chip.",
+      },
+      {
+        keys: "ArrowLeft ArrowRight",
+        action:
+          "In a `multiple` combobox, moves from the start of the input to the chips, and between them.",
+      },
+    ],
+    accessibility: [
+      "The input is a combobox, and the list is a listbox of options. Focus stays in the input while the arrow keys move a highlight through the list, so people can keep typing.",
+      "Screen readers announce the empty message when nothing matches.",
+      "Give the combobox a name with `FieldLabel`, or `aria-label` on `ComboboxInput` or `ComboboxChipsInput`.",
+      "The clear button is named with `clearLabel`. The chevron takes the field's label in a `Field`, and `triggerLabel` outside one. Each remove button on a chip is named after its chip. These buttons are for pointers and touch; keyboard users stay in the input.",
+      "The chosen option has a check mark, not only a tint. Every button has a touch area of at least 44 pixels.",
+    ],
+  },
   confetti: {
     demos: ["confetti"],
     item: "confetti",
