@@ -38,7 +38,7 @@ Outlier records Bloopy in its company product registry: lifecycle stage `develop
 
 ## The gap
 
-Research on 2026-12-09 found many playful shadcn-style libraries, each with a look: neobrutalism (RetroUI, BoldKit), pixel (8bitcn), claymorphism (1st Pouf), paper (Looseleaf), and motion effects (Animate UI, Cult UI, Kokonut UI). No complete library was found that has:
+Research on 2026-12-09 found many playful shadcn-style libraries, each with a look: neobrutalism (NeoBrutalism, formerly RetroUI, and BoldKit), pixel (8bitcn), claymorphism (1st Pouf), paper (Looseleaf), and motion effects (Animate UI, Cult UI, Kokonut UI). No complete library was found that has:
 
 1. A tactile press feel in every component, not only buttons.
 2. Reward components: streaks, XP and progress bars, level-up toasts, and celebrations.
