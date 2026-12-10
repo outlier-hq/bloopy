@@ -326,6 +326,7 @@ export const SidebarGroup = ({
               <div
                 id={labelId}
                 className="text-muted-foreground truncate px-3 pt-1 pb-0.5 text-sm font-extrabold group-data-[state=collapsed]/sidebar:sr-only"
+                onPointerEnter={showCutOffText}
               >
                 {label}
               </div>

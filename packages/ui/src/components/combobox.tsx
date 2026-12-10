@@ -5,6 +5,7 @@ import { useEffect, useId, useRef } from "react";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { showCutOffText } from "../lib/cut-off-text.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
@@ -431,7 +432,12 @@ export const ComboboxChip = ({
       )}
       {...props}
     >
-      <span ref={popIfAdded} id={textId} className="min-w-0 truncate">
+      <span
+        ref={popIfAdded}
+        id={textId}
+        className="min-w-0 truncate"
+        onPointerEnter={showCutOffText}
+      >
         {children}
       </span>
       <BaseCombobox.ChipRemove

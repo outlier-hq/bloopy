@@ -5,6 +5,7 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { showCutOffText } from "../lib/cut-off-text.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import { usePress } from "../lib/use-press.ts";
 
@@ -124,6 +125,7 @@ export const SelectValue = ({ className, ...props }: SelectValueProps) => (
       "data-placeholder:text-muted-foreground min-w-0 flex-1 truncate",
       className
     )}
+    onPointerEnter={showCutOffText}
     {...props}
   />
 );

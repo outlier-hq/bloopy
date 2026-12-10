@@ -52,6 +52,8 @@ export const Switch = ({
       <BaseSwitch.Thumb
         className={cn(
           "bg-knob block h-6 w-6 rounded-full shadow-[0_3px_0_0_var(--knob-edge)]",
+          // On the primary track, the knob takes `--knob-on`, so it stands out in every theme.
+          "data-checked:bg-knob-on data-checked:shadow-[0_3px_0_0_var(--knob-on-edge)]",
           "ease-spring transition-[translate,scale] duration-(--duration-release)",
           "data-checked:translate-x-6",
           // Stretch from 24px to 28px toward the middle while pressed. Scale and translate keep the

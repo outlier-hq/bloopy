@@ -6,6 +6,7 @@ import type { ReactNode, RefObject } from "react";
 import type { PropsBase } from "react-day-picker";
 
 import { cn } from "../lib/cn.ts";
+import { showCutOffText } from "../lib/cut-off-text.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { useSheetQuery } from "../lib/use-sheet-query.ts";
@@ -190,6 +191,7 @@ const DatePickerTrigger = ({
           "min-w-0 flex-1 truncate",
           dateString === "" && "text-muted-foreground"
         )}
+        onPointerEnter={showCutOffText}
       >
         {label}
       </span>
