@@ -1117,35 +1117,43 @@ Install components with the shadcn CLI and follow the rules in DESIGN.md.`}
 );
 
 const lintConfig = `// vite.config.ts, with Vite+
-import { recommended } from "@bloopy/ui/oxlint";
+import { recommended, shadcnLint } from "@bloopy/ui/oxlint";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
-  lint: { extends: [recommended] },
+  lint: { extends: [recommended, shadcnLint] },
 });`;
 
 const oxlintrc = `{
-  "jsPlugins": [{ "name": "bloopy", "specifier": "@bloopy/ui/oxlint" }],
+  "jsPlugins": ["@bloopy/ui/oxlint", "@shadcn/lint"],
   "rules": {
     "bloopy/logical-sides": "warn",
     "bloopy/no-onclick-navigation": "warn",
-    "bloopy/no-raw-style": "warn",
-    "bloopy/prefer-bloopy-input": "warn"
+    "bloopy/prefer-bloopy-input": "warn",
+    "shadcn/no-arbitrary-values": [
+      "warn",
+      {
+        "allow": [
+          "layout",
+          "rounded-[calc(var(--radius-lg)+0.75rem)]",
+          "rounded-[calc(var(--radius-lg)+1.25rem)]",
+          "rounded-[calc(var(--radius-xl)-4px)]"
+        ]
+      }
+    ],
+    "shadcn/no-raw-colors": "warn",
+    "shadcn/no-unknown-classes": "warn"
   }
 }`;
 
 const eslintConfig = `// eslint.config.js
-import bloopy from "@bloopy/ui/oxlint";
+import bloopy, { recommended, shadcnLint } from "@bloopy/ui/oxlint";
+import { plugin as shadcn } from "@shadcn/lint";
 
 export default [
   {
-    plugins: { bloopy },
-    rules: {
-      "bloopy/logical-sides": "warn",
-      "bloopy/no-onclick-navigation": "warn",
-      "bloopy/no-raw-style": "warn",
-      "bloopy/prefer-bloopy-input": "warn",
-    },
+    plugins: { bloopy, shadcn },
+    rules: { ...recommended.rules, ...shadcnLint.rules },
   },
 ];`;
 
@@ -1168,15 +1176,6 @@ const lintRules = [
       "Flags a `Button` or `IconButton` whose inline `onClick` calls `navigate`, `router.push`, or `history.push`, or sets `location`. A link does that job: it opens in a new tab, and it shows where it goes.",
   },
   {
-    after: `<Button variant="success" className="w-full">Check</Button>
-<Card className="rounded-xl">…</Card>`,
-    before: `<Button className="bg-[#58cc02] shadow-none">Check</Button>
-<Card className="rounded-[12px]">…</Card>`,
-    id: "no-raw-style",
-    summary:
-      "Flags a hardcoded color, radius, or shadow on a Bloopy part: an arbitrary color such as `bg-[#58cc02]`, a Tailwind palette color such as `bg-red-500`, `rounded-none` or a radius such as `rounded-[12px]`, and any `shadow-` class, which breaks the press depth. Layout classes and theme tokens, such as `w-full`, `bg-primary`, and `rounded-xl`, stay allowed.",
-  },
-  {
     after: `<div className="ps-4 text-start">…</div>`,
     before: `<div className="pl-4 text-left">…</div>`,
     id: "logical-sides",
@@ -1194,14 +1193,29 @@ const LintRules = () => (
       The rules work in Oxlint and in ESLint.
     </P>
     <P>
+      Bloopy&apos;s own rules check what is special to Bloopy. For hardcoded
+      colors and values, Bloopy uses{" "}
+      <a
+        href="https://github.com/shadcn-ui/lint"
+        className="focus-ring text-primary-ink rounded font-bold underline underline-offset-2"
+      >
+        @shadcn/lint
+      </a>
+      , which reads your theme and suggests the right token. The{" "}
+      <Code>shadcnLint</Code> config sets it up for Bloopy.
+    </P>
+    <P>
       The rules ship in the <Code>@bloopy/ui</Code> npm package from v1. Until
       then, they check the site and the blocks in the Bloopy repository.
     </P>
     <H2>Turn them on</H2>
     <P>
-      The <Code>recommended</Code> config turns every rule on as a warning. Set
-      a rule to <Code>&quot;error&quot;</Code> in your own <Code>rules</Code> to
-      make it fail the build.
+      Install <Code>@shadcn/lint</Code> as a dev dependency. The{" "}
+      <Code>recommended</Code> config turns every Bloopy rule on as a warning,
+      and <Code>shadcnLint</Code> does the same for the rules of{" "}
+      <Code>@shadcn/lint</Code> that fit Bloopy. Set a rule to{" "}
+      <Code>&quot;error&quot;</Code> in your own <Code>rules</Code> to make it
+      fail the build.
     </P>
     <CodeBlock language="ts" code={lintConfig} />
     <P>
@@ -1210,12 +1224,6 @@ const LintRules = () => (
     <CodeBlock language="json" code={oxlintrc} />
     <P>With ESLint:</P>
     <CodeBlock language="js" code={eslintConfig} />
-    <P>
-      <Code>no-raw-style</Code> checks parts imported from{" "}
-      <Code>@/components/ui/</Code> or <Code>@bloopy/ui</Code>. When your
-      components live somewhere else, pass the import paths:{" "}
-      <Code>{'["warn", { "sources": ["@/components/bloopy/"] }]'}</Code>.
-    </P>
     {lintRules.map((rule) => (
       <section key={rule.id} className="flex flex-col gap-3">
         <H2 id={rule.id}>
@@ -1228,6 +1236,34 @@ const LintRules = () => (
         <CodeBlock language="tsx" title="Fixed" code={rule.after} />
       </section>
     ))}
+    <H2 id="colors-and-values">Colors and values</H2>
+    <P>
+      <Code>shadcnLint</Code> turns on three rules of <Code>@shadcn/lint</Code>.{" "}
+      <Code>shadcn/no-raw-colors</Code> flags Tailwind&apos;s own palette, such
+      as <Code>bg-red-500</Code>. <Code>shadcn/no-arbitrary-values</Code> flags
+      values such as <Code>bg-[#58cc02]</Code> and <Code>rounded-[12px]</Code>,
+      but allows layout values and Bloopy&apos;s nested corners.{" "}
+      <Code>shadcn/no-unknown-classes</Code> flags classes that Tailwind cannot
+      build, such as <Code>flex-cols</Code>. Each warning names the token to
+      use.
+    </P>
+    <CodeBlock
+      language="tsx"
+      title="Flagged"
+      code={`<Badge className="bg-red-500">Late</Badge>
+<Card className="rounded-[12px]">…</Card>`}
+    />
+    <CodeBlock
+      language="tsx"
+      title="Fixed"
+      code={`<Badge tone="destructive">Late</Badge>
+<Card className="rounded-md">…</Card>`}
+    />
+    <P>
+      <Code>shadcnLint</Code> leaves <Code>shadcn/no-restyle</Code> off. Bloopy
+      parts take padding, gaps, and shapes from the app, such as{" "}
+      <Code>p-4</Code> on a <Code>Card</Code>, and that rule refuses them.
+    </P>
     <H2>Fix a warning</H2>
     <List
       items={[

@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
+/* oxlint-disable shadcn/no-arbitrary-values -- The frame draws a phone around the demos. Its sizes are the device, not app UI. */
+
 /**
  * A phone-shaped frame for the demo app. Below the `sm` breakpoint it can drop the frame, so the
  * app fills a real phone screen.

@@ -308,7 +308,7 @@ const text = [
   "- Use one `primary` button per screen.",
   "- Only things people press look pressable. Use `Button`, `Choice`, or the `chunky` utility for them.",
   "- Keep sound and haptics off unless the person turns them on.",
-  `- If the app has the Bloopy lint rules (\`@bloopy/ui/oxlint\`), run the linter and fix each \`bloopy/\` warning as its message says. Do not edit a component to silence a rule. See ${siteUrl}/docs/lint-rules.`,
+  `- If the app has the Bloopy lint rules (\`@bloopy/ui/oxlint\`, often with \`@shadcn/lint\`), run the linter and fix each \`bloopy/\` and \`shadcn/\` warning as its message says. Do not edit a component to silence a rule. See ${siteUrl}/docs/lint-rules.`,
   `- Wrap the app once in \`BloopyProvider\` from \`@/components/ui/provider\` (\`${install("provider")}\`). It takes \`direction\`, \`locale\`, \`messages\`, \`sound\`, \`haptics\`, and the CSP \`nonce\`, and wraps \`DirectionProvider\`, \`LocaleProvider\`, \`FeedbackProvider\`, and Base UI's \`CSPProvider\`, which still work on their own.`,
   '- For a right-to-left app, set `dir="rtl"` on `html` and pass `direction="rtl"` to `BloopyProvider`. Use logical classes such as `ps-4` and `text-start`.',
   `- Components speak English by default. For another language, add its pack, such as \`${install("locale-id")}\`, and pass it: \`<BloopyProvider locale="id" messages={idMessages}>\`. Packs: \`locale-id\`, \`locale-es\`, \`locale-pt-br\`, \`locale-fr\`, \`locale-de\`, \`locale-ja\`, \`locale-zh-cn\`, and \`locale-ar\`. A component's own prop still wins over the pack.`,

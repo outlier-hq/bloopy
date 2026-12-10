@@ -1,10 +1,16 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import { RuleTester } from "vite-plus/lint/plugins-dev";
 import { describe, expect, it } from "vite-plus/test";
 
-import plugin, { recommended } from "../oxlint/index.ts";
+import plugin, {
+  nestedCorners,
+  recommended,
+  shadcnLint,
+} from "../oxlint/index.ts";
 import { logicalSides } from "../oxlint/rules/logical-sides.ts";
 import { noOnclickNavigation } from "../oxlint/rules/no-onclick-navigation.ts";
-import { noRawStyle } from "../oxlint/rules/no-raw-style.ts";
 import { preferBloopyInput } from "../oxlint/rules/prefer-bloopy-input.ts";
 
 // RuleTester runs its cases with the test functions of Vitest. It ignores what they return.
@@ -18,7 +24,26 @@ const tester = new RuleTester({
   languageOptions: { parserOptions: { lang: "tsx" } },
 });
 
+const design = readFileSync(
+  path.join(import.meta.dirname, "../../../DESIGN.md"),
+  "utf-8"
+);
+
 describe("the bloopy lint plugin", () => {
+  it("lets @shadcn/lint pass the nested corners that DESIGN.md asks for", () => {
+    const asked = design.match(/rounded-\[calc\(var\(--radius[^`]*\]/gu) ?? [];
+
+    expect(asked.length).toBeGreaterThan(0);
+
+    for (const corner of asked) {
+      expect(nestedCorners).toContain(corner);
+    }
+
+    expect(
+      shadcnLint.rules["shadcn/no-arbitrary-values"][1].allow
+    ).toStrictEqual(["layout", ...nestedCorners]);
+  });
+
   it("turns on every rule in the recommended config", () => {
     expect(Object.keys(recommended.rules).toSorted()).toStrictEqual(
       Object.keys(plugin.rules)
@@ -88,49 +113,6 @@ tester.run("no-onclick-navigation", noOnclickNavigation, {
     {
       code: '<Button onClick={function () { location.assign("/shop"); }}>Shop</Button>',
       errors: [{ messageId: "navigation" }],
-    },
-  ],
-});
-
-tester.run("no-raw-style", noRawStyle, {
-  valid: [
-    // Layout and theme tokens are fine.
-    'import { Button } from "@/components/ui/button";\n<Button className="w-full mt-4 bg-primary rounded-xl" />',
-    'import { Card } from "@/components/ui/card";\n<Card className="rounded-[calc(var(--radius-lg)+1.25rem)] bg-grape-soft" />',
-    // Only Bloopy parts are checked.
-    'import { Thing } from "./thing";\n<Thing className="bg-[#58cc02] shadow-lg rounded-none" />',
-    '<div className="bg-red-500 shadow-lg" />',
-    // A part imported from another place, with the source set in the options.
-    {
-      code: 'import { Button } from "@/components/ui/button";\n<Button className="shadow-none" />',
-      options: [{ sources: ["../components/"] }],
-    },
-  ],
-  invalid: [
-    {
-      code: 'import { Button } from "@/components/ui/button";\n<Button className="bg-[#58cc02]" />',
-      errors: [{ messageId: "color" }],
-    },
-    {
-      code: 'import { Badge } from "@/components/ui/badge";\n<Badge className={cn("text-white", active && "bg-red-500/50")} />',
-      errors: [{ messageId: "color" }, { messageId: "color" }],
-    },
-    {
-      code: 'import { Card } from "@bloopy/ui";\n<Card className="hover:rounded-none rounded-[12px]" />',
-      errors: [{ messageId: "radius" }, { messageId: "radius" }],
-    },
-    {
-      code: `import { Button } from "@/components/ui/button";\n<Button className={\`shadow-none \${size}\`} />`,
-      errors: [{ messageId: "shadow" }],
-    },
-    {
-      code: 'import * as Ui from "@bloopy/ui";\n<Ui.Card className="shadow-xl" />',
-      errors: [{ messageId: "shadow" }],
-    },
-    {
-      code: 'import { Button } from "../components/button.tsx";\n<Button className="bg-[oklch(0.7_0.2_140)]" />',
-      options: [{ sources: ["../components/"] }],
-      errors: [{ messageId: "color" }],
     },
   ],
 });

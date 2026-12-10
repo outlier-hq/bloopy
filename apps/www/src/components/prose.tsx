@@ -20,6 +20,7 @@ export const Inline = ({ text }: { text: string }) => (
 export const Code = ({ className, ...props }: ComponentProps<"code">) => (
   <code
     className={cn(
+      // oxlint-disable-next-line shadcn/no-arbitrary-values -- Inline code scales with the text around it, so its size is relative.
       "bg-muted text-foreground rounded-md px-1.5 py-0.5 font-mono text-[0.85em] font-semibold",
       className
     )}

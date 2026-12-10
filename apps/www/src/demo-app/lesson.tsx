@@ -204,7 +204,7 @@ export const Lesson = ({ questions, onQuit, onFinish }: LessonProps) => {
           <AnswerFeedbackAction onClick={next}>Continue</AnswerFeedbackAction>
         </AnswerFeedback>
       ) : (
-        <div className="border-border border-t-2 px-5 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]">
+        <div className="border-border pb-safe-offset-5 border-t-2 px-5 pt-4">
           <Button block size="lg" disabled={answer === null} onClick={check}>
             Check
           </Button>
