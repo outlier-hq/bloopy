@@ -44,6 +44,7 @@ Do not change the decision in an approved ADR. Write a new ADR, set the old one 
 | [ADR-0009](0009-test-in-the-browser-with-vitest-and-playwright.md) | Test in the browser with Vitest browser mode and Playwright | `approved` | 2026-12-09 |
 | [ADR-0010](0010-translate-with-a-locale-provider-and-language-packs.md) | Translate with a locale provider and language packs | `approved` | 2026-12-09 |
 | [ADR-0011](0011-ship-lint-rules-for-apps-that-use-bloopy.md) | Ship lint rules for apps that use Bloopy | `approved` | 2026-12-10 |
+| [ADR-0012](0012-let-the-page-scroll-over-a-slider.md) | Let the page scroll over a slider | `proposed` | 2026-12-10 |
 
 ADR-0001 to ADR-0003 were written on 2026-12-09, after the decisions. They record what the [product brief](../../product/brief.md) and [Distribution](../distribution.md) already say.
 

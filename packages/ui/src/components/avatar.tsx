@@ -40,12 +40,16 @@ const colorFor = (name: string) => {
   return colors[hash % colors.length];
 };
 
+/* Splits text into what people see as one character, such as "🦄", "👩‍💻", or "é". */
+const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+
+/* The first character of the first two words. A name that starts with an emoji keeps the whole emoji. */
 const initials = (name: string) =>
   name
     .split(/\s+/u)
     .filter(Boolean)
     .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
+    .map((part) => [...graphemes.segment(part)][0]?.segment.toUpperCase())
     .join("");
 
 export type AvatarProps = Omit<
@@ -84,7 +88,8 @@ export const Avatar = ({
         <BaseAvatar.Image
           src={src}
           alt={name}
-          className="size-full object-cover"
+          // A thin outline inside the edge keeps a light photo apart from a light card.
+          className="outline-foreground/10 size-full rounded-full object-cover outline -outline-offset-1"
         />
       )}
       <BaseAvatar.Fallback>

@@ -693,6 +693,8 @@ export { Digits } from "./lib/digits.tsx";
 
 export type { DigitsProps } from "./lib/digits.tsx";
 
+export { showCutOffText } from "./lib/cut-off-text.ts";
+
 export {
   List,
   ListItem,

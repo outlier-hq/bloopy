@@ -779,6 +779,18 @@ export type FileUploadItemProps = Omit<
   children?: ReactNode;
 };
 
+/*
+ * Splits "holiday photo.jpeg" into "holiday photo" and ".jpeg". A name with no dot, a name that
+ * starts with its only dot (".gitignore"), or a long tail after the dot has no extension.
+ */
+const splitExtension = (name: string): [string, string] => {
+  const dot = name.lastIndexOf(".");
+
+  return dot > 0 && name.length - dot <= 8
+    ? [name.slice(0, dot), name.slice(dot)]
+    : [name, ""];
+};
+
 /**
  * One file in a `FileUploadList`: a thumbnail, the name, the size, an optional progress bar, and a
  * remove button. Removing a file moves focus to the next remove button, or to the trigger.
@@ -800,6 +812,7 @@ export const FileUploadItem = ({
   const { locale } = useLocale();
 
   const imageRef = useImagePreview(file);
+  const [stem, extension] = splitExtension(file.name);
   const hasError = error !== undefined && error !== null && error !== false;
 
   return useRender({
@@ -816,12 +829,29 @@ export const FileUploadItem = ({
               )}
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-1">
-              {/* A file name is the person's own text, so it keeps its own direction. */}
+              {/*
+               * A file name is the person's own text, so it keeps its own direction. A long name
+               * cuts off before its extension, so people still see the type of file, and shows in
+               * full on hover. Screen readers read the whole name once, from the hidden copy.
+               */}
               <span
                 dir="auto"
-                className="truncate text-start text-base font-bold"
+                title={file.name}
+                className="flex min-w-0 text-start text-base font-bold"
               >
-                {file.name}
+                {extension === "" ? (
+                  <span className="truncate">{file.name}</span>
+                ) : (
+                  <>
+                    <span aria-hidden="true" className="truncate">
+                      {stem}
+                    </span>
+                    <span aria-hidden="true" className="shrink-0">
+                      {extension}
+                    </span>
+                    <span className="sr-only">{file.name}</span>
+                  </>
+                )}
               </span>
               {hasError ? (
                 <span className="text-destructive-ink text-sm font-bold">

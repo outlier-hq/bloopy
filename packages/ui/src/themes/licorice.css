@@ -55,7 +55,7 @@
   --card-edge: oklch(0.12 0.005 280);
   --popover: oklch(0.255 0.007 280);
   --muted: oklch(0.28 0.008 280);
-  --muted-foreground: oklch(0.75 0.01 280);
+  --muted-foreground: oklch(0.8 0.01 280);
   --border: oklch(0.34 0.01 280);
   --input: oklch(0.56 0.012 280);
   --ring: oklch(0.8 0.01 280);

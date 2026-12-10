@@ -41,6 +41,21 @@ describe("surfaces and overlays", () => {
     expect(screen.getByText("Ada Lovelace")).toBeTruthy();
   });
 
+  // `"🦄"[0]` is half of a surrogate pair, which shows as "�".
+  it("keeps a whole emoji or accented letter in the initials", () => {
+    render(
+      <>
+        <Avatar name="🦄 Kim" />
+        <Avatar name="👩‍💻 Dev" />
+        <Avatar name={"e\u0301lise Moreau"} />
+      </>
+    );
+
+    expect(screen.getByText("🦄K")).toBeTruthy();
+    expect(screen.getByText("👩‍💻D")).toBeTruthy();
+    expect(screen.getByText("E\u0301M")).toBeTruthy();
+  });
+
   it("marks a checked answer", async () => {
     render(
       <ChoiceGroup aria-label="Fruit">

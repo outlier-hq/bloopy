@@ -5,6 +5,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { useEffect, useRef } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { showCutOffText } from "../lib/cut-off-text.ts";
 
 /* The nearest ancestor that scrolls, or `null` when the page itself scrolls. */
 const findScroller = (element: HTMLElement) => {
@@ -116,6 +117,7 @@ export const TopAppBarTitle = ({
           "font-display col-start-2 row-start-1 min-w-0 truncate text-center text-xl leading-tight font-semibold",
           className
         ),
+        onPointerEnter: showCutOffText,
       },
       props
     ),

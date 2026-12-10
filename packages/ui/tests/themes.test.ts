@@ -5,8 +5,11 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { registry } from "../registry.ts";
 import {
+  apca,
+  apcaPairs,
   contrast,
   contrastPairs,
+  eitherPairs,
   readStylesheet,
   resolveTokens,
   tokenBlocks,
@@ -54,6 +57,47 @@ describe("themes", () => {
           );
 
           return ratio < min ? [`${text} on ${on}: ${ratio.toFixed(2)}`] : [];
+        });
+
+        expect(failures).toStrictEqual([]);
+      }
+    );
+
+    it.each(["light", "dark"] as const)(
+      "gives muted text APCA Lc 60 in %s mode",
+      (mode) => {
+        const tokens = resolveTokens(stylesheets, mode);
+
+        const failures = apcaPairs.flatMap(({ text, on, min }) => {
+          const lc = apca(tokens[`--${text}`] ?? "", tokens[`--${on}`] ?? "");
+
+          return lc < min ? [`${text} on ${on}: Lc ${lc.toFixed(1)}`] : [];
+        });
+
+        expect(failures).toStrictEqual([]);
+      }
+    );
+
+    it.each(["light", "dark"] as const)(
+      "shows the state of a checked switch in %s mode",
+      (mode) => {
+        const tokens = resolveTokens(stylesheets, mode);
+
+        const failures = eitherPairs.flatMap((pairs) => {
+          const ratios = pairs.map(({ text, on }) =>
+            contrast(tokens[`--${text}`] ?? "", tokens[`--${on}`] ?? "")
+          );
+
+          return pairs.some(({ min }, index) => (ratios[index] ?? 0) >= min)
+            ? []
+            : [
+                pairs
+                  .map(
+                    ({ text, on }, index) =>
+                      `${text} on ${on}: ${(ratios[index] ?? 0).toFixed(2)}`
+                  )
+                  .join(", "),
+              ];
         });
 
         expect(failures).toStrictEqual([]);

@@ -112,6 +112,14 @@ export const registry = {
       files: ["src/lib/digits.tsx"],
     },
     {
+      name: "cut-off-text",
+      type: "registry:lib",
+      title: "Cut-off text",
+      description:
+        "Shows the full text of a title that ends with an ellipsis in the browser's tooltip, only while it does not fit.",
+      files: ["src/lib/cut-off-text.ts"],
+    },
+    {
       name: "locale",
       type: "registry:lib",
       title: "Locale",

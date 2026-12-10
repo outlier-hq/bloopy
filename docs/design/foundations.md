@@ -2,7 +2,7 @@
 title: Design foundations
 status: approved
 owner: Founder
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Design foundations
@@ -30,6 +30,8 @@ How this differs from Duolingo: Duolingo draws a gray border on secondary button
 - **Roles.** `primary` is grape. `success` is mint, `warning` is lemon, `info` is sky, and `destructive` is cherry. The reward roles are `xp` (lemon), `streak` (tangerine), and `heart` (cherry, for lives).
 - **Text on fills.** White text sits only on the deep fills, at 4.5:1 or more: grape 4.7:1 and cherry 4.5:1 in light mode, grape 4.8:1 and cherry 4.9:1 in dark mode. The bright fills (mint, lemon, sky, tangerine, bubblegum) use dark ink text, at 7:1 or more. Measured with WCAG 2 contrast on 2026-12-09.
 - **Edges of controls.** The focus ring (`--ring`) is solid and has at least 3:1 contrast with every surface: 3.6:1 in light mode and 5.1:1 in dark mode. The edge of a text box, checkbox, radio, or switch that is off (`--input`) has 3:1 or more, so people can see where to type and tap. Card edges (`--border`) are decoration and stay soft. A progress fill has a 2px outline in its ink color (`--success-ink`, and so on), with 3:1 or more on the track: a bright fill alone is too close to it.
+- **Muted text.** `--muted-foreground` has 4.5:1 or more, and also APCA Lc 60 or more, on the background, the card, and `muted`, in light and dark mode. WCAG 2 overrates contrast on dark surfaces: at 6 to 8:1, muted text in dark mode scored only Lc 55 to 59 and looked faint. Measured with APCA-W3 0.0.98G-4g on 2026-12-10.
+- **A checked switch.** Its state needs 3:1 in one of two ways: the knob on the primary track, or the track on the card. In dark mode the primary color also carries white text at 4.5:1, which leaves it too dark for 3:1 on the card in most presets (2.7 to 3.1:1). There the knob, at the end of the track, shows the state at 4.4:1 or more. In Licorice the light track and the knob are close (1.4:1), and the track shows the state on the card at 10.6:1.
 - **Chart series.** `--chart-1` to `--chart-5` color the series of a chart, in this order: grape, sky, mint, tangerine, and bubblegum. They are deeper than the candy fills, so each mark has 3:1 or more on the background and the card in light and dark mode (WCAG 1.4.11). The order keeps neighbors apart for people with color blindness. It was checked with a color-vision simulation (Machado 2009) on 2026-12-09. Each preset sets its own five, led by its primary color, and keeps the same rules.
 - **Color space.** All values are OKLCH, so lightness steps are even across hues.
 - **Names.** The surface and role names match shadcn/ui (`background`, `primary`, `card`, `muted`, `border`, `ring`, and others). Other shadcn components pick up the Bloopy look when Bloopy is installed. Bloopy adds `-edge`, `-soft`, and `-ink` names.
@@ -45,7 +47,7 @@ How this differs from Duolingo: Duolingo draws a gray border on secondary button
 
   There is no green preset: green would read as success (mint) and sits too close to Duolingo's brand. A preset changes the surfaces, the primary color, the ring, and the shape. It keeps the candy palette, the feedback and reward roles, and the motion, so feedback looks the same in every theme. A preset that sets a color in `:root` also sets it in `.dark`.
 - **Theme editor.** The site's `/themes` page lets people pick a preset, make any candy the primary color, and tune the radius and press depth. A deep candy (grape, cherry) takes white text; a bright one takes `--candy-foreground`.
-- **Checked by a test.** `packages/ui/tests/themes.test.ts` measures every pair above, in light and dark mode, for the default theme, each preset, and each candy as the primary color.
+- **Checked by a test.** `packages/ui/tests/themes.test.ts` measures every pair above, with WCAG 2 and, for muted text, APCA, in light and dark mode, for the default theme, each preset, and each candy as the primary color.
 - **Dark mode.** A deep grape night background, not black. Fills stay bright. Edges get darker, and soft tints become dark tinted surfaces with light ink.
 
 ## Motion
@@ -75,7 +77,11 @@ The focus ring shows at once, without a transition. `focus-ring` must not set `t
 
 Both are open source, and neither is the font of a known brand.
 
-Nunito's digits all have the same width. Fredoka's do not, and Fredoka has no tabular figures, so `tabular-nums` does nothing in it. A Fredoka number that changes, such as a timer or a count, puts each digit in a cell of the same width with `Digits` from `src/lib/digits.tsx`. Otherwise the number grows and shrinks as it changes, and the text around it moves.
+Nunito's digits all have the same width. Fredoka's do not, and Fredoka has no tabular figures, so `tabular-nums` does nothing in it. A Fredoka number that changes, such as a timer or a count, puts each digit in a cell of the same width with `Digits` from `src/lib/digits.tsx`. Otherwise the number grows and shrinks as it changes, and the text around it moves. An input cannot hold those cells, so the number in `NumberStepper` is Nunito.
+
+A label that gets bolder for a state also gets wider, and can wrap to a new line. A row that is selected or current keeps its weight and changes its tint, as in `TreeView`. Where the weight carries the state, a hidden copy of the label at the bolder weight holds the width, as in `WheelPickerItem`.
+
+Text that ends with an ellipsis shows in full in the browser's tooltip while it is cut off (`showCutOffText` from `src/lib/cut-off-text.ts`). A file name in `FileUpload` cuts off before its extension, so people still see the type of file.
 
 ## Sound and haptics
 
@@ -89,5 +95,9 @@ Nunito's digits all have the same width. Fredoka's do not, and Fredoka has no ta
 iOS Safari applies `:active` only when the element has a touch listener. Bloopy sets a `data-pressed` attribute from pointer and keyboard events (the `usePress` hook) and styles both `data-pressed` and `:active`. Space and Enter press a control the same way a finger does.
 
 A finger plays the press cue when it lifts, not when it lands. A touch that turns into a scroll is cancelled by the browser, so scrolling past a list of buttons makes no sound. A mouse and a key still play the cue at once.
+
+`chunky` sets `touch-action: manipulation`, so two quick taps on a button press it twice. Without it, iOS Safari may read them as a double tap and zoom in.
+
+Hover styles use Tailwind's `hover:` variant, which applies only under `@media (hover: hover)`, so a tap on a phone does not leave a hover look behind. Bloopy does not also require `(pointer: fine)`. A laptop with a touch screen, or a tablet with a trackpad, can really hover, and the theme stylesheet would change the `hover` variant for the whole app. A component never writes a bare `:hover` selector.
 
 Small controls, such as checkboxes, radios, switches, and close buttons, keep their look and get a larger invisible hit area from the `hit-area` utility: 44px on touch screens and 40px with a mouse.

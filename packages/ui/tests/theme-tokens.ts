@@ -2,8 +2,9 @@
  * Reads the token stylesheets and measures color contrast, for the theme tests.
  *
  * A theme is the base stylesheet (`src/styles.css`) plus, for a preset, the preset stylesheet in
- * `src/themes/`. `resolveTokens` gives every token's final value in light or dark mode, and
- * `contrast` gives the WCAG 2 contrast ratio of two OKLCH colors.
+ * `src/themes/`. `resolveTokens` gives every token's final value in light or dark mode,
+ * `contrast` gives the WCAG 2 contrast ratio of two OKLCH colors, and `apca` gives their APCA
+ * lightness contrast.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -76,10 +77,10 @@ export const resolveTokens = (stylesheets: string[], mode: Mode) => {
   );
 };
 
-const linear = (channel: number) => Math.min(1, Math.max(0, channel));
+const clip = (channel: number) => Math.min(1, Math.max(0, channel));
 
-/** The relative luminance of an `oklch(L C H)` color, clipped to sRGB. */
-const luminance = (color: string) => {
+/* The linear red, green, and blue of an `oklch(L C H)` color, clipped to sRGB. */
+const linearRgb = (color: string) => {
   const match = /oklch\((?<l>[\d.]+) (?<c>[\d.]+) (?<h>[\d.]+)\)/u.exec(color);
 
   if (match?.groups === undefined) {
@@ -96,11 +97,16 @@ const luminance = (color: string) => {
   const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
 
-  const red = linear(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s);
+  return [
+    clip(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+    clip(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+    clip(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s),
+  ] as const;
+};
 
-  const green = linear(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s);
-
-  const blue = linear(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s);
+/** The relative luminance of an `oklch(L C H)` color, clipped to sRGB. */
+const luminance = (color: string) => {
+  const [red, green, blue] = linearRgb(color);
 
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 };
@@ -112,6 +118,45 @@ export const contrast = (first: string, second: string) => {
   );
 
   return ((lighter ?? 0) + 0.05) / ((darker ?? 0) + 0.05);
+};
+
+/* The screen luminance that APCA uses: sRGB values to the power 2.4, with a soft clamp near black. */
+const apcaLuminance = (color: string) => {
+  const [red, green, blue] = linearRgb(color).map((channel) =>
+    channel <= 0.0031308
+      ? 12.92 * channel
+      : 1.055 * channel ** (1 / 2.4) - 0.055
+  );
+
+  const y =
+    0.2126729 * (red ?? 0) ** 2.4 +
+    0.7151522 * (green ?? 0) ** 2.4 +
+    0.072175 * (blue ?? 0) ** 2.4;
+
+  // APCA's black clamp exponent is 1.414 exactly, not the square root of 2.
+  // oxlint-disable-next-line approx-constant
+  return y < 0.022 ? y + (0.022 - y) ** 1.414 : y;
+};
+
+/**
+ * The APCA lightness contrast (Lc) of text on a surface, from 0 to about 106, for light text on
+ * dark or dark text on light. It follows APCA-W3 0.0.98G-4g. WCAG 2 overrates contrast on dark
+ * surfaces, and APCA does not, so dark mode checks both.
+ */
+export const apca = (text: string, on: string) => {
+  const textY = apcaLuminance(text);
+  const surfaceY = apcaLuminance(on);
+
+  if (Math.abs(surfaceY - textY) < 0.0005) {
+    return 0;
+  }
+
+  const raw =
+    surfaceY > textY
+      ? (surfaceY ** 0.56 - textY ** 0.57) * 1.14
+      : (textY ** 0.62 - surfaceY ** 0.65) * 1.14;
+
+  return raw < 0.1 ? 0 : (raw - 0.027) * 100;
 };
 
 /** A text color, the surface under it, and the contrast it needs. */
@@ -168,4 +213,28 @@ export const contrastPairs: Pair[] = [
   ...["background", "card"].flatMap((on) =>
     [1, 2, 3, 4, 5].map((series) => ({ min: 3, on, text: `chart-${series}` }))
   ),
+];
+
+/**
+ * Muted text, such as a description or a hint, also needs APCA Lc 60 on the surfaces it sits on.
+ * WCAG 2 passes it at 6:1 on a dark surface where it still reads as faint.
+ */
+export const apcaPairs: Pair[] = ["background", "card", "muted"].map((on) => ({
+  min: 60,
+  on,
+  text: "muted-foreground",
+}));
+
+/**
+ * Pairs where one of the two is enough. A checked `Switch` shows its state with its knob, which
+ * sits at the end of the track, or with its track, which fills with the primary color. In dark
+ * mode a primary color that also carries white text is too dark for 3:1 on the card, so there
+ * the knob on the track carries the state. In Licorice the knob and the light track are close,
+ * so there the track on the card carries it.
+ */
+export const eitherPairs: [Pair, Pair][] = [
+  [
+    { min: 3, on: "primary", text: "knob" },
+    { min: 3, on: "card", text: "primary" },
+  ],
 ];

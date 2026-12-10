@@ -43,7 +43,7 @@ A style helper, such as `buttonStyles`, lives in a client file, so a server comp
 
 ### Name the props
 
-Use the same name for the same idea in every component. A test in `tests/api.test.ts` checks the first three rules.
+Use the same name for the same idea in every component. A test in `tests/api.test.ts` checks the first three rules and the type of `cue`.
 
 - **Booleans** have no `is` prefix: `active`, `disabled`, `unlocked`, not `isActive`.
 - **Semantic colors** go in `tone` (or `variant` on a button-like part, as shadcn does). Use these names: `primary`, `neutral`, `success`, `warning`, `info`, `destructive`, `xp`, and `streak`. Red is always `destructive`, never `error` or `danger`. The quiet gray is `neutral`, never `muted`. A component may offer fewer names, but not other names for the same color.
@@ -51,6 +51,9 @@ Use the same name for the same idea in every component. A test in `tests/api.tes
 - **Sizes** are `sm`, `md`, and `lg`. `md` is the default, except for a button that sits inside another component, such as `CarouselNext`, which defaults to `sm`.
 - **Shape and layout** go in `variant`, such as `segments` or `dots` on `Steps`.
 - **State** that people can control takes `value`, `defaultValue`, and `onValueChange`, or `open`, `defaultOpen`, and `onOpenChange`, as Base UI does. An overlay that only code opens, such as `Celebration`, may take `open` alone.
+- **Cues** go in `cue`, and its type says what you can change:
+  - `FeedbackCue | false` when the component plays one cue for one action, such as a press on `Button` or `ToolbarButton`, or a copy on `CopyButton`. The cue says nothing about the result, so people may pick another, such as `"success"`, or pass `false` for none. The doc comment reads "The feedback cue to play on press. Pass `false` for none."
+  - `boolean` when the component picks the cue from what happened, such as `toggle-on` or `toggle-off` on `Switch` and `ToolbarToggle`, a `tick` at each step of `Slider`, or `success` when `SlideToConfirm` confirms. It may play more than one. People only turn the cues on or off, because another cue would say the wrong thing. The doc comment starts with "Plays" and ends with "Needs a FeedbackProvider."
 - **Counts** start from 1 when people see them, such as `step` on `Steps` and `page` on `Pagination`, and from 0 when they are indexes, such as `onIndexChange` on `Carousel`.
 
 ## 3. Export it

@@ -17,6 +17,7 @@ import {
 import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { Digits } from "../lib/digits.tsx";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
@@ -422,7 +423,7 @@ const PollResult = ({
           {getCountLabel(count)}
         </span>
         <span className="font-display w-[4ch] text-end text-lg font-semibold">
-          {share}%
+          <Digits>{`${share}%`}</Digits>
         </span>
       </span>
     </div>
