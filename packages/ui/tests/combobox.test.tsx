@@ -20,6 +20,14 @@ import {
 
 const countries = ["Canada", "Chile", "France", "Japan", "Kenya"];
 
+/* The chip that holds a country, found from its remove button. */
+const chipOf = (country: string) =>
+  screen.getByRole("button", { name: `Remove ${country}` }).parentElement;
+
+/* Whether the chip pops: only a chip someone added gets `data-added`. */
+const popped = (element: HTMLElement | null) =>
+  element?.dataset.added !== undefined;
+
 const mockVibrate = () => {
   const vibrate = vi.fn<(pattern: VibratePattern) => boolean>(() => true);
   Object.defineProperty(navigator, "vibrate", {
@@ -191,7 +199,11 @@ describe("combobox", () => {
     await userEvent.click(await screen.findByRole("option", { name: "Japan" }));
 
     expect(onValueChange).toHaveBeenLastCalledWith(["Chile", "Japan"]);
-    expect(screen.getByRole("button", { name: "Remove Japan" })).toBeTruthy();
+    // The chip someone added pops. The chip from the first value stayed still.
+    expect([chipOf("Chile"), chipOf("Japan")].map(popped)).toStrictEqual([
+      false,
+      true,
+    ]);
 
     await userEvent.click(screen.getByRole("button", { name: "Remove Chile" }));
 

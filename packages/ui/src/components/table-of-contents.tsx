@@ -251,10 +251,10 @@ const TocList = ({ nodes, depth, active, onPick }: TocListProps) => (
           }}
           className={cn(
             "focus-ring relative flex min-h-9 min-w-0 items-center rounded-e-md py-1.5 pe-2 text-sm font-bold text-pretty select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0 pointer-coarse:min-h-11",
-            "text-muted-foreground hover:text-foreground ease-spring transition-[color] duration-(--duration-release)",
+            "text-muted-foreground hover:text-foreground transition-spring",
             // The current section: ink text and a round candy bar on the line.
             "before:bg-primary before:absolute before:inset-y-1.5 before:-start-[3px] before:w-1 before:scale-y-0 before:rounded-full before:opacity-0",
-            "before:ease-spring before:transition-[scale,opacity] before:duration-(--duration-release)",
+            "before:transition-spring",
             "aria-[current=location]:text-primary-ink aria-[current=location]:font-extrabold aria-[current=location]:before:scale-y-100 aria-[current=location]:before:opacity-100",
             indents[Math.min(depth, indents.length - 1)]
           )}

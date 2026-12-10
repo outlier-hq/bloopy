@@ -133,7 +133,7 @@ const pressableRowStyles = cn(
   "focus-ring relative cursor-pointer select-none [-webkit-tap-highlight-color:transparent] focus-visible:-outline-offset-3 [&_*]:[-webkit-user-drag:none]",
   // Grouped: the row tints, and its content sinks a little.
   "group-data-[variant=grouped]/list:hover:bg-muted group-data-[variant=grouped]/list:data-pressed:bg-muted",
-  "group-data-[variant=grouped]/list:ease-spring group-data-[variant=grouped]/list:transition-[background-color] group-data-[variant=grouped]/list:duration-(--duration-release)",
+  "group-data-[variant=grouped]/list:transition-spring",
   "group-data-[variant=grouped]/list:[&>*]:ease-spring group-data-[variant=grouped]/list:[&>*]:transition-[translate] group-data-[variant=grouped]/list:[&>*]:duration-(--duration-release)",
   "group-data-[variant=grouped]/list:data-pressed:[&>*]:translate-y-0.5 group-data-[variant=grouped]/list:data-pressed:[&>*]:duration-(--duration-press) group-data-[variant=grouped]/list:data-pressed:[&>*]:ease-out",
   // Separate: a chunky tile that sinks into its edge.

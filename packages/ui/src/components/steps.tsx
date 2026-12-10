@@ -69,7 +69,7 @@ export const Steps = ({
                         )
                       : cn(
                           "size-3 shrink-0 rounded-full",
-                          "ease-spring transition-[scale,background-color] duration-(--duration-release)",
+                          "transition-spring",
                           done || isCurrent
                             ? "bg-primary"
                             : "bg-muted shadow-[inset_0_0_0_2px_var(--input)]",

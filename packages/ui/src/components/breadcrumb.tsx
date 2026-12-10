@@ -79,7 +79,7 @@ export const BreadcrumbItem = ({
 const pillStyles = cn(
   "focus-ring hit-area relative inline-flex min-w-0 cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 select-none [-webkit-tap-highlight-color:transparent]",
   "[&_svg]:size-[1.15em] [&_svg]:shrink-0",
-  "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
+  "transition-spring",
   "hover:bg-muted hover:text-foreground"
 );
 

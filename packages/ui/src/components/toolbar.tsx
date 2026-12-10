@@ -44,7 +44,7 @@ export const Toolbar = ({ className, ...props }: ToolbarProps) => (
 const toolStyles = cn(
   "focus-ring relative inline-flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 text-base font-extrabold whitespace-nowrap select-none focus-visible:outline-offset-0",
   "[-webkit-tap-highlight-color:transparent] [&_svg]:size-5 [&_svg]:shrink-0",
-  "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
+  "transition-spring",
   "not-data-disabled:hover:bg-muted data-held:scale-[0.92] data-held:duration-(--duration-press) data-held:ease-out",
   "aria-pressed:bg-primary-soft aria-pressed:text-primary-ink not-data-disabled:aria-pressed:hover:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_8%)]",
   "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60"

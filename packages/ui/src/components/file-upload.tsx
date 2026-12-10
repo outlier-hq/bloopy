@@ -578,7 +578,7 @@ export const FileUploadDropzone = ({
       ...props,
       className: cn(
         "border-input bg-card text-card-foreground relative flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-[3px] border-dashed px-5 py-6 text-center",
-        "ease-spring transition-[scale,border-color,background-color] duration-(--duration-release)",
+        "transition-spring",
         "hover:border-[color-mix(in_oklch,var(--input),var(--primary)_45%)]",
         "data-dragging:border-primary data-dragging:bg-primary-soft motion-safe:data-dragging:scale-[1.02]",
         "data-invalid:border-destructive",
@@ -877,7 +877,7 @@ export const FileUploadItem = ({
                 data-file-upload-remove=""
                 aria-label={getRemoveLabel(file)}
                 disabled={disabled}
-                className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90 disabled:cursor-not-allowed disabled:opacity-60"
+                className="focus-ring hit-area text-muted-foreground hover:bg-muted transition-spring relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full active:scale-90 active:duration-(--duration-press) active:ease-out disabled:cursor-not-allowed disabled:opacity-60"
                 onClick={(event) => {
                   // Move focus before the item goes, so it does not fall to the page.
                   const item = event.currentTarget.closest("li");

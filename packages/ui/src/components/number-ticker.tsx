@@ -3,6 +3,7 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -11,7 +12,7 @@ import {
 } from "react";
 
 import { cn } from "../lib/cn.ts";
-import { Digits } from "../lib/digits.tsx";
+import { Digits, writeDigits } from "../lib/digits.tsx";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 
@@ -97,11 +98,25 @@ export const NumberTicker = ({
   const [landings, setLandings] = useState(0);
   const current = useRef(from ?? value);
   const previous = useRef<number>(undefined);
+  // React renders the number at rest. While it counts, each frame writes into `live` instead of
+  // rendering, and hides `settled`.
+  const settled = useRef<HTMLSpanElement>(null);
+  const live = useRef<HTMLSpanElement>(null);
 
   const formatter = useMemo(
     () => new Intl.NumberFormat(locale, format),
     [locale, format]
   );
+
+  // A new settled number mounts when a count lands. It shows the final number, so empty the live
+  // one in the same commit, before the browser paints.
+  const settledRef = useCallback((element: HTMLSpanElement | null) => {
+    settled.current = element;
+
+    if (element) {
+      live.current?.replaceChildren();
+    }
+  }, []);
 
   useEffect(() => {
     const start = current.current;
@@ -113,9 +128,24 @@ export const NumberTicker = ({
     previous.current = value;
     let frame = 0;
 
+    const showLive = (text: string | undefined) => {
+      if (!(settled.current && live.current)) {
+        return;
+      }
+
+      settled.current.style.visibility = text === undefined ? "" : "hidden";
+
+      if (text === undefined) {
+        live.current.replaceChildren();
+      } else {
+        writeDigits(live.current, text);
+      }
+    };
+
     if (jump || start === value) {
       // Nothing to count. Keep the state in step with the value for when motion comes back.
       current.current = value;
+      showLive(undefined);
       frame = requestAnimationFrame(() => {
         setShown(value);
       });
@@ -135,7 +165,10 @@ export const NumberTicker = ({
         const raw = start + (value - start) * easeOut(progress);
         const next = whole ? Math.round(raw) : raw;
         current.current = raw;
-        setShown(next);
+
+        if (next !== lastShown || progress === 0) {
+          showLive(formatter.format(next));
+        }
 
         if (withCue && next !== lastShown && time - lastTick >= tickGap) {
           play("tick");
@@ -148,6 +181,7 @@ export const NumberTicker = ({
           frame = requestAnimationFrame(step);
         } else {
           current.current = value;
+          setShown(value);
           setLandings((count) => count + 1);
         }
       };
@@ -158,11 +192,12 @@ export const NumberTicker = ({
     return () => {
       cancelAnimationFrame(frame);
     };
-  }, [value, duration, jump, cue, play]);
+  }, [value, duration, jump, cue, play, formatter]);
 
   const text = formatter.format(jump ? value : shown);
   const final = formatter.format(value);
-  // Reserve the width of the wider number, so the text around it does not jump while it counts up.
+  // Reserve the width of the wider number, so the text around it does not jump while it counts.
+  // The live number shares the grid cell, so a wider number between the two widens it too.
   const widest = text.length > final.length ? text : final;
 
   return useRender({
@@ -179,6 +214,7 @@ export const NumberTicker = ({
             </span>
             <span
               key={landings}
+              ref={settledRef}
               aria-hidden="true"
               className={cn(
                 "col-start-1 row-start-1",
@@ -187,6 +223,11 @@ export const NumberTicker = ({
             >
               <Digits>{text}</Digits>
             </span>
+            <span
+              ref={live}
+              aria-hidden="true"
+              className="col-start-1 row-start-1"
+            />
             <span className="sr-only">{final}</span>
           </>
         ),

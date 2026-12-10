@@ -395,7 +395,7 @@ export const CarouselDots = ({
                 onClick={() => context?.scrollTo(index)}
                 className={cn(
                   "focus-ring hit-area relative size-3 shrink-0 cursor-pointer rounded-full [-webkit-tap-highlight-color:transparent]",
-                  "ease-spring transition-[scale,background-color] duration-(--duration-release)",
+                  "transition-spring",
                   index === current
                     ? "bg-primary ring-primary-soft scale-150 ring-2"
                     : "bg-muted shadow-[inset_0_0_0_2px_var(--input)]"

@@ -186,7 +186,7 @@ export const Sidebar = ({
         swipeDirection={direction === "rtl" ? "right" : "left"}
       >
         <BaseDrawer.Portal>
-          <BaseDrawer.Backdrop className="bg-overlay ease-smooth fixed inset-0 z-50 min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-(--duration-enter) data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*var(--duration-sheet-exit))] data-starting-style:opacity-0 data-swiping:duration-0" />
+          <BaseDrawer.Backdrop className="bg-overlay ease-smooth fixed inset-0 z-50 min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-(--duration-sheet) data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*var(--duration-sheet-exit))] data-starting-style:opacity-0 data-swiping:duration-0" />
           <BaseDrawer.Viewport className="fixed inset-0 z-50 flex items-stretch justify-start">
             <BaseDrawer.Popup
               aria-label={ariaLabel}
@@ -391,7 +391,7 @@ export const SidebarItem = ({
         className: cn(
           "focus-ring relative flex min-h-12 w-full min-w-0 cursor-pointer items-center gap-3 rounded-lg px-3 text-start text-base font-bold no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
           "[&_svg]:size-6 [&_svg]:shrink-0",
-          "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
+          "transition-spring",
           "text-foreground hover:bg-muted",
           "aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-ink aria-[current=page]:font-extrabold",
           "data-pressed:scale-[0.97] data-pressed:duration-(--duration-press) data-pressed:ease-out",

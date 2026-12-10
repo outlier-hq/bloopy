@@ -2,7 +2,14 @@
 
 import { useDirection } from "@base-ui/react/direction-provider";
 import { mergeProps } from "@base-ui/react/merge-props";
-import { createContext, use, useEffect, useMemo, useRef } from "react";
+import {
+  createContext,
+  use,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { ButtonHTMLAttributes } from "react";
 import { DayPicker } from "react-day-picker";
 import type {
@@ -111,6 +118,15 @@ const CalendarDayButton = ({
 
   const raised = modifiers.selected && !modifiers.range_middle;
 
+  // Pop only when the day becomes selected, not when a calendar opens with a value.
+  const [wasRaised, setWasRaised] = useState(raised);
+  const [popped, setPopped] = useState(false);
+
+  if (raised !== wasRaised) {
+    setWasRaised(raised);
+    setPopped(raised);
+  }
+
   return (
     <button
       ref={ref}
@@ -118,9 +134,12 @@ const CalendarDayButton = ({
       className={cn(
         "focus-ring relative flex size-11 cursor-pointer items-center justify-center rounded-full text-base font-bold tabular-nums select-none [-webkit-tap-highlight-color:transparent]",
         raised
-          ? "chunky bg-primary text-primary-foreground animate-pop-in font-extrabold [--chunky-depth:var(--press-depth-sm)] [--chunky-edge:var(--primary-edge)] motion-reduce:animate-none"
+          ? [
+              "chunky bg-primary text-primary-foreground font-extrabold [--chunky-depth:var(--press-depth-sm)] [--chunky-edge:var(--primary-edge)]",
+              popped && "animate-pop-in motion-reduce:animate-none",
+            ]
           : [
-              "text-foreground hover:bg-muted ease-spring transition-[scale,background-color,color] duration-(--duration-release)",
+              "text-foreground hover:bg-muted transition-spring",
               "data-pressed:scale-90 data-pressed:duration-(--duration-press) data-pressed:ease-out",
 
               modifiers.today &&

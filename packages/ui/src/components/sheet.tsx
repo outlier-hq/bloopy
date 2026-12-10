@@ -47,7 +47,7 @@ export const SheetContent = ({
     <BaseDrawer.Portal>
       {/* The backdrop fades only to 40% while swiping. Below the top snap point the sheet is still
         modal, so the page behind it stays dimmed. Closing fades it out the rest of the way. */}
-      <BaseDrawer.Backdrop className="bg-overlay ease-smooth fixed inset-0 z-50 min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress)*0.6)] transition-opacity duration-(--duration-enter) data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*var(--duration-sheet-exit))] data-starting-style:opacity-0 data-swiping:duration-0" />
+      <BaseDrawer.Backdrop className="bg-overlay ease-smooth fixed inset-0 z-50 min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress)*0.6)] transition-opacity duration-(--duration-sheet) data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*var(--duration-sheet-exit))] data-starting-style:opacity-0 data-swiping:duration-0" />
       <BaseDrawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
         <BaseDrawer.Popup
           className={cn(

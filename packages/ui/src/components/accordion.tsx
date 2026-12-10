@@ -82,7 +82,7 @@ export const AccordionTrigger = ({
           aria-hidden="true"
           className={cn(
             "bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-full [&_svg]:size-5",
-            "ease-spring transition-[rotate,background-color,color] duration-(--duration-release)",
+            "transition-spring",
             "group-data-panel-open/trigger:bg-primary group-data-panel-open/trigger:text-primary-foreground group-data-panel-open/trigger:rotate-180"
           )}
         >

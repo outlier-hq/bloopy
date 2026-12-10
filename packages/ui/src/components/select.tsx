@@ -166,7 +166,7 @@ export const SelectContent = ({
       <BaseSelect.Popup
         className={cn(
           "chunky-static border-border bg-popover text-popover-foreground relative flex max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) flex-col overflow-hidden rounded-xl border-2 outline-none",
-          "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-ending-style:ease-out data-starting-style:scale-90 data-starting-style:opacity-0",
+          "ease-spring-soft data-ending-style:ease-smooth transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-90 data-starting-style:opacity-0",
           className
         )}
         {...props}

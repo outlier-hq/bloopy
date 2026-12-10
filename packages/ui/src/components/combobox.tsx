@@ -1,7 +1,7 @@
 "use client";
 
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
@@ -144,8 +144,8 @@ export const ComboboxInput = ({
           aria-label={clearLabel ?? messages.combobox.clear}
           className={cn(
             "focus-ring hit-area text-muted-foreground relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full [-webkit-tap-highlight-color:transparent]",
-            "hover:bg-muted hover:text-foreground active:scale-90",
-            "ease-spring transition-[scale,opacity,background-color,color] duration-(--duration-release) data-ending-style:scale-50 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-50 data-starting-style:opacity-0"
+            "hover:bg-muted hover:text-foreground active:scale-90 active:duration-(--duration-press) active:ease-out",
+            "transition-spring data-ending-style:ease-smooth data-ending-style:scale-50 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-50 data-starting-style:opacity-0"
           )}
         >
           <XIcon className="size-4" />
@@ -191,7 +191,7 @@ export const ComboboxContent = ({
       <BaseCombobox.Popup
         className={cn(
           "chunky-static border-border bg-popover text-popover-foreground relative flex w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-xl border-2 outline-none",
-          "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-ending-style:ease-out data-starting-style:scale-90 data-starting-style:opacity-0",
+          "ease-spring-soft data-ending-style:ease-smooth transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-90 data-starting-style:opacity-0",
           className
         )}
         {...props}
@@ -333,6 +333,19 @@ export const ComboboxValue = BaseCombobox.Value;
 
 export type ComboboxValueProps = ComponentProps<typeof BaseCombobox.Value>;
 
+/*
+ * Pops a chip that someone adds, and leaves the chips of the first value still. The well marks
+ * itself ready after its first render, and a chip that mounts inside a ready well pops. A stable
+ * ref, so it runs once, when the chip's text mounts.
+ */
+const popIfAdded = (text: HTMLSpanElement | null) => {
+  const chip = text?.parentElement;
+
+  if (chip?.closest("[data-chips-ready]")) {
+    chip.dataset.added = "";
+  }
+};
+
 export type ComboboxChipsProps = WithClassName<
   ComponentProps<typeof BaseCombobox.Chips>
 > & {
@@ -354,9 +367,17 @@ export const ComboboxChips = ({
   ...props
 }: ComboboxChipsProps) => {
   const { messages } = useLocale();
+  const wellRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (wellRef.current) {
+      wellRef.current.dataset.chipsReady = "";
+    }
+  }, []);
 
   return (
     <BaseCombobox.InputGroup
+      ref={wellRef}
       className={cn(well, "min-h-12 cursor-text gap-2 py-1.5 ps-1.5 pe-2")}
     >
       <BaseCombobox.Chips
@@ -387,7 +408,10 @@ export type ComboboxChipProps = WithClassName<
   removeLabel?: string;
 };
 
-/** One chosen option in a `multiple` combobox. It pops in, and has a button that removes it. */
+/**
+ * One chosen option in a `multiple` combobox. It pops in when someone adds it, and has a button that
+ * removes it.
+ */
 export const ComboboxChip = ({
   className,
   children,
@@ -401,19 +425,20 @@ export const ComboboxChip = ({
   return (
     <BaseCombobox.Chip
       className={cn(
-        "focus-ring animate-pop-in bg-primary-soft text-primary-ink flex h-8 max-w-full min-w-0 items-center gap-1 rounded-full ps-3 pe-1 text-sm font-extrabold select-none motion-reduce:animate-none",
+        "focus-ring bg-primary-soft text-primary-ink flex h-8 max-w-full min-w-0 items-center gap-1 rounded-full ps-3 pe-1 text-sm font-extrabold select-none",
+        "data-added:animate-pop-in motion-reduce:animate-none",
         className
       )}
       {...props}
     >
-      <span id={textId} className="min-w-0 truncate">
+      <span ref={popIfAdded} id={textId} className="min-w-0 truncate">
         {children}
       </span>
       <BaseCombobox.ChipRemove
         id={removeId}
         aria-label={removeLabel ?? messages.combobox.remove}
         aria-labelledby={`${removeId} ${textId}`}
-        className="focus-ring hit-area relative flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_25%)] active:scale-90"
+        className="focus-ring hit-area transition-spring relative flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full [-webkit-tap-highlight-color:transparent] hover:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_25%)] active:scale-90 active:duration-(--duration-press) active:ease-out"
       >
         <XIcon className="size-3.5" />
       </BaseCombobox.ChipRemove>

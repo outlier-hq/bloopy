@@ -14,7 +14,7 @@ export const PopoverTrigger = BasePopover.Trigger;
 /** The classes of the popover bubble, for a popup built on Base UI Popover, such as coach marks. */
 export const popoverPopupStyles = cn(
   "chunky-static border-border bg-popover text-popover-foreground flex max-w-[min(20rem,calc(100vw-2rem))] origin-(--transform-origin) flex-col gap-2 rounded-xl border-2 p-4 outline-none",
-  "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-90 data-starting-style:opacity-0"
+  "ease-spring-soft data-ending-style:ease-smooth transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-90 data-starting-style:opacity-0"
 );
 
 /**

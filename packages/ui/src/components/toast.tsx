@@ -150,7 +150,7 @@ const ToastItem = ({
         </div>
         <BaseToast.Close
           aria-label={messages.toast.dismiss}
-          className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90"
+          className="focus-ring hit-area text-muted-foreground hover:bg-muted transition-spring relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full active:scale-90 active:duration-(--duration-press) active:ease-out"
         >
           <svg
             viewBox="0 0 24 24"

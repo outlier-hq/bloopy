@@ -1,4 +1,5 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
+import { Profiler } from "react";
 import {
   afterEach,
   beforeEach,
@@ -144,13 +145,22 @@ describe("reward kit", () => {
 });
 
 /* The digits people see. The sizer is invisible, and the final value is for screen readers. */
+/* The number on screen: the live count while it counts, and the number at rest otherwise. */
+const visibleNumber = (container: HTMLElement) =>
+  [
+    ...container.querySelectorAll<HTMLElement>(
+      ":scope > span > [aria-hidden='true']:not(.invisible)"
+    ),
+  ].find(
+    (element) =>
+      element.style.visibility !== "hidden" && element.childElementCount > 0
+  );
+
 const visibleText = (container: HTMLElement) =>
-  container.querySelector("[aria-hidden='true']:not(.invisible)")?.textContent;
+  visibleNumber(container)?.textContent;
 
 const visibleCells = (container: HTMLElement) =>
-  container
-    .querySelector("[aria-hidden='true']:not(.invisible)")
-    ?.querySelectorAll("span.w-\\[1ch\\]");
+  visibleNumber(container)?.querySelectorAll("span.w-\\[1ch\\]");
 
 const stubReducedMotion = (matches: boolean) => {
   vi.stubGlobal(
@@ -223,6 +233,44 @@ describe(NumberTicker, () => {
     runFrames(900);
 
     expect(visibleText(container)).toBe("1,000");
+  });
+
+  it("counts without a React render on each frame", () => {
+    let commits = 0;
+
+    const onRender = () => {
+      commits += 1;
+    };
+
+    const { container, rerender } = render(
+      <Profiler id="ticker" onRender={onRender}>
+        <NumberTicker value={0} locale="en-US" />
+      </Profiler>
+    );
+
+    rerender(
+      <Profiler id="ticker" onRender={onRender}>
+        <NumberTicker value={1000} locale="en-US" />
+      </Profiler>
+    );
+    runFrames(0);
+    const before = commits;
+
+    for (const time of [100, 200, 300, 400, 500]) {
+      runFrames(time);
+    }
+
+    // The number moved, and React did not render it.
+    expect(Number(visibleText(container)?.replaceAll(",", ""))).toBeGreaterThan(
+      0
+    );
+    expect(commits).toBe(before);
+
+    runFrames(900);
+
+    expect(visibleText(container)).toBe("1,000");
+    // The final number is React's again, and the live copy is empty.
+    expect(container.querySelector("[style*='hidden']")).toBeNull();
   });
 
   it("gives screen readers only the final value", () => {

@@ -51,7 +51,7 @@ export const DialogContent = ({
           {showClose ? (
             <BaseDialog.Close
               aria-label={messages.dialog.close}
-              className="focus-ring hit-area text-muted-foreground hover:bg-muted absolute end-4 top-4 flex size-10 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90"
+              className="focus-ring hit-area text-muted-foreground hover:bg-muted transition-spring absolute end-4 top-4 flex size-10 cursor-pointer items-center justify-center rounded-full active:scale-90 active:duration-(--duration-press) active:ease-out"
             >
               <svg
                 viewBox="0 0 24 24"
