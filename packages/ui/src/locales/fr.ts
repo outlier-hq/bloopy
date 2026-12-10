@@ -162,9 +162,6 @@ export const frMessages: Messages = {
   leaderboard: { unit: "XP" },
   link: { newTab: "(s’ouvre dans un nouvel onglet)" },
   numberStepper: { decrement: "Diminuer", increment: "Augmenter" },
-  otpField: {
-    character: (index, length) => `Caractère ${index} sur ${length}`,
-  },
   pagination: {
     label: "Pagination",
     more: "Plus de pages",

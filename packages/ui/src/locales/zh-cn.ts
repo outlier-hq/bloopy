@@ -140,9 +140,6 @@ export const zhCNMessages: Messages = {
   leaderboard: { unit: "XP" },
   link: { newTab: "（在新标签页中打开）" },
   numberStepper: { decrement: "减少", increment: "增加" },
-  otpField: {
-    character: (index, length) => `第 ${index} 个字符，共 ${length} 个`,
-  },
   pagination: {
     label: "分页",
     more: "更多页面",

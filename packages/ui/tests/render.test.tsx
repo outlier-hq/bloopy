@@ -103,6 +103,8 @@ const withoutAsChild: Record<PartsWithoutAsChild, string> = {
   MenuItem: responsive,
   MenubarContent: responsive,
   MenubarMenu: noElement,
+  OtpField:
+    "It is input-otp's one text box over a row of slots, so there is no one element to swap.",
   NativeSelect:
     "Its props go to the native `select`, which must stay a `select` to open the system picker.",
   PollOption:

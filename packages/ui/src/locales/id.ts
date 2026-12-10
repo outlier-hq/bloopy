@@ -148,9 +148,6 @@ export const idMessages: Messages = {
   leaderboard: { unit: "XP" },
   link: { newTab: "(buka di tab baru)" },
   numberStepper: { decrement: "Kurangi", increment: "Tambah" },
-  otpField: {
-    character: (index, length) => `Karakter ${index} dari ${length}`,
-  },
   pagination: {
     label: "Navigasi halaman",
     more: "Halaman lainnya",

@@ -235,9 +235,6 @@ export const arMessages: Messages = {
   leaderboard: { unit: "XP" },
   link: { newTab: "(يُفتح في علامة تبويب جديدة)" },
   numberStepper: { decrement: "إنقاص", increment: "زيادة" },
-  otpField: {
-    character: (index, length) => `الحرف ${index} من ${length}`,
-  },
   pagination: {
     label: "التنقّل بين الصفحات",
     more: "صفحات أخرى",

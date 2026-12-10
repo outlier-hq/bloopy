@@ -139,9 +139,6 @@ export const jaMessages: Messages = {
   leaderboard: { unit: "XP" },
   link: { newTab: "（新しいタブで開きます）" },
   numberStepper: { decrement: "減らす", increment: "増やす" },
-  otpField: {
-    character: (index, length) => `${length}文字中${index}文字目`,
-  },
   pagination: {
     label: "ページ送り",
     more: "ほかのページ",

@@ -216,10 +216,6 @@ export interface Messages {
     decrement: string;
     increment: string;
   };
-  otpField: {
-    /** The name of each slot after the first, such as "Character 2 of 6". */
-    character: (index: number, length: number) => string;
-  };
   pagination: {
     label: string;
     previous: string;
@@ -498,9 +494,6 @@ export const enMessages: Messages = {
   leaderboard: { unit: "XP" },
   link: { newTab: "(opens in a new tab)" },
   numberStepper: { decrement: "Decrease", increment: "Increase" },
-  otpField: {
-    character: (index, length) => `Character ${index} of ${length}`,
-  },
   pagination: {
     label: "Pagination",
     more: "More pages",
