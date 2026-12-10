@@ -17,5 +17,12 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src", "tests", "scripts", "registry.ts", "vite.config.ts"]
+  "include": [
+    "src",
+    "oxlint",
+    "tests",
+    "scripts",
+    "registry.ts",
+    "vite.config.ts"
+  ]
 }

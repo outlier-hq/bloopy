@@ -6,6 +6,7 @@ import { userEvent } from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
+import { physical, utility } from "../oxlint/classes.ts";
 import {
   Dialog,
   DialogContent,
@@ -147,29 +148,6 @@ const allowed = new Map([
   // A shine that sweeps across a round medal.
   ["achievement.tsx", ["left-0"]],
 ]);
-
-const physical =
-  /^-?(?:left|right|ml|mr|pl|pr|scroll-ml|scroll-mr|scroll-pl|scroll-pr|border-l|border-r|rounded-l|rounded-r|rounded-tl|rounded-tr|rounded-bl|rounded-br)-(?:\d|px|full|auto|\[|\()|^(?:text|float|clear)-(?:left|right)$/u;
-
-/* The utility without its variants: `rtl:data-checked:-translate-x-6` becomes `-translate-x-6`. */
-const utility = (token: string) => {
-  let depth = 0;
-  let start = 0;
-
-  for (let index = 0; index < token.length; index += 1) {
-    const character = token[index];
-
-    if (character === "[" || character === "(") {
-      depth += 1;
-    } else if (character === "]" || character === ")") {
-      depth -= 1;
-    } else if (character === ":" && depth === 0) {
-      start = index + 1;
-    }
-  }
-
-  return token.slice(start).replace(/^!/u, "");
-};
 
 describe("component classes", () => {
   const folder = path.join(import.meta.dirname, "../src/components");

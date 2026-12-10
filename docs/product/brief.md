@@ -53,7 +53,7 @@ Research on 2026-12-09 found many playful shadcn-style libraries, each with a lo
 | Styling | Tailwind CSS v4 with design tokens |
 | Platform | React first. React Native and other targets are possible later. Keep tokens independent of the platform. |
 | Distribution | A shadcn registry, served from the site. An npm package ships at v1 (founder, 2026-12-09). See [distribution](../engineering/distribution.md). |
-| AI agents | The shadcn MCP server, `llms.txt`, [`DESIGN.md`](../../DESIGN.md), and the `bloopy` agent skill, so agents keep the style. |
+| AI agents | The shadcn MCP server, `llms.txt`, [`DESIGN.md`](../../DESIGN.md), the `bloopy` agent skill, and lint rules for apps ([ADR-0011](../engineering/decision-records/0011-ship-lint-rules-for-apps-that-use-bloopy.md)), so agents keep the style. |
 | Hosting | GitHub Pages until v1. Cloudflare with Alchemy and Infisical, and a custom domain, at v1 (founder, 2026-12-09). |
 
 ## v0.1 scope

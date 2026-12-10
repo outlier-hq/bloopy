@@ -10,6 +10,12 @@
  * It also writes `public/components.json`: the same component and block data as JSON, for agents
  * and tools that want props, parts, and examples without parsing Markdown.
  *
+ * It also writes `public/llms-full.txt`: `DESIGN.md` and every component and block page in one
+ * file, for agents that read everything at once.
+ *
+ * Each component page says what the component is not for. That comes from the "Pick the right
+ * component" table in `DESIGN.md`, and the build fails when a row of the table cannot be read.
+ *
  * It also copies the changelog of `@bloopy/ui` to `public/changelog.md`.
  */
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -21,6 +27,13 @@ import type { BlockDoc } from "../src/docs/blocks.ts";
 import { componentDocs } from "../src/docs/components.ts";
 import type { ComponentDoc } from "../src/docs/components.ts";
 import { docGroups } from "../src/docs/nav.ts";
+import {
+  namesIn,
+  notForBySlug,
+  parsePicks,
+  pickSentence,
+  slugsByPart,
+} from "../src/docs/pickers.ts";
 
 const siteUrl = (
   process.env.BLOOPY_URL ?? "https://outlier-hq.github.io/bloopy"
@@ -37,6 +50,30 @@ const publicDir = path.resolve(import.meta.dirname, "../public");
 
 const demosDir = path.resolve(import.meta.dirname, "../src/demos");
 
+const design = readFileSync(
+  path.resolve(import.meta.dirname, "../../../DESIGN.md"),
+  "utf-8"
+);
+
+const picks = parsePicks(design);
+const parts = slugsByPart(componentDocs);
+
+if (picks.length === 0) {
+  throw new Error('DESIGN.md has no "Pick the right component" table.');
+}
+
+for (const pick of picks) {
+  const named = [...namesIn(pick.use)].some((name) => parts.has(name));
+
+  if (pick.not === "" || !(named || pick.use.includes("block"))) {
+    throw new Error(
+      `This row of "Pick the right component" in DESIGN.md needs three cells, and a component or block in backticks in "Use": ${pick.task}`
+    );
+  }
+}
+
+const notFor = notForBySlug(picks, componentDocs);
+
 /** Escapes a value for a Markdown table cell. */
 const cell = (text: string) =>
   text.replaceAll("|", "\\|").replaceAll("\n", " ");
@@ -48,6 +85,15 @@ const anatomy = (doc: ComponentDoc, heading: string) =>
   doc.anatomy === undefined
     ? []
     : [heading, "", "```tsx", doc.anatomy, "```", ""];
+
+/** The "Not for" section of a component page, or nothing when no row of the table names it. */
+const notForLines = (slug: string) => {
+  const rows = notFor.get(slug) ?? [];
+
+  return rows.length === 0
+    ? []
+    : ["## Not for", "", ...rows.map((pick) => `- ${pickSentence(pick)}`), ""];
+};
 
 const pageMarkdown = (title: string, slug: string, doc: ComponentDoc) => {
   const lines = [
@@ -68,6 +114,7 @@ const pageMarkdown = (title: string, slug: string, doc: ComponentDoc) => {
     "",
     ...doc.notes.map((note) => `- ${note}`),
     "",
+    ...notForLines(slug),
   ];
 
   for (const demo of doc.demos) {
@@ -173,20 +220,24 @@ const blockMarkdown = (title: string, slug: string, doc: BlockDoc) => {
 
 mkdirSync(path.join(publicDir, "docs"), { recursive: true });
 
+/** Every component and block page as Markdown, in the order of the docs navigation. */
+const pages: string[] = [];
+
 for (const link of docGroups.flatMap((group) => group.links)) {
   const doc = componentDocs.get(link.slug);
   const block = blockDocs.get(link.slug);
 
+  let markdown: string | undefined;
+
   if (doc !== undefined) {
-    writeFileSync(
-      path.join(publicDir, "docs", `${link.slug}.md`),
-      pageMarkdown(link.title, link.slug, doc)
-    );
+    markdown = pageMarkdown(link.title, link.slug, doc);
   } else if (block !== undefined) {
-    writeFileSync(
-      path.join(publicDir, "docs", `${link.slug}.md`),
-      blockMarkdown(link.title, link.slug, block)
-    );
+    markdown = blockMarkdown(link.title, link.slug, block);
+  }
+
+  if (markdown !== undefined) {
+    writeFileSync(path.join(publicDir, "docs", `${link.slug}.md`), markdown);
+    pages.push(markdown);
   }
 }
 
@@ -257,6 +308,7 @@ const text = [
   "- Use one `primary` button per screen.",
   "- Only things people press look pressable. Use `Button`, `Choice`, or the `chunky` utility for them.",
   "- Keep sound and haptics off unless the person turns them on.",
+  `- If the app has the Bloopy lint rules (\`@bloopy/ui/oxlint\`, often with \`@shadcn/lint\`), run the linter and fix each \`bloopy/\` and \`shadcn/\` warning as its message says. Do not edit a component to silence a rule. See ${siteUrl}/docs/lint-rules.`,
   `- Wrap the app once in \`BloopyProvider\` from \`@/components/ui/provider\` (\`${install("provider")}\`). It takes \`direction\`, \`locale\`, \`messages\`, \`sound\`, \`haptics\`, and the CSP \`nonce\`, and wraps \`DirectionProvider\`, \`LocaleProvider\`, \`FeedbackProvider\`, and Base UI's \`CSPProvider\`, which still work on their own.`,
   '- For a right-to-left app, set `dir="rtl"` on `html` and pass `direction="rtl"` to `BloopyProvider`. Use logical classes such as `ps-4` and `text-start`.',
   `- Components speak English by default. For another language, add its pack, such as \`${install("locale-id")}\`, and pass it: \`<BloopyProvider locale="id" messages={idMessages}>\`. Packs: \`locale-id\`, \`locale-es\`, \`locale-pt-br\`, \`locale-fr\`, \`locale-de\`, \`locale-ja\`, \`locale-zh-cn\`, and \`locale-ar\`. A component's own prop still wins over the pack.`,
@@ -271,6 +323,7 @@ const text = [
   `- [Component data](${siteUrl}/components.json): every component as JSON, with its parts, props, keyboard keys, accessibility notes, and example source. Use it when you need the API without reading Markdown.`,
   `- [Agent skill](${repo}/blob/main/skills/bloopy/SKILL.md): the \`bloopy\` skill in the Agent Skills format. Install it with \`npx skills add outlier-hq/bloopy\`.`,
   `- [Changelog](${siteUrl}/changelog.md): what changed in each release, newest first.`,
+  `- [Everything in one file](${siteUrl}/llms-full.txt): \`DESIGN.md\` and every component and block page. It is large. Read it only when you need all of it.`,
   "",
   "## Components",
   ...components,
@@ -287,6 +340,32 @@ const text = [
 ].join("\n");
 
 writeFileSync(path.join(publicDir, "llms.txt"), text);
+
+/** Pushes each Markdown heading down one level, so a page fits under one heading of the file. */
+const nest = (markdown: string) => {
+  let inCode = false;
+
+  return markdown
+    .split("\n")
+    .map((line) => {
+      if (line.startsWith("```")) {
+        inCode = !inCode;
+      }
+
+      return !inCode && /^#{1,5} /u.test(line) ? `#${line}` : line;
+    })
+    .join("\n");
+};
+
+writeFileSync(
+  path.join(publicDir, "llms-full.txt"),
+  `${[
+    "# Bloopy: the full docs",
+    `> Every Bloopy docs page in one file, for @bloopy/ui ${uiPackage.version}. The short map is ${siteUrl}/llms.txt.`,
+    nest(design.trim()),
+    ...pages.map((page) => nest(page.trim())),
+  ].join("\n\n")}\n`
+);
 
 /** The source of each demo, so an agent can copy a working example. */
 const examples = (demos: string[]) =>
@@ -323,6 +402,7 @@ const manifest = {
               ? null
               : `https://base-ui.com/react/components/${doc.baseUi}`,
           notes: doc.notes,
+          notFor: (notFor.get(link.slug) ?? []).map(pickSentence),
           parts: doc.api.map((part) => ({
             name: part.name,
             description: part.description ?? null,
@@ -378,5 +458,5 @@ copyFileSync(
 );
 
 console.log(
-  `Wrote llms.txt, components.json, the Markdown pages, and changelog.md for ${siteUrl}.`
+  `Wrote llms.txt, llms-full.txt, components.json, the Markdown pages, and changelog.md for ${siteUrl}.`
 );

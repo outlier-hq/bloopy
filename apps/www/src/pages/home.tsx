@@ -298,7 +298,10 @@ export const HomePage = () => {
             v{__BLOOPY_VERSION__.split(".").slice(0, 2).join(".")} · Free and
             open source
           </Badge>
-          <h1 className="font-display text-5xl leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-7xl">
+          <h1
+            // oxlint-disable-next-line shadcn/no-arbitrary-values -- The hero title is set tighter than any leading token.
+            className="font-display text-5xl leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-7xl"
+          >
             UI that feels good to{" "}
             <span className="text-primary-ink">press</span>.
           </h1>

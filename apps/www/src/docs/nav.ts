@@ -25,6 +25,7 @@ export const docGroups: DocGroup[] = [
       { slug: "translate", title: "Translate Bloopy" },
       { slug: "forms", title: "Forms" },
       { slug: "for-agents", title: "For AI agents" },
+      { slug: "lint-rules", title: "Lint rules" },
     ],
     title: "Start",
   },
