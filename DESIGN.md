@@ -10,14 +10,28 @@ Bloopy is "UI that feels good to press". Things people press look like soft cand
 
 ## Install
 
-Install components with the shadcn CLI. Do not copy them from GitHub by hand.
+Install components with the shadcn CLI. Do not copy them from GitHub by hand: the CLI also installs what each component needs, such as the theme and the press hook.
 
-```sh
-npx shadcn@latest add https://outlier-hq.github.io/bloopy/r/bloopy.json -o   # everything
-npx shadcn@latest add https://outlier-hq.github.io/bloopy/r/button.json      # one component
+Add the `@bloopy` registry to `components.json` once:
+
+```json
+{
+  "registries": {
+    "@bloopy": "https://outlier-hq.github.io/bloopy/r/{name}.json"
+  }
+}
 ```
 
-Components land in `@/components/ui`. The feedback provider is in `@/lib/feedback`, and the press hook is in `@/hooks/use-press`.
+Then add items by name:
+
+```sh
+npx shadcn@latest add @bloopy/bloopy -o   # the theme and every component
+npx shadcn@latest add @bloopy/button      # one component
+```
+
+The full URL, such as `https://outlier-hq.github.io/bloopy/r/button.json`, installs the same files without the `registries` entry. Use it for a one-off install. Use `@bloopy/<name>` in a project, because the shadcn MCP server can then search Bloopy too.
+
+Components land in `@/components/ui`. Helpers land in `@/lib`, such as the feedback provider in `@/lib/feedback` and `Digits` in `@/lib/digits`. The press hook is in `@/hooks/use-press`.
 
 Wrap the app once in `BloopyProvider` from `@/components/ui/provider`. Pass only what the app needs:
 
@@ -65,7 +79,7 @@ In Next.js, server components can render Bloopy components and `BloopyProvider`.
 | Pick one day in a form, such as a start date | `Field`, `FieldLabel`, and `DatePicker` | An `Input` with `type="date"`, or a `Calendar` in your own `Popover` |
 | Pick a range of days, such as a report filter | `DatePicker` with `mode="range"`, and `presets` for "Last 7 days" | Two `DatePicker`s, or a `Calendar` with `mode="range"` in your own `Popover` |
 | Enter a date that people know by heart, such as a birthday | `Field`, `FieldLabel`, and `DateField` | A `DatePicker`, which makes people page back through years, or one `Input` with a date pattern |
-| Pick a time of day in a form, such as a daily reminder | `Field`, `FieldLabel`, and `TimePicker` | An `Input` with `type="time"`, or `WheelPicker`s in your own `Sheet` |
+| Pick a time of day, such as a daily reminder | `Field`, `FieldLabel`, and `TimePicker` | An `Input` with `type="time"`, or `WheelPicker`s in your own `Sheet` |
 | Show a month on the page to pick a day or a range of days | `Calendar` | A grid of `Button`s |
 | Let people add a file, such as a profile photo or homework | `Field`, `FieldLabel`, and `FileUpload` with `FileUploadTrigger` | A bare `<input type="file">`, or a drop zone that only works with a drag |
 | Pick a color, such as an avatar or a team color | `ColorPicker` | `<input type="color">`, or a row of colored `Button`s |
@@ -151,12 +165,42 @@ In Next.js, server components can render Bloopy components and `BloopyProvider`.
 | Show a trend or compare amounts, such as XP each day this week | `ChartContainer` with `ChartBar`, `ChartLine`, or `ChartArea`, and a sentence or `Table` that says the same | A grid of `div`s as bars, or a chart with no text alternative |
 | Show one amount in a known range | `Meter` or `ProgressRing` | A chart with one bar |
 
-### Text and list pickers
+### Pick one option from a list
 
-- `Autocomplete`: people type free text, and suggestions help them. The text is the value, such as a city or a username.
-- `Combobox`: people must pick one of the options in a long list, and typing finds it, such as a country.
-- `Select`: people pick one option from a short, fixed list. Use `NativeSelect` when the phone's own picker works better, or the list is very long and people know what they want.
-- `CommandPalette`: people search for an action or a page to go to, not a value.
+Walk this from the top. Stop at the first answer.
+
+```text
+Do people look for an action or a page, not a value?
+ └── Yes → CommandPalette
+Is it an answer in a quiz or a lesson?
+ └── Yes → ChoiceGroup
+Is the text that people type the value, such as a city or a username?
+ └── Yes → Autocomplete. A suggestion only helps them type.
+How many options are there?
+ ├── 2 to 4, and the choice applies at once → SegmentedControl
+ ├── 2 to 4, in a form that people submit → RadioGroup
+ └── 5 or more
+      ├── Would people rather type than scroll, such as a country or a language? → Combobox
+      ├── On a phone, is it a long list that people scroll to a value they know, such as a time zone? → NativeSelect
+      └── Default → Select
+```
+
+A `RadioGroup` or a `SegmentedControl` shows every option at once, so people compare them without a tap. Past 4 options it grows too long, so a list takes over. A `Combobox` filters as people type, so a list of 40 languages takes three letters, not a long scroll.
+
+### At once, or on Save
+
+Decide this for the whole screen before you pick its controls.
+
+```text
+Does each change count the moment people make it, such as a setting?
+ ├── Yes → Switch, SegmentedControl, Select, and no Save button.
+ │         The control already shows the change, so do not confirm each one.
+ │         If a save fails, put the old value back and say so in a toast() with tone "destructive".
+ └── No, the changes go together, such as a profile or a sign-up
+      → a Form with Checkbox, RadioGroup, and Select, and one primary Save button at the bottom.
+```
+
+Do not put a `Switch` above a Save button. A `Switch` says the change already counts, and a Save button says it does not, so people cannot tell which is true.
 
 ### Toggle group or segmented control
 
@@ -170,61 +214,159 @@ In Next.js, server components can render Bloopy components and `BloopyProvider`.
 
 ## Buttons
 
-- Use one `primary` button per screen, for the main action.
-- Use `secondary` for other actions, `soft` for quiet actions in a group, and `ghost` for the least important ones, such as "Skip".
-- Use `success`, `warning`, `info`, and `destructive` only when the button's meaning matches. A "Check" button turns `success` or `destructive` after the answer is checked. "Quit" and "Delete" are `destructive`.
-- Use `block` for the main action at the bottom of a phone screen.
-- Write labels in sentence case, with a verb when you can: "Start lesson", not "START" or "Lesson".
-- While the action runs, such as a form that saves, pass `loading`. The button keeps its width and focus, shows a spinner, and ignores presses. Do not change its label to "Loading..." or disable it yourself.
+`Button` has eight variants: `primary`, `secondary`, `soft`, `ghost`, `success`, `warning`, `info`, and `destructive`. Nothing else exists. There is no `danger`, `error`, `outline`, or `link` variant. Red is always `destructive`.
+
+A `Button` with no `variant` is `primary`. So write a `variant` on every other button.
+
+Walk this from the top for each button. Stop at the first answer.
+
+```text
+Is it a "Check" button after the answer is checked?
+ └── Yes → success if the answer is right, destructive if it is wrong
+Does it lose something that people cannot get back, such as Quit lesson, Delete, or Reset progress?
+ └── Yes → destructive. A big loss, such as all progress, asks in an AlertDialog. A small one, such as one note, is a HoldButton.
+Does it spend something people earned, such as gems on a boost?
+ └── Yes → warning
+Is it the one main action of the screen, such as Save or Start lesson?
+ └── Yes → primary (the default). Use block at the bottom of a phone screen.
+Is it the least important action, such as Skip or Maybe later?
+ └── Yes → ghost. Cancel is not: it is secondary.
+Is it a quiet action next to others, such as Hint?
+ └── Yes → soft
+Default → secondary
+```
+
+Use `info` only for an action about help, such as "How it works", and never as the main action.
+
+- Use at most one `primary` button per screen. The bright fill tells people where to press next. Two of them, and people must stop and read both. A screen with no main action, such as a settings screen that saves at once, has none.
+- Use a role variant (`success`, `warning`, `info`, `destructive`) only for its meaning, never for its color. People learn that red loses something and green means right, so a green "Start" or a red "Close" sends them the wrong signal.
+- Write labels in sentence case, with a verb: "Start lesson", not "START" or "Lesson". The verb says what happens on the press.
+- While the action runs, pass `loading`. The button keeps its width and focus, shows a spinner, and ignores a second press. A disabled button drops keyboard focus, and a new label makes the button change width.
+
+```tsx
+// Do: one primary, and a variant on every other button
+<Button block loading={saving} onClick={save}>Save</Button>
+<Button variant="secondary" onClick={close}>Cancel</Button>
+
+// Don't: no variant means primary, so this screen has two
+<Button onClick={save}>Save</Button>
+<Button onClick={close}>Cancel</Button>
+
+// Don't: the button loses focus and changes width
+<Button disabled={saving}>{saving ? "Saving..." : "Save"}</Button>
+
+// Don't: danger does not exist, and green does not mean "go"
+<Button variant="danger">Reset progress</Button>
+<Button variant="success">Start lesson</Button>
+```
 
 ## Color
 
-- Use role tokens: `bg-primary`, `text-primary-ink`, `bg-success-soft`, `border-border`. Never hardcode a hex, `rgb()`, or `oklch()` value, and never use Tailwind's default palette (`bg-blue-500`).
-- Put text on a soft tint with its `-ink` token: `bg-success-soft text-success-ink`.
-- Put text on a fill with its `-foreground` token: `bg-primary text-primary-foreground`.
-- Use the candy hues (`grape`, `bubblegum`, `tangerine`, `lemon`, `mint`, `sky`, `cherry`) for decoration, such as medals and mascot colors. Use roles for meaning.
+Use role tokens, such as `bg-primary`, `text-primary-ink`, `bg-success-soft`, and `border-border`. Never hardcode a hex, `rgb()`, or `oklch()` value, and never use Tailwind's default palette (`bg-blue-500`). A theme preset and dark mode change every token at once, and a hardcoded color stays behind with the wrong contrast.
+
+Walk this to pick a color. Stop at the first answer.
+
+```text
+Does the color say something?
+ ├── Right, or done → success
+ ├── Wrong, or something is lost → destructive
+ ├── Needs attention before people go on → warning
+ ├── Neutral news or help → info
+ └── XP → xp. A streak → streak. Lives → heart.
+Is it the brand, such as the main action or the current tab?
+ └── Yes → primary
+Is it decoration, such as a medal, an avatar, or a mascot?
+ └── Yes → a candy hue: grape, bubblegum, tangerine, lemon, mint, sky, or cherry
+Default → a surface token: background, card, muted, foreground, muted-foreground, or border
+```
+
+Every role and candy hue has four shades. Pick one:
+
+- A filled shape: the bare name, such as `bg-success`. Put text on it with `-foreground`: `bg-primary text-primary-foreground`.
+- A soft tint behind text: `-soft`. Put text on it with `-ink`: `bg-success-soft text-success-ink`. The plain fill color on a tint is below 4.5:1.
+
+```tsx
+// Do: a role for meaning, a candy hue for decoration
+<p className="rounded-lg bg-success-soft p-4 text-success-ink">You met your goal.</p>
+<Avatar className="bg-grape-soft text-grape-ink" />
+
+// Don't: a hardcoded color, Tailwind's palette, and a role as decoration
+<p className="bg-green-100 text-[#1a7f37]">You met your goal.</p>
+<Avatar className="bg-destructive-soft" />
+```
+
+- Use roles only for their meaning. People learn that red means wrong in a lesson. A red avatar then reads as an error.
+- Keep `xp` (lemon) for XP, `streak` (tangerine) for streaks, and `heart` (cherry) for lives, so they mean the same thing on every screen.
 - Color chart series with `--chart-1` to `--chart-5`, in order, through a chart `config`. Do not color a series with a candy fill such as `--lemon`: the fills are too light to read as a mark.
-- Keep `xp` (lemon) for XP, `streak` (tangerine) for streaks, and `heart` (cherry) for lives, so they mean the same thing everywhere.
-- Do not add colors. To rebrand, pick a theme preset (`theme-blueberry`, `theme-lagoon`, `theme-licorice`, `theme-sorbet`, or `theme-toffee`), or tune one in the theme editor at https://outlier-hq.github.io/bloopy/themes and paste its CSS. Change role tokens by hand only for what the editor does not cover.
-- Keep contrast: 4.5:1 for text, and 3:1 for the focus ring (`--ring`) and the edges of controls (`--input`). Card edges (`--border`) are decoration and may stay soft. Check a new token pair before you use it.
+- Do not add colors. To rebrand, pick a theme preset (`theme-blueberry`, `theme-lagoon`, `theme-licorice`, `theme-sorbet`, or `theme-toffee`), or tune one in the theme editor at https://outlier-hq.github.io/bloopy/themes and paste its CSS. Change role tokens by hand only for what the editor does not cover. A new color has no `-edge`, `-soft`, or `-ink` shade, and no dark mode value.
+- Keep contrast: 4.5:1 for text, and 3:1 for the focus ring (`--ring`) and the edges of controls (`--input`). Card edges (`--border`) are decoration and may stay soft. Measure a new token pair before you use it.
 
 ## Shape and depth
 
-- Make something look pressable only if it is pressable. Things people press use `Button`, `Choice`, `TabBarItem`, or the `chunky` utility. Things people only read use `Card` or `chunky-static`, which has an edge but does not sink.
-- Do not hardcode press depth, radii, or shadows. Use `--press-depth`, the `rounded-*` scale, and `chunky`.
-- Do not add drop shadows or gradients. Depth comes from the solid edge and the top shine.
-- Keep corners round. Do not use `rounded-none` or `rounded-sm` on Bloopy surfaces.
-- Nest corners. A surface that holds controls has the control radius plus its padding, as `Card` and `DialogContent` do: `rounded-[calc(var(--radius-lg)+1.25rem)]` with `p-5`.
+- Make something look pressable only if it is pressable. Things people press use `Button`, `Choice`, `TabBarItem`, or the `chunky` utility. Things people only read use `Card` or `chunky-static`, which has an edge but does not sink. People press anything that looks like candy on an edge, and nothing happens.
+- Do not hardcode press depth, radii, or shadows. Use `--press-depth`, the `rounded-*` scale, and `chunky`. A theme preset changes them, and a hardcoded value does not follow.
+- Do not add drop shadows or gradients. Depth comes from the solid edge and the top shine. A soft shadow makes a surface float, so it no longer looks like it sits on its edge.
+- Keep corners round. Do not use `rounded-none` or `rounded-sm` on Bloopy surfaces. Round corners are what make Bloopy look soft and friendly, and one square card next to round ones looks like a bug.
+- Nest corners. A surface that holds controls has the control radius plus its padding, as `Card` and `DialogContent` do: `rounded-[calc(var(--radius-lg)+1.25rem)]` with `p-5`. Then the gap between the two curves stays even.
 
 ## Type
 
-- Use `font-display` (Fredoka) for headings and big numbers. Use the default `font-sans` (Nunito) for everything else.
-- Use bold and extra bold weights for labels. Use semibold for body text.
-- Do not use all caps, except for small eyebrow labels above a heading.
+- Use `font-display` (Fredoka) for headings and big numbers. Use the default `font-sans` (Nunito) for everything else, because Fredoka is hard to read in long text.
+- Use extra bold (800) for labels and bold for headings. Use semibold for body text.
+- Do not use all caps, except for small eyebrow labels above a heading. All caps reads as shouting, and it is slower to read.
 - Give titles `text-balance` and descriptions `text-pretty`, so a line never ends with one lonely word.
+- Give every number that changes `tabular-nums`. In `font-display`, also wrap it in `Digits` from `@/lib/digits`. Fredoka has no tabular figures, so `tabular-nums` alone does nothing there, and the number grows and shrinks as it changes, and the text around it moves. Bloopy's own counters, such as `NumberTicker` and `Countdown`, already do this.
+
+```tsx
+// Do
+<p className="font-display text-5xl tabular-nums">
+  <Digits>{goal}</Digits> XP
+</p>
+
+// Don't: in Fredoka, the 1 in "10" is narrower than the 5 in "50", so the line jumps
+<p className="font-display text-5xl tabular-nums">{goal} XP</p>
+```
+
+Some screen readers read the cells of `Digits` one by one. Where people need to hear the number, wrap the `Digits` in a `span` with `aria-hidden`, and put the plain number next to it in an `sr-only` span. `Digits` takes only `children`, so it cannot take `aria-hidden` itself.
+
+```tsx
+<span className="sr-only">{goal} XP</span>
+<span aria-hidden="true"><Digits>{goal}</Digits> XP</span>
+```
 
 ## Motion
 
-- Use the motion tokens: `ease-spring` for presses, toggles, and rewards; `ease-spring-soft` for overlays; `ease-smooth` for things that must not bounce.
+- Use the motion tokens: `ease-spring` for presses, toggles, and rewards; `ease-spring-soft` for overlays; `ease-smooth` for things that must not bounce. Bloopy bounces on purpose, but a large overlay that bounces 20% feels sick.
 - Use the duration tokens (`--duration-enter`, `--duration-exit`, `--duration-sheet`, `--duration-fill`, and others), not fixed milliseconds, so reduced motion can shorten them.
-- Start an overlay at 90% scale, not smaller, and let it leave faster than it came.
-- Animate `transform` and `opacity` (`translate`, `scale`), not `width` or `height`. Height is fine only where Base UI measures it, as in Accordion.
-- Animate a reward when it changes, not each time it appears. A streak that is already 12 days stays still.
+- Start an overlay at 90% scale, not smaller, and let it leave faster than it came. People wait for what arrives, not for what leaves.
+- Animate `transform` and `opacity` (`translate`, `scale`), not `width` or `height`. The browser must lay out the page again on each frame of a height change, so it stutters on phones. Height is fine only where Base UI measures it, as in `Accordion`.
+- Animate a reward when it changes, not each time it appears. A streak that is already 12 days stays still. Motion says "this just happened", so motion on every visit says nothing.
 - Do not add new keyframe animations for things Bloopy already animates.
 - Respect reduced motion. Bloopy components already do. If you add motion, use `motion-safe:` or check `prefers-reduced-motion`.
 
-## Rewards
+## Rewards and messages
 
-- Reward real progress: a finished lesson, a goal met, a streak kept. Do not reward a click.
-- Use `Celebration` rarely, for a level up or a finished course. Use a `toast()` with `tone: "xp"` for small wins.
-- Show the reward right after the action that earned it.
-- A lost streak or a wrong answer is gentle: a sad mascot and a clear next step, not a punishment.
+- Reward real progress: a finished lesson, a goal met, a streak kept. Never reward a click, such as opening a page or saving settings. A reward that comes for nothing teaches people that rewards mean nothing.
+- Use `Celebration` only for a level up or a finished course. Use a `toast()` with `tone: "xp"` for small wins. A big screen for a small win makes the big wins feel small.
+- Show the reward right after the action that earned it, so people link the two.
+- A lost streak or a wrong answer is gentle: a sad mascot and a clear next step, not a punishment. People who feel punished stop playing.
+- Confirm that something happened with `toast()` from `@/components/ui/toast`. It takes one object with a `title` and a `tone`. The tones are `primary`, `success`, `warning`, `destructive`, `info`, and `xp`. `success`, `destructive`, and `xp` also play a cue. Render one `<Toaster />` near the root of the app.
+
+```tsx
+// Do: after a Save button, or a lesson
+toast({ title: "Profile saved", tone: "success" });
+toast({ title: "+20 XP", description: "Lesson done", tone: "xp" });
+
+// Don't: toast has no methods, and there is no "error" tone
+toast.success("Settings saved");
+toast({ title: "Could not save", tone: "error" });
+```
 
 ## Sound and haptics
 
-- Keep both off by default. Turn them on with `<BloopyProvider sound haptics>` only from a setting the person controls.
-- Do not play a cue on page load or on scroll. Play cues only in response to what the person does.
-- Use the built-in cues. Components already play them, so do not call `play()` from a `Button`'s `onClick` as well.
+- Keep both off by default. A sound that people did not ask for is loud in a classroom or on a train. Turn them on with `<BloopyProvider sound haptics>` only from a setting the person controls. Keep that setting in your app state, and pass it to the provider at the root: `sound={settings.sound}`.
+- Do not play a cue on page load or on scroll. Play cues only in response to what the person does, so each sound means "you did that".
+- Use the built-in cues. Components already play them, so do not call `play()` from a `Button`'s `onClick` as well. Two cues for one press sound like an echo.
 - Give a custom pressable element `usePress`. On touch screens it plays the cue when the finger lifts, so a scroll that starts on the element stays silent.
 
 ## Touch and layout
@@ -233,7 +375,7 @@ In Next.js, server components can render Bloopy components and `BloopyProvider`.
 - For a control that must look smaller than 44px, such as a checkbox or a close button, add the `hit-area` utility. It grows the area people can hit to 44px on touch screens (40px with a mouse) without changing the look.
 - Put the main action at the bottom of the screen on phones, where thumbs reach.
 - Use `Sheet` for overlays on phones and `TabBar` for app navigation. Put a `TopAppBar` at the top of each screen.
-- Use at most one `Fab` per screen. Above a `TabBar`, set `--fab-offset` so it does not cover the bar.
+- Use at most one `Fab` per screen. It marks the one action people take most, and a second one makes people choose, and covers more of the content. Do not use a `Fab` for Back, Settings, or an action that loses something. Above a `TabBar`, set `--fab-offset` so it does not cover the bar.
 - A gesture is a shortcut, never the only way. `SwipeAction`s are buttons in the tab order, and `PullToRefresh` has a Refresh button for the keyboard. Keep the same rule in your own gestures. See [docs/design/gestures.md](docs/design/gestures.md).
 - Keep inputs at 16px text, so iOS does not zoom in.
 - Respect safe areas. `Sheet`, `TabBar`, `TopAppBar`, `Fab`, `Toaster`, and the `lesson-complete` block already do. In your own screens, set `viewport-fit=cover` in the viewport meta tag and use the safe-area utilities, such as `pt-safe` and `pb-safe-offset-4`. Do not write `env(safe-area-inset-*)` by hand.
@@ -241,28 +383,42 @@ In Next.js, server components can render Bloopy components and `BloopyProvider`.
 ## Right to left
 
 - For Arabic, Hebrew, Persian, or Urdu, set `dir="rtl"` on the `html` element and pass `direction="rtl"` to `BloopyProvider`. Both are needed: `dir` mirrors the layout, and the provider makes arrow keys follow the reading direction.
-- Use logical classes in your own UI: `ps-4`, `me-2`, `start-0`, `end-0`, `text-start`. Not `pl-4`, `mr-2`, `left-0`, or `text-left`.
-- Flip icons that point, such as arrows, with `rtl:-scale-x-100`.
+- Use logical classes in your own UI: `ps-4`, `me-2`, `start-0`, `end-0`, `text-start`. Not `pl-4`, `mr-2`, `left-0`, or `text-left`. A logical class flips by itself in right-to-left text, and a physical one stays on the wrong side.
+- Flip icons that point, such as arrows, with `rtl:-scale-x-100`. Give a sideways `translate-x` an `rtl:` variant too.
 - Keep code and other left-to-right text in an element with `dir="ltr"`.
+
+```tsx
+// Do
+<div className="flex items-center gap-3 ps-4 text-start">
+  <span>Reminders</span>
+  <ChevronRightIcon className="ms-auto rtl:-scale-x-100" />
+</div>
+
+// Don't: in Arabic, the padding and the arrow stay on the left
+<div className="flex items-center gap-3 pl-4 text-left">
+  <span>Reminders</span>
+  <ChevronRightIcon className="ml-auto" />
+</div>
+```
 
 ## Language
 
-- Components speak English without setup. For another language, add its pack (`locale-id`, `locale-es`, `locale-pt-br`, `locale-fr`, `locale-de`, `locale-ja`, `locale-zh-cn`, or `locale-ar`) and pass it to the provider: `<BloopyProvider locale="id" messages={idMessages}>`. Set the same `lang` on the `html` element.
-- Do not pass English words to a component only to name it, such as `label="Loading"` on a `Spinner`. The provider already gives it a name in the app's language. Pass a prop when the words are about your app, such as `label="Saving your streak"`.
+- Components speak English without setup. For another language, add its pack (`locale-id`, `locale-es`, `locale-pt-br`, `locale-fr`, `locale-de`, `locale-ja`, `locale-zh-cn`, or `locale-ar`) and pass it to the provider: `<BloopyProvider locale="id" messages={idMessages}>`. Set the same `lang` on the `html` element, so screen readers use the right voice.
+- Do not pass English words to a component only to name it, such as `label="Loading"` on a `Spinner`. The provider already gives it a name in the app's language, and your English words would win over it. Pass a prop when the words are about your app, such as `label="Saving your streak"`.
 - Pass the react-day-picker locale to `Calendar` and to `DatePicker` (`calendarProps={{ locale }}`), so the month and the weekdays match.
 
 ## Accessibility
 
 - Every icon-only control has an `aria-label`.
-- Every `Input` sits in a `Field` with a `FieldLabel`.
+- Every `Input` sits in a `Field` with a `FieldLabel`. A `Switch` or a `Checkbox` sits inside a `label` with its text, so a tap on the text flips it too.
 - Every `Dialog`, `AlertDialog`, and `Sheet` has a title. A `Menu` takes its name from its trigger.
 - Label groups (`RadioGroup`, `ChoiceGroup`) with `aria-labelledby` or `aria-label`.
 - Pass `label` to a `Mascot` that means something, and leave it out when it is decoration.
-- Do not rely on color alone. A wrong answer also shakes and says "Not quite".
+- Do not rely on color alone. A wrong answer also shakes and says "Not quite", so people who cannot tell red from green still know.
 - Use the `focus-ring` utility for focus. The ring shows at once. Do not give a utility that sits next to `chunky` a `transition-property`, because the last one wins and the press stops animating.
 
 ## Writing
 
 - Write short, friendly sentences in plain English. Talk to the person as "you".
-- Cheer people on without overdoing it: "Nice one!" is better than "AMAZING!!!".
+- Cheer people on with at most one exclamation mark and no all caps: "Nice one!", not "AMAZING!!!". Praise that shouts every time stops meaning anything.
 - Say what went wrong and what to do next: "Enter your email to save your streak."

@@ -49,48 +49,64 @@ npx shadcn@latest add @bloopy/lesson-complete   # a block: a whole screen
 - In Next.js, Bloopy files that need the browser start with `"use client"`, so server components can render them. Call style helpers such as `buttonStyles` only from client components. On the server, use `render`, such as `<Button render={<Link href="/learn" />}>`.
 - With the shadcn MCP server, search and add items from `@bloopy` instead of running the CLI by hand.
 
-## Pick the right component
+## Build a screen
 
-Use the table in `DESIGN.md`. The choices that agents get wrong most:
+Walk these steps in order for each screen. `DESIGN.md` has the full tables and flowcharts that each step names.
 
-- A phone app navigates with `TabBar`, not `Tabs`. Each screen has a `TopAppBar` at the top, and at most one `Fab` for its main action.
-- Overlays on phones are a `Sheet`. Extra actions go in a `Menu`, which becomes a sheet on phones. Pass `sheet` for an action sheet on every screen.
+1. **Decide if changes count at once or on Save.** A settings screen applies each change at once: `Switch`, `SegmentedControl`, or `Select`, no Save button, and no toast for each change, because the control already shows it. Show a `toast()` only when a save fails. A profile or a sign-up saves the changes together: a `Form` with `Checkbox` and `RadioGroup`, and one Save button. Never put a `Switch` above a Save button, because each one tells people the opposite.
+2. **Pick each control from the "Pick the right component" table.** For one option from a list, walk the "Pick one option from a list" flowchart: 2 to 4 options show at once, and 5 or more go in a list. A list that people would rather type to find, such as 40 languages, is a `Combobox`.
+3. **Pick each button's variant with the button flowchart.** A `Button` with no `variant` is `primary`, so write a `variant` on every other button. A screen has at most one `primary`, so people know where to press next.
+4. **Style with role tokens.** Pick the role by meaning, then the shade: `-foreground` on a fill, `-ink` on a `-soft` tint.
+5. **Run the checks at the end of this skill.**
+
+## The choices that agents get wrong most
+
+- A phone app navigates with `TabBar`, not `Tabs`. Each screen has a `TopAppBar` at the top. Use at most one `Fab`, for the action people take most: a second one makes people choose, and covers more of the content.
+- Overlays on phones are a `Sheet`, because a centered dialog is out of thumb reach. Extra actions go in a `Menu`, which becomes a sheet on phones. Pass `sheet` for an action sheet on every screen.
 - A quiz answer is a `ChoiceGroup`. A form option is a `RadioGroup`.
-- A setting that applies at once is a `Switch`. A form tick is a `Checkbox`.
 - A password is a `PasswordInput`, and a search is a `SearchInput`. A form that submits is a `Form` with a named `Field` for each control, and server errors go in its `errors`.
-- XP is an `XpBar`, a daily goal is a `ProgressRing`, and task progress is a `Progress`.
+- XP is an `XpBar`, a daily goal is a `ProgressRing`, and task progress is a `Progress`. An amount in a range, such as storage, is a `Meter`, because screen readers read a `Progress` as a task that will finish.
 - A quiz timer is a `Countdown`: your app lowers its `value` each second. A rating is a `Rating`, and an average is a `Rating` with `readOnly`.
-- A big win is a `Celebration`. A small one is a `toast()` with `tone: "xp"`.
-- After "Check" in a lesson, show `AnswerFeedback` in place of the button. It plays the cue and moves focus, so do not do either yourself. A message that stays on a screen is an `Alert`, not a `toast()`.
-- An amount in a range, such as storage, is a `Meter`, not a `Progress`. One "Show more" section is a `Collapsible`; a set of sections is an `Accordion`.
+- After "Check" in a lesson, show `AnswerFeedback` in place of the button. It plays the cue and moves focus, so do not do either yourself, or people hear two cues.
+- Something that happened is a `toast()` from `@/components/ui/toast`, with a `title` and a `tone`: `primary`, `success`, `warning`, `destructive`, `info`, or `xp`. A message that must stay on the screen is an `Alert`, because a toast leaves before some people read it.
+- A big win, such as a level up, is a `Celebration`. A small one is a `toast()` with `tone: "xp"`.
+- A loss that people cannot undo is `destructive`. A big one, such as all progress, asks in an `AlertDialog`. A small one, such as one note, is a `HoldButton`.
+- One "Show more" section is a `Collapsible`. A set of sections is an `Accordion`.
 - A nested outline, such as units and lessons or a file list, is a `TreeView`. It is a list of disclosures, not an ARIA tree, so do not add `role="tree"` or arrow keys. Rendered Markdown goes in `Prose`, and its headings feed a `TableOfContents` through `useHeadings`.
 - A long feed loads more with `InfiniteScroll` around the `List`. Keep its Load more button: it is the keyboard and screen reader path.
-- Desktop data that only shows is a `Table` with `Pagination`. Data that people sort, search, or select is a `DataTable` from `useDataTable`. On a phone, a table scrolls sideways inside its card, so prefer a `List` when it has more than three columns.
-- A trend or a comparison is a chart: `ChartContainer` with a `config` of series colors (`var(--chart-1)` to `var(--chart-5)`), a Recharts chart inside, and `ChartBar`, `ChartLine`, or `ChartArea`. Give it a name and a sentence or a `Table` that says the same thing.
+- Desktop data that only shows is a `Table` with `Pagination`. Data that people sort, search, or select is a `DataTable` from `useDataTable`. On a phone, show data with more than three columns as a `List`, one row per item: a wide table scrolls sideways inside its card, and people lose the row they read.
+- A trend or a comparison is a chart: `ChartContainer` with a `config` of series colors (`var(--chart-1)` to `var(--chart-5)`), a Recharts chart inside, and `ChartBar`, `ChartLine`, or `ChartArea`. Give it a name and a sentence or a `Table` that says the same thing, because a screen reader cannot read the bars.
 - A desktop app navigates with a `Sidebar`, which becomes a sheet on phones. Search for any action is a `CommandPalette`. Show shortcuts with `Kbd`.
-- Code that people read or copy, such as a step in a coding lesson, is a `CodeBlock` with a `CodeBlockCopyButton`. Pass its `language`, such as `"python"`, so it gets colors.
-- A split view that people resize is a `ResizablePanelGroup` of `ResizablePanel`s with a `ResizableHandle` between each pair. Use it on a desktop or a tablet. On a phone, show one panel and open the other in a `Sheet`.
+- Code that people read or copy is a `CodeBlock` with a `CodeBlockCopyButton`. Pass its `language`, such as `"python"`, so it gets colors.
+- A split view that people resize is a `ResizablePanelGroup` of `ResizablePanel`s with a `ResizableHandle` between each pair, on a desktop or a tablet. On a phone, show one panel and open the other in a `Sheet`, because a finger cannot drag a thin handle.
 
 ## Rules
 
-- Use role tokens, such as `bg-primary`, `text-success-ink`, and `border-border`. Never hardcode a color, a radius, or a press depth, and never use Tailwind's default palette.
-- Use one `primary` button per screen. Use `secondary`, `soft`, or `ghost` for the rest.
-- Only things people press look pressable. They use `Button`, `Choice`, or the `chunky` utility. Things people only read use `Card` or `chunky-static`.
-- Design for a phone first: targets at least 44px tall, the main action at the bottom, and safe areas respected. Bloopy's sheets and bars already keep clear of the notch and the home indicator. For your own screens, set `viewport-fit=cover` and use the safe-area utilities, such as `pt-safe` and `pb-safe-offset-4`.
-- Use logical sides, so the UI mirrors right to left: `ps-4`, `me-2`, `start-0`, `text-start`. Not `pl-4`, `mr-2`, `left-0`, or `text-left`.
-- Do not pass English words to a Bloopy component only to name it, such as `label="Loading"`. `BloopyProvider` names it in the app's language.
-- Keep sound and haptics off unless the person turns them on. They start only when `BloopyProvider` gets `sound` or `haptics`.
-- While a button's action runs, pass `loading` to the `Button`. It keeps its width and focus, shows a spinner, and ignores presses. Do not swap its text for "Loading..." or disable it yourself.
-- To change the element a part renders, pass `render`, such as `<Card render={<a href="/lesson" />}>`. Do not wrap it in another element.
-- Reward real progress, such as a finished lesson, and never a click.
+- Use role tokens, such as `bg-primary`, `text-success-ink`, and `border-border`. Never hardcode a color, a radius, or a press depth, and never use Tailwind's default palette. A theme preset and dark mode change the tokens, and a hardcoded value stays behind.
+- Use a role, such as `success` or `destructive`, only for its meaning. Decoration uses a candy hue, such as `grape`. People learn that red means wrong, so a red avatar reads as an error.
+- Red is always `destructive`. There is no `danger` or `error` variant or tone.
+- While a button's action runs, pass `loading` to the `Button`. Do not disable it or swap its text for "Loading...": a disabled button drops keyboard focus, and new text changes its width.
+- In `font-display` (Fredoka), wrap a number that changes in `Digits` from `@/lib/digits`, with `tabular-nums`. Fredoka has no tabular figures, so without `Digits` the number changes width and the text around it jumps. `Digits` takes only `children`: to hide it from screen readers, wrap it in a `span` with `aria-hidden`.
+- Use logical sides: `ps-4`, `me-2`, `start-0`, `text-start`. Not `pl-4`, `mr-2`, `left-0`, or `text-left`. Logical sides flip by themselves in right-to-left languages.
+- Only things people press look pressable. They use `Button`, `Choice`, or the `chunky` utility. Things people only read use `Card` or `chunky-static`, so people do not press a card and wait.
+- Design for a phone first: targets at least 44px tall, the main action at the bottom where the thumb reaches, and safe areas respected. Bloopy's sheets and bars already keep clear of the notch and the home indicator. For your own screens, set `viewport-fit=cover` and use the safe-area utilities, such as `pt-safe` and `pb-safe-offset-4`.
+- Do not pass English words to a Bloopy component only to name it, such as `label="Loading"`. `BloopyProvider` names it in the app's language, and your words would win over it.
+- Keep sound and haptics off until the person turns them on in a setting. A sound that people did not ask for is loud in a classroom or on a train. Pass the setting to the provider: `<BloopyProvider sound={settings.sound} haptics={settings.haptics}>`.
+- To change the element a part renders, pass `render`, such as `<Card render={<a href="/lesson" />}>`. Do not wrap it in another element. A wrapper nests a link and a button, or takes the focus without the part's focus ring.
+- Reward real progress, such as a finished lesson or a goal met. Never reward a click, such as saving settings: a reward that comes for nothing teaches people that rewards mean nothing.
 - Give every icon-only control an `aria-label`, and every `Input` a `Field` with a `FieldLabel`.
-- Do not add drop shadows, gradients, or new keyframe animations. Depth comes from the solid edge, and motion from the tokens.
+- Do not add drop shadows, gradients, or new keyframe animations. Depth comes from the solid edge, and motion from the tokens, so a theme preset and reduced motion still reach them.
 
 ## Check your work
 
 - If the project has the Bloopy lint rules (`@bloopy/ui/oxlint`, often with `@shadcn/lint`), run the linter and fix each `bloopy/` and `shadcn/` warning as its message says: change a prop, use the token it names, or wrap the part. Do not edit a component's source to silence a rule. The rules are at https://outlier-hq.github.io/bloopy/docs/lint-rules.
-- No hex, `rgb()`, or `oklch()` values and no `blue-500`-style classes in your code.
-- No `pl-`, `pr-`, `left-`, `right-`, or `text-left` classes.
-- One `primary` button on each screen.
+- Search your code for each of these. Each one is a bug:
+  - a hex, `rgb()`, or `oklch()` value, or a `blue-500`-style class,
+  - a `pl-`, `pr-`, `left-`, `right-`, or `text-left` class,
+  - a `Button` with no `variant` next to another `Button` with no `variant` on the same screen,
+  - `disabled` on a `Button` while its action runs,
+  - a `font-display` number that changes and has no `Digits`,
+  - a `Switch` in a screen with a Save button,
+  - `variant="danger"`, `tone: "error"`, or `toast.success()`.
 - Each icon button has an `aria-label`.
 - The screen works at 390px wide with no sideways scroll.
