@@ -1,13 +1,13 @@
 "use client";
 
-import { animate, motionValue } from "motion";
+import { animateValue, motionValue } from "motion";
 import type { AnimationPlaybackControls, MotionValue } from "motion";
 
 /*
- * How long a release takes to look settled, in seconds. It matches `--duration-release`, so a row
- * or a pull that springs back takes as long as a press that lets go.
+ * How long a release takes to look settled, in milliseconds. It matches `--duration-release`, so a
+ * row or a pull that springs back takes as long as a press that lets go.
  */
-const releaseDuration = 0.15;
+const releaseDuration = 150;
 
 const reducedMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -59,16 +59,27 @@ export const createGestureValue = (
         return;
       }
 
+      // `animateValue`, not `animate`: it runs one number and is about 14 kB smaller.
+      const from = value.get();
+
+      const onUpdate = (next: number) => {
+        value.set(next);
+      };
+
       spring = reducedMotion()
-        ? animate(value, target, {
+        ? animateValue({
             duration: releaseDuration,
             ease: "easeOut",
+            keyframes: [from, target],
+            onUpdate,
           })
-        : animate(value, target, {
+        : animateValue({
             bounce: 0,
+            keyframes: [from, target],
+            onUpdate,
             type: "spring",
             velocity: value.getVelocity(),
-            visualDuration: releaseDuration,
+            visualDuration: releaseDuration / 1000,
           });
     },
     stop,

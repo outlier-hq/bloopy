@@ -427,7 +427,7 @@ const docs = {
         name: "AlertDialogTrigger",
         baseUi: "AlertDialog.Trigger",
         description:
-          "The button that opens the alert dialog. Pass `render={<Button />}` to make it a Bloopy button.",
+          "The button that opens the alert dialog. Pass `asChild` with `<Button>` inside to make it a Bloopy button.",
         props: [],
       },
       {
@@ -461,7 +461,7 @@ const docs = {
         name: "AlertDialogClose",
         baseUi: "AlertDialog.Close",
         description:
-          "A button that closes the alert dialog. Pass `render={<Button />}` to make it a Bloopy button, and `onClick` to run the action.",
+          "A button that closes the alert dialog. Pass `asChild` with `<Button>` inside to make it a Bloopy button, and `onClick` to run the action.",
         props: [],
       },
     ],
@@ -983,7 +983,7 @@ const docs = {
     <BreadcrumbSeparator />
     <BreadcrumbItem>
       <Menu>
-        <MenuTrigger render={<BreadcrumbEllipsis />} />
+        <MenuTrigger asChild><BreadcrumbEllipsis /></MenuTrigger>
         <MenuContent />
       </Menu>
     </BreadcrumbItem>
@@ -1000,7 +1000,7 @@ const docs = {
       "Use it on desktop screens that sit deep in a tree, such as a lesson inside a unit inside a course. On a phone, a `TopAppBar` with a Back button is usually better.",
       "End the trail with a `BreadcrumbPage` for the current page. It is not a link.",
       "For a long trail, keep the first page and the last two, and put the rest behind a `BreadcrumbEllipsis` that opens a `Menu`, as in the second example. On a phone the menu is a sheet.",
-      'Pass `render={<Link to="..." />}` to `BreadcrumbLink` to use your router\'s link.',
+      'Pass `asChild` with `<Link to="...">` inside to `BreadcrumbLink` to use your router\'s link.',
       "The chevrons point the way the trail reads, so they flip in right to left. The trail wraps onto a second line instead of scrolling sideways.",
     ],
     api: [
@@ -1027,10 +1027,10 @@ const docs = {
           "A page above the current one. It renders an `a`, and shrinks a little when pressed.",
         props: [
           {
-            name: "render",
-            type: "ReactElement",
+            name: "asChild",
+            type: "boolean",
             description:
-              'Renders your router\'s link, such as `<Link to="/courses" />`.',
+              'Renders its one child instead, with its props and styles. Use it for your router\'s link, such as `<Link to="/courses" />`.',
           },
           {
             name: "cue",
@@ -1057,7 +1057,7 @@ const docs = {
         name: "BreadcrumbEllipsis",
         baseUi: "Button",
         description:
-          "Stands in for the hidden middle of a long trail. Use it as a menu trigger: `<MenuTrigger render={<BreadcrumbEllipsis />} />`.",
+          "Stands in for the hidden middle of a long trail. Use it as a menu trigger: `<MenuTrigger asChild><BreadcrumbEllipsis /></MenuTrigger>`.",
         props: [
           {
             name: "aria-label",
@@ -1094,7 +1094,7 @@ const docs = {
       "Use one `primary` button per screen for the main action.",
       "Use `IconButton` for a button with only an icon, and give it an `aria-label`.",
       "Pass `block` to fill the width, for example at the bottom of a phone screen.",
-      "Use `buttonStyles()` to style a link as a button. In a Next.js server component, pass `render={<Link />}` instead, because `buttonStyles` lives in a client file.",
+      "Use `buttonStyles()` to style a link as a button. In a Next.js server component, pass `asChild` with a `<Link>` inside instead, because `buttonStyles` lives in a client file.",
       'While the action runs, such as a save or a form submit, disable the button and change its label to say what is happening: `disabled={saving}` and "Saving…". Bloopy follows Emil Kowalski here (ADR-0015).',
       "The press works with touch, mouse, and keyboard (Space and Enter).",
     ],
@@ -3115,13 +3115,10 @@ const docs = {
   <CommandPaletteTrigger />
   <CommandPaletteContent>
     <CommandPaletteInput />
-    <CommandPaletteEmpty />
     <CommandPaletteList>
+      <CommandPaletteEmpty />
       <CommandPaletteGroup>
-        <CommandPaletteGroupLabel />
-        <CommandPaletteCollection>
-          <CommandPaletteItem />
-        </CommandPaletteCollection>
+        <CommandPaletteItem />
       </CommandPaletteGroup>
     </CommandPaletteList>
     <CommandPaletteFooter />
@@ -3129,17 +3126,16 @@ const docs = {
 </CommandPalette>`,
     demos: ["command-palette"],
     item: "command-palette",
-    lede: "Search for any action, such as New lesson or Dark mode. People type to filter the commands and press Enter to run one. It is a dialog on a desktop and a bottom sheet on a phone.",
+    lede: "Search for any action, such as New lesson or Dark mode. People type to filter the commands and press Enter to run one. It is a dialog on a desktop and a bottom sheet on a phone. It is built on cmdk.",
     notes: [
       "Use it in a desktop app with many actions or pages, as a shortcut. Keep each action reachable without it too.",
-      "Pass the commands to `CommandPaletteContent` as `items`. For groups, pass `{ value, items }` objects, and render each group with `CommandPaletteGroup` and `CommandPaletteCollection`, as in the example.",
-      "For objects, pass `itemToStringValue`, so the search matches the label. Pass each object as the item's `value`.",
-      "Run the command in the item's `onClick`. Enter runs the highlighted command too. Picking a command closes the palette. Pass `closeOnClick={false}` to keep it open.",
+      "Put each command in `CommandPaletteList` as a `CommandPaletteItem`, alone or in a `CommandPaletteGroup` with a `heading`. cmdk filters them as people type and puts the best match first.",
+      "Give each item a `value` when its text is not what people search for. Add other words with `keywords`.",
+      "Run the command in the item's `onSelect`, which a click and Enter both call. Picking a command closes the palette. Pass `closeOnSelect={false}` to keep it open.",
       "To open it with Ctrl K, or ⌘ K on a Mac, control it with `open` and listen for the keys on `document`, as in the example. Show the shortcut on the trigger with a `KbdGroup`.",
       "Show a command's own shortcut at the end of its row with a `KbdGroup`. Hide shortcuts on touch screens with `pointer-coarse:hidden`.",
       "On a phone (a screen narrower than 640px, or a touch screen shorter than 500px) it is a tall bottom sheet. Pass `sheet` or `sheet={false}` to choose yourself.",
     ],
-    baseUi: "autocomplete",
     api: [
       {
         name: "CommandPalette",
@@ -3175,35 +3171,26 @@ const docs = {
         name: "CommandPaletteTrigger",
         baseUi: "Dialog.Trigger",
         description:
-          "Opens the palette. Pass `render={<Button />}` to make it a Bloopy button.",
+          "Opens the palette. Pass `asChild` with a `Button` inside to make it a Bloopy button.",
         props: [],
       },
       {
         name: "CommandPaletteContent",
-        baseUi: "Autocomplete.Root",
         description:
-          "The palette: a raised card near the top of the screen, or a bottom sheet. It holds the search, and takes the props of Base UI Autocomplete.",
+          "The palette: a raised card near the top of the screen, or a bottom sheet. It is cmdk's `Command`, and takes its props.",
         props: [
           {
-            name: "items",
-            type: "Item[] | { value, items: Item[] }[]",
-            description: "The commands, flat or in groups.",
-          },
-          {
-            name: "itemToStringValue",
-            type: "(item: Item) => string",
-            description:
-              "The text the search matches, for commands that are objects.",
-          },
-          {
             name: "filter",
-            type: "(item, query) => boolean",
-            description: "Your own matching, such as fuzzy search.",
+            type: "(value, search, keywords) => number",
+            description:
+              "Your own ranking, such as fuzzy search. Return 0 to hide a command.",
           },
           {
-            name: "limit",
-            type: "number",
-            description: "The most commands to show at once.",
+            name: "shouldFilter",
+            type: "boolean",
+            default: "true",
+            description:
+              "Pass `false` to filter the commands yourself, such as on a server.",
           },
           {
             name: "aria-label",
@@ -3211,20 +3198,19 @@ const docs = {
             default: '"Command palette"',
             description: "The name of the dialog, for screen readers.",
           },
+          {
+            name: "searchLabel",
+            type: "string",
+            default: '"Search commands"',
+            description: "The name of the search input, for screen readers.",
+          },
         ],
       },
       {
         name: "CommandPaletteInput",
-        baseUi: "Autocomplete.Input",
         description:
           "The search input, with a magnifier. It has focus when the palette opens, and its text is 16px, so iOS does not zoom in.",
         props: [
-          {
-            name: "aria-label",
-            type: "string",
-            default: '"Search commands"',
-            description: "The name of the input, for screen readers.",
-          },
           {
             name: "placeholder",
             type: "string",
@@ -3234,59 +3220,60 @@ const docs = {
       },
       {
         name: "CommandPaletteList",
-        baseUi: "Autocomplete.List",
         description:
-          "The list of matching commands. Pass a function as its child to render each command or group. In a dialog it scrolls under the input.",
+          "The list of matching commands. Put the items and groups inside it. In a dialog it scrolls under the input.",
         props: [],
       },
       {
         name: "CommandPaletteEmpty",
-        baseUi: "Autocomplete.Empty",
         description:
-          'The message when nothing matches. It says "No commands match that. Try another word." unless you pass children.',
+          'The message when nothing matches. It says "No commands match that. Try another word." unless you pass children. Put it in `CommandPaletteList`.',
         props: [],
       },
       {
         name: "CommandPaletteGroup",
-        baseUi: "Autocomplete.Group",
-        description: "A group of commands. Pass the group's `items`.",
-        props: [],
-      },
-      {
-        name: "CommandPaletteGroupLabel",
-        baseUi: "Autocomplete.GroupLabel",
         description:
-          "A small muted heading over a group. It names the group for screen readers.",
-        props: [],
-      },
-      {
-        name: "CommandPaletteCollection",
-        baseUi: "Autocomplete.Collection",
-        description:
-          "Renders the matching commands of a group. Pass a function as its child.",
-        props: [],
+          "A group of commands under a small muted heading. It hides when none of its commands match.",
+        props: [
+          {
+            name: "heading",
+            type: "ReactNode",
+            description:
+              "The heading over the group. It names the group for screen readers.",
+          },
+        ],
       },
       {
         name: "CommandPaletteItem",
-        baseUi: "Autocomplete.Item",
         description:
           "One command: a big row with an optional icon, a label, and a shortcut. The highlighted command is tinted.",
         props: [
           {
             name: "value",
-            type: "Item",
-            description: "Required. The command this row shows.",
+            type: "string",
+            description:
+              "The text the search matches. By default, the text of the row.",
           },
           {
-            name: "onClick",
-            type: "(event) => void",
-            description: "Runs the command.",
+            name: "keywords",
+            type: "string[]",
+            description: "More words that find the command.",
           },
           {
-            name: "closeOnClick",
+            name: "onSelect",
+            type: "(value: string) => void",
+            description: "Runs the command. A click and Enter both call it.",
+          },
+          {
+            name: "closeOnSelect",
             type: "boolean",
             default: "true",
             description: "Closes the palette when the command is picked.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            description: "Shows the command, but people cannot pick it.",
           },
           {
             name: "cue",
@@ -3311,7 +3298,12 @@ const docs = {
       },
       {
         keys: "ArrowDown ArrowUp",
-        action: "Moves the highlight to the next or previous command.",
+        action:
+          "Moves the highlight to the next or previous command. It wraps around at the ends.",
+      },
+      {
+        keys: "Home End",
+        action: "Moves the highlight to the first or last command.",
       },
       {
         keys: "Enter",
@@ -3325,7 +3317,7 @@ const docs = {
     accessibility: [
       'The palette is a modal dialog named "Command palette". Focus moves to the search input when it opens and stays inside until it closes.',
       "The input is a combobox, and the list is a listbox of options, so screen readers announce the highlighted command as people move.",
-      "A group's label names the group for screen readers.",
+      "A group's heading names the group for screen readers.",
       "A hidden Close button lets screen reader users on touch screens leave without picking.",
       "The palette opens and closes at once, without animation, because people open it many times a day, often with a key.",
     ],
@@ -3915,7 +3907,7 @@ const docs = {
       {
         name: "DateField",
         description:
-          "A group of three boxes, and a hidden input that carries the date for the field. It renders a `div` with the `group` role. Change the element with `render`.",
+          "A group of three boxes, and a hidden input that carries the date for the field. It renders a `div` with the `group` role. Change the element with `asChild`.",
         props: [
           {
             name: "value",
@@ -4014,7 +4006,7 @@ const docs = {
     notes: [
       "On a phone (a screen narrower than 640px, or a touch screen shorter than 500px) the calendar slides up in a sheet with a title. Elsewhere it opens in a popover under the field. Pass `sheet` or `sheet={false}` to choose the look yourself.",
       'Picking a day closes the calendar. The field shows the date in the reader\'s language, such as "Dec 9, 2026". Change it with `locale` and `formatOptions`.',
-      'In a `Field`, render the label as a `div`: `<FieldLabel nativeLabel={false} render={<div />}>`. The field then reads as the label and the date, such as "Start date, Dec 9, 2026".',
+      'In a `Field`, render the label as a `div`: `<FieldLabel nativeLabel={false} asChild><div>…</div></FieldLabel>`. The field then reads as the label and the date, such as "Start date, Dec 9, 2026".',
       "Pass `title` to name the calendar. It is the title of the sheet on phones.",
       "Pass `calendarProps` for the calendar, for example `{ disabled: { before: new Date() } }` to block days in the past.",
       "Pass `name` to submit the date with a form as `YYYY-MM-DD`.",
@@ -4213,7 +4205,7 @@ const docs = {
         name: "DialogTrigger",
         baseUi: "Dialog.Trigger",
         description:
-          "The button that opens the dialog. Pass `render={<Button />}` to make it a Bloopy button.",
+          "The button that opens the dialog. Pass `asChild` with `<Button>` inside to make it a Bloopy button.",
         props: [],
       },
       {
@@ -4254,7 +4246,7 @@ const docs = {
         name: "DialogClose",
         baseUi: "Dialog.Close",
         description:
-          "A button that closes the dialog. Pass `render={<Button />}` to make it a Bloopy button.",
+          "A button that closes the dialog. Pass `asChild` with `<Button>` inside to make it a Bloopy button.",
         props: [],
       },
     ],
@@ -4504,7 +4496,7 @@ const docs = {
       {
         name: "FieldCount",
         description:
-          'Shows the count of characters out of the limit, such as "12/140". It renders a `div`. Change the element with `render`.',
+          'Shows the count of characters out of the limit, such as "12/140". It renders a `div`. Change the element with `asChild`.',
         props: [
           {
             name: "max",
@@ -4601,7 +4593,7 @@ const docs = {
     item: "file-upload",
     lede: "Lets people add files, such as a profile photo or homework. A big button opens the file dialog, and on a desktop people can drop files on the dashed zone too.",
     notes: [
-      'Put it in a `Field` with a `FieldLabel`. The trigger is a button, so give the label `nativeLabel={false} render={<div />}`, as for `DatePicker`. The label and the button text name it together, such as "Profile photo, Choose a photo".',
+      'Put it in a `Field` with a `FieldLabel`. The trigger is a button, so give the label `nativeLabel={false}` and `asChild` with a `<div>` inside, as for `DatePicker`. The label and the button text name it together, such as "Profile photo, Choose a photo".',
       'On a phone, the whole zone is one big target and the button says what happens, such as "Choose a photo". Drag and drop is only an extra, so hide words such as "or drop it here" on touch screens with `pointer-coarse:hidden`.',
       'Pass `accept`, `maxSize` in bytes, and `maxFiles` with `multiple`. Files that break a rule are not added, and `FileUploadError` says why, such as "photo.heic is not a type of file you can add here." Read them with `onFileReject`.',
       "Without `multiple`, a new pick replaces the file. With `multiple`, each pick adds to the files already there, and the same file is not added twice.",
@@ -5120,9 +5112,10 @@ const docs = {
               'What screen readers hear, such as "3 unread" or "Online". The default is "3 new" for a count and "New" for a dot. Pass `null` when the element\'s name already says it.',
           },
           {
-            name: "render",
-            type: "ReactElement | function",
-            description: "Renders another element in place of the `span`.",
+            name: "asChild",
+            type: "boolean",
+            description:
+              "Renders its one child instead, with its props and styles. Use it for another element in place of the `span`.",
           },
         ],
       },
@@ -5513,7 +5506,7 @@ const docs = {
     item: "link",
     lede: "A link inside text, such as “Forgot password?”. It is always underlined, and the underline gets thicker on hover.",
     notes: [
-      'Pass `render={<NextLink href="/learn" />}`, or your router\'s link, to keep client-side navigation.',
+      'Pass `asChild` with `<NextLink href="/learn">` inside, or your router\'s link, to keep client-side navigation.',
       "Pass `external` for a link to another site. It opens a new tab, adds an arrow, and tells screen readers.",
       "Use it for links in text. For a link that looks like a button, style your link with `buttonStyles()`.",
       "`Prose` gives links in Markdown the same look. For an `a` that you cannot swap, use `linkStyles()`.",
@@ -5551,9 +5544,10 @@ const docs = {
               'What screen readers hear after an external link. The default is "(opens in a new tab)".',
           },
           {
-            name: "render",
-            type: "ReactElement | function",
-            description: "Renders your router's link in place of the `a`.",
+            name: "asChild",
+            type: "boolean",
+            description:
+              "Renders its one child instead, with its props and styles. Use it for your router's link in place of the `a`.",
           },
         ],
       },
@@ -5615,10 +5609,10 @@ const docs = {
           "The list. It renders a `ul`, and keeps one swipe row open at a time.",
         props: [
           {
-            name: "render",
-            type: "ReactElement",
+            name: "asChild",
+            type: "boolean",
             description:
-              "Renders another element. Pass `<ol />` for a list whose order means something, as `Leaderboard` does.",
+              "Renders its one child instead, with its props and styles. Use it for another element. Pass `<ol />` for a list whose order means something, as `Leaderboard` does.",
           },
           {
             name: "variant",
@@ -5666,10 +5660,10 @@ const docs = {
             description: "Where the row goes.",
           },
           {
-            name: "render",
-            type: "ReactElement",
+            name: "asChild",
+            type: "boolean",
             description:
-              'Renders your router\'s link instead of an `a`, for example `render={<Link to="/lessons/food" />}`.',
+              'Renders its one child instead, with its props and styles. Use it for your router\'s link instead of an `a`, for example `<Link to="/lessons/food">`.',
           },
           {
             name: "cue",
@@ -5837,7 +5831,7 @@ const docs = {
         name: "MenuTrigger",
         baseUi: "Menu.Trigger",
         description:
-          "The button that opens the menu. Pass `render={<IconButton />}` or `render={<Button />}` to make it a Bloopy button. In a sheet, its name is the name of the sheet.",
+          "The button that opens the menu. Pass `asChild` with an `IconButton` or a `Button` inside to make it a Bloopy button. In a sheet, its name is the name of the sheet.",
         props: [],
       },
       {
@@ -6214,7 +6208,7 @@ const docs = {
       "In a panel, give each `NavigationMenuLink` a title in a `span` and a short description in a second `span`. Lay several out in a grid, as in the example.",
       'For a page with no panel, such as Pricing, put a `NavigationMenuLink` with `variant="trigger"` in its own item. It looks like a trigger.',
       "Pass `active` to the link of the current page.",
-      'Pass `render={<Link to="..." />}` to `NavigationMenuLink` to use your router\'s link.',
+      'Pass `asChild` with `<Link to="...">` inside to `NavigationMenuLink` to use your router\'s link.',
       "A panel opens on hover and on press. Picking a link does not close it unless you pass `closeOnClick`.",
     ],
     baseUi: "navigation-menu",
@@ -6313,10 +6307,10 @@ const docs = {
             description: "Closes the panel when the link is picked.",
           },
           {
-            name: "render",
-            type: "ReactElement",
+            name: "asChild",
+            type: "boolean",
             description:
-              'Renders your router\'s link, such as `<Link to="/pricing" />`.',
+              'Renders its one child instead, with its props and styles. Use it for your router\'s link, such as `<Link to="/pricing" />`.',
           },
           {
             name: "cue",
@@ -6603,28 +6597,28 @@ const docs = {
     anatomy: `<Field>
   <FieldLabel />
   <OtpField>
-    <OtpFieldSlot />
+    <OtpFieldSlot index={0} />
     <OtpFieldSeparator />
-    <OtpFieldSlot />
+    <OtpFieldSlot index={1} />
   </OtpField>
   <FieldError />
 </Field>`,
     demos: ["otp-field", "otp-field-grouped"],
     item: "otp-field",
-    lede: "Big slots for a one-time code, such as a sign-in code from an email. The focused slot lifts, and the whole row shakes when the code is wrong.",
+    lede: "Big slots for a one-time code, such as a sign-in code from an email. The active slot lifts, and the whole row shakes when the code is wrong. It is built on input-otp.",
     notes: [
-      "Put it in a `Field` with a `FieldLabel`, so the label names the first slot. Add a `FieldDescription` that says where the code was sent.",
-      "Pass `length`. Leave out `children` to get one slot for each character, or compose `OtpFieldSlot` and `OtpFieldSeparator` to split the code into groups.",
-      'People can paste the whole code into any slot. The first slot has `autocomplete="one-time-code"`, so phones offer the code from a text message.',
+      "Put it in a `Field` with a `FieldLabel`, so the label names the code. Add a `FieldDescription` that says where the code was sent.",
+      "Pass `length`. Leave out `children` to get one slot for each character, or compose `OtpFieldSlot` and `OtpFieldSeparator` to split the code into groups. Give each slot its `index`, from 0.",
+      'It is one text box under the slots, so people can paste the whole code at once. It has `autocomplete="one-time-code"`, so phones offer the code from a text message, and password managers fill it.',
       "When the server rejects the code, pass `invalid` to the `Field`, and pass the same flag to the `match` prop of a `FieldError`. Clear `invalid` when people type again, so the next wrong code shakes too.",
       "Use `onValueComplete` to check the code as soon as the last slot fills. Pass `autoSubmit` to submit the form instead.",
       "Slots use 24 pixel text, so phones do not zoom in when you tap them.",
     ],
-    baseUi: "otp-field",
     api: [
       {
         name: "OtpField",
-        baseUi: "OTPField.Root",
+        description:
+          "The text box that takes the code, and the row of slots that shows it. It is input-otp's `OTPInput`, in a Base UI `Field.Control`.",
         props: [
           {
             name: "length",
@@ -6644,13 +6638,12 @@ const docs = {
           },
           {
             name: "onValueChange",
-            type: "(value: string, details) => void",
-            description:
-              'Called when the code changes. `details.reason` says how, for example `"input-paste"`.',
+            type: "(value: string) => void",
+            description: "Called when the code changes.",
           },
           {
             name: "onValueComplete",
-            type: "(value: string, details) => void",
+            type: "(value: string) => void",
             description: "Called when every slot is filled.",
           },
           {
@@ -6658,7 +6651,7 @@ const docs = {
             type: '"numeric" | "alpha" | "alphanumeric" | "none"',
             default: '"numeric"',
             description:
-              "Which characters the slots accept. It also picks the phone keyboard.",
+              "Which characters the code takes. It also picks the phone keyboard.",
           },
           {
             name: "autoSubmit",
@@ -6682,14 +6675,18 @@ const docs = {
       },
       {
         name: "OtpFieldSlot",
-        baseUi: "OTPField.Input",
         description:
-          'One character. Slots after the first are named "Character 2 of 6" and so on. Pass `aria-label` to name a slot in another language.',
-        props: [],
+          "Shows one character of the code, with a caret in the active slot. Screen readers skip it and read the text box instead.",
+        props: [
+          {
+            name: "index",
+            type: "number",
+            description: "Required. The slot's place in the code, from 0.",
+          },
+        ],
       },
       {
         name: "OtpFieldSeparator",
-        baseUi: "OTPField.Separator",
         description: "A short dash between two groups of slots.",
         props: [],
       },
@@ -6697,21 +6694,19 @@ const docs = {
     keyboard: [
       {
         keys: "ArrowLeft ArrowRight",
-        action: "Moves focus to the previous or next slot.",
+        action: "Moves the caret to the previous or next character.",
       },
-      { keys: "Home End", action: "Moves focus to the first or last slot." },
       {
         keys: "Backspace",
-        action:
-          "Clears the slot, or the slot before it when the slot is empty.",
+        action: "Clears the character before the caret.",
       },
       { keys: "Tab", action: "Moves focus out of the field." },
     ],
     accessibility: [
-      "Each slot is a text box. The first takes its name from the field label, and the others say which character they hold.",
-      "Inside a `Field`, the description and errors connect to the slots for screen readers, and an invalid field marks every slot with `aria-invalid`.",
+      "The code is one text box, named by the field label, so screen readers read it as one field and not as a row of boxes.",
+      "Inside a `Field`, the description and errors connect to the text box, and an invalid field marks it with `aria-invalid`.",
       "A wrong code does not rely on color alone: show a `FieldError` that says what to do next.",
-      "With reduced motion, the row does not shake and the focused slot does not lift.",
+      "With reduced motion, the row does not shake and the active slot does not lift.",
     ],
   },
   pagination: {
@@ -6741,7 +6736,7 @@ const docs = {
       "Mark the current page with `active`. Turn off Previous on the first page and Next on the last with `disabled`.",
       "When the pagination is narrower than 32rem, as on a phone, the page links and ellipses hide, and `PaginationStatus` shows. Always add a `PaginationStatus`.",
       "Previous and Next show only their arrows until there is room for their text. Screen readers always read the text.",
-      'Each link is an `a`. Pass `render={<Link to="..." />}` to use your router\'s link.',
+      'Each link is an `a`. Pass `asChild` with `<Link to="...">` inside to use your router\'s link.',
     ],
     api: [
       {
@@ -6779,9 +6774,10 @@ const docs = {
             description: "Turns the link off and drops its `href`.",
           },
           {
-            name: "render",
-            type: "ReactElement",
-            description: "Renders your router's link instead of an `a`.",
+            name: "asChild",
+            type: "boolean",
+            description:
+              "Renders its one child instead, with its props and styles. Use it for your router's link instead of an `a`.",
           },
           {
             name: "cue",
@@ -7020,7 +7016,7 @@ const docs = {
       {
         name: "PollQuestion",
         description:
-          "The question. It names the poll. It is a `p`. Pass `render={<h2 />}` to make it a heading.",
+          "The question. It names the poll. It is a `p`. Pass `asChild` with `<h2>` inside to make it a heading.",
         props: [],
       },
       {
@@ -7105,7 +7101,7 @@ const docs = {
         name: "PopoverTrigger",
         baseUi: "Popover.Trigger",
         description:
-          "The button that opens and closes the popover. Pass `render={<Button />}` to make it a Bloopy button.",
+          "The button that opens and closes the popover. Pass `asChild` with `<Button>` inside to make it a Bloopy button.",
         props: [],
       },
       {
@@ -8049,7 +8045,7 @@ const docs = {
     lede: "A soft well with a chunky chevron. It opens a raised card of big options, and a check mark pops in next to the one you pick.",
     notes: [
       "Pass `items` to `Select`, so the trigger shows the label of the chosen option and not its raw value.",
-      "In a `Field`, render the label as a `div`: `<FieldLabel nativeLabel={false} render={<div />}>`. Outside a `Field`, use `SelectLabel`.",
+      "In a `Field`, render the label as a `div`: `<FieldLabel nativeLabel={false} asChild><div>…</div></FieldLabel>`. Outside a `Field`, use `SelectLabel`.",
       "The list drops below the trigger on every device and scrolls when it is long. Each option is 48 pixels tall, so it is easy to tap.",
       "Use a select for five or more options. For two to four short options, a segmented control or a radio group shows every option at once.",
     ],
@@ -8328,7 +8324,7 @@ const docs = {
         name: "SheetTrigger",
         baseUi: "Drawer.Trigger",
         description:
-          "The button that opens the sheet. Pass `render={<Button />}` to make it a Bloopy button.",
+          "The button that opens the sheet. Pass `asChild` with `<Button>` inside to make it a Bloopy button.",
         props: [],
       },
       {
@@ -8356,7 +8352,7 @@ const docs = {
         name: "SheetClose",
         baseUi: "Drawer.Close",
         description:
-          "A button that closes the sheet. Pass `render={<Button />}` to make it a Bloopy button.",
+          "A button that closes the sheet. Pass `asChild` with `<Button>` inside to make it a Bloopy button.",
         props: [],
       },
     ],
@@ -8398,7 +8394,7 @@ const docs = {
       "Wrap the page in `SidebarProvider`, with the `Sidebar` first and your `main` after it. Give the provider a height, such as `min-h-svh` for a whole page.",
       "Put a `SidebarTrigger` in the header of your page. It collapses and expands the sidebar on a wide screen, and opens the sheet on a phone (a screen narrower than 640px, or a touch screen shorter than 500px).",
       "Give each `SidebarItem` an `icon`, so it still shows when the sidebar collapses. A tooltip names a collapsed item.",
-      'Pass `active` to the item of the current page. Pass `render={<Link to="..." />}` to use your router\'s link. Picking an item on a phone closes the sheet.',
+      'Pass `active` to the item of the current page. Pass `asChild` with `<Link to="...">` inside to use your router\'s link. Picking an item on a phone closes the sheet.',
       "Use `useSidebar()` in your own parts, such as a header that hides its text when the sidebar collapses, as in the example.",
       "Pair it with a `SkipLink` first in the page, so keyboard users can jump past the sidebar to the `main`.",
       "On a phone app with three to five sections, a `TabBar` is easier to reach than a sidebar.",
@@ -8485,10 +8481,10 @@ const docs = {
             description: 'Marks the current page with `aria-current="page"`.',
           },
           {
-            name: "render",
-            type: "ReactElement",
+            name: "asChild",
+            type: "boolean",
             description:
-              'Renders your router\'s link, such as `<Link to="/home" />`.',
+              'Renders its one child instead, with its props and styles. Use it for your router\'s link, such as `<Link to="/home" />`.',
           },
           {
             name: "cue",
@@ -8604,9 +8600,10 @@ const docs = {
             description: 'The text. The default is "Skip to content".',
           },
           {
-            name: "render",
-            type: "ReactElement | function",
-            description: "Renders another element in place of the `a`.",
+            name: "asChild",
+            type: "boolean",
+            description:
+              "Renders its one child instead, with its props and styles. Use it for another element in place of the `a`.",
           },
         ],
       },
@@ -9338,7 +9335,7 @@ const docs = {
         name: "TabBarItem",
         baseUi: "Button",
         description:
-          'One destination. It renders a button. For a link, pass `render={<a href="/learn" />}` and `nativeButton={false}`.',
+          'One destination. It renders a button. For a link, pass `asChild` and `nativeButton={false}`, with `<a href="/learn">` inside.',
         props: [
           {
             name: "icon",
@@ -9722,7 +9719,7 @@ const docs = {
       "Pass `minuteStep`, such as `5` or `15`, for fewer rows. A time off the step, such as 08:32, keeps its own row.",
       "The time changes as each wheel comes to rest. Done closes the wheels, and keeps the time they show, so a person who likes 9:00 only has to press Done.",
       "The wheels read left to right in every language, so a right-to-left layout does not swap the hours and the minutes.",
-      'In a `Field`, render the label as a `div`: `<FieldLabel nativeLabel={false} render={<div />}>`. The field then reads as the label and the time, such as "Daily reminder, 8:30 AM".',
+      'In a `Field`, render the label as a `div`: `<FieldLabel nativeLabel={false} asChild><div>…</div></FieldLabel>`. The field then reads as the label and the time, such as "Daily reminder, 8:30 AM".',
       "Pass `name` to submit the time with a form as `HH:mm`.",
     ],
     api: [
@@ -9927,7 +9924,7 @@ const docs = {
       {
         name: "TimelineTitle",
         description:
-          "The name of the event. It renders a `p`. Pass `render={<h3 />}` when events are sections.",
+          "The name of the event. It renders a `p`. Pass `asChild` with `<h3>` inside when events are sections.",
         props: [],
       },
       {
@@ -9941,17 +9938,19 @@ const docs = {
       "It is an ordered list, so screen readers say how many events there are.",
       "Name it with `aria-label`, such as “Order status”.",
       "A dot with a `state` tells screen readers “Done”, “Now”, or “Coming up”, in the language of the `LocaleProvider`. The color is not the only sign.",
-      "Each part takes `render`, so a title can be a heading or an event can be a link.",
+      "Each part takes `asChild`, so a title can be a heading or an event can be a link.",
     ],
   },
   toast: {
     demos: ["toast"],
     item: "toast",
-    lede: "A message that pops up at the top, then goes away. It plays a cue that matches its tone.",
+    lede: "A message that pops up at the top, then goes away. It plays a cue that matches its tone. It is built on Sonner.",
     notes: [
       "Render one `<Toaster />` near the root of the app. Then call `toast()` from anywhere.",
       "Tones: primary, success, warning, destructive, info, and xp.",
-      "Swipe a toast up to close it.",
+      "Toasts stack. Hover or focus the stack to spread it out and pause the timers.",
+      "Swipe a toast up or sideways to close it.",
+      "Sonner adds a small stylesheet of its own when it loads. With a strict Content Security Policy, allow it by its hash.",
     ],
     api: [
       {
@@ -10015,7 +10014,7 @@ const docs = {
         props: [
           {
             name: "id",
-            type: "string",
+            type: "string | number",
             description: "The ID that `toast()` returned.",
           },
         ],
@@ -10023,7 +10022,7 @@ const docs = {
     ],
     keyboard: [
       {
-        keys: "F6",
+        keys: "Alt+T",
         action:
           "Moves focus to the toasts. Their timers pause while focus is there.",
       },
@@ -10031,13 +10030,12 @@ const docs = {
         keys: "Tab Shift+Tab",
         action: "Moves focus between the toasts and their close buttons.",
       },
-      { keys: "Esc", action: "Closes the focused toast." },
     ],
     accessibility: [
       'The toasts sit in a `region` landmark named "Notifications". It is a polite live region, so screen readers read each new toast.',
       'Each close button has the name "Dismiss".',
       "A toast closes on its own after 5 seconds. For a message people must not miss, pass `timeout: 0` or show it on the page.",
-      "With reduced motion, toasts fade in place instead of sliding.",
+      "With reduced motion, toasts appear and leave without moving.",
     ],
   },
   "toggle-button": {
@@ -10254,7 +10252,7 @@ const docs = {
       "Use `ToolbarToggle` for a tool that stays on, such as Bold, and `ToolbarButton` for an action, such as Undo.",
       "Put toggles in a `ToolbarToggleGroup` when one of a set is on, such as alignment. Pass `multiple` to let several stay on.",
       "Give every tool with only an icon an `aria-label`. Mirror icons that point to a side with `rtl:-scale-x-100`.",
-      "Pass `render={<MenuTrigger />}` to `ToolbarButton` to open a menu from the bar.",
+      "Pass `asChild` to `ToolbarButton` with a `MenuTrigger` inside to open a menu from the bar.",
       "On a narrow screen the bar scrolls sideways. Keep it to the tools people use most, so they fit on a phone.",
     ],
     baseUi: "toolbar",
@@ -10466,7 +10464,7 @@ const docs = {
         name: "TooltipTrigger",
         baseUi: "Tooltip.Trigger",
         description:
-          "The element that the tooltip names. Pass `render={<IconButton />}` for an icon button.",
+          "The element that the tooltip names. Pass `asChild` with `<IconButton>` inside for an icon button.",
         props: [
           {
             name: "delay",
@@ -10546,10 +10544,10 @@ const docs = {
           "The name of the screen, in the middle of the bar. It renders an `h1`.",
         props: [
           {
-            name: "render",
-            type: "ReactElement",
+            name: "asChild",
+            type: "boolean",
             description:
-              "Renders another element, such as `<h2 />` when the page already has an `h1`.",
+              "Renders its one child instead, with its props and styles. Use it for another element, such as `<h2 />` when the page already has an `h1`.",
           },
         ],
       },
@@ -10672,7 +10670,7 @@ const docs = {
       {
         name: "TreeViewLink",
         description:
-          'A leaf that goes to a page. It renders an `a` in an `li`. Pass `render={<Link to="..." />}` to use your router\'s link.',
+          'A leaf that goes to a page. It renders an `a` in an `li`. Pass `asChild` with `<Link to="...">` inside to use your router\'s link.',
         props: [
           {
             name: "active",
@@ -10738,7 +10736,7 @@ const docs = {
     lede: "Headings in the round display font, body text in Nunito, and Prose, which gives rendered Markdown or CMS HTML the Bloopy look.",
     notes: [
       "`Heading` takes a `level` from 1 to 6, which sets the element (`h1` to `h6`), and a `size`, which sets the look. Each level has a default size, so pick the level from the outline of the page, then change `size` only when the design needs it.",
-      '`Text` is a `p`. Pass `render={<span />}` for text inside a line. Use `tone="neutral"` for secondary text, and the other tones only when their meaning fits, such as `success` for a finished lesson.',
+      '`Text` is a `p`. Pass `asChild` with `<span>` inside for text inside a line. Use `tone="neutral"` for secondary text, and the other tones only when their meaning fits, such as `success` for a finished lesson.',
       "Wrap HTML that you do not write by hand in `Prose`: a lesson in Markdown, a help article, or release notes. It styles headings, paragraphs, lists, links, inline code, code blocks, quotes, tables, pictures, and lines, without `@tailwindcss/typography`.",
       "Prose rules add no specificity, so a class on an element inside always wins. A `CodeBlock` inside Prose keeps its own look. To show highlighted code, render each `pre` as a `CodeBlock`.",
       "Prose sets no width. Keep lines short to read, for example with `max-w-prose`.",
@@ -10748,7 +10746,7 @@ const docs = {
       {
         name: "Heading",
         description:
-          "A title in Fredoka, semibold, balanced over its lines. Pass `render` to use another element.",
+          "A title in Fredoka, semibold, balanced over its lines. Pass `asChild` to use another element.",
         props: [
           {
             name: "level",
@@ -10785,7 +10783,7 @@ const docs = {
       {
         name: "Prose",
         description:
-          "Styles the HTML inside it. It renders a `div`. Pass `render={<article />}` for a whole article.",
+          "Styles the HTML inside it. It renders a `div`. Pass `asChild` with `<article>` inside for a whole article.",
         props: [],
       },
     ],

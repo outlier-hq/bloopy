@@ -112,6 +112,22 @@ export const registry = {
       files: ["src/lib/digits.tsx"],
     },
     {
+      name: "part",
+      type: "registry:lib",
+      title: "Part",
+      description:
+        "Defines a component part that forwards its ref, has a display name, and takes asChild to render its one child instead.",
+      files: ["src/lib/part.tsx"],
+    },
+    {
+      name: "spring",
+      type: "registry:lib",
+      title: "Spring",
+      description:
+        "A number that follows a finger and springs on release with the finger's speed, built on Motion.",
+      files: ["src/lib/spring.ts"],
+    },
+    {
       name: "cut-off-text",
       type: "registry:lib",
       title: "Cut-off text",
@@ -936,7 +952,7 @@ export const registry = {
       type: "registry:ui",
       title: "Link",
       description:
-        "A link inside text, underlined in the brand color, with a thicker underline on hover, a focus ring, a router `render`, and an `external` mode that opens a new tab and says so to screen readers.",
+        "A link inside text, underlined in the brand color, with a thicker underline on hover, a focus ring, `asChild` for a router link, and an `external` mode that opens a new tab and says so to screen readers.",
       files: ["src/components/link.tsx"],
     },
     {

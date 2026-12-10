@@ -13,7 +13,7 @@ type DistributiveOmit<Type, Key extends PropertyKey> = Type extends unknown
   ? Omit<Type, Key>
   : never;
 
-export interface AsChildProps {
+interface AsChildProps {
   /**
    * Renders the single child element instead of the part's own element. The part's props,
    * classes, event handlers, and ref merge onto the child, as in `<Card asChild><a href="/lesson">…</a></Card>`.
@@ -44,7 +44,11 @@ export type GenericPartProps<Props> = Props &
  * Base UI's `render` to swap its element. `asChild` turns the child element into that `render`, and
  * the child's own children become the part's children, so props, classes, and refs merge as in
  * Radix.
+ *
+ * The annotation below tells bundlers that a call has no side effects, so a part that an app does
+ * not use drops out of its bundle.
  */
+/* @__NO_SIDE_EFFECTS__ */
 export const definePart = <Props extends object>(
   displayName: string,
   render: (props: Props) => ReactNode
@@ -83,6 +87,7 @@ export const definePart = <Props extends object>(
  * survive `forwardRef`, so the part keeps the signature of its own function. Type its props with
  * `GenericPartProps`, so they take `asChild` and not `render`.
  */
+/* @__NO_SIDE_EFFECTS__ */
 export const defineGenericPart = <
   Signature extends (props: GenericPartProps<never>) => ReactNode,
 >(

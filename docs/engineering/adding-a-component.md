@@ -29,7 +29,7 @@ Create `packages/ui/src/components/<name>.tsx`.
 - Design for touch: targets at least 44px tall, and 48px for default controls. A control that looks smaller, such as a checkbox, gets the `hit-area` utility. Respect safe areas in anything fixed to the screen edge.
 - Respect reduced motion. The reduced-motion tokens shorten transitions, but they do not stop keyframe animations, because Tailwind inlines each `animate-*` value. Put `motion-reduce:animate-none`, or a calmer animation such as `motion-reduce:animate-fade`, next to every `animate-*` class that moves something. Check the component with reduced motion turned on.
 - Write a short JSDoc comment on the component and on each prop that is not obvious.
-- Give every part that renders its own element a `render` prop, so people can change the element, such as `<Card render={<a href="/lesson" />}>`. Wrap a Base UI part when one fits; it already has `render`. Otherwise build the part with `useRender` and `mergeProps` from Base UI, as `TopAppBarTitle` does: pass your props first and the user's props last, and put data attributes in `state`. A test in `tests/render.test.tsx` fails on a new part without `render`. When a part cannot take one, add it to that test's list with the reason.
+- Give every part that renders its own element an `asChild` prop, so people can change the element, such as `<Card asChild><a href="/lesson">…</a></Card>`. Define the part with `definePart` from `src/lib/part.tsx`. It wraps the part in `forwardRef`, sets its `displayName`, and turns `asChild` into Base UI's `render`. Inside, wrap a Base UI part when one fits. Otherwise build the part with `useRender` and `mergeProps` from Base UI, as `TopAppBarTitle` does: pass your props first and the user's props last, and put data attributes in `state`. For a part with type parameters, use `defineGenericPart`. A test in `tests/render.test.tsx` fails on a new part without `asChild` or without `forwardRef`. When a part cannot take `asChild`, add it to that test's list with the reason.
 
 `switch.tsx` is a small example that uses all of these.
 
@@ -39,7 +39,7 @@ Next.js renders components on the server unless a file starts with `"use client"
 
 A test in `tests/use-client.test.ts` fails when a client file lacks the directive, or a plain file has one. The registry build keeps the directive on the first line of each installed file.
 
-A style helper, such as `buttonStyles`, lives in a client file, so a server component cannot call it. Document `render` as the server-side way to style another element.
+A style helper, such as `buttonStyles`, lives in a client file, so a server component cannot call it. Document `asChild` as the server-side way to style another element.
 
 ### Name the props
 

@@ -46,7 +46,7 @@ npx shadcn@latest add @bloopy/lesson-complete   # a block: a whole screen
 - Components land in `@/components/ui`, the feedback provider in `@/lib/feedback`, and the press hook in `@/hooks/use-press`. Blocks land in `@/components`.
 - Wrap the app once in `BloopyProvider` from `@/components/ui/provider` (`@bloopy/provider`). It takes `direction`, `locale`, `messages`, `sound`, `haptics`, and the `nonce` of a Content Security Policy. Pass only what the app needs.
 - For an app in another language, add its pack, such as `@bloopy/locale-id`, and pass it: `<BloopyProvider locale="id" messages={idMessages}>`. Packs are `locale-id`, `locale-es`, `locale-pt-br`, `locale-fr`, `locale-de`, `locale-ja`, `locale-zh-cn`, and `locale-ar`. Arabic also needs `direction="rtl"`.
-- In Next.js, Bloopy files that need the browser start with `"use client"`, so server components can render them. Call style helpers such as `buttonStyles` only from client components. On the server, use `render`, such as `<Button render={<Link href="/learn" />}>`.
+- In Next.js, Bloopy files that need the browser start with `"use client"`, so server components can render them. Call style helpers such as `buttonStyles` only from client components. On the server, use `asChild`, such as `<Button asChild><Link href="/learn">Learn</Link></Button>`.
 - With the shadcn MCP server, search and add items from `@bloopy` instead of running the CLI by hand.
 
 ## Build a screen
@@ -85,14 +85,14 @@ Walk these steps in order for each screen. `DESIGN.md` has the full tables and f
 - Use role tokens, such as `bg-primary`, `text-success-ink`, and `border-border`. Never hardcode a color, a radius, or a shadow, and never use Tailwind's default palette. A theme preset and dark mode change the tokens, and a hardcoded value stays behind.
 - Use a role, such as `success` or `destructive`, only for its meaning. Decoration uses a candy hue, such as `grape`. People learn that red means wrong, so a red avatar reads as an error.
 - Red is always `destructive`. There is no `danger` or `error` variant or tone.
-- While a button's action runs, pass `loading` to the `Button`. Do not disable it or swap its text for "Loading...": a disabled button drops keyboard focus, and new text changes its width.
+- While a button's action runs, disable it and change its label to say what is happening, such as "Saving…". Keep the new label about as long as the old one, so the button keeps its width.
 - In `font-display` (Fredoka), wrap a number that changes in `Digits` from `@/lib/digits`, with `tabular-nums`. Fredoka has no tabular figures, so without `Digits` the number changes width and the text around it jumps. `Digits` takes only `children`: to hide it from screen readers, wrap it in a `span` with `aria-hidden`.
 - Use logical sides: `ps-4`, `me-2`, `start-0`, `text-start`. Not `pl-4`, `mr-2`, `left-0`, or `text-left`. Logical sides flip by themselves in right-to-left languages.
 - Only things people press look pressable. They use `Button`, `Choice`, or the `chunky` utility. Things people only read use `Card` or `chunky-static`, so people do not press a card and wait.
 - Design for a phone first: targets at least 44px tall, the main action at the bottom where the thumb reaches, and safe areas respected. Bloopy's sheets and bars already keep clear of the notch and the home indicator. For your own screens, set `viewport-fit=cover` and use the safe-area utilities, such as `pt-safe` and `pb-safe-offset-4`.
 - Do not pass English words to a Bloopy component only to name it, such as `label="Loading"`. `BloopyProvider` names it in the app's language, and your words would win over it.
 - Keep sound and haptics off until the person turns them on in a setting. A sound that people did not ask for is loud in a classroom or on a train. Pass the setting to the provider: `<BloopyProvider sound={settings.sound} haptics={settings.haptics}>`.
-- To change the element a part renders, pass `render`, such as `<Card render={<a href="/lesson" />}>`. Do not wrap it in another element. A wrapper nests a link and a button, or takes the focus without the part's focus ring.
+- To change the element a part renders, pass `asChild` and put the element inside, such as `<Card asChild><a href="/lesson">…</a></Card>`. Do not wrap it in another element. A wrapper nests a link and a button, or takes the focus without the part's focus ring.
 - Reward real progress, such as a finished lesson or a goal met. Never reward a click, such as saving settings: a reward that comes for nothing teaches people that rewards mean nothing.
 - Give every icon-only control an `aria-label`, and every `Input` a `Field` with a `FieldLabel`.
 - Do not add your own shadows, shines, gradients, or new keyframe animations. Depth comes from `chunky`, `shadow-raised`, and `shadow-overlay`, and motion from the tokens, so dark mode, a theme preset, and reduced motion still reach them. Labels are semibold (600), never bolder, and keep their weight when selected.

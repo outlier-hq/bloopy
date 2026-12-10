@@ -212,16 +212,18 @@ import { idMessages } from "@/lib/locales/id";
 export default function Page() {
   return (
     <BloopyProvider locale="id" messages={idMessages}>
-      <Card render={<section />}>
-        <CardHeader>
-          <CardTitle>Pelajaran 1</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Button loading>Simpan</Button>
-          <Button render={<a href="/learn" />} variant="secondary">
-            Belajar
-          </Button>
-        </CardContent>
+      <Card asChild>
+        <section>
+          <CardHeader>
+            <CardTitle>Pelajaran 1</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Button disabled>Menyimpan…</Button>
+            <Button asChild variant="secondary">
+              <a href="/learn">Belajar</a>
+            </Button>
+          </CardContent>
+        </section>
       </Card>
     </BloopyProvider>
   );

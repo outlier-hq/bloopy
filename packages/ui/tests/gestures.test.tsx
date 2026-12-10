@@ -7,12 +7,9 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { MotionGlobalConfig } from "motion";
 import type { ReactNode } from "react";
 import {
-  afterAll,
   afterEach,
-  beforeAll,
   beforeEach,
   describe,
   expect,
@@ -48,11 +45,6 @@ const mockVibrate = () => {
 
 /* jsdom has no layout. Each group of swipe actions is 160px wide. Call it inside a `describe`. */
 const mockLayout = () => {
-  // A spring after a release ends on the next frame, so a test waits one frame for it.
-  beforeAll(() => {
-    MotionGlobalConfig.skipAnimations = true;
-  });
-
   beforeEach(() => {
     vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(
       function width(this: HTMLElement) {
@@ -69,10 +61,6 @@ const mockLayout = () => {
     cleanup();
     vi.restoreAllMocks();
     Reflect.deleteProperty(navigator, "vibrate");
-  });
-
-  afterAll(() => {
-    MotionGlobalConfig.skipAnimations = false;
   });
 };
 
