@@ -72,6 +72,11 @@ Every overlay leaves with `--smooth` over `--duration-exit`. A sheet's backdrop 
 
 Something that pops, such as a selected day or a new chip, pops when someone changes it, not when it first appears.
 
+Two exceptions are on purpose:
+
+- The desktop `Sidebar` animates its `width` when it collapses. The page next to it must grow into the space, and only a width change moves it. The sidebar is on desktop only, and people rarely collapse it, so the cost of a layout on each frame is small.
+- `SlideToConfirm` springs back with a CSS transition of fixed length, so a quick flick and a slow release look the same. Carrying the speed of the finger needs a spring in JavaScript. Bloopy has none, and `AGENTS.md` prefers Base UI to a library such as Motion. People usually slide to the end or let go slowly, so this is not worth a new dependency.
+
 With `prefers-reduced-motion: reduce`, the springs become a plain ease-out, enter and exit animations are instant (sheets, toasts, and progress fills too), and confetti does not play. The press still changes the edge, because that is feedback and not decoration.
 
 The focus ring shows at once, without a transition. `focus-ring` must not set `transition-property`, because buttons also use `chunky`, and the last `transition-property` wins: the press would stop animating. A test in `packages/ui/tests/styles.test.ts` checks this.
