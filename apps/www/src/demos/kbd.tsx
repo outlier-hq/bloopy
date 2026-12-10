@@ -1,7 +1,7 @@
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
 
 export const Demo = () => (
-  <div className="flex flex-col items-center gap-4 text-base font-bold">
+  <div className="flex flex-col items-center gap-4 text-base font-semibold">
     <p className="flex items-center gap-2">
       Press <Kbd>Esc</Kbd> to close.
     </p>

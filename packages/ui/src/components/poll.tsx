@@ -311,7 +311,7 @@ export const PollOption = ({
     <BaseButton
       disabled={context.disabled}
       className={cn(
-        "chunky focus-ring border-border bg-card text-card-foreground flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-3 text-start text-base font-bold [--chunky-shine:transparent] [-webkit-tap-highlight-color:transparent]",
+        "chunky focus-ring bg-card text-card-foreground flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-transparent px-4 py-3 text-start text-base font-semibold [-webkit-tap-highlight-color:transparent]",
         "hover:bg-muted hover:border-[color-mix(in_oklch,var(--border),var(--primary)_45%)]",
         "data-disabled:cursor-not-allowed data-disabled:opacity-60",
         className
@@ -382,7 +382,7 @@ const PollResult = ({
       data-poll-result=""
       data-voted={mine ? "" : undefined}
       className={cn(
-        "border-border bg-card text-card-foreground relative isolate flex min-h-14 w-full items-center gap-3 overflow-hidden rounded-xl border-2 px-4 py-3 text-base font-bold",
+        "border-border bg-card text-card-foreground relative isolate flex min-h-14 w-full items-center gap-3 overflow-hidden rounded-xl border-2 px-4 py-3 text-base font-semibold",
         "data-voted:border-primary data-voted:text-primary-ink",
         className
       )}
@@ -447,7 +447,7 @@ export const PollTotal = ({
       {
         children: children ?? getCountLabel(total),
         className: cn(
-          "text-muted-foreground text-sm font-bold tabular-nums",
+          "text-muted-foreground text-sm font-semibold tabular-nums",
           className
         ),
       },

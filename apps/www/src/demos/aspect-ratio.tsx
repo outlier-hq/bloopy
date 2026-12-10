@@ -27,7 +27,7 @@ export const Demo = () => (
             </Badge>
           </div>
         </AspectRatio>
-        <p className="text-sm font-extrabold">{lesson.title}</p>
+        <p className="text-sm font-semibold">{lesson.title}</p>
       </div>
     ))}
   </div>

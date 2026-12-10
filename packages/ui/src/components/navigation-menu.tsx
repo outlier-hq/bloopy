@@ -52,7 +52,7 @@ export const NavigationMenu = ({
       >
         <BaseNavigationMenu.Popup
           className={cn(
-            "chunky-static border-border bg-popover text-popover-foreground relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-[calc(var(--radius-lg)+0.5rem)] border-2 outline-none",
+            "chunky-static bg-popover text-popover-foreground relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-[calc(var(--radius-lg)+0.5rem)] border-2 border-transparent outline-none [--chunky-shadow:var(--elevation-overlay)]",
             // Base UI measures each panel, so the size may animate between them.
             "ease-spring transition-[scale,opacity,width,height] duration-(--duration-popup) motion-reduce:transition-opacity",
             "data-starting-style:scale-95 data-starting-style:opacity-0",
@@ -90,7 +90,7 @@ export const NavigationMenuItem = BaseNavigationMenu.Item;
 
 /* The look of a trigger, and of a link in the row. */
 const triggerStyles = cn(
-  "focus-ring relative flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-base font-extrabold whitespace-nowrap no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
+  "focus-ring relative flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-base font-semibold whitespace-nowrap no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
   "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
   "hover:bg-muted data-popup-open:bg-primary-soft data-popup-open:text-primary-ink data-active:text-primary-ink",
   "data-held:scale-[0.96] data-held:duration-(--duration-press) data-held:ease-out",
@@ -170,7 +170,7 @@ const linkVariants = {
   /** A row in a panel, with a title and an optional description. */
   default: cn(
     "focus-ring relative flex w-full min-w-0 cursor-pointer flex-col gap-0.5 rounded-lg p-3 text-start no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
-    "text-foreground [&>span+span]:text-muted-foreground text-base font-extrabold [&>span+span]:text-sm [&>span+span]:font-semibold [&>span+span]:text-pretty",
+    "text-foreground [&>span+span]:text-muted-foreground text-base font-semibold [&>span+span]:text-sm [&>span+span]:font-medium [&>span+span]:text-pretty",
     "hover:bg-muted data-active:bg-primary-soft data-active:text-primary-ink"
   ),
   /** A link in the row that opens a page instead of a panel. It looks like a trigger. */

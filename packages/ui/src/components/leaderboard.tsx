@@ -33,9 +33,9 @@ export const Leaderboard = (props: LeaderboardProps) => (
 
 /* The top three get a candy medal, from first to third. */
 const medals = [
-  "bg-lemon text-candy-foreground [--chunky-edge:var(--lemon-edge)]",
-  "bg-sky text-candy-foreground [--chunky-edge:var(--sky-edge)]",
-  "bg-tangerine text-candy-foreground [--chunky-edge:var(--tangerine-edge)]",
+  "bg-lemon text-candy-foreground",
+  "bg-sky text-candy-foreground",
+  "bg-tangerine text-candy-foreground",
 ] as const;
 
 export type LeaderboardItemProps = Omit<ListItemProps, "children"> & {
@@ -93,10 +93,7 @@ export const LeaderboardItem = ({
           "font-display flex w-8 shrink-0 items-center justify-center text-lg font-semibold tabular-nums",
           medal === undefined
             ? "text-muted-foreground"
-            : cn(
-                "chunky-static size-8 rounded-full text-base [--chunky-depth:var(--press-depth-sm)] [--chunky-shine:var(--shine)]",
-                medal
-              )
+            : cn("chunky-static size-8 rounded-full text-base", medal)
         )}
       >
         {rank}
@@ -118,7 +115,7 @@ export const LeaderboardItem = ({
           value={xp}
           locale={locale}
           cue={false}
-          className="text-foreground text-base font-extrabold"
+          className="text-foreground text-base font-semibold"
         />
         <span>{unit ?? messages.leaderboard.unit}</span>
       </ListItemEnd>
@@ -180,7 +177,7 @@ export const LeaderboardZone = ({
           </>
         ),
         className: cn(
-          "flex items-center justify-center gap-2 px-4 py-2 text-sm font-extrabold",
+          "flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold",
           "group-data-[variant=separate]/list:rounded-full",
           zone.className,
           className

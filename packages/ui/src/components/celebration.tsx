@@ -67,7 +67,7 @@ export const Celebration = ({
           <BaseDialog.Popup
             className={cn(
               "flex w-full max-w-sm flex-col items-center gap-3 text-center outline-none",
-              "ease-spring transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-50 data-starting-style:opacity-0",
+              "ease-spring transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
               className
             )}
           >
@@ -78,7 +78,7 @@ export const Celebration = ({
               {title}
             </BaseDialog.Title>
             {description === undefined ? null : (
-              <BaseDialog.Description className="text-muted-foreground text-lg font-bold text-pretty">
+              <BaseDialog.Description className="text-muted-foreground text-lg font-semibold text-pretty">
                 {description}
               </BaseDialog.Description>
             )}

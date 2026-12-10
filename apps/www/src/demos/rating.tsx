@@ -24,7 +24,7 @@ export const Demo = () => {
         value={stars}
         onValueChange={setStars}
       />
-      <p aria-live="polite" className="text-muted-foreground h-6 font-bold">
+      <p aria-live="polite" className="text-muted-foreground h-6 font-semibold">
         {stars === null ? "" : reactions[stars]}
       </p>
     </div>

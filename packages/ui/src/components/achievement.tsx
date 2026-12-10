@@ -18,14 +18,12 @@ export type AchievementColor =
   | "sky";
 
 const colors: Record<AchievementColor, string> = {
-  bubblegum:
-    "bg-bubblegum text-candy-foreground [--chunky-edge:var(--bubblegum-edge)]",
-  grape: "bg-grape text-primary-foreground [--chunky-edge:var(--grape-edge)]",
-  lemon: "bg-lemon text-candy-foreground [--chunky-edge:var(--lemon-edge)]",
-  mint: "bg-mint text-candy-foreground [--chunky-edge:var(--mint-edge)]",
-  sky: "bg-sky text-candy-foreground [--chunky-edge:var(--sky-edge)]",
-  tangerine:
-    "bg-tangerine text-candy-foreground [--chunky-edge:var(--tangerine-edge)]",
+  bubblegum: "bg-bubblegum text-candy-foreground",
+  grape: "bg-grape text-primary-foreground",
+  lemon: "bg-lemon text-candy-foreground",
+  mint: "bg-mint text-candy-foreground",
+  sky: "bg-sky text-candy-foreground",
+  tangerine: "bg-tangerine text-candy-foreground",
 };
 
 export type AchievementBadgeProps = Omit<
@@ -83,7 +81,7 @@ export const AchievementBadge = ({
             {unlocked ? null : (
               <span
                 aria-hidden="true"
-                className="bg-card text-muted-foreground absolute end-0.5 bottom-0.5 flex size-6 items-center justify-center rounded-full shadow-[0_2px_0_0_var(--border)] [&_svg]:size-3.5"
+                className="bg-card text-muted-foreground shadow-raised absolute end-0.5 bottom-0.5 flex size-6 items-center justify-center rounded-full [&_svg]:size-3.5"
               >
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10Zm2.5 0h5V8a2.5 2.5 0 0 0-5 0Z" />
@@ -93,11 +91,11 @@ export const AchievementBadge = ({
           </>
         ),
         className: cn(
-          "chunky-static relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[38%] [--chunky-depth:5px]",
+          "chunky-static relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[38%]",
           size === "md" ? "size-16 [&_svg]:size-8" : "size-24 [&_svg]:size-12",
           unlocked
             ? cn(colors[color], justUnlocked && "animate-pop-in")
-            : "bg-muted text-muted-foreground [--chunky-edge:var(--border)] [--chunky-shine:transparent]",
+            : "bg-muted text-muted-foreground",
           className
         ),
       },
@@ -143,7 +141,7 @@ export const Achievement = ({
           <>
             <AchievementBadge icon={icon} color={color} unlocked={unlocked} />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <p className="font-extrabold">
+              <p className="font-semibold">
                 {title}
                 <span className="sr-only">
                   {unlocked
@@ -152,7 +150,7 @@ export const Achievement = ({
                 </span>
               </p>
               {description === undefined ? null : (
-                <p className="text-muted-foreground text-sm font-semibold">
+                <p className="text-muted-foreground text-sm font-medium">
                   {description}
                 </p>
               )}

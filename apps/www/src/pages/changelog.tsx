@@ -11,7 +11,7 @@ import type { Change } from "../docs/changelog.ts";
 const releases = parseChangelog(changelog);
 
 const linkClass =
-  "focus-ring text-primary-ink rounded font-bold underline underline-offset-2";
+  "focus-ring text-primary-ink rounded font-semibold underline underline-offset-2";
 
 /** Renders the inline Markdown that changesets writes: `code`, **bold**, and [links](url). */
 const Text = ({ text }: { text: string }) => (
@@ -31,7 +31,7 @@ const Text = ({ text }: { text: string }) => (
 
         if (part.startsWith("**") && part.endsWith("**")) {
           return (
-            <strong key={index} className="font-extrabold">
+            <strong key={index} className="font-semibold">
               {part.slice(2, -2)}
             </strong>
           );
@@ -53,7 +53,7 @@ const Text = ({ text }: { text: string }) => (
 
 const ChangeItem = ({ change }: { change: Change }) => (
   <li className="flex flex-col gap-3">
-    <p className="leading-relaxed font-semibold text-pretty">
+    <p className="leading-relaxed font-medium text-pretty">
       <Text text={change.summary} />
     </p>
     {change.body.map((block) =>
@@ -78,7 +78,7 @@ const ChangeItem = ({ change }: { change: Change }) => (
       )
     )}
     {change.pullRequest === undefined && change.commit === undefined ? null : (
-      <p className="text-muted-foreground flex flex-wrap gap-x-3 text-sm font-semibold">
+      <p className="text-muted-foreground flex flex-wrap gap-x-3 text-sm font-medium">
         {change.pullRequest === undefined ? null : (
           <a href={change.pullRequest.url} className={linkClass}>
             Pull request {change.pullRequest.label}
@@ -113,7 +113,7 @@ export const ChangelogPage = () => {
         </Lede>
         <a
           href={`${import.meta.env.BASE_URL}changelog.md`}
-          className="focus-ring text-primary-ink w-fit rounded text-sm font-bold underline underline-offset-2"
+          className="focus-ring text-primary-ink w-fit rounded text-sm font-semibold underline underline-offset-2"
         >
           View this page as Markdown
         </a>
@@ -135,7 +135,7 @@ export const ChangelogPage = () => {
           </h2>
           {release.groups.map((group) => (
             <div key={group.title} className="flex flex-col gap-4">
-              <h3 className="text-muted-foreground text-xs font-extrabold tracking-wider uppercase">
+              <h3 className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
                 {group.title}
               </h3>
               <ul className="flex flex-col gap-8">

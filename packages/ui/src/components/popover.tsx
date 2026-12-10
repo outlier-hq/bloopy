@@ -13,7 +13,7 @@ export const PopoverTrigger = BasePopover.Trigger;
 
 /** The classes of the popover bubble, for a popup built on Base UI Popover, such as coach marks. */
 export const popoverPopupStyles = cn(
-  "chunky-static border-border bg-popover text-popover-foreground flex max-w-[min(20rem,calc(100vw-2rem))] origin-(--transform-origin) flex-col gap-2 rounded-xl border-2 p-4 outline-none",
+  "chunky-static bg-popover text-popover-foreground flex max-w-[min(20rem,calc(100vw-2rem))] origin-(--transform-origin) flex-col gap-2 rounded-xl border-2 border-transparent p-4 outline-none [--chunky-shadow:var(--elevation-overlay)]",
   "ease-spring transition-[scale,opacity] duration-(--duration-popup) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-ending-style:ease-out data-starting-style:scale-95 data-starting-style:opacity-0"
 );
 
@@ -84,7 +84,7 @@ export const PopoverTitle = ({
   ...props
 }: WithClassName<ComponentProps<typeof BasePopover.Title>>) => (
   <BasePopover.Title
-    className={cn("text-base font-extrabold text-balance", className)}
+    className={cn("text-base font-semibold text-balance", className)}
     {...props}
   />
 );
@@ -95,7 +95,7 @@ export const PopoverDescription = ({
 }: WithClassName<ComponentProps<typeof BasePopover.Description>>) => (
   <BasePopover.Description
     className={cn(
-      "text-muted-foreground text-sm font-semibold text-pretty",
+      "text-muted-foreground text-sm font-medium text-pretty",
       className
     )}
     {...props}

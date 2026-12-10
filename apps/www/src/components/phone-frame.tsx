@@ -22,8 +22,8 @@ export const PhoneFrame = ({
     className={cn(
       "relative mx-auto w-full max-w-[390px] shrink-0",
       bare
-        ? "sm:border-foreground h-[calc(100dvh-4rem)] sm:h-[780px] sm:rounded-[3rem] sm:border-[10px] sm:shadow-[0_10px_0_0_var(--border)]"
-        : "border-foreground h-[720px] rounded-[3rem] border-[10px] shadow-[0_10px_0_0_var(--border)]",
+        ? "sm:border-foreground sm:shadow-overlay h-[calc(100dvh-4rem)] sm:h-[780px] sm:rounded-[3rem] sm:border-[10px]"
+        : "border-foreground shadow-overlay h-[720px] rounded-[3rem] border-[10px]",
       className
     )}
   >

@@ -66,7 +66,7 @@ const StatChip = ({
 }) => (
   <span
     className={cn(
-      "flex items-center gap-1 text-lg font-extrabold [&_svg]:size-6",
+      "flex items-center gap-1 text-lg font-semibold [&_svg]:size-6",
       className
     )}
   >
@@ -162,7 +162,7 @@ const Learn = ({
               )}
             >
               {active ? (
-                <span className="motion-safe:animate-float bg-primary text-primary-foreground rounded-lg px-3 py-1 text-sm font-extrabold">
+                <span className="motion-safe:animate-float bg-primary text-primary-foreground rounded-lg px-3 py-1 text-sm font-semibold">
                   Start
                 </span>
               ) : null}
@@ -177,7 +177,7 @@ const Learn = ({
               >
                 {nodeIcon[state]}
               </Button>
-              <span className="text-muted-foreground text-sm font-extrabold">
+              <span className="text-muted-foreground text-sm font-semibold">
                 {lesson.title}
               </span>
             </li>
@@ -262,7 +262,7 @@ const Profile = ({ progress }: { progress: Progress }) => {
             active={progress.doneToday}
             size="sm"
           />
-          <span className="text-muted-foreground text-sm font-bold">
+          <span className="text-muted-foreground text-sm font-semibold">
             Day streak
           </span>
         </Card>
@@ -271,7 +271,7 @@ const Profile = ({ progress }: { progress: Progress }) => {
             <BoltIcon className="text-xp" />
             {(progress.level - 1) * levelSize + progress.xp}
           </StatChip>
-          <span className="text-muted-foreground text-sm font-bold">
+          <span className="text-muted-foreground text-sm font-semibold">
             Total XP
           </span>
         </Card>
@@ -303,7 +303,7 @@ const Profile = ({ progress }: { progress: Progress }) => {
       </div>
       <Card className="gap-4 p-4">
         <div className="flex flex-col gap-2">
-          <p id={goalLabel} className="font-extrabold">
+          <p id={goalLabel} className="font-semibold">
             Daily goal
           </p>
           <SegmentedControl<Goal>
@@ -316,7 +316,7 @@ const Profile = ({ progress }: { progress: Progress }) => {
             <Segment value="serious">Serious</Segment>
           </SegmentedControl>
         </div>
-        <label className="flex items-center justify-between gap-3 font-extrabold">
+        <label className="flex items-center justify-between gap-3 font-semibold">
           Sound effects
           <Switch
             checked={sound}
@@ -325,7 +325,7 @@ const Profile = ({ progress }: { progress: Progress }) => {
             }}
           />
         </label>
-        <label className="flex items-center justify-between gap-3 font-extrabold">
+        <label className="flex items-center justify-between gap-3 font-semibold">
           Haptics
           <Switch
             checked={haptics}
@@ -455,7 +455,7 @@ export const QuizApp = ({ className }: { className?: string }) => {
             : `You got ${win.result.correct} of ${win.result.total} right.`
         }
       >
-        <div className="flex justify-center gap-3 font-extrabold">
+        <div className="flex justify-center gap-3 font-semibold">
           <span className="bg-xp-soft text-xp-ink rounded-full px-4 py-2">
             +<NumberTicker from={0} value={win?.xp ?? 0} duration={1200} /> XP
           </span>

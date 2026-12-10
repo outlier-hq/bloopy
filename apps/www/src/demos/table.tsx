@@ -32,7 +32,7 @@ export const Demo = () => (
     <TableBody>
       {lessons.map((lesson) => (
         <TableRow key={lesson.name}>
-          <TableCell className="font-extrabold whitespace-nowrap">
+          <TableCell className="font-semibold whitespace-nowrap">
             {lesson.name}
           </TableCell>
           <TableCell>

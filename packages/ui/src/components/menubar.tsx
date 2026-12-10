@@ -22,7 +22,7 @@ export type MenubarProps = WithClassName<ComponentProps<typeof BaseMenubar>>;
 export const Menubar = ({ className, ...props }: MenubarProps) => (
   <BaseMenubar
     className={cn(
-      "chunky-static border-border bg-card text-card-foreground flex w-fit max-w-full items-center gap-1 rounded-[calc(var(--radius-lg)+0.25rem)] border-2 p-1",
+      "chunky-static bg-card text-card-foreground flex w-fit max-w-full items-center gap-1 rounded-[calc(var(--radius-lg)+0.25rem)] border-2 border-transparent p-1",
       "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
       className
     )}
@@ -62,7 +62,7 @@ export const MenubarTrigger = ({
   return (
     <BaseMenu.Trigger
       className={cn(
-        "focus-ring relative flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3 text-base font-extrabold whitespace-nowrap select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
+        "focus-ring relative flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3 text-base font-semibold whitespace-nowrap select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
         "[&_svg]:size-[1.15em] [&_svg]:shrink-0",
         "hover:bg-muted data-popup-open:bg-primary-soft data-popup-open:text-primary-ink",
         "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60 data-disabled:hover:bg-transparent",

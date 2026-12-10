@@ -108,7 +108,7 @@ export const AnswerFeedback = ({
             <span
               aria-hidden="true"
               className={cn(
-                "animate-pop-in row-span-2 flex size-10 shrink-0 items-center justify-center rounded-full shadow-[inset_0_2px_0_0_var(--shine)] motion-reduce:animate-none [&_svg]:size-6",
+                "animate-pop-in row-span-2 flex size-10 shrink-0 items-center justify-center rounded-full motion-reduce:animate-none [&_svg]:size-6",
                 look.bubble
               )}
             >
@@ -195,7 +195,7 @@ export const AnswerFeedbackDescription = ({
     props: mergeProps<"p">(
       {
         className: cn(
-          "col-start-2 text-sm font-bold text-pretty",
+          "col-start-2 text-sm font-semibold text-pretty",
           looks[status].ink,
           className
         ),

@@ -233,9 +233,9 @@ const useSwatchHexes = (
  * ------------------------------------------------------------------------------------------- */
 
 const swatchSizes = {
-  sm: "size-6 border-2 [--chunky-depth:var(--press-depth-sm)]",
-  md: "size-8 border-[3px] [--chunky-depth:var(--press-depth-sm)]",
-  lg: "size-12 border-[3px] [--chunky-depth:var(--press-depth-sm)]",
+  sm: "size-6 border-2",
+  md: "size-8 border-[3px]",
+  lg: "size-12 border-[3px]",
 } as const;
 
 export type ColorSwatchProps = Omit<
@@ -250,7 +250,7 @@ export type ColorSwatchProps = Omit<
 };
 
 /**
- * A round blob of one color, on a solid edge, to show a color people picked, such as a team color
+ * A round blob of one color, on a soft shadow, to show a color people picked, such as a team color
  * next to its name. It is not pressable.
  */
 export const ColorSwatch = ({
@@ -269,7 +269,7 @@ export const ColorSwatch = ({
         "aria-hidden": label === undefined ? true : undefined,
         "aria-label": label,
         className: cn(
-          "chunky-static border-card inline-block shrink-0 rounded-full bg-(--swatch) [--chunky-edge:color-mix(in_oklch,var(--swatch),black_28%)]",
+          "chunky-static border-card inline-block shrink-0 rounded-full bg-(--swatch)",
           swatchSizes[size],
           className
         ),
@@ -371,7 +371,7 @@ const ColorSlider = ({
     <BaseSlider.Control className="relative flex h-11 w-full items-center px-4">
       <span
         aria-hidden="true"
-        className="border-border absolute inset-x-0 top-1/2 h-7 -translate-y-1/2 rounded-full border-2 shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_88%)] rtl:-scale-x-100"
+        className="border-border absolute inset-x-0 top-1/2 h-7 -translate-y-1/2 rounded-full border-2 rtl:-scale-x-100"
         style={{ background: trackGradient(track) }}
       />
       <BaseSlider.Track className="relative h-7 w-full">
@@ -381,7 +381,7 @@ const ColorSlider = ({
             unit === "degrees" ? `${current} degrees` : `${current}%`
           }
           className={cn(
-            "border-knob size-9 cursor-grab rounded-full border-4 bg-(--thumb) shadow-[0_3px_0_0_var(--knob-edge)]",
+            "border-knob shadow-raised size-9 cursor-grab rounded-full border-4 bg-(--thumb)",
             "ease-spring transition-[scale] duration-(--duration-release)",
             "has-focus-visible:outline-ring has-focus-visible:outline-3 has-focus-visible:outline-offset-3",
             "data-dragging:scale-115 data-dragging:cursor-grabbing"
@@ -534,7 +534,7 @@ const ColorPickerCustom = ({
         <ColorSwatch color={value ?? current} size="lg" />
         <label
           htmlFor={hexId}
-          className="text-muted-foreground shrink-0 text-sm font-extrabold"
+          className="text-muted-foreground shrink-0 text-sm font-semibold"
         >
           {labels.hex}
         </label>
@@ -551,10 +551,10 @@ const ColorPickerCustom = ({
           autoCapitalize="off"
           autoCorrect="off"
           className={cn(
-            "border-input bg-card text-foreground h-12 w-full min-w-0 rounded-lg border-2 px-4 font-mono text-base font-semibold",
-            "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow] duration-150",
+            "border-input bg-card text-foreground h-12 w-full min-w-0 rounded-lg border-2 px-4 font-mono text-base font-medium",
+            "transition-[border-color,box-shadow] duration-150",
             "placeholder:text-muted-foreground",
-            "focus:border-primary outline-none focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
+            "focus:border-primary outline-none focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
             "disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed"
           )}
           onChange={(event) => {
@@ -743,13 +743,12 @@ const ColorPickerSwatchRadio = ({
       disabled={unavailable ? true : undefined}
       className={cn(
         "chunky focus-ring hit-area border-card relative inline-flex aspect-square w-full max-w-12 cursor-pointer items-center justify-center justify-self-center rounded-full border-[3px] bg-(--swatch)",
-        "[--chunky-edge:color-mix(in_oklch,var(--swatch),black_28%)]",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50"
       )}
       style={cssVariables({ "--swatch": cssColor(swatch.color) })}
       {...pressProps}
     >
-      <BaseRadio.Indicator className="bg-knob text-candy-foreground ease-spring flex size-6 items-center justify-center rounded-full transition-[scale] duration-(--duration-release) data-ending-style:scale-0 data-starting-style:scale-0">
+      <BaseRadio.Indicator className="bg-knob text-candy-foreground ease-spring flex size-6 items-center justify-center rounded-full transition-[scale,opacity] duration-(--duration-release) data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
         <svg
           viewBox="0 0 24 24"
           fill="none"

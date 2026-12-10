@@ -50,7 +50,7 @@ const classNames: Partial<ClassNames> = {
   range_start: "bg-primary-soft rounded-s-full",
   week: "mt-1 flex w-full",
   weekday:
-    "text-muted-foreground flex h-8 flex-1 items-center justify-center text-sm font-extrabold",
+    "text-muted-foreground flex h-8 flex-1 items-center justify-center text-sm font-semibold",
   weekdays: "flex",
 };
 
@@ -116,15 +116,15 @@ const CalendarDayButton = ({
       ref={ref}
       type="button"
       className={cn(
-        "focus-ring relative flex size-11 cursor-pointer items-center justify-center rounded-full text-base font-bold tabular-nums select-none [-webkit-tap-highlight-color:transparent]",
+        "focus-ring relative flex size-11 cursor-pointer items-center justify-center rounded-full text-base font-semibold tabular-nums select-none [-webkit-tap-highlight-color:transparent]",
         raised
-          ? "chunky bg-primary text-primary-foreground animate-pop-in font-extrabold [--chunky-depth:var(--press-depth-sm)] [--chunky-edge:var(--primary-edge)] motion-reduce:animate-none"
+          ? "chunky bg-primary text-primary-foreground animate-pop-in font-semibold motion-reduce:animate-none"
           : [
               "text-foreground hover:bg-muted ease-spring transition-[scale,background-color,color] duration-(--duration-release)",
               "data-pressed:scale-[0.96] data-pressed:duration-(--duration-press) data-pressed:ease-out",
 
               modifiers.today &&
-                "bg-primary-soft text-primary-ink hover:bg-primary-soft font-extrabold",
+                "bg-primary-soft text-primary-ink hover:bg-primary-soft font-semibold",
 
               modifiers.range_middle &&
                 "text-primary-ink hover:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_12%)]",

@@ -236,7 +236,7 @@ export const Countdown = ({
     label === undefined ? null : (
       <span
         id={labelId}
-        className={variant === "text" ? "text-sm" : "text-sm font-extrabold"}
+        className={variant === "text" ? "text-sm" : "text-sm font-semibold"}
       >
         {label}
       </span>
@@ -283,7 +283,7 @@ export const Countdown = ({
           ),
         className: cn(
           variant === "text"
-            ? "bg-muted text-foreground data-warning:bg-warning-soft data-warning:text-warning-ink inline-flex h-10 shrink-0 items-center gap-2 rounded-full ps-3 pe-4 text-lg font-extrabold transition-colors duration-(--duration-release)"
+            ? "bg-muted text-foreground data-warning:bg-warning-soft data-warning:text-warning-ink inline-flex h-10 shrink-0 items-center gap-2 rounded-full ps-3 pe-4 text-lg font-semibold transition-colors duration-(--duration-release)"
             : "inline-flex shrink-0 flex-col items-center gap-2",
           className
         ),

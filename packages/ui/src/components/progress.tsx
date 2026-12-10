@@ -31,7 +31,7 @@ export type ProgressProps = Omit<
 };
 
 /**
- * A thick candy progress bar. The fill springs forward and has a glossy stripe, like a filled tube.
+ * A thick candy progress bar. The fill moves forward with an ink outline, so it shows on the track.
  */
 export const Progress = ({
   className,
@@ -61,7 +61,7 @@ export const Progress = ({
       {...props}
     >
       {label === undefined && !showValue ? null : (
-        <div className="flex items-center justify-between gap-3 text-sm font-extrabold">
+        <div className="flex items-center justify-between gap-3 text-sm font-semibold">
           {label === undefined ? (
             <span />
           ) : (
@@ -72,7 +72,7 @@ export const Progress = ({
           ) : null}
         </div>
       )}
-      <BaseProgress.Track className="bg-muted relative h-4 w-full overflow-hidden rounded-full shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)] rtl:-scale-x-100">
+      <BaseProgress.Track className="bg-muted relative h-4 w-full overflow-hidden rounded-full rtl:-scale-x-100">
         {/*
         The fill is as wide as the track, plus 2rem hidden on the left. It slides in with
         `translate`, which the compositor animates without laying out the page. The hidden 2rem
@@ -84,7 +84,6 @@ export const Progress = ({
           className={cn(
             "absolute inset-y-0 -left-8 w-[calc(100%+2rem)] rounded-full shadow-[inset_0_0_0_2px_var(--progress-ink)]",
             "ease-spring-soft transition-[translate] duration-(--duration-fill)",
-            "after:bg-shine after:absolute after:inset-x-2 after:top-[3px] after:h-1 after:rounded-full after:content-['']",
             tones[tone]
           )}
           style={{ translate: `calc((100% - 2rem) * ${filled - 1}) 0` }}

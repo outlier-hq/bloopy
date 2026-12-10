@@ -15,7 +15,7 @@ export const Demo = () => {
         value={color}
         onValueChange={setColor}
       />
-      <p className="text-muted-foreground flex h-8 items-center gap-2 font-bold">
+      <p className="text-muted-foreground flex h-8 items-center gap-2 font-semibold">
         {color === null ? (
           "No color yet"
         ) : (

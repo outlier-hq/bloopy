@@ -143,7 +143,7 @@ export const Lesson = ({ questions, onQuit, onFinish }: LessonProps) => {
           tone="success"
           aria-label="Lesson progress"
         />
-        <span className="text-destructive-ink flex items-center gap-1 font-extrabold">
+        <span className="text-destructive-ink flex items-center gap-1 font-semibold">
           <HeartIcon className="text-destructive size-6" />
           <span className="sr-only">Hearts:</span>
           {hearts}
@@ -151,7 +151,7 @@ export const Lesson = ({ questions, onQuit, onFinish }: LessonProps) => {
       </div>
 
       <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-5 pt-6 pb-4">
-        <p className="text-primary-ink text-sm font-extrabold tracking-wider uppercase">
+        <p className="text-primary-ink text-sm font-semibold tracking-wider uppercase">
           Question {index + 1} of {questions.length}
         </p>
         <div className="flex items-end gap-4">

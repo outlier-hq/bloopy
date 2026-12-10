@@ -21,7 +21,7 @@ export const Code = ({ className, ...props }: ComponentProps<"code">) => (
   <code
     className={cn(
       // oxlint-disable-next-line shadcn/no-arbitrary-values -- Inline code scales with the text around it, so its size is relative.
-      "bg-muted text-foreground rounded-md px-1.5 py-0.5 font-mono text-[0.85em] font-semibold",
+      "bg-muted text-foreground rounded-md px-1.5 py-0.5 font-mono text-[0.85em] font-medium",
       className
     )}
     {...props}
@@ -35,7 +35,7 @@ export const H1 = ({ children }: { children: ReactNode }) => (
 );
 
 export const Lede = ({ children }: { children: ReactNode }) => (
-  <p className="text-muted-foreground max-w-2xl text-lg font-semibold text-pretty">
+  <p className="text-muted-foreground max-w-2xl text-lg font-medium text-pretty">
     {children}
   </p>
 );

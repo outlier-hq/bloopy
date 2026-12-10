@@ -46,6 +46,7 @@ Do not change the decision in an approved ADR. Write a new ADR, set the old one 
 | [ADR-0011](0011-ship-lint-rules-for-apps-that-use-bloopy.md) | Ship lint rules for apps that use Bloopy | `approved` | 2026-12-10 |
 | [ADR-0012](0012-let-the-page-scroll-over-a-slider.md) | Let the page scroll over a slider | `proposed` | 2026-12-10 |
 | [ADR-0013](0013-follow-emil-kowalski-on-motion.md) | Follow Emil Kowalski's rules on motion | `proposed` | 2026-12-10 |
+| [ADR-0014](0014-follow-emil-kowalski-on-depth-and-style.md) | Follow Emil Kowalski's rules on depth, pop-ins, and style | `proposed` | 2026-12-10 |
 
 ADR-0001 to ADR-0003 were written on 2026-12-09, after the decisions. They record what the [product brief](../../product/brief.md) and [Distribution](../distribution.md) already say.
 

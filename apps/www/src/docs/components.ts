@@ -1115,7 +1115,7 @@ const docs = {
             type: '"sm" | "md" | "lg" | "icon-sm" | "icon" | "icon-lg"',
             default: '"md"',
             description:
-              "The height, padding, and press depth. The icon sizes are round.",
+              "The height, padding, and corners. The icon sizes are round.",
           },
           {
             name: "block",
@@ -1645,7 +1645,7 @@ const docs = {
 </ChartContainer>`,
     demos: ["chart", "chart-area", "chart-bar-horizontal"],
     item: "chart",
-    lede: "Bar, line, and area charts on Recharts. Bars are chunky candy with a shine, lines are thick and round, and the tooltip is a popover bubble.",
+    lede: "Bar, line, and area charts on Recharts. Bars are rounded candy fills, lines are thick and round, and the tooltip is a popover bubble.",
     notes: [
       "Chart is built on Recharts 3. Import the chart itself (`BarChart`, `LineChart`, `AreaChart`) and `CartesianGrid` from `recharts`, and the Bloopy parts from `@/components/ui/chart`. Any other Recharts part works inside too.",
       'Name and color each series in `config`, by its data key: `{ xp: { label: "XP", color: "var(--chart-1)" } }`. The container sets `--color-xp`, so a mark takes `fill="var(--color-xp)"` or `stroke="var(--color-xp)"`.',
@@ -1786,7 +1786,7 @@ const docs = {
       {
         name: "ChartBar",
         description:
-          "The Recharts `Bar`, drawn as candy bars: a rounded fill on a darker edge, with a shine. The bars grow up when the chart loads.",
+          "The Recharts `Bar`, drawn as candy bars: a flat, rounded fill in the series color. The bars grow up when the chart loads.",
         props: [
           {
             name: "dataKey",
@@ -2208,7 +2208,7 @@ const docs = {
     accessibility: [
       "The group has the `group` role, and each chip is a toggle button. Screen readers announce whether a chip is pressed.",
       "Give the group a name with `aria-label` or `aria-labelledby`.",
-      "An on chip does not rely on color alone. Its plus turns into a check mark, and its edge turns the primary color.",
+      "An on chip does not rely on color alone. Its plus turns into a check mark, and its border turns the primary color.",
       "Each chip is 44 pixels tall.",
     ],
   },
@@ -2739,7 +2739,7 @@ const docs = {
       {
         name: "ColorSwatch",
         description:
-          "A round blob of one color on a solid edge. It is not pressable.",
+          "A round blob of one color on a soft shadow. It is not pressable.",
         props: [
           {
             name: "color",
@@ -5237,7 +5237,7 @@ const docs = {
 </KbdGroup>`,
     demos: ["kbd"],
     item: "kbd",
-    lede: "A keyboard key, such as Esc, as a small chunky key on a solid edge. Group keys for a shortcut, such as Ctrl K.",
+    lede: "A keyboard key, such as Esc, as a small raised key. Group keys for a shortcut, such as Ctrl K.",
     notes: [
       "Use it to show a shortcut next to an action, in a `MenuItem`, a `CommandPaletteItem`, or a tooltip. Push it to the end of a row with `ms-auto`.",
       "Write the key as it is printed on the keyboard: `Ctrl`, `Shift`, `Enter`, `K`. Macs use symbols, such as ⌘ for Command.",
@@ -7297,7 +7297,7 @@ const docs = {
   progress: {
     demos: ["progress"],
     item: "progress",
-    lede: "A thick, round bar with a glossy stripe. It slides forward when the value changes.",
+    lede: "A thick, round bar with an ink outline on its fill. It slides forward when the value changes.",
     notes: [
       "Pass `label` for a visible label, or `aria-label` when there is none.",
       "Pick a `tone` that matches what the bar counts.",

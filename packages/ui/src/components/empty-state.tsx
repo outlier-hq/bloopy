@@ -93,7 +93,7 @@ export const EmptyStateDescription = ({
     props: mergeProps<"p">(
       {
         className: cn(
-          "text-muted-foreground max-w-sm text-base font-semibold text-pretty",
+          "text-muted-foreground max-w-sm text-base font-medium text-pretty",
           className
         ),
       },

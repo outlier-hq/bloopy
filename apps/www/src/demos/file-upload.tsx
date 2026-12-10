@@ -66,7 +66,7 @@ export const Demo = () => {
           <FileUploadTrigger block>
             {photo === undefined ? "Choose a photo" : "Choose another photo"}
           </FileUploadTrigger>
-          <p className="text-muted-foreground text-sm font-semibold">
+          <p className="text-muted-foreground text-sm font-medium">
             PNG, JPG, or WebP, up to 5 MB
             <span className="pointer-coarse:hidden">. Or drop it here.</span>
           </p>

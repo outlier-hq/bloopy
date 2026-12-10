@@ -19,9 +19,9 @@ export const Demo = () => (
       {lessons.map((lesson) => (
         <CarouselItem
           key={lesson.title}
-          className="chunky-static bg-card border-border mb-1 flex basis-4/5 flex-col gap-2 rounded-xl border-2 p-4"
+          className="chunky-static bg-card mb-1 flex basis-4/5 flex-col gap-2 rounded-xl border-2 border-transparent p-4"
         >
-          <span className="text-muted-foreground text-sm font-extrabold">
+          <span className="text-muted-foreground text-sm font-semibold">
             {lesson.unit}
           </span>
           <span className="font-display text-lg font-semibold">

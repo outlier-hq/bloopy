@@ -222,7 +222,7 @@ export const Sidebar = ({
         "ease-smooth w-68 transition-[width] duration-(--duration-enter) data-[state=collapsed]:w-23 motion-reduce:transition-none"
       )}
     >
-      <div className="chunky-static border-border bg-card text-card-foreground flex min-h-0 flex-1 flex-col rounded-[calc(var(--radius-lg)+0.75rem)] border-2">
+      <div className="chunky-static bg-card text-card-foreground flex min-h-0 flex-1 flex-col rounded-[calc(var(--radius-lg)+0.75rem)] border-2 border-transparent">
         {nav}
       </div>
     </div>
@@ -325,7 +325,7 @@ export const SidebarGroup = ({
             {label !== undefined && (
               <div
                 id={labelId}
-                className="text-muted-foreground truncate px-3 pt-1 pb-0.5 text-sm font-extrabold group-data-[state=collapsed]/sidebar:sr-only"
+                className="text-muted-foreground truncate px-3 pt-1 pb-0.5 text-sm font-semibold group-data-[state=collapsed]/sidebar:sr-only"
               >
                 {label}
               </div>
@@ -389,11 +389,11 @@ export const SidebarItem = ({
           </>
         ),
         className: cn(
-          "focus-ring relative flex min-h-12 w-full min-w-0 cursor-pointer items-center gap-3 rounded-lg px-3 text-start text-base font-bold no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
+          "focus-ring relative flex min-h-12 w-full min-w-0 cursor-pointer items-center gap-3 rounded-lg px-3 text-start text-base font-semibold no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
           "[&_svg]:size-6 [&_svg]:shrink-0",
           "transition-[background-color,color] duration-(--duration-release) ease-out",
           "text-foreground hover:bg-muted",
-          "aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-ink aria-[current=page]:font-extrabold",
+          "aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-ink",
           className
         ),
         onClick: () => {

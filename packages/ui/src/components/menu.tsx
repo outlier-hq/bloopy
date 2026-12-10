@@ -41,7 +41,7 @@ export const MenuDropdown = ({ children }: { children?: ReactNode }) => (
  * `ContextMenuContent` shares it.
  */
 export const menuPopupStyles = cn(
-  "chunky-static border-border bg-popover text-popover-foreground flex max-h-(--available-height) max-w-(--available-width) min-w-52 origin-(--transform-origin) flex-col gap-1 overflow-y-auto overscroll-contain rounded-xl border-2 p-1.5 outline-none",
+  "chunky-static bg-popover text-popover-foreground flex max-h-(--available-height) max-w-(--available-width) min-w-52 origin-(--transform-origin) flex-col gap-1 overflow-y-auto overscroll-contain rounded-xl border-2 border-transparent p-1.5 outline-none [--chunky-shadow:var(--elevation-overlay)]",
   "ease-spring transition-[scale,opacity] duration-(--duration-popup) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-ending-style:ease-out data-starting-style:scale-95 data-starting-style:opacity-0"
 );
 
@@ -215,7 +215,7 @@ export const MenuItem = ({
   const pressProps = usePress(cue);
 
   const classes = cn(
-    "focus-ring relative flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-lg px-3 text-start font-bold select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
+    "focus-ring relative flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-lg px-3 text-start font-semibold select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
     "[&_svg]:size-[1.25em] [&_svg]:shrink-0",
     "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60",
     sheet ? "min-h-14 text-lg" : "min-h-12 text-base",
@@ -271,7 +271,7 @@ export const MenuGroupLabel = ({
 }: MenuGroupLabelProps) => (
   <BaseMenu.GroupLabel
     className={cn(
-      "text-muted-foreground px-3 pt-2 pb-1 text-sm font-extrabold",
+      "text-muted-foreground px-3 pt-2 pb-1 text-sm font-semibold",
       className
     )}
     {...props}

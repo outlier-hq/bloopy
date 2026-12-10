@@ -30,7 +30,7 @@ export const PreviewCardTrigger = ({
 }: PreviewCardTriggerProps) => (
   <BasePreviewCard.Trigger
     className={cn(
-      "focus-ring text-primary-ink decoration-primary/40 hover:decoration-primary data-popup-open:decoration-primary rounded-sm font-extrabold underline decoration-2 underline-offset-4 transition-[text-decoration-color] duration-(--duration-exit)",
+      "focus-ring text-primary-ink decoration-primary/40 hover:decoration-primary data-popup-open:decoration-primary rounded-sm font-semibold underline decoration-2 underline-offset-4 transition-[text-decoration-color] duration-(--duration-exit)",
       className
     )}
     {...props}

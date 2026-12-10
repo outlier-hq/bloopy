@@ -18,7 +18,7 @@ export const Demo = () => (
           <Avatar key={name} name={name} />
         ))}
       </AvatarGroup>
-      <p className="text-sm font-bold text-pretty">
+      <p className="text-sm font-semibold text-pretty">
         5 friends are learning Spanish
       </p>
     </Card>

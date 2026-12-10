@@ -44,17 +44,15 @@ export interface LessonCompleteProps extends Omit<
 
 const tiles = {
   info: {
-    frame:
-      "border-info bg-info text-info-foreground [--chunky-edge:var(--info-edge)]",
+    frame: "border-info bg-info text-info-foreground",
     value: "text-info-ink",
   },
   success: {
-    frame:
-      "border-success bg-success text-success-foreground [--chunky-edge:var(--success-edge)]",
+    frame: "border-success bg-success text-success-foreground",
     value: "text-success-ink",
   },
   xp: {
-    frame: "border-xp bg-xp text-xp-foreground [--chunky-edge:var(--xp-edge)]",
+    frame: "border-xp bg-xp text-xp-foreground",
     value: "text-xp-ink",
   },
 } as const;
@@ -74,7 +72,7 @@ const Stat = ({
       tiles[tone].frame
     )}
   >
-    <dt className="truncate px-1 pt-0.5 pb-1 text-center text-sm font-extrabold">
+    <dt className="truncate px-1 pt-0.5 pb-1 text-center text-sm font-semibold">
       {label}
     </dt>
     <dd
@@ -180,7 +178,7 @@ export const LessonComplete = ({
           >
             {title}
           </h1>
-          <p className="text-muted-foreground text-lg font-bold text-pretty">
+          <p className="text-muted-foreground text-lg font-semibold text-pretty">
             {description}
           </p>
         </div>
@@ -203,7 +201,7 @@ export const LessonComplete = ({
             max={level.max}
           />
           <div className="flex items-center justify-between gap-3">
-            <p className="font-extrabold">Streak</p>
+            <p className="font-semibold">Streak</p>
             <StreakCounter
               count={landed.streak ? streak : Math.max(streak - 1, 0)}
               size="sm"

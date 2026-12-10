@@ -106,7 +106,7 @@ const ToastItem = ({
       swipeDirection={["up", "left", "right"]}
       className={cn(
         "[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)+(var(--toast-index)*var(--gap))+var(--toast-swipe-movement-y))] [--peek:0.6rem] [--scale:calc(max(0,1-(var(--toast-index)*0.08)))] [--shrink:calc(1-var(--scale))]",
-        "chunky-static border-border bg-popover text-popover-foreground absolute top-0 right-0 left-0 z-[calc(1000-var(--toast-index))] mx-auto w-full origin-top rounded-xl border-2 select-none",
+        "chunky-static bg-popover text-popover-foreground absolute top-0 right-0 left-0 z-[calc(1000-var(--toast-index))] mx-auto w-full origin-top rounded-xl border-2 border-transparent select-none [--chunky-shadow:var(--elevation-overlay)]",
         "h-(--height) data-expanded:h-(--toast-height)",
         "[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+(var(--toast-index)*var(--peek))+(var(--shrink)*var(--height))))_scale(var(--scale))]",
         "data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]",
@@ -127,7 +127,7 @@ const ToastItem = ({
         <span
           aria-hidden="true"
           className={cn(
-            "animate-pop-in flex size-10 shrink-0 items-center justify-center rounded-full shadow-[inset_0_2px_0_0_var(--shine)] [&_svg]:size-5",
+            "animate-pop-in flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-5",
             style.bubble
           )}
         >
@@ -145,8 +145,8 @@ const ToastItem = ({
           )}
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <BaseToast.Title className="text-base leading-tight font-extrabold text-balance" />
-          <BaseToast.Description className="text-muted-foreground text-sm font-semibold text-pretty" />
+          <BaseToast.Title className="text-base leading-tight font-semibold text-balance" />
+          <BaseToast.Description className="text-muted-foreground text-sm font-medium text-pretty" />
         </div>
         <BaseToast.Close
           aria-label={messages.toast.dismiss}

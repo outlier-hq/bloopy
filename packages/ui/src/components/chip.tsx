@@ -78,11 +78,11 @@ export const Chip = <Value extends string = string>({
   return (
     <BaseToggle<Value>
       className={cn(
-        "group/chip chunky focus-ring relative inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border-2 px-4 text-base font-extrabold whitespace-nowrap select-none",
-        "border-border bg-card text-foreground [--chunky-depth:var(--press-depth-sm)] [--chunky-edge:var(--card-edge)] [--chunky-shine:transparent] [-webkit-tap-highlight-color:transparent] [&_svg]:size-5 [&_svg]:shrink-0",
+        "group/chip chunky focus-ring relative inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border-2 px-4 text-base font-semibold whitespace-nowrap select-none",
+        "border-border bg-card text-foreground [-webkit-tap-highlight-color:transparent] [&_svg]:size-5 [&_svg]:shrink-0",
         "hover:bg-muted",
-        "aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary-ink aria-pressed:[--chunky-edge:var(--primary)] aria-pressed:hover:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_8%)]",
-        "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:border-transparent data-disabled:[--chunky-edge:var(--border)]",
+        "aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary-ink aria-pressed:hover:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_8%)]",
+        "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:border-transparent",
         indicator && "ps-3",
         className
       )}
@@ -106,7 +106,7 @@ export const Chip = <Value extends string = string>({
             {...iconProps}
             className={cn(
               iconProps.className,
-              "group-aria-pressed/chip:scale-0 group-aria-pressed/chip:opacity-0"
+              "group-aria-pressed/chip:scale-95 group-aria-pressed/chip:opacity-0"
             )}
           >
             <path d="M12 5v14M5 12h14" />
@@ -115,7 +115,7 @@ export const Chip = <Value extends string = string>({
             {...iconProps}
             className={cn(
               iconProps.className,
-              "scale-0 opacity-0 group-aria-pressed/chip:scale-100 group-aria-pressed/chip:opacity-100"
+              "scale-95 opacity-0 group-aria-pressed/chip:scale-100 group-aria-pressed/chip:opacity-100"
             )}
           >
             <path d="M5 12.5l4.5 4.5L19 7.5" />

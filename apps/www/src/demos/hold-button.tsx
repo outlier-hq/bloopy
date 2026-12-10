@@ -18,7 +18,7 @@ export const Demo = () => {
       >
         {deleted ? "Course deleted" : "Hold to delete course"}
       </HoldButton>
-      <p className="text-muted-foreground text-center text-sm font-semibold text-pretty">
+      <p className="text-muted-foreground text-center text-sm font-medium text-pretty">
         {deleted
           ? "Your progress in Spanish is gone."
           : "Your 42 lessons of progress in Spanish will be gone."}

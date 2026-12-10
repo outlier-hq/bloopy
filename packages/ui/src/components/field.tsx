@@ -146,7 +146,7 @@ export type FieldLabelProps = WithClassName<
 export const FieldLabel = ({ className, ...props }: FieldLabelProps) => (
   <BaseField.Label
     className={cn(
-      "data-disabled:text-muted-foreground text-base font-extrabold",
+      "data-disabled:text-muted-foreground text-base font-semibold",
       className
     )}
     {...props}
@@ -162,7 +162,7 @@ export const FieldDescription = ({
   ...props
 }: FieldDescriptionProps) => (
   <BaseField.Description
-    className={cn("text-muted-foreground text-sm font-semibold", className)}
+    className={cn("text-muted-foreground text-sm font-medium", className)}
     {...props}
   />
 );
@@ -175,7 +175,7 @@ export type FieldErrorProps = WithClassName<
 export const FieldError = ({ className, ...props }: FieldErrorProps) => (
   <BaseField.Error
     className={cn(
-      "animate-shake text-destructive-ink flex items-center gap-1.5 text-sm font-bold motion-reduce:animate-none",
+      "animate-shake text-destructive-ink flex items-center gap-1.5 text-sm font-semibold motion-reduce:animate-none",
       className
     )}
     {...props}
@@ -202,11 +202,11 @@ export const Input = ({ className, onValueChange, ...props }: InputProps) => {
         onValueChange?.(value, details);
       }}
       className={cn(
-        "border-input bg-card text-foreground h-12 w-full min-w-0 rounded-lg border-2 px-4 text-base font-semibold",
-        "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150",
-        "placeholder:text-muted-foreground placeholder:font-semibold",
-        "focus:border-primary outline-none focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
-        "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
+        "border-input bg-card text-foreground h-12 w-full min-w-0 rounded-lg border-2 px-4 text-base font-medium",
+        "transition-[border-color,box-shadow,background-color] duration-150",
+        "placeholder:text-muted-foreground placeholder:font-medium",
+        "focus:border-primary outline-none focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
+        "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
         "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed",
         className
       )}
@@ -243,12 +243,12 @@ export const Textarea = ({
             onChange?.(event);
           }}
           className={cn(
-            "border-input bg-card text-foreground block max-h-80 min-h-28 w-full min-w-0 resize-y rounded-lg border-2 px-4 py-3 text-base leading-snug font-semibold",
+            "border-input bg-card text-foreground block max-h-80 min-h-28 w-full min-w-0 resize-y rounded-lg border-2 px-4 py-3 text-base leading-snug font-medium",
             "field-sizing-content supports-[field-sizing:content]:resize-none",
-            "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150",
-            "placeholder:text-muted-foreground placeholder:font-semibold",
-            "focus:border-primary outline-none focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
-            "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
+            "transition-[border-color,box-shadow,background-color] duration-150",
+            "placeholder:text-muted-foreground placeholder:font-medium",
+            "focus:border-primary outline-none focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
+            "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
             "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed",
             className
           )}
@@ -377,9 +377,9 @@ export const FieldCount = ({
           </>
         ),
         className: cn(
-          "text-muted-foreground -mt-1 self-end text-sm font-bold tabular-nums transition-colors duration-150",
-          tone === "warning" && "text-warning-ink font-extrabold",
-          tone === "destructive" && "text-destructive-ink font-extrabold",
+          "text-muted-foreground -mt-1 self-end text-sm font-semibold tabular-nums transition-colors duration-150",
+          tone === "warning" && "text-warning-ink font-semibold",
+          tone === "destructive" && "text-destructive-ink font-semibold",
           className
         ),
       },

@@ -360,7 +360,7 @@ export const SwipeItem = ({
       children,
       className: cn(
         "relative isolate overflow-hidden",
-        "group-data-[variant=separate]/list:rounded-[calc(var(--radius-lg)+0.5rem)] group-data-[variant=separate]/list:pb-(--press-depth)",
+        "group-data-[variant=separate]/list:rounded-[calc(var(--radius-lg)+0.5rem)]",
         className
       ),
       onBlur: handleBlur,
@@ -627,7 +627,7 @@ export const SwipeActions = ({
     props: mergeProps<"div">(
       {
         className: cn(
-          "absolute top-0 bottom-0 flex group-data-[variant=separate]/list:bottom-(--press-depth)",
+          "absolute top-0 bottom-0 flex",
           side === "start" ? "start-0" : "end-0",
           className
         ),
@@ -698,7 +698,7 @@ export const SwipeAction = ({
   return (
     <BaseButton
       className={cn(
-        "focus-ring flex min-w-20 cursor-pointer items-center justify-center px-3 text-sm font-extrabold select-none [-webkit-tap-highlight-color:transparent] focus-visible:-outline-offset-4",
+        "focus-ring flex min-w-20 cursor-pointer items-center justify-center px-3 text-sm font-semibold select-none [-webkit-tap-highlight-color:transparent] focus-visible:-outline-offset-4",
         "[&_svg]:size-6 [&_svg]:shrink-0",
         "[&>span]:ease-spring [&>span]:transition-[scale] [&>span]:duration-(--duration-release) data-pressed:[&>span]:scale-[0.96] data-pressed:[&>span]:duration-(--duration-press) data-pressed:[&>span]:ease-out",
         "data-disabled:cursor-not-allowed data-disabled:opacity-60",

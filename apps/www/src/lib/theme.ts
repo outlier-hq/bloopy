@@ -4,7 +4,7 @@
  *
  * A preset is a stylesheet in packages/ui/src/themes/, shipped as the registry item
  * `theme-<name>`. The editor adds tweaks on top of a preset: a primary color from the candy
- * palette, the corner radius, and the press depth. The editor page's extra details, such as
+ * palette and the corner radius. The editor page's extra details, such as
  * descriptions and swatch colors, are in theme-details.ts, so they load with that page only.
  */
 const presetFiles = import.meta.glob<string>(
@@ -70,33 +70,22 @@ export interface ThemeChoice {
   primary?: Candy;
   /** The corner radius in rem, or undefined for the preset's own. */
   radius?: number;
-  /** The press depth in px, or undefined for the preset's own. */
-  depth?: number;
 }
 
 const tokenValue = (css: string, name: string) =>
   new RegExp(`${name}:\\s*(?<value>[\\d.]+)`, "u").exec(css)?.groups?.value;
 
-/** The radius (rem) and press depth (px) that a preset starts with. */
+/** The radius (rem) that a preset starts with. */
 export const presetDefaults = (preset: Preset) => ({
-  depth: Number(tokenValue(preset.css, "--press-depth") ?? 4),
-  radius: Number(tokenValue(preset.css, "--radius") ?? 1),
+  radius: Number(tokenValue(preset.css, "--radius") ?? 0.625),
 });
 
 /** The CSS for the tweaks of a choice, to paste after the theme. Empty when there are none. */
-export const tweakCss = ({ primary, radius, depth }: ThemeChoice) => {
+export const tweakCss = ({ primary, radius }: ThemeChoice) => {
   const lines: string[] = [];
 
   if (radius !== undefined) {
     lines.push(`--radius: ${radius}rem;`);
-  }
-
-  if (depth !== undefined) {
-    lines.push(
-      `--press-depth: ${depth}px;`,
-      `--press-depth-sm: ${depth - 1}px;`,
-      `--press-depth-lg: ${depth + 2}px;`
-    );
   }
 
   if (primary !== undefined) {
@@ -141,15 +130,9 @@ const inRange = (text: string | null, min: number, max: number) => {
 };
 
 export const radiusRange = { max: 1.75, min: 0.25, step: 0.125 };
-export const depthRange = { max: 8, min: 2, step: 1 };
 
 /** Writes a choice for storage, as URL search params, such as `preset=theme-lagoon&primary=sky`. */
-export const stringifyChoice = ({
-  preset,
-  primary,
-  radius,
-  depth,
-}: ThemeChoice) => {
+export const stringifyChoice = ({ preset, primary, radius }: ThemeChoice) => {
   const params = new URLSearchParams({ preset });
 
   if (primary !== undefined) {
@@ -160,10 +143,6 @@ export const stringifyChoice = ({
     params.set("radius", String(radius));
   }
 
-  if (depth !== undefined) {
-    params.set("depth", String(depth));
-  }
-
   return params.toString();
 };
 
@@ -172,7 +151,6 @@ export const parseChoice = (text: string | null): ThemeChoice => {
   const params = new URLSearchParams(text ?? "");
 
   return {
-    depth: inRange(params.get("depth"), depthRange.min, depthRange.max),
     preset: findPreset(params.get("preset") ?? "").item,
     primary: findCandy(params.get("primary")),
     radius: inRange(params.get("radius"), radiusRange.min, radiusRange.max),

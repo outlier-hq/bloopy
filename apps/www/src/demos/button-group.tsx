@@ -26,7 +26,7 @@ export const Demo = () => {
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <p className="text-base font-extrabold" aria-live="polite">
+      <p className="text-base font-semibold" aria-live="polite">
         Lesson {index + 1} of {lessons.length}: {lessons[index]}
       </p>
       <ButtonGroup aria-label="Lessons">

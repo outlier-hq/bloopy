@@ -50,7 +50,7 @@ export const Demo = () => {
       }}
     >
       <div className="flex flex-col gap-3 p-3">
-        <p className="text-muted-foreground text-center text-sm font-bold">
+        <p className="text-muted-foreground text-center text-sm font-semibold">
           Pull down to see what your friends did
         </p>
         <List>

@@ -36,7 +36,7 @@ export const registry = {
       type: "registry:theme",
       title: "Theme",
       description:
-        "The Bloopy design tokens: the candy palette, light and dark mode, radii, press depth, springs, and the chunky utilities.",
+        "The Bloopy design tokens: the candy palette, light and dark mode, radii, elevation shadows, motion, and the chunky utilities.",
       files: ["src/styles.css"],
     },
     {
@@ -44,7 +44,7 @@ export const registry = {
       type: "registry:theme",
       title: "Lagoon theme",
       description:
-        "A theme preset: teal on cool sea-glass surfaces, a deep navy night, and smaller corners. Add it after the Bloopy theme.",
+        "A theme preset: teal on cool sea-glass surfaces, a deep navy night, and 12px corners. Add it after the Bloopy theme.",
       files: ["src/themes/lagoon.css"],
     },
     {
@@ -52,7 +52,7 @@ export const registry = {
       type: "registry:theme",
       title: "Sorbet theme",
       description:
-        "A theme preset: berry on warm cream surfaces, a cocoa night, rounder corners, and a deeper press. Add it after the Bloopy theme.",
+        "A theme preset: berry on warm cream surfaces, a cocoa night, and round 20px corners. Add it after the Bloopy theme.",
       files: ["src/themes/sorbet.css"],
     },
     {
@@ -60,7 +60,7 @@ export const registry = {
       type: "registry:theme",
       title: "Blueberry theme",
       description:
-        "A theme preset: royal blue on cool surfaces, a deep indigo night, very round corners, and the deepest press. Add it after the Bloopy theme.",
+        "A theme preset: royal blue on cool surfaces, a deep indigo night, and very round 24px corners. Add it after the Bloopy theme.",
       files: ["src/themes/blueberry.css"],
     },
     {
@@ -68,7 +68,7 @@ export const registry = {
       type: "registry:theme",
       title: "Licorice theme",
       description:
-        "A theme preset: black and white on neutral gray surfaces, crisp corners, and a shallow press, calm enough for dashboards. Add it after the Bloopy theme.",
+        "A theme preset: black and white on neutral gray surfaces, and crisp 8px corners, calm enough for dashboards. Add it after the Bloopy theme.",
       files: ["src/themes/licorice.css"],
     },
     {
@@ -76,7 +76,7 @@ export const registry = {
       type: "registry:theme",
       title: "Toffee theme",
       description:
-        "A theme preset: caramel on oat surfaces, an espresso night, and a slightly deeper press. Add it after the Bloopy theme.",
+        "A theme preset: caramel on oat surfaces, an espresso night, and 14px corners. Add it after the Bloopy theme.",
       files: ["src/themes/toffee.css"],
     },
     {

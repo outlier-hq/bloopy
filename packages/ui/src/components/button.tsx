@@ -12,30 +12,26 @@ import { Spinner } from "./spinner.tsx";
 
 const variants = {
   primary:
-    "bg-primary text-primary-foreground [--chunky-edge:var(--primary-edge)] hover:bg-[color-mix(in_oklch,var(--primary),white_8%)]",
-  secondary:
-    "bg-secondary text-secondary-foreground border-2 border-border [--chunky-edge:var(--secondary-edge)] hover:bg-muted",
-  soft: "bg-primary-soft text-primary-ink [--chunky-edge:color-mix(in_oklch,var(--primary-soft),var(--primary)_30%)] [--chunky-shine:transparent] hover:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_8%)]",
+    "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklch,var(--primary),white_8%)]",
+  secondary: "bg-secondary text-secondary-foreground hover:bg-muted",
+  soft: "bg-primary-soft text-primary-ink hover:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_8%)]",
   success:
-    "bg-success text-success-foreground [--chunky-edge:var(--success-edge)] hover:bg-[color-mix(in_oklch,var(--success),white_10%)]",
+    "bg-success text-success-foreground hover:bg-[color-mix(in_oklch,var(--success),white_10%)]",
   warning:
-    "bg-warning text-warning-foreground [--chunky-edge:var(--warning-edge)] hover:bg-[color-mix(in_oklch,var(--warning),white_10%)]",
-  info: "bg-info text-info-foreground [--chunky-edge:var(--info-edge)] hover:bg-[color-mix(in_oklch,var(--info),white_10%)]",
+    "bg-warning text-warning-foreground hover:bg-[color-mix(in_oklch,var(--warning),white_10%)]",
+  info: "bg-info text-info-foreground hover:bg-[color-mix(in_oklch,var(--info),white_10%)]",
   destructive:
-    "bg-destructive text-destructive-foreground [--chunky-edge:var(--destructive-edge)] hover:bg-[color-mix(in_oklch,var(--destructive),white_8%)]",
-  ghost:
-    "text-primary-ink [--chunky-depth:0px] [--chunky-edge:transparent] [--chunky-shine:transparent] hover:bg-primary-soft",
+    "bg-destructive text-destructive-foreground hover:bg-[color-mix(in_oklch,var(--destructive),white_8%)]",
+  ghost: "text-primary-ink [--chunky-shadow:none] hover:bg-primary-soft",
 } as const;
 
 const sizes = {
-  sm: "h-10 gap-1.5 rounded-md px-4 text-sm [--chunky-depth:var(--press-depth-sm)]",
+  sm: "h-10 gap-1.5 rounded-md px-4 text-sm",
   md: "h-12 gap-2 rounded-lg px-6 text-base",
-  lg: "h-14 gap-2.5 rounded-xl px-8 text-lg [--chunky-depth:var(--press-depth-lg)]",
-  "icon-sm":
-    "size-10 rounded-full text-sm [--chunky-depth:var(--press-depth-sm)]",
+  lg: "h-14 gap-2.5 rounded-xl px-8 text-lg",
+  "icon-sm": "size-10 rounded-full text-sm",
   icon: "size-12 rounded-full text-base",
-  "icon-lg":
-    "size-14 rounded-full text-lg [--chunky-depth:var(--press-depth-lg)]",
+  "icon-lg": "size-14 rounded-full text-lg",
 } as const;
 
 export type ButtonVariant = keyof typeof variants;
@@ -56,10 +52,10 @@ export const buttonStyles = ({
   block,
 }: ButtonStyleOptions = {}) =>
   cn(
-    "chunky focus-ring hit-area relative inline-flex shrink-0 cursor-pointer items-center justify-center font-extrabold whitespace-nowrap select-none",
+    "chunky focus-ring hit-area relative inline-flex shrink-0 cursor-pointer items-center justify-center font-semibold whitespace-nowrap select-none",
     "[-webkit-tap-highlight-color:transparent] [&_svg]:size-[1.25em] [&_svg]:shrink-0",
     // A loading button is disabled, but it keeps its color, so it does not look broken.
-    "data-disabled:not-data-loading:bg-muted data-disabled:not-data-loading:text-muted-foreground data-disabled:not-data-loading:cursor-not-allowed data-disabled:not-data-loading:border-transparent data-disabled:not-data-loading:[--chunky-edge:var(--border)] data-disabled:not-data-loading:[--chunky-shine:transparent] data-loading:cursor-progress",
+    "data-disabled:not-data-loading:bg-muted data-disabled:not-data-loading:text-muted-foreground data-disabled:not-data-loading:cursor-not-allowed data-disabled:not-data-loading:border-transparent data-loading:cursor-progress",
     variants[variant],
     sizes[size],
     // A block button may shrink, so two of them can share a row, as in a DialogFooter.
@@ -91,7 +87,7 @@ const spinnerSizes: Record<ButtonSize, "sm" | "md"> = {
 };
 
 /**
- * The chunky button. It stands on a solid edge and shrinks a little when pressed. The
+ * The chunky button. It floats on a soft layered shadow and shrinks a little when pressed. The
  * press and the release share one quick ease-out.
  */
 export const Button = ({

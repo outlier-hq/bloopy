@@ -39,7 +39,7 @@ export const TreeView = ({ className, render, ...props }: TreeViewProps) =>
 
 /* A row: a branch's trigger, or a leaf. */
 const rowStyles = cn(
-  "focus-ring relative flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2 text-start text-base font-bold no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
+  "focus-ring relative flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2 text-start text-base font-semibold no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
   "[&_svg]:size-5 [&_svg]:shrink-0",
   "text-foreground hover:bg-muted",
   "transition-[background-color,color] duration-(--duration-release) ease-out",

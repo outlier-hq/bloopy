@@ -38,7 +38,7 @@ export const Table = ({
   return (
     <div
       className={cn(
-        "chunky-static border-border bg-card text-card-foreground relative w-full overflow-auto overscroll-x-contain rounded-xl border-2",
+        "chunky-static bg-card text-card-foreground relative w-full overflow-auto overscroll-x-contain rounded-xl border-2 border-transparent",
         containerClassName
       )}
     >
@@ -88,7 +88,7 @@ export const TableFooter = ({
     props: mergeProps<"tfoot">(
       {
         className: cn(
-          "bg-muted border-border border-t-2 font-extrabold [&_tr]:border-b-0",
+          "bg-muted border-border border-t-2 font-semibold [&_tr]:border-b-0",
           className
         ),
       },
@@ -123,7 +123,7 @@ export const TableHead = ({
     props: mergeProps<"th">(
       {
         className: cn(
-          "text-muted-foreground h-12 px-4 text-start align-middle text-sm font-extrabold whitespace-nowrap",
+          "text-muted-foreground h-12 px-4 text-start align-middle text-sm font-semibold whitespace-nowrap",
           className
         ),
       },
@@ -141,7 +141,7 @@ export const TableCell = ({
   useRender({
     defaultTagName: "td",
     props: mergeProps<"td">(
-      { className: cn("px-4 py-3 align-middle font-semibold", className) },
+      { className: cn("px-4 py-3 align-middle font-medium", className) },
       props
     ),
     render,
@@ -158,7 +158,7 @@ export const TableCaption = ({
     props: mergeProps<"caption">(
       {
         className: cn(
-          "text-muted-foreground border-border border-t-2 px-4 py-3 text-start text-sm font-semibold text-pretty",
+          "text-muted-foreground border-border border-t-2 px-4 py-3 text-start text-sm font-medium text-pretty",
           className
         ),
       },

@@ -42,7 +42,7 @@ export const Demo = () => {
       {vote === null ? null : (
         <button
           type="button"
-          className="text-primary-ink self-start text-sm font-bold underline underline-offset-4"
+          className="text-primary-ink self-start text-sm font-semibold underline underline-offset-4"
           onClick={() => {
             setResults(start);
             setVote(null);

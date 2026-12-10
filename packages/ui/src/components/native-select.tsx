@@ -49,10 +49,10 @@ export const NativeSelect = ({
         render={
           <select
             className={cn(
-              "border-input bg-card text-foreground h-12 w-full min-w-0 cursor-pointer appearance-none truncate rounded-lg border-2 ps-4 pe-12 text-base font-semibold",
-              "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150 [-webkit-tap-highlight-color:transparent]",
+              "border-input bg-card text-foreground h-12 w-full min-w-0 cursor-pointer appearance-none truncate rounded-lg border-2 ps-4 pe-12 text-base font-medium",
+              "transition-[border-color,box-shadow,background-color] duration-150 [-webkit-tap-highlight-color:transparent]",
               "hover:border-[color-mix(in_oklch,var(--input),var(--primary)_35%)]",
-              "focus-visible:border-primary outline-none focus-visible:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
+              "focus-visible:border-primary outline-none focus-visible:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
               // An empty first option, such as "Pick a language", reads as a placeholder.
               "has-[option[value='']:checked]:text-muted-foreground",
               "data-invalid:border-destructive data-invalid:bg-destructive-soft",
@@ -74,7 +74,6 @@ export const NativeSelect = ({
         aria-hidden="true"
         className={cn(
           "bg-primary-soft text-primary-ink pointer-events-none absolute end-2 top-2 flex size-8 items-center justify-center rounded-full",
-          "shadow-[0_var(--press-depth-sm)_0_0_color-mix(in_oklch,var(--primary-soft),var(--primary)_30%)]",
           "ease-spring transition-[scale] duration-(--duration-press)",
           // The chevron presses in while a pointer holds the select down.
           "group-has-[select:active:not(:disabled)]/native-select:scale-[0.96]",

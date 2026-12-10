@@ -497,7 +497,7 @@ export const DataTableSortButton = <TData extends RowData>({
           </>
         ),
         className: cn(
-          "focus-ring hit-area relative -mx-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2 font-extrabold whitespace-nowrap select-none [-webkit-tap-highlight-color:transparent]",
+          "focus-ring hit-area relative -mx-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2 font-semibold whitespace-nowrap select-none [-webkit-tap-highlight-color:transparent]",
           "hover:bg-card hover:text-foreground data-sorted:text-foreground",
           "transition-[background-color,color] duration-(--duration-release) ease-out",
           className
@@ -738,7 +738,7 @@ export const DataTableSelectionCount = ({
           </>
         ),
         className: cn(
-          "text-muted-foreground shrink-0 text-sm font-bold tabular-nums",
+          "text-muted-foreground shrink-0 text-sm font-semibold tabular-nums",
           className
         ),
       },

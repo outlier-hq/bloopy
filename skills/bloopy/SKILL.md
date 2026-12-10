@@ -5,7 +5,7 @@ description: Build React UI with Bloopy, a shadcn registry of chunky, playful co
 
 # Bloopy
 
-Bloopy is "UI that feels good to press". Things people press look like soft candy on a solid edge and shrink a little when pressed. Motion is quick and does not bounce: under 300ms, and none at all on things people use all day, such as the command palette. Rewards are bright. Everything else stays calm.
+Bloopy is "UI that feels good to press". Things people press float on a soft layered shadow and shrink a little when pressed. Motion is quick and does not bounce: under 300ms, and none at all on things people use all day, such as the command palette. Rewards are bright. Everything else stays calm.
 
 The site is https://outlier-hq.github.io/bloopy. Every link below starts there.
 
@@ -41,7 +41,7 @@ npx shadcn@latest add @bloopy/lesson-complete   # a block: a whole screen
 ```
 
 - `@bloopy/bloopy` replaces the theme. When you add single components to a project that has another shadcn theme, add `@bloopy/theme` first, or the Bloopy colors do not win.
-- To change the look, add a theme preset after the theme: `@bloopy/theme-blueberry`, `@bloopy/theme-lagoon`, `@bloopy/theme-licorice`, `@bloopy/theme-sorbet`, or `@bloopy/theme-toffee`. The theme editor at https://outlier-hq.github.io/bloopy/themes tunes the primary color, roundness, and press depth, and gives CSS to paste.
+- To change the look, add a theme preset after the theme: `@bloopy/theme-blueberry`, `@bloopy/theme-lagoon`, `@bloopy/theme-licorice`, `@bloopy/theme-sorbet`, or `@bloopy/theme-toffee`. The theme editor at https://outlier-hq.github.io/bloopy/themes tunes the primary color and roundness, and gives CSS to paste.
 - `-o` lets Bloopy replace the button that `shadcn init` made.
 - Components land in `@/components/ui`, the feedback provider in `@/lib/feedback`, and the press hook in `@/hooks/use-press`. Blocks land in `@/components`.
 - Wrap the app once in `BloopyProvider` from `@/components/ui/provider` (`@bloopy/provider`). It takes `direction`, `locale`, `messages`, `sound`, `haptics`, and the `nonce` of a Content Security Policy. Pass only what the app needs.
@@ -82,7 +82,7 @@ Walk these steps in order for each screen. `DESIGN.md` has the full tables and f
 
 ## Rules
 
-- Use role tokens, such as `bg-primary`, `text-success-ink`, and `border-border`. Never hardcode a color, a radius, or a press depth, and never use Tailwind's default palette. A theme preset and dark mode change the tokens, and a hardcoded value stays behind.
+- Use role tokens, such as `bg-primary`, `text-success-ink`, and `border-border`. Never hardcode a color, a radius, or a shadow, and never use Tailwind's default palette. A theme preset and dark mode change the tokens, and a hardcoded value stays behind.
 - Use a role, such as `success` or `destructive`, only for its meaning. Decoration uses a candy hue, such as `grape`. People learn that red means wrong, so a red avatar reads as an error.
 - Red is always `destructive`. There is no `danger` or `error` variant or tone.
 - While a button's action runs, pass `loading` to the `Button`. Do not disable it or swap its text for "Loading...": a disabled button drops keyboard focus, and new text changes its width.
@@ -95,7 +95,7 @@ Walk these steps in order for each screen. `DESIGN.md` has the full tables and f
 - To change the element a part renders, pass `render`, such as `<Card render={<a href="/lesson" />}>`. Do not wrap it in another element. A wrapper nests a link and a button, or takes the focus without the part's focus ring.
 - Reward real progress, such as a finished lesson or a goal met. Never reward a click, such as saving settings: a reward that comes for nothing teaches people that rewards mean nothing.
 - Give every icon-only control an `aria-label`, and every `Input` a `Field` with a `FieldLabel`.
-- Do not add drop shadows, gradients, or new keyframe animations. Depth comes from the solid edge, and motion from the tokens, so a theme preset and reduced motion still reach them.
+- Do not add your own shadows, shines, gradients, or new keyframe animations. Depth comes from `chunky`, `shadow-raised`, and `shadow-overlay`, and motion from the tokens, so dark mode, a theme preset, and reduced motion still reach them. Labels are semibold (600), never bolder, and keep their weight when selected.
 
 ## Check your work
 

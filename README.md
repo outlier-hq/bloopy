@@ -19,7 +19,7 @@ Bloopy is a chunky, bubbly React component library with a reward kit built in: s
 
 ## Why Bloopy
 
-- **A press you can feel.** Every button, tile, and toggle stands on a solid edge and presses in quickly when you touch it, then glides back when you let go. It works with touch, mouse, and keyboard.
+- **A press you can feel.** Every button, tile, and toggle floats on a soft shadow and shrinks a little when you touch it, then glides back when you let go. It works with touch, mouse, and keyboard.
 - **A reward kit, built in.** XP bars, streaks, achievements, level-up celebrations, and confetti are real components, not something you build yourself.
 - **Made for thumbs.** Large targets, bottom sheets, a tab bar, and safe areas by default.
 - **Right to left.** Every component mirrors for Arabic, Hebrew, Persian, and Urdu.

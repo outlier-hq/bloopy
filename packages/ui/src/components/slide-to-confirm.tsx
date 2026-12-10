@@ -148,7 +148,7 @@ export const SlideToConfirm = ({
     <BaseSlider.Root<number>
       className={cn(
         "group/slide bg-muted relative h-16 w-full rounded-full p-1.5 select-none",
-        "shadow-[inset_0_0_0_2px_var(--input),inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)]",
+        "shadow-[inset_0_0_0_2px_var(--input)]",
         // The thumb is 3.5rem wide. The fill and the thumb move by the space left beside it.
         "[--slide-thumb-w:3.5rem]",
         tones[tone],
@@ -218,7 +218,7 @@ export const SlideToConfirm = ({
           />
           <span
             className={cn(
-              "absolute inset-0 flex items-center justify-center ps-(--slide-thumb-w) pe-4 text-center font-extrabold",
+              "absolute inset-0 flex items-center justify-center ps-(--slide-thumb-w) pe-4 text-center font-semibold",
               "text-muted-foreground group-data-done/slide:ps-4 group-data-done/slide:pe-(--slide-thumb-w) group-data-done/slide:text-(--slide-ink)",
               // The words fade out over the first 40% of the track.
               "opacity-[max(0,calc(1-var(--slide)*2.5))] group-data-done/slide:opacity-100",
@@ -234,8 +234,8 @@ export const SlideToConfirm = ({
           className={cn(
             "pointer-events-auto flex h-12 w-(--slide-thumb-w) cursor-grab touch-pan-y items-center justify-center rounded-full",
             "bg-(--slide-thumb) text-(--slide-thumb-ink)",
-            // It stands on its edge, and follows the finger 1:1 while dragged.
-            "shadow-[0_var(--press-depth)_0_0_var(--slide-thumb-edge),inset_0_2px_0_0_var(--shine)] [--sink:calc(var(--press-depth)/-2)]",
+            // It floats on a soft shadow, and follows the finger 1:1 while dragged.
+            "shadow-raised",
             "data-dragging:cursor-grabbing",
             "[--slide-x:calc((100cqw-100%)*var(--slide))] rtl:[--slide-x:calc((100%-100cqw)*var(--slide))]",
             "ease-spring-soft transition-[translate] duration-(--duration-release) data-dragging:transition-none",
@@ -246,7 +246,7 @@ export const SlideToConfirm = ({
           // keeps the way back on the compositor.
           style={{
             insetInlineStart: 0,
-            translate: "var(--slide-x) calc(-50% + var(--sink))",
+            translate: "var(--slide-x) -50%",
           }}
         >
           {done && loading && <Spinner size="sm" aria-hidden="true" />}

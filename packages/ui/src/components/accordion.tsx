@@ -69,10 +69,10 @@ export const AccordionTrigger = ({
     <BaseAccordion.Header className="m-0">
       <BaseAccordion.Trigger
         className={cn(
-          "group/trigger chunky focus-ring border-border bg-card text-card-foreground relative flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border-2 px-5 py-3 text-start text-base font-extrabold select-none [--chunky-edge:var(--card-edge)]",
+          "group/trigger chunky focus-ring bg-card text-card-foreground relative flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border-2 border-transparent px-5 py-3 text-start text-base font-semibold select-none",
           "hover:bg-muted [-webkit-tap-highlight-color:transparent]",
-          "data-panel-open:bg-primary-soft data-panel-open:text-primary-ink data-panel-open:border-transparent data-panel-open:[--chunky-edge:color-mix(in_oklch,var(--primary-soft),var(--primary)_30%)] data-panel-open:[--chunky-shine:transparent]",
-          "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:border-transparent data-disabled:[--chunky-edge:var(--border)] data-disabled:[--chunky-shine:transparent]",
+          "data-panel-open:bg-primary-soft data-panel-open:text-primary-ink data-panel-open:border-transparent",
+          "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:border-transparent",
           className
         )}
         {...mergeProps(pressProps, props)}
@@ -117,7 +117,7 @@ export const AccordionPanel = ({
   >
     <div
       className={cn(
-        "text-muted-foreground px-5 pt-3 pb-2 text-base leading-relaxed font-semibold",
+        "text-muted-foreground px-5 pt-3 pb-2 text-base leading-relaxed font-medium",
         className
       )}
     >

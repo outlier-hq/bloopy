@@ -166,10 +166,9 @@ describe("rating", () => {
         ...container.querySelectorAll<HTMLElement>("[style]"),
       ].flatMap((layer) => layer.style.width || []);
 
-      // An edge and a face for each star: four full stars, then 30% of the fifth.
-      expect(widths.slice(0, 10)).toStrictEqual([
-        ...Array.from({ length: 8 }, () => "100%"),
-        "30%",
+      // Four full stars, then 30% of the fifth.
+      expect(widths.slice(0, 5)).toStrictEqual([
+        ...Array.from({ length: 4 }, () => "100%"),
         "30%",
       ]);
     });

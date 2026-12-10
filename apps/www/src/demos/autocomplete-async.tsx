@@ -118,7 +118,7 @@ export const Demo = () => {
                   <Avatar aria-hidden="true" size="sm" name={friend.name} />
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate">{friend.name}</span>
-                    <span className="text-muted-foreground truncate text-sm font-semibold">
+                    <span className="text-muted-foreground truncate text-sm font-medium">
                       @{friend.username}
                     </span>
                   </span>

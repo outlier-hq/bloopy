@@ -59,8 +59,8 @@ export const Slider = <
       {...props}
     >
       <BaseSlider.Control className="flex h-11 w-full items-center">
-        <BaseSlider.Track className="bg-muted relative h-4 w-full rounded-full shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)]">
-          <BaseSlider.Indicator className="bg-primary rounded-full shadow-[inset_0_2px_0_0_var(--shine)]" />
+        <BaseSlider.Track className="bg-muted relative h-4 w-full rounded-full">
+          <BaseSlider.Indicator className="bg-primary rounded-full" />
           {Array.from({ length: thumbs }, (_, index) => (
             <BaseSlider.Thumb
               // Thumbs have no identity other than their position.
@@ -69,7 +69,7 @@ export const Slider = <
               index={thumbs > 1 ? index : undefined}
               aria-label={thumbLabel}
               className={cn(
-                "border-primary bg-knob size-7 cursor-grab rounded-full border-[3px] shadow-[0_3px_0_0_var(--primary-edge)]",
+                "border-primary bg-knob shadow-raised size-7 cursor-grab rounded-full border-[3px]",
                 "ease-spring transition-[scale] duration-(--duration-release)",
                 "has-focus-visible:outline-ring has-focus-visible:outline-3 has-focus-visible:outline-offset-3",
                 "data-dragging:scale-115 data-dragging:cursor-grabbing"

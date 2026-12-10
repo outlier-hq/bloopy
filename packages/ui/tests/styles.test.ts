@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import { describe, expect, it } from "vite-plus/test";
@@ -93,5 +93,34 @@ describe("styles", () => {
   // such as the plus of a stepper, can zoom the page in iOS Safari.
   it("stops a double tap on a pressable surface from zooming", () => {
     expect(utility("chunky")).toMatch(/touch-action:\s*manipulation/u);
+  });
+
+  // Depth is a stack of translucent shadows, not a solid edge with a shine on top.
+  it("raises surfaces on layered shadows, without an edge or a shine", () => {
+    for (const name of ["chunky", "chunky-static"]) {
+      expect(utility(name)).toMatch(
+        /box-shadow:\s*var\(--chunky-shadow, var\(--elevation-raised\)\)/u
+      );
+    }
+
+    expect(token("elevation-raised")?.split("),").length).toBe(3);
+    expect(css).not.toMatch(/--shine:|--press-depth|--chunky-edge/u);
+  });
+
+  // Nothing appears from nothing: a pop-in starts at 95% or more.
+  it("starts the pop-in at 95%, not from zero", () => {
+    const popIn = /@keyframes pop-in \{[\s\S]*?\n\}/u.exec(css)?.[0];
+
+    expect(popIn).toMatch(/scale:\s*0\.95;/u);
+
+    const components = path.resolve(import.meta.dirname, "../src/components");
+
+    const fromZero = readdirSync(components).filter((file) =>
+      /\bscale-(?:0|50)\b/u.test(
+        readFileSync(path.join(components, file), "utf-8")
+      )
+    );
+
+    expect(fromZero).toStrictEqual([]);
   });
 });

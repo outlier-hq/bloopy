@@ -39,7 +39,7 @@ export const DialogContent = ({
         <BaseDialog.Popup
           className={cn(
             // The corner radius is the radius of the buttons inside plus the padding, so the corners nest.
-            "chunky-static border-border bg-popover text-popover-foreground relative flex w-full max-w-md flex-col gap-4 rounded-[calc(var(--radius-lg)+1.5rem)] border-2 p-6 outline-none [--chunky-depth:var(--press-depth-lg)]",
+            "chunky-static bg-popover text-popover-foreground relative flex w-full max-w-md flex-col gap-4 rounded-[calc(var(--radius-lg)+1.5rem)] border-2 border-transparent p-6 outline-none [--chunky-shadow:var(--elevation-overlay)]",
             "ease-spring transition-[scale,opacity] duration-(--duration-enter)",
             "data-starting-style:scale-[0.96] data-starting-style:opacity-0",
             "data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit)",
@@ -91,7 +91,7 @@ export const DialogDescription = ({
 }: WithClassName<ComponentProps<typeof BaseDialog.Description>>) => (
   <BaseDialog.Description
     className={cn(
-      "text-muted-foreground text-base font-semibold text-pretty",
+      "text-muted-foreground text-base font-medium text-pretty",
       className
     )}
     {...props}

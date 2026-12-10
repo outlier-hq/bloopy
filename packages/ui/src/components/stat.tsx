@@ -46,7 +46,7 @@ export type StatProps = useRender.ComponentProps<"div"> & {
   icon?: ReactNode;
   /** The color of the icon's tint. */
   tone?: StatTone;
-  /** `card` is a raised tile with an edge. `plain` has no frame, for a stat inside your own card. */
+  /** `card` is a raised tile with a soft shadow. `plain` has no frame, for a stat inside your own card. */
   variant?: "card" | "plain";
 };
 
@@ -87,7 +87,7 @@ export const Stat = ({
         className: cn(
           "flex min-w-0 flex-wrap content-start items-center gap-x-3 gap-y-2",
           variant === "card" &&
-            "border-border bg-card text-card-foreground chunky-static rounded-2xl border-2 px-4 py-3 [--chunky-depth:var(--press-depth-sm)]",
+            "bg-card text-card-foreground chunky-static rounded-2xl border-2 border-transparent px-4 py-3",
           className
         ),
       },
@@ -105,7 +105,7 @@ export const StatLabel = ({ className, render, ...props }: StatLabelProps) =>
     props: mergeProps<"dt">(
       {
         className: cn(
-          "text-muted-foreground order-2 text-sm font-bold text-pretty",
+          "text-muted-foreground order-2 text-sm font-semibold text-pretty",
           className
         ),
       },
@@ -194,7 +194,7 @@ export const StatChange = ({
           </>
         ),
         className: cn(
-          "order-3 mt-0.5 inline-flex items-center gap-1 text-sm font-extrabold tabular-nums",
+          "order-3 mt-0.5 inline-flex items-center gap-1 text-sm font-semibold tabular-nums",
           color === "success" && "text-success-ink",
           color === "destructive" && "text-destructive-ink",
           color === "neutral" && "text-muted-foreground",

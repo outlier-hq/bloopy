@@ -6,7 +6,7 @@ The reasons behind these rules are in [docs/design/foundations.md](docs/design/f
 
 ## The idea
 
-Bloopy is "UI that feels good to press". Things people press look like soft candy on a solid edge. They shrink a little when pressed, and motion is quick and does not bounce. Rewards are bright and a little silly. Everything else stays calm, so the fun parts stand out.
+Bloopy is "UI that feels good to press". Things people press float on a soft layered shadow. They shrink a little when pressed, and motion is quick and does not bounce. Rewards are bright and a little silly. Everything else stays calm, so the fun parts stand out.
 
 ## Install
 
@@ -299,20 +299,23 @@ Every role and candy hue has four shades. Pick one:
 - Keep `xp` (lemon) for XP, `streak` (tangerine) for streaks, and `heart` (cherry) for lives, so they mean the same thing on every screen.
 - Color chart series with `--chart-1` to `--chart-5`, in order, through a chart `config`. Do not color a series with a candy fill such as `--lemon`: the fills are too light to read as a mark.
 - Do not add colors. To rebrand, pick a theme preset (`theme-blueberry`, `theme-lagoon`, `theme-licorice`, `theme-sorbet`, or `theme-toffee`), or tune one in the theme editor at https://outlier-hq.github.io/bloopy/themes and paste its CSS. Change role tokens by hand only for what the editor does not cover. A new color has no `-edge`, `-soft`, or `-ink` shade, and no dark mode value.
-- Keep contrast: 4.5:1 for text, and 3:1 for the focus ring (`--ring`) and the edges of controls (`--input`). Card edges (`--border`) are decoration and may stay soft. Measure a new token pair before you use it.
+- Keep contrast: 4.5:1 for text, and 3:1 for the focus ring (`--ring`) and the edges of controls (`--input`). Lines (`--border`) are translucent decoration and may stay soft. Measure a new token pair before you use it.
 
 ## Shape and depth
 
-- Make something look pressable only if it is pressable. Things people press use `Button`, `Choice`, `TabBarItem`, or the `chunky` utility. Things people only read use `Card` or `chunky-static`, which has an edge but does not press. People press anything that looks like candy on an edge, and nothing happens.
-- Do not hardcode press depth, radii, or shadows. Use `--press-depth`, the `rounded-*` scale, and `chunky`. A theme preset changes them, and a hardcoded value does not follow.
-- Do not add drop shadows or gradients. Depth comes from the solid edge and the top shine. A soft shadow makes a surface float, so it no longer looks like it sits on its edge.
-- Keep corners round. Do not use `rounded-none` or `rounded-sm` on Bloopy surfaces. Round corners are what make Bloopy look soft and friendly, and one square card next to round ones looks like a bug.
+- Make something look pressable only if it is pressable. Things people press use `Button`, `Choice`, `TabBarItem`, or the `chunky` utility. Things people only read use `Card` or `chunky-static`, which floats on the same shadow but does not press.
+- Raise a surface with a shadow, not a border. Use `chunky`, `chunky-static`, `shadow-raised`, or, for a popup, `shadow-overlay`. A solid border is tuned to one background, and a translucent shadow sits well on any. Dark mode turns each shadow into a faint white ring by itself.
+- Keep a border where a line separates things: a divider, a table cell, the edge of a text box. Use `border-border` for it.
+- Do not hardcode radii or shadows. Use the `rounded-*` scale and the `--elevation-*` shadows. A theme preset changes them, and a hardcoded value does not follow.
+- Do not add a shine, a solid edge under a fill, or a gradient. One gradient on a screen, at most, and only when it has a job.
+- Keep corners modest. `--radius` is 10px on a 40px control. Do not make every surface `rounded-2xl`: pick the radius from the scale for its size. Use `rounded-full` only for icon buttons, switches, avatars, and pills.
 - Nest corners. A surface that holds controls has the control radius plus its padding, as `Card` and `DialogContent` do: `rounded-[calc(var(--radius-lg)+1.25rem)]` with `p-5`. Then the gap between the two curves stays even.
 
 ## Type
 
 - Use `font-display` (Fredoka) for headings and big numbers. Use the default `font-sans` (Nunito) for everything else, because Fredoka is hard to read in long text.
-- Use extra bold (800) for labels and bold for headings. Use semibold for body text.
+- Use semibold (600) for labels and headings, and medium (500) for body text. Do not use bold or extra bold: heavy labels read as generated, and fewer weights read as decided.
+- Keep a label at one weight. Show that it is selected or current with color, not weight: a bolder label gets wider and can wrap.
 - Do not use all caps, except for small eyebrow labels above a heading. All caps reads as shouting, and it is slower to read.
 - Give titles `text-balance` and descriptions `text-pretty`, so a line never ends with one lonely word.
 - Give every number that changes `tabular-nums`. In `font-display`, also wrap it in `Digits` from `@/lib/digits`. Fredoka has no tabular figures, so `tabular-nums` alone does nothing there, and the number grows and shrinks as it changes, and the text around it moves. Bloopy's own counters, such as `NumberTicker` and `Countdown`, already do this.
@@ -341,6 +344,7 @@ Some screen readers read the cells of `Digits` one by one. Where people need to 
 - Use the easing tokens: `ease-spring` for presses, toggles, and popups; `ease-spring-soft` for sheets and large surfaces; `ease-smooth` for colors and fills. None of them overshoot. Do not add bounce: it makes UI feel slow and toy-like.
 - A press scales to 0.96 with `chunky`, never lower. Lower looks exaggerated. Dense rows that people press all day, such as menu items, table rows, and command palette items, only change color.
 - Start a popup at 95% scale (97% for a tooltip), never smaller, and grow it from its trigger with `origin-(--transform-origin)`, so it looks like it came out of what people pressed.
+- Never pop anything in from `scale-0`, not even a radio dot or a check mark. Start at `scale-95` with `opacity-0`. Something that grows from nothing has no shape to follow.
 - Animate `transform` and `opacity` (`translate`, `scale`), not `width` or `height`. The browser must lay out the page again on each frame of a height change, so it stutters on phones. Height is fine only where Base UI measures it, as in `Accordion`.
 - Animate a reward when it changes, not each time it appears. A streak that is already 12 days stays still. Motion says "this just happened", so motion on every visit says nothing.
 - Do not add new keyframe animations for things Bloopy already animates.

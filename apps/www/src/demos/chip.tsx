@@ -18,7 +18,7 @@ export const Demo = () => {
 
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
-      <p id="topics-label" className="text-base font-extrabold">
+      <p id="topics-label" className="text-base font-semibold">
         What do you want to talk about?
       </p>
       <ChipGroup
@@ -32,7 +32,7 @@ export const Demo = () => {
           </Chip>
         ))}
       </ChipGroup>
-      <p className="text-muted-foreground font-semibold tabular-nums">
+      <p className="text-muted-foreground font-medium tabular-nums">
         {picked.length} picked
       </p>
     </div>

@@ -59,10 +59,10 @@ export const OtpFieldSlot = ({ className, ...props }: OtpFieldSlotProps) => {
     <BaseOTPField.Input
       className={cn(
         "border-input bg-card text-foreground font-display caret-primary h-14 w-12 min-w-0 shrink rounded-lg border-2 p-0 text-center text-2xl font-semibold",
-        "shadow-[inset_0_3px_0_0_var(--muted)] outline-none",
+        "outline-none",
         "ease-spring transition-[scale,border-color,box-shadow,background-color] duration-(--duration-release)",
-        "focus:border-primary focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)] motion-safe:focus:scale-105",
-        "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:text-destructive-ink data-invalid:focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
+        "focus:border-primary focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)] motion-safe:focus:scale-105",
+        "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:text-destructive-ink data-invalid:focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
         "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed",
         className
       )}

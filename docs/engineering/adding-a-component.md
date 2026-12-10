@@ -20,7 +20,7 @@ This guide is the complete path for a new public component. Replace `<name>` wit
 Create `packages/ui/src/components/<name>.tsx`.
 
 - Start from the Base UI primitive that fits (`@base-ui/react/<primitive>`). Do not write focus, keyboard, or ARIA behavior yourself. See [ADR-0001](decision-records/0001-build-on-base-ui-and-tailwind.md).
-- Style with Tailwind CSS and the tokens in `packages/ui/src/styles.css`. Do not hardcode colors, radii, or press depth. Add a token when you need a new value.
+- Style with Tailwind CSS and the tokens in `packages/ui/src/styles.css`. Do not hardcode colors, radii, or shadows. Add a token when you need a new value.
 - Merge class names with `cn` from `src/lib/cn.ts`, and accept a `className` prop.
 - Give pressable parts the press with `usePress` from `src/lib/use-press.ts`. Combine its props with `mergeProps` from Base UI.
 - Take every word that people read or hear from `useLocale` in `src/lib/locale.tsx`: button text, `aria-label`s, text for screen readers only, and live region messages. Add the words to `Messages`, to `enMessages`, and to every pack in `src/locales/`. A word with a number in it is a function. Keep a prop for each word, and read it as `prop ?? messages.<group>.<key>`. A test in `tests/locale.test.tsx` fails on an English default. See [ADR-0010](decision-records/0010-translate-with-a-locale-provider-and-language-packs.md).
