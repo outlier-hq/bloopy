@@ -214,6 +214,28 @@ describe(SwipeItem, () => {
     expect(content("Maya").style.getPropertyValue("--swipe-x")).toBe("0px");
   });
 
+  it("catches a row that is still springing, without a jump", () => {
+    render(<Inbox />);
+    drag(content("Maya"), -120);
+
+    // The row springs toward -160px. Catch it at -100px, on its way there.
+    const element = content("Maya");
+    element.style.translate = "-100px";
+    fireEvent.pointerDown(element, {
+      button: 0,
+      clientX: 200,
+      clientY: 100,
+      pointerId: 1,
+    });
+    fireEvent.pointerMove(element, {
+      clientX: 220,
+      clientY: 100,
+      pointerId: 1,
+    });
+
+    expect(element.style.getPropertyValue("--swipe-x")).toBe("-80px");
+  });
+
   it("ignores a vertical move, which is a scroll", () => {
     render(<Inbox />);
 
@@ -398,6 +420,35 @@ describe(PullToRefresh, () => {
     touch(element, "touchEnd", 40);
 
     expect(onRefresh).not.toHaveBeenCalled();
+  });
+
+  it("moves the content itself, not a variable that the whole list inherits", () => {
+    render(<Feed onRefresh={async () => {}} />);
+
+    const element = scroller();
+    touch(element, "touchStart", 0);
+    touch(element, "touchMove", 20);
+    touch(element, "touchMove", 60);
+
+    const moved = closest(screen.getByText("First post"), "div");
+
+    expect(moved.style.translate).toMatch(/^0px? \d/u);
+    expect(element.parentElement?.style.getPropertyValue("--pull")).toBe("");
+  });
+
+  it("catches content that is still springing back, without a jump", () => {
+    render(<Feed onRefresh={async () => {}} />);
+
+    const moved = closest(screen.getByText("First post"), "div");
+    moved.style.translate = "0 40px";
+    const element = scroller();
+    touch(element, "touchStart", 0);
+    touch(element, "touchMove", 20);
+
+    // The finger has moved 12px past the slop, so the content moves on from 40px, not from 0.
+    expect(
+      Number(moved.style.translate.split(" ")[1]?.replace("px", ""))
+    ).toBeGreaterThan(40);
   });
 
   it("does not pull when the content is scrolled down", () => {

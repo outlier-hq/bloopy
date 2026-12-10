@@ -41,6 +41,8 @@ interface Gesture {
   y: number;
   active: boolean;
   armed: boolean;
+  /** How far the finger had already pulled when the pull began, for content that was still springing back. */
+  base: number;
   /** The mouse pointer, or `undefined` for a finger. */
   pointer?: number;
 }
@@ -48,6 +50,17 @@ interface Gesture {
 /* The finger moves `distance`. The content moves less, and never past the ceiling. */
 const damp = (distance: number) =>
   ceiling * (1 - Math.exp((-stiffness * distance) / ceiling));
+
+/* How far the finger moves to pull the content `pull` down: the inverse of `damp`. */
+const undamp = (pull: number) =>
+  (-ceiling / stiffness) * Math.log(1 - Math.min(pull, ceiling - 1) / ceiling);
+
+/* How far down the content is on screen. While it springs back, this is not 0. */
+const livePull = (element: HTMLElement) => {
+  const [, y = ""] = getComputedStyle(element).translate.split(" ");
+
+  return Math.max(0, Number(/^-?[\d.]+(?=px$)/u.exec(y)?.[0] ?? 0));
+};
 
 export type PullToRefreshProps = useRender.ComponentProps<"div"> & {
   /** Loads new content. The spinner shows until the promise settles. */
@@ -95,6 +108,8 @@ export const PullToRefresh = ({
   const phaseRef = useRef<Phase>("idle");
   const root = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
+  const indicator = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const gesture = useRef<Gesture | undefined>(undefined);
   const swallowClick = useRef(false);
   const timer = useRef(0);
@@ -111,17 +126,20 @@ export const PullToRefresh = ({
     setPhase(next);
   }, []);
 
-  /* Moves the content. `animate` springs it there; otherwise it follows the finger. */
+  /*
+   * Moves the content. `animate` springs it there; otherwise it follows the finger. It writes to
+   * the indicator and the content, not the root, so a move does not restyle the whole list.
+   */
   const setPull = useCallback((pull: number, animate: boolean) => {
-    const element = root.current;
+    root.current?.toggleAttribute("data-pulling", !animate);
+    indicator.current?.style.setProperty("--pull", `${pull}px`);
+    indicator.current?.style.setProperty(
+      "--pull-progress",
+      `${Math.min(1, pull / threshold)}`
+    );
 
-    if (element) {
-      element.toggleAttribute("data-pulling", !animate);
-      element.style.setProperty("--pull", `${pull}px`);
-      element.style.setProperty(
-        "--pull-progress",
-        `${Math.min(1, pull / threshold)}`
-      );
+    if (content.current) {
+      content.current.style.translate = `0 ${pull}px`;
     }
   }, []);
 
@@ -180,7 +198,7 @@ export const PullToRefresh = ({
         return;
       }
 
-      gesture.current = { active: false, armed: false, pointer, x, y };
+      gesture.current = { active: false, armed: false, base: 0, pointer, x, y };
     },
     [disabled]
   );
@@ -213,10 +231,12 @@ export const PullToRefresh = ({
         }
 
         current.active = true;
+        // Catch content that is still springing back, so it does not jump to the top.
+        current.base = content.current ? undamp(livePull(content.current)) : 0;
         changePhase("pulling");
       }
 
-      const pull = damp(Math.max(0, dy - slop));
+      const pull = damp(current.base + Math.max(0, dy - slop));
       setPull(pull, false);
 
       const armed = pull >= threshold;
@@ -373,9 +393,10 @@ export const PullToRefresh = ({
 
             {/* The indicator. Screen readers hear the live region below instead. */}
             <div
+              ref={indicator}
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-center",
+                "pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-center [--pull-progress:0] [--pull:0px]",
                 "translate-y-[calc(var(--pull)-3.25rem)] opacity-(--pull-progress) motion-reduce:translate-y-3",
                 "ease-spring-soft transition-[translate,opacity] duration-(--duration-release) group-data-pulling/pull:transition-none",
                 "group-data-[phase=refreshing]/pull:opacity-100"
@@ -425,7 +446,10 @@ export const PullToRefresh = ({
               className="focus-ring min-h-0 flex-1 overflow-y-auto overscroll-y-contain group-data-pulling/pull:select-none focus-visible:-outline-offset-4"
               {...mouseHandlers}
             >
-              <div className="ease-spring-soft translate-y-(--pull) transition-[translate] duration-(--duration-release) group-data-pulling/pull:transition-none motion-reduce:translate-y-0">
+              <div
+                ref={content}
+                className="ease-spring-soft transition-[translate] duration-(--duration-release) group-data-pulling/pull:transition-none motion-reduce:translate-none!"
+              >
                 {children}
               </div>
             </div>
@@ -436,7 +460,7 @@ export const PullToRefresh = ({
           </>
         ),
         className: cn(
-          "group/pull relative isolate flex min-h-0 flex-col overflow-hidden [--pull-progress:0] [--pull:0px]",
+          "group/pull relative isolate flex min-h-0 flex-col overflow-hidden",
           className
         ),
       },

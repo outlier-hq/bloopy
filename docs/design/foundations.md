@@ -29,7 +29,7 @@ How this differs from Duolingo: Duolingo draws a gray border on secondary button
 - **Palette.** Seven candy hues: grape, bubblegum, tangerine, lemon, mint, sky, and cherry. Each has four values: a fill, an edge, a soft tint, and an ink for text on the tint.
 - **Roles.** `primary` is grape. `success` is mint, `warning` is lemon, `info` is sky, and `destructive` is cherry. The reward roles are `xp` (lemon), `streak` (tangerine), and `heart` (cherry, for lives).
 - **Text on fills.** White text sits only on the deep fills, at 4.5:1 or more: grape 4.7:1 and cherry 4.5:1 in light mode, grape 4.8:1 and cherry 4.9:1 in dark mode. The bright fills (mint, lemon, sky, tangerine, bubblegum) use dark ink text, at 7:1 or more. Measured with WCAG 2 contrast on 2026-12-09.
-- **Edges of controls.** The focus ring (`--ring`) is solid and has at least 3:1 contrast with every surface: 3.6:1 in light mode and 5.1:1 in dark mode. The edge of a text box, checkbox, radio, or switch that is off (`--input`) has 3:1 or more, so people can see where to type and tap. Card edges (`--border`) are decoration and stay soft.
+- **Edges of controls.** The focus ring (`--ring`) is solid and has at least 3:1 contrast with every surface: 3.6:1 in light mode and 5.1:1 in dark mode. The edge of a text box, checkbox, radio, or switch that is off (`--input`) has 3:1 or more, so people can see where to type and tap. Card edges (`--border`) are decoration and stay soft. A progress fill has a 2px outline in its ink color (`--success-ink`, and so on), with 3:1 or more on the track: a bright fill alone is too close to it.
 - **Chart series.** `--chart-1` to `--chart-5` color the series of a chart, in this order: grape, sky, mint, tangerine, and bubblegum. They are deeper than the candy fills, so each mark has 3:1 or more on the background and the card in light and dark mode (WCAG 1.4.11). The order keeps neighbors apart for people with color blindness. It was checked with a color-vision simulation (Machado 2009) on 2026-12-09. Each preset sets its own five, led by its primary color, and keeps the same rules.
 - **Color space.** All values are OKLCH, so lightness steps are even across hues.
 - **Names.** The surface and role names match shadcn/ui (`background`, `primary`, `card`, `muted`, `border`, `ring`, and others). Other shadcn components pick up the Bloopy look when Bloopy is installed. Bloopy adds `-edge`, `-soft`, and `-ink` names.
@@ -62,7 +62,9 @@ How this differs from Duolingo: Duolingo draws a gray border on secondary button
 | `--spring-soft` | `linear()` spring, about 3% overshoot | Overlays and large surfaces |
 | `--smooth` | `cubic-bezier(0.22, 1, 0.36, 1)` | Things that must not bounce |
 
-With `prefers-reduced-motion: reduce`, the springs become a plain ease-out, enter and exit animations are instant (sheets and progress fills too), and confetti does not play. The press still changes the edge, because that is feedback and not decoration.
+Colors and opacity ease out. They never spring, so a hover or a switch to dark mode does not overshoot. `chunky` springs only its movement and its edge.
+
+With `prefers-reduced-motion: reduce`, the springs become a plain ease-out, enter and exit animations are instant (sheets, toasts, and progress fills too), and confetti does not play. The press still changes the edge, because that is feedback and not decoration.
 
 The focus ring shows at once, without a transition. `focus-ring` must not set `transition-property`, because buttons also use `chunky`, and the last `transition-property` wins: the press would stop animating. A test in `packages/ui/tests/styles.test.ts` checks this.
 

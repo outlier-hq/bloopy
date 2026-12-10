@@ -9,13 +9,13 @@ import { useFeedback } from "../lib/feedback.tsx";
 import type { FeedbackCue } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 
-export type ToastType =
-  | "default"
+export type ToastTone =
+  | "primary"
   | "success"
   | "warning"
   | "destructive"
   | "info"
-  | "reward";
+  | "xp";
 
 interface ToastData {
   /** Replaces the default icon in the bubble. */
@@ -25,7 +25,8 @@ interface ToastData {
 export interface ToastOptions {
   title: ReactNode;
   description?: ReactNode;
-  type?: ToastType;
+  /** The icon and its color. `success`, `destructive`, and `xp` also play a cue. */
+  tone?: ToastTone;
   icon?: ReactNode;
   /** Milliseconds before the toast closes. `0` keeps it open. */
   timeout?: number;
@@ -34,8 +35,8 @@ export interface ToastOptions {
 const manager = BaseToast.createToastManager();
 
 /** Shows a toast. Render one `<Toaster />` near the root of the app first. */
-export const toast = ({ icon, ...options }: ToastOptions) =>
-  manager.add<ToastData>({ ...options, data: { icon } });
+export const toast = ({ icon, tone, ...options }: ToastOptions) =>
+  manager.add<ToastData>({ ...options, data: { icon }, type: tone });
 
 /** Closes one toast by its ID, or every toast without one. */
 export const dismissToast = (id?: string) => {
@@ -43,10 +44,10 @@ export const dismissToast = (id?: string) => {
 };
 
 const styles: Record<
-  ToastType,
+  ToastTone,
   { bubble: string; cue?: FeedbackCue; icon: ReactNode }
 > = {
-  default: {
+  primary: {
     bubble: "bg-primary text-primary-foreground",
     icon: <path d="M12 7v6m0 4h.01" />,
   },
@@ -59,7 +60,7 @@ const styles: Record<
     bubble: "bg-info text-info-foreground",
     icon: <path d="M12 11v6m0-10h.01" />,
   },
-  reward: {
+  xp: {
     bubble: "bg-xp text-xp-foreground",
     cue: "reward",
     icon: (
@@ -80,7 +81,7 @@ const styles: Record<
   },
 };
 
-const isToastType = (type: string | undefined): type is ToastType =>
+const isToastTone = (type: string | undefined): type is ToastTone =>
   type !== undefined && Object.hasOwn(styles, type);
 
 const ToastItem = ({
@@ -90,8 +91,8 @@ const ToastItem = ({
 }) => {
   const { play } = useFeedback();
   const { messages } = useLocale();
-  const type = isToastType(item.type) ? item.type : "default";
-  const style = styles[type];
+  const tone = isToastTone(item.type) ? item.type : "primary";
+  const style = styles[tone];
 
   useEffect(() => {
     if (style.cue !== undefined) {
@@ -110,6 +111,8 @@ const ToastItem = ({
         "[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+(var(--toast-index)*var(--peek))+(var(--shrink)*var(--height))))_scale(var(--scale))]",
         "data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]",
         "[transition:transform_var(--duration-release)_var(--spring-soft),opacity_200ms,height_150ms]",
+        // With reduced motion, a toast appears in place instead of sliding in.
+        "motion-reduce:[transition:transform_var(--duration-enter),opacity_var(--duration-enter),height_var(--duration-enter)]",
         // Leaving is quicker and calmer than arriving.
         "data-ending-style:[transition:transform_var(--duration-exit)_var(--smooth),opacity_var(--duration-exit),height_150ms]",
         "data-limited:opacity-0 data-starting-style:[transform:translateY(-150%)_scale(0.9)]",

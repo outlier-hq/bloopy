@@ -76,7 +76,7 @@ export interface CoachMarksProps {
   /** Called when the person presses Done on the last step, but not when they skip. */
   onComplete?: () => void;
   /** Called when the step changes, with its index from 0. */
-  onStepChange?: (step: number) => void;
+  onIndexChange?: (index: number) => void;
   nextLabel?: string;
   backLabel?: string;
   skipLabel?: string;
@@ -94,7 +94,7 @@ export const CoachMarks = ({
   open,
   onOpenChange,
   onComplete,
-  onStepChange,
+  onIndexChange,
   nextLabel: nextLabelProp,
   backLabel: backLabelProp,
   skipLabel: skipLabelProp,
@@ -178,7 +178,7 @@ export const CoachMarks = ({
 
   const goTo = (next: number) => {
     setStep(next);
-    onStepChange?.(next);
+    onIndexChange?.(next);
   };
 
   if (current === undefined) {

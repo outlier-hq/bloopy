@@ -569,7 +569,9 @@
   transition-property:
     translate, scale, box-shadow, background-color, color, opacity;
   transition-duration: var(--duration-release);
-  transition-timing-function: var(--spring);
+  /* The release springs. Colors and opacity only ease, so a hover or a theme change never overshoots. */
+  transition-timing-function:
+    var(--spring), var(--spring), var(--spring), ease-out, ease-out, ease-out;
 
   &:is([data-pressed], :active):not(
       [data-disabled],

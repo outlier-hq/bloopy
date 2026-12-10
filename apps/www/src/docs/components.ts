@@ -2361,8 +2361,8 @@ const docs = {
               "Called when the person presses Done on the last step, but not when they skip.",
           },
           {
-            name: "onStepChange",
-            type: "(step: number) => void",
+            name: "onIndexChange",
+            type: "(index: number) => void",
             description: "Called when the step changes, with its index from 0.",
           },
           {
@@ -6953,7 +6953,7 @@ const docs = {
     item: "poll",
     lede: "A question people vote on with one tap. Then each option becomes a bar that fills to its share with a spring, with the percentage, the count, and a check on their own vote.",
     notes: [
-      "Your app owns the counts. Pass them as `results`, keyed by each option's `value`. In `onVote`, add the vote to `results` and send it to your server.",
+      "Your app owns the counts. Pass them as `results`, keyed by each option's `value`. In `onValueChange`, add the vote to `results` and send it to your server.",
       "One tap votes, so there is no Submit button. Use it for quick, low-stakes questions. For a quiz answer, use `ChoiceGroup` and a Check button.",
       "Pass `value` when the person voted before, so the poll opens on the results. Pass `revealed` to show the results without a vote, such as after the poll closes.",
       "The percentages are whole numbers that add up to 100. The bars fill when the results appear, and move when `results` change.",
@@ -6988,7 +6988,7 @@ const docs = {
               "The vote at the start, when the poll controls itself.",
           },
           {
-            name: "onVote",
+            name: "onValueChange",
             type: "(value: string) => void",
             description:
               "Called when the person votes. Add the vote to `results` here.",
@@ -9957,10 +9957,10 @@ const docs = {
   toast: {
     demos: ["toast"],
     item: "toast",
-    lede: "A message that pops up at the top, then goes away. It plays a cue that matches its type.",
+    lede: "A message that pops up at the top, then goes away. It plays a cue that matches its tone.",
     notes: [
       "Render one `<Toaster />` near the root of the app. Then call `toast()` from anywhere.",
-      "Types: default, success, error, info, and reward.",
+      "Tones: primary, success, warning, destructive, info, and xp.",
       "Swipe a toast up to close it.",
     ],
     api: [
@@ -9998,11 +9998,11 @@ const docs = {
             description: "A line under the title.",
           },
           {
-            name: "type",
-            type: '"default" | "success" | "warning" | "destructive" | "info" | "reward"',
-            default: '"default"',
+            name: "tone",
+            type: '"primary" | "success" | "warning" | "destructive" | "info" | "xp"',
+            default: '"primary"',
             description:
-              "The icon and its color. `success`, `destructive`, and `reward` also play a cue.",
+              "The icon and its color. `success`, `destructive`, and `xp` also play a cue.",
           },
           {
             name: "icon",

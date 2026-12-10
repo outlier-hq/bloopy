@@ -60,7 +60,7 @@ Use the table in `DESIGN.md`. The choices that agents get wrong most:
 - A password is a `PasswordInput`, and a search is a `SearchInput`. A form that submits is a `Form` with a named `Field` for each control, and server errors go in its `errors`.
 - XP is an `XpBar`, a daily goal is a `ProgressRing`, and task progress is a `Progress`.
 - A quiz timer is a `Countdown`: your app lowers its `value` each second. A rating is a `Rating`, and an average is a `Rating` with `readOnly`.
-- A big win is a `Celebration`. A small one is a reward `toast()`.
+- A big win is a `Celebration`. A small one is a `toast()` with `tone: "xp"`.
 - After "Check" in a lesson, show `AnswerFeedback` in place of the button. It plays the cue and moves focus, so do not do either yourself. A message that stays on a screen is an `Alert`, not a `toast()`.
 - An amount in a range, such as storage, is a `Meter`, not a `Progress`. One "Show more" section is a `Collapsible`; a set of sections is an `Accordion`.
 - A nested outline, such as units and lessons or a file list, is a `TreeView`. It is a list of disclosures, not an ARIA tree, so do not add `role="tree"` or arrow keys. Rendered Markdown goes in `Prose`, and its headings feed a `TableOfContents` through `useHeadings`.

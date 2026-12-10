@@ -419,7 +419,7 @@ export { Toaster, dismissToast, toast } from "./components/toast.tsx";
 
 export type {
   ToastOptions,
-  ToastType,
+  ToastTone,
   ToasterProps,
 } from "./components/toast.tsx";
 

@@ -139,7 +139,7 @@ describe("surfaces and overlays", () => {
     render(<Toaster />);
 
     act(() => {
-      toast({ title: "Correct!", type: "success" });
+      toast({ title: "Correct!", tone: "success" });
     });
 
     await expect(screen.findByText("Correct!")).resolves.toBeTruthy();
@@ -149,8 +149,8 @@ describe("surfaces and overlays", () => {
     render(<Toaster />);
 
     act(() => {
-      toast({ title: "Low on hearts", type: "warning" });
-      toast({ title: "Wrong answer", type: "destructive" });
+      toast({ title: "Low on hearts", tone: "warning" });
+      toast({ title: "Wrong answer", tone: "destructive" });
     });
 
     await expect(screen.findByText("Low on hearts")).resolves.toBeTruthy();

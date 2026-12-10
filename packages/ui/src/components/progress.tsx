@@ -6,13 +6,14 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
 
+/* Each fill has an outline in its ink color. A bright fill alone is too close to the track (WCAG 1.4.11). */
 const tones = {
-  primary: "bg-primary",
-  success: "bg-success",
-  warning: "bg-warning",
-  info: "bg-info",
-  xp: "bg-xp",
-  streak: "bg-streak",
+  primary: "bg-primary [--progress-ink:var(--primary-ink)]",
+  success: "bg-success [--progress-ink:var(--success-ink)]",
+  warning: "bg-warning [--progress-ink:var(--warning-ink)]",
+  info: "bg-info [--progress-ink:var(--info-ink)]",
+  xp: "bg-xp [--progress-ink:var(--xp-ink)]",
+  streak: "bg-streak [--progress-ink:var(--streak-ink)]",
 } as const;
 
 export type ProgressTone = keyof typeof tones;
@@ -81,7 +82,7 @@ export const Progress = ({
         <div
           aria-hidden="true"
           className={cn(
-            "absolute inset-y-0 -left-8 w-[calc(100%+2rem)] rounded-full",
+            "absolute inset-y-0 -left-8 w-[calc(100%+2rem)] rounded-full shadow-[inset_0_0_0_2px_var(--progress-ink)]",
             "ease-spring-soft transition-[translate] duration-(--duration-fill)",
             "after:bg-shine after:absolute after:inset-x-2 after:top-[3px] after:h-1 after:rounded-full after:content-['']",
             tones[tone]

@@ -105,7 +105,7 @@ export const XpBar = ({
           */}
                 <div
                   aria-hidden="true"
-                  className="bg-xp ease-spring-soft after:bg-shine absolute inset-y-0 -left-8 w-[calc(100%+2rem)] overflow-hidden rounded-full shadow-[inset_0_-3px_0_0_var(--xp-edge)] transition-[translate] duration-(--duration-fill) after:absolute after:inset-x-2 after:top-[3px] after:h-1.5 after:rounded-full after:content-['']"
+                  className="bg-xp ease-spring-soft after:bg-shine absolute inset-y-0 -left-8 w-[calc(100%+2rem)] overflow-hidden rounded-full shadow-[inset_0_0_0_2px_var(--xp-ink),inset_0_-3px_0_0_var(--xp-edge)] transition-[translate] duration-(--duration-fill) after:absolute after:inset-x-2 after:top-[3px] after:h-1.5 after:rounded-full after:content-['']"
                   style={{ translate: `calc((100% - 2rem) * ${filled - 1}) 0` }}
                 >
                   {gain === undefined ? null : (
