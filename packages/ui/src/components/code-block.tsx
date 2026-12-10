@@ -11,6 +11,7 @@ import type {
 } from "shiki/core";
 
 import { cn } from "../lib/cn.ts";
+import { showCutOffText } from "../lib/cut-off-text.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
 import { CopyButton } from "./copy-button.tsx";
 import type { CopyButtonProps } from "./copy-button.tsx";
@@ -325,7 +326,7 @@ export const CodeBlockHeader = ({
 
 export type CodeBlockTitleProps = useRender.ComponentProps<"span">;
 
-/** The name of the code, such as a file name. A long name ends with an ellipsis. */
+/** The name of the code, such as a file name. A long name ends with an ellipsis, and shows in full on hover. */
 export const CodeBlockTitle = ({
   className,
   render,
@@ -339,6 +340,7 @@ export const CodeBlockTitle = ({
           "min-w-0 truncate font-mono text-sm font-bold [&_svg]:inline-block [&_svg]:size-4 [&_svg]:align-[-0.125em]",
           className
         ),
+        onPointerEnter: showCutOffText,
       },
       props
     ),

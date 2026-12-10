@@ -209,6 +209,8 @@ export const contrastPairs: Pair[] = [
     on: "muted",
     text: `${role}-ink`,
   })),
+  // The knob of a switch that is on shows its state on the primary track (WCAG 1.4.11).
+  { min: 3, on: "primary", text: "knob-on" },
   // Chart marks are graphics that people need to read, so they need 3:1 too.
   ...["background", "card"].flatMap((on) =>
     [1, 2, 3, 4, 5].map((series) => ({ min: 3, on, text: `chart-${series}` }))
@@ -224,17 +226,3 @@ export const apcaPairs: Pair[] = ["background", "card", "muted"].map((on) => ({
   on,
   text: "muted-foreground",
 }));
-
-/**
- * Pairs where one of the two is enough. A checked `Switch` shows its state with its knob, which
- * sits at the end of the track, or with its track, which fills with the primary color. In dark
- * mode a primary color that also carries white text is too dark for 3:1 on the card, so there
- * the knob on the track carries the state. In Licorice the knob and the light track are close,
- * so there the track on the card carries it.
- */
-export const eitherPairs: [Pair, Pair][] = [
-  [
-    { min: 3, on: "primary", text: "knob" },
-    { min: 3, on: "card", text: "primary" },
-  ],
-];

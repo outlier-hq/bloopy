@@ -5,6 +5,7 @@ import { useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { showCutOffText } from "../lib/cut-off-text.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { useSheetQuery } from "../lib/use-sheet-query.ts";
@@ -281,6 +282,7 @@ const TimePickerTrigger = ({
           "min-w-0 flex-1 truncate tabular-nums",
           timeString === "" && "text-muted-foreground"
         )}
+        onPointerEnter={showCutOffText}
       >
         {label}
       </span>

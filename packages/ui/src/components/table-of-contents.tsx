@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { MouseEvent, RefObject } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { showCutOffText } from "../lib/cut-off-text.ts";
 import { useLocale } from "../lib/locale.tsx";
 import {
   Collapsible,
@@ -358,6 +359,7 @@ export const TableOfContents = ({
                       <span
                         aria-hidden="true"
                         className="text-muted-foreground min-w-0 truncate text-sm font-bold"
+                        onPointerEnter={showCutOffText}
                       >
                         {current}
                       </span>
