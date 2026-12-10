@@ -11,6 +11,7 @@ import {
   ProgressRing,
   StreakCounter,
 } from "../src/index.ts";
+import { writeDigits } from "../src/lib/digits.tsx";
 
 /* The text of each digit cell, in order. */
 const cells = (container: HTMLElement) =>
@@ -48,6 +49,17 @@ describe(Digits, () => {
     const { container } = render(<Digits>١٢</Digits>);
 
     expect(cells(container)).toStrictEqual(["١", "٢"]);
+  });
+
+  it("writes the same cells without React, for a number that changes on each frame", () => {
+    for (const text of ["1,000", "1:05", "50%", "١٢", "-3.5"]) {
+      const { container } = render(<Digits>{text}</Digits>);
+      const written = document.createElement("span");
+      writeDigits(written, text);
+
+      expect(written.innerHTML).toBe(container.innerHTML);
+      cleanup();
+    }
   });
 
   it("passes other nodes through", () => {

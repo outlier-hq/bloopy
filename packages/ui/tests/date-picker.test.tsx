@@ -56,6 +56,23 @@ const Rtl = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
+/* A calendar that opens with December 14 selected. */
+const PickerWithValue = () => {
+  const [selected, setSelected] = useState<Date | undefined>(
+    new Date(2026, 11, 14)
+  );
+
+  return (
+    <Calendar
+      mode="single"
+      today={today}
+      defaultMonth={today}
+      selected={selected}
+      onSelect={setSelected}
+    />
+  );
+};
+
 describe("calendar", () => {
   afterEach(() => {
     cleanup();
@@ -119,6 +136,19 @@ describe("calendar", () => {
     expect(
       screen.getByRole("gridcell", { name: "14" }).getAttribute("aria-selected")
     ).toBe("true");
+  });
+
+  it("pops a day when someone picks it, not when the calendar opens with a value", async () => {
+    render(<PickerWithValue />);
+
+    // The day from the first value is selected, and still.
+    expect(day(/December 14,/u).className).toContain("bg-primary");
+    expect(day(/December 14,/u).className).not.toContain("animate-pop-in");
+
+    await userEvent.click(day(/December 20,/u));
+
+    expect(day(/December 20,/u).className).toContain("animate-pop-in");
+    expect(day(/December 14,/u).className).not.toContain("animate-pop-in");
   });
 
   it("moves to the next day with the left arrow key, right to left", async () => {

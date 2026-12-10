@@ -66,6 +66,12 @@ How this differs from Duolingo: Duolingo draws a gray border on secondary button
 
 Colors and opacity ease out. They never spring, so a hover or a switch to dark mode does not overshoot. `chunky` springs only its movement and its edge.
 
+A flat control that tints and squishes, such as a menu item, a row, or a close button, uses `transition-spring`. Like `chunky`, it springs movement and the edge, and eases colors and opacity with `--smooth`. The press itself takes `--duration-press` with ease-out.
+
+Every overlay leaves with `--smooth` over `--duration-exit`. A sheet's backdrop fades over `--duration-sheet`, as long as the sheet takes to slide up. The command palette only fades, over `--duration-exit`, because people open it from the keyboard many times a day.
+
+Something that pops, such as a selected day or a new chip, pops when someone changes it, not when it first appears.
+
 With `prefers-reduced-motion: reduce`, the springs become a plain ease-out, enter and exit animations are instant (sheets, toasts, and progress fills too), and confetti does not play. The press still changes the edge, because that is feedback and not decoration.
 
 The focus ring shows at once, without a transition. `focus-ring` must not set `transition-property`, because buttons also use `chunky`, and the last `transition-property` wins: the press would stop animating. A test in `packages/ui/tests/styles.test.ts` checks this.

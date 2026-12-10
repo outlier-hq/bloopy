@@ -6,6 +6,9 @@ import type { ReactNode } from "react";
  */
 const digit = /\p{Nd}/u;
 
+/* The cell of one digit: as wide as the font's zero. */
+const cell = "inline-block w-[1ch] text-center";
+
 export interface DigitsProps {
   /** The number or text to show. A string or a number is split into cells. */
   children?: ReactNode;
@@ -35,7 +38,7 @@ export const Digits = ({ children }: DigitsProps): ReactNode => {
         digit.test(character) ? (
           // A cell has no identity other than its position.
           // oxlint-disable-next-line react/no-array-index-key
-          <span key={index} className="inline-block w-[1ch] text-center">
+          <span key={index} className={cell}>
             {character}
           </span>
         ) : (
@@ -44,4 +47,27 @@ export const Digits = ({ children }: DigitsProps): ReactNode => {
       )}
     </span>
   );
+};
+
+/**
+ * Writes `text` into `element` as `Digits` renders it, without React. Use it for a number that
+ * changes on every animation frame, where a React render per frame costs too much. Write only
+ * into an element that React renders without children.
+ */
+export const writeDigits = (element: HTMLElement, text: string) => {
+  const line = element.ownerDocument.createElement("span");
+  line.dir = "ltr";
+
+  for (const character of text) {
+    if (digit.test(character)) {
+      const box = element.ownerDocument.createElement("span");
+      box.className = cell;
+      box.textContent = character;
+      line.append(box);
+    } else {
+      line.append(character);
+    }
+  }
+
+  element.replaceChildren(line);
 };

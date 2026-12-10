@@ -94,7 +94,7 @@ export const ResizableHandle = ({
           "group-aria-[orientation=vertical]/handle:h-11 group-aria-[orientation=vertical]/handle:w-6 group-aria-[orientation=vertical]/handle:flex-col",
           "group-aria-[orientation=horizontal]/handle:h-6 group-aria-[orientation=horizontal]/handle:w-11",
           // It springs back when let go, and sinks onto its edge and grows a little while dragged.
-          "ease-spring transition-[translate,scale,box-shadow,border-color] duration-(--duration-release)",
+          "transition-spring",
           "group-data-[separator=hover]/handle:border-primary",
           "group-data-[separator=active]/handle:border-primary group-data-[separator=active]/handle:translate-y-(--press-depth-sm) group-data-[separator=active]/handle:scale-110 group-data-[separator=active]/handle:shadow-none",
           "group-data-[separator=active]/handle:duration-(--duration-press) group-data-[separator=active]/handle:ease-out"

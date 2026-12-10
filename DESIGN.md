@@ -337,6 +337,7 @@ Some screen readers read the cells of `Digits` one by one. Where people need to 
 ## Motion
 
 - Use the motion tokens: `ease-spring` for presses, toggles, and rewards; `ease-spring-soft` for overlays; `ease-smooth` for things that must not bounce. Bloopy bounces on purpose, but a large overlay that bounces 20% feels sick.
+- Do not spring a color. Give a flat control that tints and squishes, such as a custom row, `transition-spring`: it springs the squish and eases the colors. A spring overshoots, so a sprung color flashes past its target and back.
 - Use the duration tokens (`--duration-enter`, `--duration-exit`, `--duration-sheet`, `--duration-fill`, and others), not fixed milliseconds, so reduced motion can shorten them.
 - Start an overlay at 90% scale, not smaller, and let it leave faster than it came. People wait for what arrives, not for what leaves.
 - Animate `transform` and `opacity` (`translate`, `scale`), not `width` or `height`. The browser must lay out the page again on each frame of a height change, so it stutters on phones. Height is fine only where Base UI measures it, as in `Accordion`.

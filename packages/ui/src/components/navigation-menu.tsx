@@ -56,7 +56,7 @@ export const NavigationMenu = ({
             // Base UI measures each panel, so the size may animate between them.
             "ease-spring-soft transition-[scale,opacity,width,height] duration-(--duration-enter)",
             "data-starting-style:scale-90 data-starting-style:opacity-0",
-            "data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-ending-style:ease-out"
+            "data-ending-style:ease-smooth data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit)"
           )}
         >
           <BaseNavigationMenu.Viewport className="relative size-full overflow-hidden rounded-[calc(var(--radius-lg)+0.375rem)]" />
@@ -91,7 +91,7 @@ export const NavigationMenuItem = BaseNavigationMenu.Item;
 /* The look of a trigger, and of a link in the row. */
 const triggerStyles = cn(
   "focus-ring relative flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-base font-extrabold whitespace-nowrap no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
-  "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
+  "transition-spring",
   "hover:bg-muted data-popup-open:bg-primary-soft data-popup-open:text-primary-ink data-active:text-primary-ink",
   "data-held:scale-[0.95] data-held:duration-(--duration-press) data-held:ease-out",
   "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60"
@@ -171,7 +171,7 @@ const linkVariants = {
   default: cn(
     "focus-ring relative flex w-full min-w-0 cursor-pointer flex-col gap-0.5 rounded-lg p-3 text-start no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
     "text-foreground [&>span+span]:text-muted-foreground text-base font-extrabold [&>span+span]:text-sm [&>span+span]:font-semibold [&>span+span]:text-pretty",
-    "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
+    "transition-spring",
     "hover:bg-muted data-active:bg-primary-soft data-active:text-primary-ink",
     "data-held:scale-[0.98] data-held:duration-(--duration-press) data-held:ease-out"
   ),

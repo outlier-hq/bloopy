@@ -64,7 +64,7 @@ export const MenubarTrigger = ({
       className={cn(
         "focus-ring relative flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3 text-base font-extrabold whitespace-nowrap select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
         "[&_svg]:size-[1.15em] [&_svg]:shrink-0",
-        "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
+        "transition-spring",
         "hover:bg-muted data-popup-open:bg-primary-soft data-popup-open:text-primary-ink",
         "data-held:scale-[0.95] data-held:duration-(--duration-press) data-held:ease-out",
         "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60 data-disabled:hover:bg-transparent",

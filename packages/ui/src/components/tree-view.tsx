@@ -42,7 +42,7 @@ const rowStyles = cn(
   "focus-ring relative flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2 text-start text-base font-bold no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
   "[&_svg]:size-5 [&_svg]:shrink-0",
   "text-foreground hover:bg-muted",
-  "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
+  "transition-spring",
   "data-pressed:scale-[0.98] data-pressed:duration-(--duration-press) data-pressed:ease-out",
   "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60 data-disabled:hover:bg-transparent"
 );

@@ -590,6 +590,22 @@
   }
 }
 
+/*
+ * The release for a flat control that tints and squishes, such as a menu item, a row, or a dot.
+ * Movement and the edge spring. Colors and opacity ease out quickly, so a hover or an arrow-key
+ * highlight never overshoots. For the press, add `data-pressed:duration-(--duration-press)
+ * data-pressed:ease-out`. A variant's duration or easing replaces the whole list.
+ */
+@utility transition-spring {
+  transition-property:
+    translate, scale, rotate, box-shadow, background-color, color, border-color,
+    opacity;
+  transition-duration: var(--duration-release);
+  transition-timing-function:
+    var(--spring), var(--spring), var(--spring), var(--spring), var(--smooth),
+    var(--smooth), var(--smooth), var(--smooth);
+}
+
 /* A raised surface that does not press, such as a card. */
 @utility chunky-static {
   box-shadow:
