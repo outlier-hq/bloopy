@@ -91,7 +91,7 @@ Not in v0.5: a full swipe that runs the outermost action, as in some mail apps. 
 
 ## Slider
 
-This section describes option D of [ADR-0012](../engineering/decision-records/0012-let-the-page-scroll-over-a-slider.md). The ADR is still `proposed`, so this behavior is a prototype until the founder approves it.
+[ADR-0012](../engineering/decision-records/0012-let-the-page-scroll-over-a-slider.md) records why a slider works this way.
 
 | Topic | Decision |
 | --- | --- |
