@@ -27,6 +27,7 @@ import type { FeedbackCue } from "@/lib/feedback";
 import { CodeBlock, installCommand } from "../components/code-block.tsx";
 import { DemoFrame } from "../components/demo-frame.tsx";
 import { Code, H2, Inline, List, P } from "../components/prose.tsx";
+import { guideLedes } from "../docs/pages.ts";
 import { languages } from "../lib/languages.ts";
 import { Link } from "../lib/router.tsx";
 import { useSettings } from "../lib/settings.tsx";
@@ -587,13 +588,15 @@ const SafeAreas = () => (
     <P>
       Let the page fill the whole screen with <Code>viewport-fit=cover</Code> in
       the viewport meta tag. Without it, the browser keeps the page out of the
-      safe areas, and every inset is 0.
+      safe areas, and every inset is 0. Add{" "}
+      <Code>interactive-widget=resizes-content</Code> too, so the Android
+      keyboard pushes a bottom <Code>Sheet</Code> up instead of covering it.
     </P>
     <CodeBlock
       language="html"
       code={`<meta
   name="viewport"
-  content="width=device-width, initial-scale=1, viewport-fit=cover"
+  content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
 />`}
     />
     <P>
@@ -1279,54 +1282,54 @@ const LintRules = () => (
 const guidePages = {
   forms: {
     body: Forms,
-    lede: "Build forms that check their fields and show server errors, with Bloopy alone or with React Hook Form or TanStack Form.",
+    lede: guideLedes.forms,
     title: "Forms",
   },
   "lint-rules": {
     body: LintRules,
-    lede: "Lint rules that catch the mistakes agents and people make with Bloopy, and tell them the fix.",
+    lede: guideLedes["lint-rules"],
     title: "Lint rules",
   },
   "for-agents": {
     body: ForAgents,
-    lede: "Everything an AI agent needs to build with Bloopy and keep the style right.",
+    lede: guideLedes["for-agents"],
     title: "For AI agents",
   },
   translate: {
     body: Translate,
-    lede: "Show every component's words in your people's language, with a provider and a language pack.",
+    lede: guideLedes.translate,
     title: "Translate Bloopy",
   },
   "right-to-left": {
     body: RightToLeft,
-    lede: "Mirror every component for languages that read right to left.",
+    lede: guideLedes["right-to-left"],
     title: "Right to left",
   },
   "safe-areas": {
     body: SafeAreas,
-    lede: "Keep content clear of the notch, the rounded corners, and the home indicator on a phone.",
+    lede: guideLedes["safe-areas"],
     title: "Safe areas",
   },
   principles: {
     body: Principles,
-    lede: "The interface guidelines Bloopy follows, and the design engineers we learned them from.",
+    lede: guideLedes.principles,
     title: "Principles",
   },
   "getting-started": {
     body: GettingStarted,
-    lede: "Add Bloopy to a React app with the shadcn CLI in two commands.",
+    lede: guideLedes["getting-started"],
     title: "Getting started",
   },
   "sound-and-haptics": {
     body: SoundAndHaptics,
-    lede: "Optional sound effects and vibration that make each press feel real.",
+    lede: guideLedes["sound-and-haptics"],
     title: "Sound and haptics",
   },
   theme: {
     body: Theme,
-    lede: "Bloopy's look comes from a small set of CSS variables. Change them to make it yours.",
+    lede: guideLedes.theme,
     title: "Theme",
   },
-} satisfies Record<string, Guide>;
+} satisfies Record<keyof typeof guideLedes, Guide>;
 
 export const guides = new Map<string, Guide>(Object.entries(guidePages));

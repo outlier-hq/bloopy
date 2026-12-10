@@ -31,7 +31,9 @@ import {
   StarIcon,
 } from "../components/icons.tsx";
 import { PhoneFrame } from "../components/phone-frame.tsx";
+import { Code } from "../components/prose.tsx";
 import { QuizApp } from "../demo-app/quiz-app.tsx";
+import { docGroups } from "../docs/nav.ts";
 import { Link } from "../lib/router.tsx";
 import { useSettings } from "../lib/settings.tsx";
 
@@ -254,188 +256,219 @@ const Gallery = () => {
 
 const Section = ({
   id,
-  eyebrow,
   title,
   lede,
+  action,
   children,
 }: {
   id?: string;
-  eyebrow: string;
   title: string;
-  lede: string;
+  lede?: string;
+  /** A link that sits next to the title on a wide screen, and under it on a phone. */
+  action?: ReactNode;
   children: ReactNode;
 }) => (
   <section
     id={id}
     className="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-8 px-4 py-16 sm:py-24"
   >
-    <header className="flex max-w-2xl flex-col gap-3">
-      <p className="text-primary-ink text-sm font-extrabold tracking-wider uppercase">
-        {eyebrow}
-      </p>
-      <h2 className="font-display text-3xl font-semibold text-balance sm:text-4xl">
-        {title}
-      </h2>
-      <p className="text-muted-foreground text-lg font-semibold text-pretty">
-        {lede}
-      </p>
+    <header className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+      <div className="flex max-w-2xl flex-col gap-3">
+        <h2 className="font-display text-3xl font-semibold text-balance sm:text-4xl">
+          {title}
+        </h2>
+        {lede === undefined ? null : (
+          <p className="text-muted-foreground text-lg font-semibold text-pretty">
+            {lede}
+          </p>
+        )}
+      </div>
+      {action}
     </header>
     {children}
   </section>
 );
 
+/* What to try in the demo app, in the order a visitor meets it, and the parts that do it. */
+const demoSteps = [
+  {
+    parts: "Tab bar, streak, XP bar",
+    text: "Tap the star on the path. The bar at the bottom and the counters at the top are Bloopy parts.",
+    title: "Start a lesson",
+  },
+  {
+    parts: "Choice group, answer feedback",
+    text: "The tile shakes, and the answer slides up from the bottom in the destructive color.",
+    title: "Get one wrong on purpose",
+  },
+  {
+    parts: "Dialog, mascot",
+    text: "A sad Bloop asks if you are sure. Keep going is the big button.",
+    title: "Try to quit",
+  },
+  {
+    parts: "Celebration, number ticker, toast",
+    text: "Confetti falls, Bloop cheers, and your XP counts up.",
+    title: "Finish it",
+  },
+];
+
+/* The number of component pages in the docs: every group except the guides and the blocks. */
+const componentCount = docGroups
+  .filter((group) => group.title !== "Start" && group.title !== "Blocks")
+  .reduce((count, group) => count + group.links.length, 0);
+
+const registryConfig = `{
+  "registries": {
+    "@bloopy": "${__SITE_URL__}/r/{name}.json"
+  }
+}`;
+
 /** The landing page. */
-export const HomePage = () => {
-  useEffect(() => {
-    document.title = "Bloopy: UI that feels good to press";
-  }, []);
-
-  return (
-    <main id="main">
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-16 sm:pt-20 lg:grid-cols-[1.2fr_1fr]">
-        <div className="flex flex-col items-start gap-6">
-          <Badge tone="primary">
-            v{__BLOOPY_VERSION__.split(".").slice(0, 2).join(".")} · Free and
-            open source
-          </Badge>
-          <h1
-            // oxlint-disable-next-line shadcn/no-arbitrary-values -- The hero title is set tighter than any leading token.
-            className="font-display text-5xl leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-7xl"
+export const HomePage = () => (
+  <main id="main">
+    <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-16 sm:pt-20 lg:grid-cols-[1.2fr_1fr]">
+      <div className="flex flex-col items-start gap-6">
+        <Badge tone="primary">
+          v{__BLOOPY_VERSION__.split(".").slice(0, 2).join(".")} · Free and open
+          source
+        </Badge>
+        <h1
+          // oxlint-disable-next-line shadcn/no-arbitrary-values -- The hero title is set tighter than any leading token.
+          className="font-display text-5xl leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-7xl"
+        >
+          UI that feels good to <span className="text-primary-ink">press</span>.
+        </h1>
+        <p className="text-muted-foreground max-w-xl text-xl font-semibold text-pretty">
+          Bloopy is a chunky, bubbly React component library with a reward kit
+          built in: streaks, XP bars, confetti, and a friendly blob named Bloop.
+          Built on Base UI and Tailwind CSS, delivered as a shadcn registry.
+        </p>
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <Link
+            to="/docs/getting-started"
+            className={buttonStyles({ size: "lg" })}
           >
-            UI that feels good to{" "}
-            <span className="text-primary-ink">press</span>.
-          </h1>
-          <p className="text-muted-foreground max-w-xl text-xl font-semibold text-pretty">
-            Bloopy is a chunky, bubbly React component library with a reward kit
-            built in: streaks, XP bars, confetti, and a friendly blob named
-            Bloop. Built on Base UI and Tailwind CSS, delivered as a shadcn
-            registry.
-          </p>
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <Link
-              to="/docs/getting-started"
-              className={buttonStyles({ size: "lg" })}
-            >
-              Get started <ArrowRightIcon />
-            </Link>
-            <Link
-              to="/demo"
-              className={buttonStyles({ size: "lg", variant: "secondary" })}
-            >
-              Try the demo app
-            </Link>
-          </div>
+            Get started <ArrowRightIcon />
+          </Link>
+          <Link
+            to="/demo"
+            className={buttonStyles({ size: "lg", variant: "secondary" })}
+          >
+            Try the demo app
+          </Link>
         </div>
-        <div className="flex justify-center">
-          <PressDemo />
-        </div>
-      </section>
+      </div>
+      <div className="flex justify-center">
+        <PressDemo />
+      </div>
+    </section>
 
-      <section className="mx-auto max-w-6xl px-4">
-        <CodeBlock language="shell" code={installCommand("bloopy")} />
-      </section>
+    <section className="mx-auto max-w-6xl px-4">
+      <CodeBlock language="shell" code={installCommand("bloopy")} />
+    </section>
 
-      <Section
-        eyebrow="Why Bloopy"
-        title="Playful on the outside. Solid on the inside."
-        lede="Most component libraries are calm and flat. Bloopy is for apps that want to feel like a game: learning apps, habit trackers, kids' apps, and anything that rewards people for coming back."
-      >
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Pillar
-            title="A press you can feel"
-            preview={
-              <div className="flex flex-wrap justify-center gap-3">
-                <Button>Press</Button>
-                <Button variant="success">Me</Button>
-                <Button variant="warning">Too</Button>
-              </div>
-            }
-          >
-            Every button, tile, and toggle sinks into its edge when pressed and
-            springs back when released. It works with touch, mouse, and
-            keyboard.
-          </Pillar>
-          <Pillar title="A reward kit, built in" preview={<XpPreview />}>
-            XP bars, streaks, achievements, level-up celebrations, and confetti.
-            The parts other libraries leave for you to build.
-          </Pillar>
-          <Pillar
-            title="Made for thumbs"
-            preview={
-              <Mascot className="size-24" mood="cheer" color="sky" animated />
-            }
-          >
-            Large targets, bottom sheets, a tab bar, and safe areas. Bloopy is
-            designed for phones first and scales up.
-          </Pillar>
-          <Pillar
-            title="Sound and haptics, if you want them"
-            preview={<FeedbackPreview />}
-          >
-            Tiny sounds and short vibrations that match each action. They are
-            off by default and need no audio files.
-          </Pillar>
-        </div>
-      </Section>
+    <Section
+      title="For apps that want people to come back tomorrow"
+      lede="Learning apps, habit trackers, and kids' apps live on small rewards: a button that pushes back, a bar that fills, a streak you do not want to break. Most component libraries are calm and leave that part to you. Bloopy starts there."
+    >
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Pillar
+          title="A press you can feel"
+          preview={
+            <div className="flex flex-wrap justify-center gap-3">
+              <Button>Press</Button>
+              <Button variant="success">Me</Button>
+              <Button variant="warning">Too</Button>
+            </div>
+          }
+        >
+          Every button, tile, and toggle sinks into its edge when pressed and
+          springs back when released. It works with touch, mouse, and keyboard.
+        </Pillar>
+        <Pillar title="A reward kit, built in" preview={<XpPreview />}>
+          XP bars, streaks, achievements, level-up celebrations, and confetti.
+          The parts other libraries leave for you to build.
+        </Pillar>
+        <Pillar
+          title="Made for thumbs"
+          preview={
+            <Mascot className="size-24" mood="cheer" color="sky" animated />
+          }
+        >
+          Large targets, bottom sheets, a tab bar, and safe areas. Bloopy is
+          designed for phones first and scales up.
+        </Pillar>
+        <Pillar
+          title="Sound and haptics, if you want them"
+          preview={<FeedbackPreview />}
+        >
+          Tiny sounds and short vibrations that match each action. They are off
+          by default and need no audio files.
+        </Pillar>
+      </div>
+    </Section>
 
-      <Section
-        id="demo"
-        eyebrow="Demo app"
-        title="A whole app, made of Bloopy."
-        lede="This daily quiz uses only Bloopy components. Take a lesson, get an answer wrong on purpose, and finish to level up."
-      >
-        <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-center lg:gap-16">
-          <PhoneFrame>
-            <QuizApp />
-          </PhoneFrame>
-          <ul className="flex max-w-sm flex-col gap-5">
-            {[
-              ["Choice group", "Answer tiles that shake when you're wrong."],
-              [
-                "XP bar and streak",
-                "Progress that springs forward when you earn it.",
-              ],
-              ["Celebration", "Confetti and a cheer for a finished lesson."],
-              ["Tab bar and dialog", "Phone navigation and a quit prompt."],
-            ].map(([title, text]) => (
-              <li key={title} className="flex gap-3">
-                <span className="bg-success text-success-foreground mt-1 flex size-7 shrink-0 items-center justify-center rounded-full">
-                  <StarIcon className="size-4" />
+    <Section
+      id="demo"
+      title="Play the demo before you read the docs"
+      lede="This daily quiz is built only from Bloopy components, with no custom styles. It runs right here."
+    >
+      <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-center lg:gap-16">
+        <PhoneFrame>
+          <QuizApp />
+        </PhoneFrame>
+        <ol className="flex max-w-sm flex-col gap-6">
+          {demoSteps.map((step, index) => (
+            <li key={step.title} className="flex gap-4">
+              <span
+                aria-hidden="true"
+                className="bg-primary-soft text-primary-ink font-display flex size-9 shrink-0 items-center justify-center rounded-full text-lg font-semibold"
+              >
+                {index + 1}
+              </span>
+              <span className="flex flex-col gap-1">
+                <span className="font-display text-lg font-semibold">
+                  {step.title}
                 </span>
-                <span>
-                  <span className="font-display block text-lg font-semibold">
-                    {title}
-                  </span>
-                  <span className="text-muted-foreground font-semibold">
-                    {text}
-                  </span>
+                <span className="text-muted-foreground font-semibold text-pretty">
+                  {step.text}
                 </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
+                <span className="text-muted-foreground text-sm font-bold">
+                  {step.parts}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Section>
 
-      <Section
-        eyebrow="Components"
-        title="Everything you need for a playful app."
-        lede="Controls, surfaces, overlays, and rewards. Every one is accessible, themeable, and yours to change."
-      >
-        <Gallery />
+    <Section
+      title={`${componentCount} components, and every one presses the same way`}
+      lede="Each control sinks into its edge and springs back, works from the keyboard, speaks to screen readers, and takes your theme. These are live. Press them."
+      action={
         <Link
           to="/docs/button"
-          className={cn(buttonStyles({ variant: "secondary" }), "self-start")}
+          className={cn(buttonStyles({ variant: "secondary" }), "shrink-0")}
         >
           Browse all components <ArrowRightIcon />
         </Link>
-      </Section>
+      }
+    >
+      <Gallery />
+    </Section>
 
-      <Section
-        eyebrow="For AI agents"
-        title="Easy for agents to get right."
-        lede="Bloopy ships with an llms.txt and a DESIGN.md of style rules, so coding agents use the right component and the right tokens."
-      >
-        <div className="grid gap-4 md:grid-cols-3">
+    <section className="mx-auto grid max-w-6xl items-start gap-10 px-4 py-16 sm:py-24 lg:grid-cols-5">
+      <div className="flex flex-col gap-6 lg:col-span-2">
+        <h2 className="font-display text-3xl font-semibold text-balance sm:text-4xl">
+          Your coding agent reads the style rules first
+        </h2>
+        <p className="text-muted-foreground text-lg font-semibold text-pretty">
+          An agent that guesses at a design system makes everything a card and
+          every button primary. Bloopy gives it three files to read instead.
+        </p>
+        <dl className="divide-border flex flex-col divide-y-2">
           {[
             [
               "llms.txt",
@@ -443,45 +476,55 @@ export const HomePage = () => {
             ],
             [
               "DESIGN.md",
-              "When to use which variant, which tokens to use, and what to avoid.",
+              "Which variant to use when, which tokens to use, and what to avoid.",
             ],
             [
-              "shadcn registry",
-              "Agents can search and add components with the shadcn CLI and MCP server.",
+              "The shadcn registry",
+              "Lets the shadcn CLI and MCP server search and add any part by name.",
             ],
           ].map(([title, text]) => (
-            <Card key={title} className="gap-2">
-              <p className="text-primary-ink font-mono text-lg font-bold">
-                {title}
-              </p>
-              <p className="text-muted-foreground font-semibold">{text}</p>
-            </Card>
+            <div key={title} className="flex flex-col gap-1 py-4">
+              <dt className="text-primary-ink font-mono font-bold">{title}</dt>
+              <dd className="text-muted-foreground font-semibold">{text}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
         <Link
           to="/docs/for-agents"
           className={cn(buttonStyles({ variant: "secondary" }), "self-start")}
         >
           Read the agent guide <ArrowRightIcon />
         </Link>
-      </Section>
+      </div>
+      <div className="flex min-w-0 flex-col gap-3 lg:col-span-3">
+        <CodeBlock
+          language="json"
+          title="components.json"
+          code={registryConfig}
+        />
+        <p className="text-muted-foreground text-sm font-semibold text-pretty">
+          Add this, and an agent can run{" "}
+          <Code>npx shadcn@latest add @bloopy/button</Code> or find a part
+          through the shadcn MCP server.
+        </p>
+      </div>
+    </section>
 
-      <footer className="border-border border-t-2">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-10 sm:flex-row">
-          <div className="flex items-center gap-3">
-            <Mascot className="size-10" mood="sleepy" />
-            <p className="text-muted-foreground font-semibold">
-              Made by Outlier. Free to use under the MIT license.
-            </p>
-          </div>
-          <a
-            href="https://github.com/outlier-hq/bloopy"
-            className={buttonStyles({ size: "sm", variant: "ghost" })}
-          >
-            <GitHubIcon /> GitHub
-          </a>
+    <footer className="border-border border-t-2">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-10 sm:flex-row">
+        <div className="flex items-center gap-3">
+          <Mascot className="size-10" mood="sleepy" />
+          <p className="text-muted-foreground font-semibold">
+            Made by Outlier. Free to use under the MIT license.
+          </p>
         </div>
-      </footer>
-    </main>
-  );
-};
+        <a
+          href="https://github.com/outlier-hq/bloopy"
+          className={buttonStyles({ size: "sm", variant: "ghost" })}
+        >
+          <GitHubIcon /> GitHub
+        </a>
+      </div>
+    </footer>
+  </main>
+);

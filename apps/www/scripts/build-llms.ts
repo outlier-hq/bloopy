@@ -16,14 +16,18 @@
  * Each component page says what the component is not for. That comes from the "Pick the right
  * component" table in `DESIGN.md`, and the build fails when a row of the table cannot be read.
  *
- * It also copies the changelog of `@bloopy/ui` to `public/changelog.md`.
+ * It also copies the changelog of `@bloopy/ui` to `public/changelog.md`, and writes it as an RSS
+ * feed to `public/changelog.xml`.
  */
+import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import uiPackage from "../../../packages/ui/package.json" with { type: "json" };
 import { blockDocs } from "../src/docs/blocks.ts";
 import type { BlockDoc } from "../src/docs/blocks.ts";
+import { parseChangelog } from "../src/docs/changelog.ts";
+import type { Change } from "../src/docs/changelog.ts";
 import { componentDocs } from "../src/docs/components.ts";
 import type { ComponentDoc } from "../src/docs/components.ts";
 import { docGroups } from "../src/docs/nav.ts";
@@ -452,11 +456,138 @@ writeFileSync(
   `${JSON.stringify(manifest, null, 2)}\n`
 );
 
-copyFileSync(
-  path.resolve(import.meta.dirname, "../../../packages/ui/CHANGELOG.md"),
-  path.join(publicDir, "changelog.md")
+const changelogPath = path.resolve(
+  import.meta.dirname,
+  "../../../packages/ui/CHANGELOG.md"
+);
+
+copyFileSync(changelogPath, path.join(publicDir, "changelog.md"));
+
+const escapeXml = (value: string) =>
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+
+/** The inline Markdown that changesets writes (`code`, **bold**, and [links](url)) as HTML. */
+const inlineHtml = (markdown: string) =>
+  markdown
+    .split(/(?<token>`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/u)
+    .map((part) => {
+      const link = /^\[(?<label>[^\]]+)\]\((?<url>[^)]+)\)$/u.exec(
+        part
+      )?.groups;
+
+      if (part.startsWith("`") && part.endsWith("`") && part.length > 1) {
+        return `<code>${escapeXml(part.slice(1, -1))}</code>`;
+      }
+
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return `<strong>${escapeXml(part.slice(2, -2))}</strong>`;
+      }
+
+      if (link?.label !== undefined && link.url !== undefined) {
+        return `<a href="${escapeXml(link.url)}">${escapeXml(link.label)}</a>`;
+      }
+
+      return escapeXml(part);
+    })
+    .join("");
+
+const changeHtml = (change: Change) =>
+  [
+    `<p>${inlineHtml(change.summary)}</p>`,
+    ...change.body.map((block) =>
+      block.kind === "paragraph"
+        ? `<p>${inlineHtml(block.text)}</p>`
+        : `<ul>${block.items.map((item) => `<li>${inlineHtml(item)}</li>`).join("")}</ul>`
+    ),
+    change.pullRequest === undefined
+      ? ""
+      : `<p><a href="${escapeXml(change.pullRequest.url)}">Pull request ${escapeXml(change.pullRequest.label)}</a></p>`,
+  ].join("");
+
+/*
+ * The date of each release is the date of its git tag, such as `@bloopy/ui@0.13.0`. The deploy
+ * checks out the whole history, so the tags are there. Without them, the items have no date.
+ */
+const releaseDates = (() => {
+  try {
+    const refs = execFileSync(
+      "git",
+      [
+        "for-each-ref",
+        "--format=%(refname:short) %(creatordate:rfc2822)",
+        "refs/tags/@bloopy/ui@*",
+      ],
+      { encoding: "utf-8" }
+    );
+
+    return new Map(
+      refs
+        .split("\n")
+        .filter((line) => line !== "")
+        .map((line) => {
+          const space = line.indexOf(" ");
+
+          return [
+            line.slice(0, space).replace("@bloopy/ui@", ""),
+            line.slice(space + 1),
+          ];
+        })
+    );
+  } catch {
+    return new Map<string, string>();
+  }
+})();
+
+const releases = parseChangelog(readFileSync(changelogPath, "utf-8"));
+
+const feedItems = releases.map((release) => {
+  const url = `${siteUrl}/changelog/#v${release.version}`;
+  const date = releaseDates.get(release.version);
+
+  const html = release.groups
+    .map(
+      (group) =>
+        `<h3>${escapeXml(group.title)}</h3><ul>${group.changes.map((change) => `<li>${changeHtml(change)}</li>`).join("")}</ul>`
+    )
+    .join("");
+
+  return [
+    "    <item>",
+    `      <title>@bloopy/ui ${release.version}</title>`,
+    `      <link>${url}</link>`,
+    `      <guid isPermaLink="true">${url}</guid>`,
+    ...(date === undefined ? [] : [`      <pubDate>${date}</pubDate>`]),
+    `      <description>${escapeXml(html)}</description>`,
+    "    </item>",
+  ].join("\n");
+});
+
+const latestDate = releaseDates.get(releases[0]?.version ?? "");
+
+writeFileSync(
+  path.join(publicDir, "changelog.xml"),
+  `${[
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    "  <channel>",
+    "    <title>Bloopy changelog</title>",
+    `    <link>${siteUrl}/changelog/</link>`,
+    `    <atom:link href="${siteUrl}/changelog.xml" rel="self" type="application/rss+xml" />`,
+    "    <description>What changed in each release of @bloopy/ui, newest first.</description>",
+    "    <language>en</language>",
+    ...(latestDate === undefined
+      ? []
+      : [`    <pubDate>${latestDate}</pubDate>`]),
+    ...feedItems,
+    "  </channel>",
+    "</rss>",
+  ].join("\n")}\n`
 );
 
 console.log(
-  `Wrote llms.txt, llms-full.txt, components.json, the Markdown pages, and changelog.md for ${siteUrl}.`
+  `Wrote llms.txt, llms-full.txt, components.json, the Markdown pages, changelog.md, and changelog.xml for ${siteUrl}.`
 );

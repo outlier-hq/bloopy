@@ -26,6 +26,7 @@ apps/www/public/llms.txt
 apps/www/public/llms-full.txt
 apps/www/public/docs/
 apps/www/public/changelog.md
+apps/www/public/changelog.xml
 apps/www/public/components.json
 
 # Browser test output. Reference screenshots come from Linux only (docs/engineering/browser-tests.md).

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { ReactNode } from "react";
 
 import {
@@ -380,10 +380,6 @@ const UseIt = ({ choice }: { choice: ThemeChoice }) => {
 // The default export lets app.tsx load this page only when someone opens it.
 const ThemesPage = () => {
   const { themeChoice, setThemeChoice } = useSettings();
-
-  useEffect(() => {
-    document.title = "Themes | Bloopy";
-  }, []);
 
   return (
     <main

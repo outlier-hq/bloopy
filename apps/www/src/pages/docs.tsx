@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonStyles } from "@/components/ui/button";
 import {
@@ -246,13 +244,6 @@ const NotFound = () => (
 /** The docs: a sidebar and one page per guide or component. */
 export const DocsPage = ({ slug }: { slug: string }) => {
   const guide = guides.get(slug);
-
-  const title =
-    guide?.title ?? docLinks.find((link) => link.slug === slug)?.title;
-
-  useEffect(() => {
-    document.title = title === undefined ? "Bloopy docs" : `${title} | Bloopy`;
-  }, [title]);
 
   let content = <NotFound />;
 
