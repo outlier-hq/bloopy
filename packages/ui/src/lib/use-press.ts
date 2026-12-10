@@ -12,7 +12,7 @@ const isDisabled = (element: HTMLElement) =>
 /**
  * Makes an element press like a Bloopy control. It sets `data-pressed` while a pointer or the
  * Space or Enter key holds it down, and plays a feedback cue.
- * Styles sink the element with the `chunky` utility. `data-pressed` also works on iOS, where
+ * Styles press the element with the `chunky` utility. `data-pressed` also works on iOS, where
  * `:active` needs a touch listener.
  *
  * A mouse, a pen, or a key plays the cue at once. A finger plays it when it lifts, because a touch

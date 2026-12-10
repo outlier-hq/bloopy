@@ -67,7 +67,7 @@ export const ToggleButton = ({
         onPressedChange?.(pressed, details);
       }}
       // Base UI marks an on toggle with `data-pressed`, which `chunky` reads as "held down".
-      // Drop it, so the button sinks only while held. `aria-pressed` styles the on state.
+      // Drop it, so the button presses only while held. `aria-pressed` styles the on state.
       render={(buttonProps) => (
         <button type="button" {...buttonProps} data-pressed={undefined} />
       )}

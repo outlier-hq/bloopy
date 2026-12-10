@@ -1,11 +1,11 @@
 ---
 name: bloopy
-description: Build React UI with Bloopy, a shadcn registry of chunky, playful components that sink when pressed, with a reward kit (XP, streaks, hearts, celebrations) and optional sound and haptics. Use when a project uses Bloopy (its components.json lists the @bloopy registry, or components/ui holds Bloopy files), or when someone asks for a playful, gamified, or tactile mobile UI in React with Tailwind CSS v4.
+description: Build React UI with Bloopy, a shadcn registry of chunky, playful components that shrink a little when pressed, with a reward kit (XP, streaks, hearts, celebrations) and optional sound and haptics. Use when a project uses Bloopy (its components.json lists the @bloopy registry, or components/ui holds Bloopy files), or when someone asks for a playful, gamified, or tactile mobile UI in React with Tailwind CSS v4.
 ---
 
 # Bloopy
 
-Bloopy is "UI that feels good to press". Things people press look like soft candy on a solid edge, sink when pressed, and spring back. Rewards are bright. Everything else stays calm.
+Bloopy is "UI that feels good to press". Things people press look like soft candy on a solid edge and shrink a little when pressed. Motion is quick and does not bounce: under 300ms, and none at all on things people use all day, such as the command palette. Rewards are bright. Everything else stays calm.
 
 The site is https://outlier-hq.github.io/bloopy. Every link below starts there.
 

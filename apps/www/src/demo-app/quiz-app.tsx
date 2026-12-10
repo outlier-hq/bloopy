@@ -162,7 +162,7 @@ const Learn = ({
               )}
             >
               {active ? (
-                <span className="animate-float bg-primary text-primary-foreground rounded-lg px-3 py-1 text-sm font-extrabold">
+                <span className="motion-safe:animate-float bg-primary text-primary-foreground rounded-lg px-3 py-1 text-sm font-extrabold">
                   Start
                 </span>
               ) : null}

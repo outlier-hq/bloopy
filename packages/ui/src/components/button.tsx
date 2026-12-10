@@ -91,8 +91,8 @@ const spinnerSizes: Record<ButtonSize, "sm" | "md"> = {
 };
 
 /**
- * The chunky button. It stands on a solid edge, sinks into it when pressed, and springs back
- * when released.
+ * The chunky button. It stands on a solid edge and shrinks a little when pressed. The
+ * press and the release share one quick ease-out.
  */
 export const Button = ({
   className,

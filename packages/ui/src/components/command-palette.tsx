@@ -202,16 +202,13 @@ export const CommandPaletteContent = <ItemValue,>({
 
   return (
     <BaseDialog.Portal>
-      <BaseDialog.Backdrop className="bg-overlay ease-smooth fixed inset-0 z-50 backdrop-blur-[2px] transition-opacity duration-(--duration-enter) data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:opacity-0" />
+      <BaseDialog.Backdrop className="bg-overlay fixed inset-0 z-50 backdrop-blur-[2px]" />
       {/* The palette sits near the top, so the input stays still while the list grows and shrinks. */}
       <BaseDialog.Viewport className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[min(12dvh,8rem)] pb-4">
         <BaseDialog.Popup
           aria-label={ariaLabel}
           className={cn(
             "chunky-static border-border bg-popover text-popover-foreground relative flex max-h-full w-full max-w-xl origin-top flex-col overflow-hidden rounded-[calc(var(--radius-lg)+0.5rem)] border-2 outline-none [--chunky-depth:var(--press-depth-lg)]",
-            "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter)",
-            "data-starting-style:scale-90 data-starting-style:opacity-0",
-            "data-ending-style:ease-smooth data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit)",
             className
           )}
         >
@@ -395,9 +392,7 @@ export const CommandPaletteItem = ({
       className={cn(
         "text-foreground relative flex min-h-12 w-full min-w-0 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-start text-base font-bold outline-none select-none [-webkit-tap-highlight-color:transparent]",
         "[&>svg]:text-muted-foreground [&>svg]:size-[1.25em] [&>svg]:shrink-0",
-        "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
         "data-highlighted:bg-muted data-highlighted:[&>svg]:text-foreground",
-        "data-pressed:scale-[0.98] data-pressed:duration-(--duration-press) data-pressed:ease-out",
         "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60",
         className
       )}

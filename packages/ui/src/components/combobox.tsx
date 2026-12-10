@@ -81,7 +81,7 @@ interface ComboboxTriggerButtonProps {
   label: string;
 }
 
-/* The chunky chevron button. It sinks when pressed and flips while the list is open. */
+/* The chunky chevron button. It shrinks a little when pressed, and the chevron flips while the list is open. */
 const ComboboxTriggerButton = ({ label }: ComboboxTriggerButtonProps) => {
   const pressProps = usePress(false);
 
@@ -91,8 +91,8 @@ const ComboboxTriggerButton = ({ label }: ComboboxTriggerButtonProps) => {
       className={cn(
         "focus-ring hit-area bg-primary-soft text-primary-ink relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full [-webkit-tap-highlight-color:transparent]",
         "shadow-[0_var(--press-depth-sm)_0_0_color-mix(in_oklch,var(--primary-soft),var(--primary)_30%)]",
-        "ease-spring transition-[translate,box-shadow] duration-(--duration-release)",
-        "data-pressed:translate-y-(--press-depth-sm) data-pressed:shadow-none data-pressed:duration-(--duration-press) data-pressed:ease-out",
+        "ease-spring transition-[scale] duration-(--duration-press)",
+        "data-pressed:scale-[0.96]",
         "data-disabled:bg-border data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:shadow-none"
       )}
       {...pressProps}
@@ -144,7 +144,7 @@ export const ComboboxInput = ({
           aria-label={clearLabel ?? messages.combobox.clear}
           className={cn(
             "focus-ring hit-area text-muted-foreground relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full [-webkit-tap-highlight-color:transparent]",
-            "hover:bg-muted hover:text-foreground active:scale-90",
+            "hover:bg-muted hover:text-foreground active:scale-[0.96]",
             "ease-spring transition-[scale,opacity,background-color,color] duration-(--duration-release) data-ending-style:scale-50 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-50 data-starting-style:opacity-0"
           )}
         >
@@ -169,7 +169,7 @@ export type ComboboxContentProps = WithClassName<
 };
 
 /**
- * The popup: a raised card that springs open below the input. It stays a dropdown on phones too,
+ * The popup: a raised card that grows open below the input. It stays a dropdown on phones too,
  * because the on-screen keyboard leaves no room for a sheet. Put `ComboboxEmpty` and
  * `ComboboxList` in it.
  */
@@ -191,7 +191,7 @@ export const ComboboxContent = ({
       <BaseCombobox.Popup
         className={cn(
           "chunky-static border-border bg-popover text-popover-foreground relative flex w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-xl border-2 outline-none",
-          "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-ending-style:ease-out data-starting-style:scale-90 data-starting-style:opacity-0",
+          "ease-spring transition-[scale,opacity] duration-(--duration-popup) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-ending-style:ease-out data-starting-style:scale-95 data-starting-style:opacity-0",
           className
         )}
         {...props}
@@ -231,7 +231,6 @@ export const ComboboxItem = ({
   <BaseCombobox.Item
     className={cn(
       "text-foreground flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-base font-bold outline-none select-none [-webkit-tap-highlight-color:transparent]",
-      "transition-[background-color,color,scale] duration-150 active:scale-[0.98]",
       "data-highlighted:bg-muted data-selected:bg-primary-soft data-selected:text-primary-ink",
       "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60",
       className
@@ -413,7 +412,7 @@ export const ComboboxChip = ({
         id={removeId}
         aria-label={removeLabel ?? messages.combobox.remove}
         aria-labelledby={`${removeId} ${textId}`}
-        className="focus-ring hit-area relative flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_25%)] active:scale-90"
+        className="focus-ring hit-area relative flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_25%)] active:scale-[0.96]"
       >
         <XIcon className="size-3.5" />
       </BaseCombobox.ChipRemove>

@@ -75,7 +75,7 @@ export const BreadcrumbItem = ({
     render,
   });
 
-/* A small pill that tints on hover and sinks a little when pressed. */
+/* A small pill that tints on hover and shrinks a little when pressed. */
 const pillStyles = cn(
   "focus-ring hit-area relative inline-flex min-w-0 cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 select-none [-webkit-tap-highlight-color:transparent]",
   "[&_svg]:size-[1.15em] [&_svg]:shrink-0",
@@ -103,7 +103,7 @@ export const BreadcrumbLink = ({
       {
         className: cn(
           pillStyles,
-          "data-pressed:scale-[0.95] data-pressed:duration-(--duration-press) data-pressed:ease-out",
+          "data-pressed:scale-[0.96] data-pressed:duration-(--duration-press) data-pressed:ease-out",
           className
         ),
       },

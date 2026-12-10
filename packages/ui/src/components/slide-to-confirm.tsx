@@ -189,7 +189,7 @@ export const SlideToConfirm = ({
         }
       }}
       onValueCommitted={(_next, details) => {
-        // A drag that ends before the end springs back. Keys and screen readers leave the thumb
+        // A drag that ends before the end goes back. Keys and screen readers leave the thumb
         // where it is.
         if (!done && details.reason === "drag") {
           setPosition(0);
@@ -234,16 +234,16 @@ export const SlideToConfirm = ({
           className={cn(
             "pointer-events-auto flex h-12 w-(--slide-thumb-w) cursor-grab touch-pan-y items-center justify-center rounded-full",
             "bg-(--slide-thumb) text-(--slide-thumb-ink)",
-            // It stands on its edge, and sinks into it while dragged, like a pressed button.
+            // It stands on its edge, and follows the finger 1:1 while dragged.
             "shadow-[0_var(--press-depth)_0_0_var(--slide-thumb-edge),inset_0_2px_0_0_var(--shine)] [--sink:calc(var(--press-depth)/-2)]",
-            "data-dragging:cursor-grabbing data-dragging:shadow-[0_0_0_0_var(--slide-thumb-edge),inset_0_2px_0_0_var(--shine)] data-dragging:[--sink:calc(var(--press-depth)/2)]",
+            "data-dragging:cursor-grabbing",
             "[--slide-x:calc((100cqw-100%)*var(--slide))] rtl:[--slide-x:calc((100%-100cqw)*var(--slide))]",
-            "ease-spring-soft transition-[translate,box-shadow] duration-(--duration-release) data-dragging:transition-[box-shadow] data-dragging:duration-(--duration-press) data-dragging:ease-out",
+            "ease-spring-soft transition-[translate] duration-(--duration-release) data-dragging:transition-none",
             "has-focus-visible:outline-ring has-focus-visible:outline-3 has-focus-visible:outline-offset-3",
             "group-data-disabled/slide:cursor-not-allowed group-data-done/slide:cursor-default"
           )}
           // Base UI places the thumb with `inset-inline-start`. Moving it with `translate` instead
-          // keeps the spring back on the compositor.
+          // keeps the way back on the compositor.
           style={{
             insetInlineStart: 0,
             translate: "var(--slide-x) calc(-50% + var(--sink))",

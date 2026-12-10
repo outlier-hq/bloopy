@@ -418,7 +418,7 @@ export const ChartTooltipContent = ({
     <div
       className={cn(
         "chunky-static border-border bg-popover text-popover-foreground grid min-w-36 gap-2 rounded-xl border-2 px-3 py-2.5 text-sm font-bold",
-        "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) starting:scale-90 starting:opacity-0",
+        "ease-spring transition-[scale,opacity] duration-(--duration-tooltip) starting:scale-[0.97] starting:opacity-0 motion-reduce:starting:scale-100",
         className
       )}
     >

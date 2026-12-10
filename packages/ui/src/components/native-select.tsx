@@ -75,9 +75,9 @@ export const NativeSelect = ({
         className={cn(
           "bg-primary-soft text-primary-ink pointer-events-none absolute end-2 top-2 flex size-8 items-center justify-center rounded-full",
           "shadow-[0_var(--press-depth-sm)_0_0_color-mix(in_oklch,var(--primary-soft),var(--primary)_30%)]",
-          "ease-spring transition-[translate,box-shadow] duration-(--duration-release)",
-          // The chevron sinks while a pointer holds the select down.
-          "group-has-[select:active]/native-select:duration-(--duration-press) group-has-[select:active]/native-select:ease-out group-has-[select:active:not(:disabled)]/native-select:translate-y-(--press-depth-sm) group-has-[select:active:not(:disabled)]/native-select:shadow-none",
+          "ease-spring transition-[scale] duration-(--duration-press)",
+          // The chevron presses in while a pointer holds the select down.
+          "group-has-[select:active:not(:disabled)]/native-select:scale-[0.96]",
           "group-has-[select:disabled]/native-select:bg-border group-has-[select:disabled]/native-select:text-muted-foreground group-has-[select:disabled]/native-select:shadow-none"
         )}
       >

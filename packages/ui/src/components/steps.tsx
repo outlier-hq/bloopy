@@ -80,7 +80,8 @@ export const Steps = ({
                   {variant === "segments" ? (
                     /*
                      * The fill is as wide as the segment, plus 1rem hidden at the start. It slides in
-                     * with `translate`. The hidden 1rem covers the spring's overshoot. In right-to-left
+                     * with `translate`. The hidden 1rem keeps a gap from
+                     * opening if a theme's curve overshoots. In right-to-left
                      * text it slides in from the right.
                      */
                     <span

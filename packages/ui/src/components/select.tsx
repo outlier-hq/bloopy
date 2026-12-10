@@ -64,7 +64,7 @@ export type SelectTriggerProps = WithClassName<
 
 /**
  * The button that opens the select. It sits in the same soft well as `Input`, with a chunky
- * chevron that sinks when pressed and flips while the list is open.
+ * chevron that shrinks a little when pressed and flips while the list is open.
  */
 export const SelectTrigger = ({
   className,
@@ -91,8 +91,8 @@ export const SelectTrigger = ({
         className={cn(
           "bg-primary-soft text-primary-ink flex size-8 shrink-0 items-center justify-center rounded-full",
           "shadow-[0_var(--press-depth-sm)_0_0_color-mix(in_oklch,var(--primary-soft),var(--primary)_30%)]",
-          "ease-spring transition-[translate,box-shadow] duration-(--duration-release)",
-          "group-data-pressed/select:translate-y-(--press-depth-sm) group-data-pressed/select:shadow-none group-data-pressed/select:duration-(--duration-press) group-data-pressed/select:ease-out",
+          "ease-spring transition-[scale] duration-(--duration-press)",
+          "group-data-pressed/select:scale-[0.96]",
           "group-data-disabled/select:bg-border group-data-disabled/select:text-muted-foreground group-data-disabled/select:shadow-none"
         )}
       >
@@ -144,7 +144,7 @@ export type SelectContentProps = WithClassName<
   alignItemWithTrigger?: boolean;
 };
 
-/** The popup: a raised card of options that springs open from the trigger. */
+/** The popup: a raised card of options that grows open from the trigger. */
 export const SelectContent = ({
   className,
   children,
@@ -166,7 +166,7 @@ export const SelectContent = ({
       <BaseSelect.Popup
         className={cn(
           "chunky-static border-border bg-popover text-popover-foreground relative flex max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) flex-col overflow-hidden rounded-xl border-2 outline-none",
-          "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-ending-style:ease-out data-starting-style:scale-90 data-starting-style:opacity-0",
+          "ease-spring transition-[scale,opacity] duration-(--duration-popup) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-ending-style:ease-out data-starting-style:scale-95 data-starting-style:opacity-0",
           className
         )}
         {...props}
@@ -218,7 +218,6 @@ export const SelectItem = ({
   <BaseSelect.Item
     className={cn(
       "text-foreground flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-base font-bold outline-none select-none [-webkit-tap-highlight-color:transparent]",
-      "transition-[background-color,color,scale] duration-150 active:scale-[0.98]",
       "data-highlighted:bg-muted data-selected:bg-primary-soft data-selected:text-primary-ink",
       "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60",
       className

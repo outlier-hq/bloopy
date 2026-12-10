@@ -42,8 +42,7 @@ const rowStyles = cn(
   "focus-ring relative flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2 text-start text-base font-bold no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
   "[&_svg]:size-5 [&_svg]:shrink-0",
   "text-foreground hover:bg-muted",
-  "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
-  "data-pressed:scale-[0.98] data-pressed:duration-(--duration-press) data-pressed:ease-out",
+  "transition-[background-color,color] duration-(--duration-release) ease-out",
   "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60 data-disabled:hover:bg-transparent"
 );
 
@@ -143,8 +142,9 @@ export const TreeViewPanel = ({
   <BaseCollapsible.Panel
     className={cn(
       "h-(--collapsible-panel-height) w-full overflow-hidden",
-      "ease-spring-soft transition-[height] duration-(--duration-enter)",
-      "data-ending-style:ease-smooth data-ending-style:h-0 data-ending-style:duration-(--duration-exit) data-starting-style:h-0"
+      // The height changes the layout, so reduced motion opens and closes it at once.
+      "ease-spring transition-[height] duration-(--duration-popup) motion-reduce:transition-none",
+      "data-ending-style:h-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:h-0"
     )}
     {...props}
   >

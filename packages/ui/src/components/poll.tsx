@@ -389,7 +389,7 @@ const PollResult = ({
     >
       {/*
         The bar is as wide as the option, plus 2rem hidden at the start. It grows with `translate`,
-        and the hidden 2rem covers the spring's overshoot. Right to left, it grows from the right.
+        and the hidden 2rem keeps a gap from opening if a theme's curve overshoots. Right to left, it grows from the right.
       */}
       <span
         aria-hidden="true"

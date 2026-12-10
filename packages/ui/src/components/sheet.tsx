@@ -47,11 +47,11 @@ export const SheetContent = ({
     <BaseDrawer.Portal>
       {/* The backdrop fades only to 40% while swiping. Below the top snap point the sheet is still
         modal, so the page behind it stays dimmed. Closing fades it out the rest of the way. */}
-      <BaseDrawer.Backdrop className="bg-overlay ease-smooth fixed inset-0 z-50 min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress)*0.6)] transition-opacity duration-(--duration-enter) data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*var(--duration-sheet-exit))] data-starting-style:opacity-0 data-swiping:duration-0" />
+      <BaseDrawer.Backdrop className="bg-overlay ease-spring-soft fixed inset-0 z-50 min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress)*0.6)] transition-opacity duration-(--duration-sheet) data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*var(--duration-sheet-exit))] data-starting-style:opacity-0 data-swiping:duration-0" />
       <BaseDrawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
         <BaseDrawer.Popup
           className={cn(
-            // The popup reaches 3rem below the screen, so the spring overshoot never shows a gap.
+            // The popup reaches 3rem below the screen, so a swipe up past the top never shows a gap.
             "group/sheet border-border bg-popover text-popover-foreground -mb-12 flex max-h-[calc(85dvh+3rem)] w-full max-w-lg flex-col rounded-t-[2rem] border-2 border-b-0 pt-3 outline-none",
             // Base UI measures snap points against the whole popup, so take the 3rem back off the
             // snap offset. Without snap points the offset is 0 and max() keeps it at 0.

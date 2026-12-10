@@ -674,7 +674,7 @@ export type SwipeActionProps = WithClassName<
 
 /**
  * One action behind the row: a tall colored button with an icon over a short label. Its content
- * sinks when pressed. Give it a text label, so it has a name for screen readers.
+ * shrinks a little when pressed. Give it a text label, so it has a name for screen readers.
  */
 export const SwipeAction = ({
   className,
@@ -700,7 +700,7 @@ export const SwipeAction = ({
       className={cn(
         "focus-ring flex min-w-20 cursor-pointer items-center justify-center px-3 text-sm font-extrabold select-none [-webkit-tap-highlight-color:transparent] focus-visible:-outline-offset-4",
         "[&_svg]:size-6 [&_svg]:shrink-0",
-        "[&>span]:ease-spring [&>span]:transition-[scale] [&>span]:duration-(--duration-release) data-pressed:[&>span]:scale-90 data-pressed:[&>span]:duration-(--duration-press) data-pressed:[&>span]:ease-out",
+        "[&>span]:ease-spring [&>span]:transition-[scale] [&>span]:duration-(--duration-release) data-pressed:[&>span]:scale-[0.96] data-pressed:[&>span]:duration-(--duration-press) data-pressed:[&>span]:ease-out",
         "data-disabled:cursor-not-allowed data-disabled:opacity-60",
         actionVariants[variant],
         className

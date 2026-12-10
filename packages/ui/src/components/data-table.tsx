@@ -499,8 +499,7 @@ export const DataTableSortButton = <TData extends RowData>({
         className: cn(
           "focus-ring hit-area relative -mx-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2 font-extrabold whitespace-nowrap select-none [-webkit-tap-highlight-color:transparent]",
           "hover:bg-card hover:text-foreground data-sorted:text-foreground",
-          "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
-          "data-pressed:scale-95 data-pressed:duration-(--duration-press) data-pressed:ease-out",
+          "transition-[background-color,color] duration-(--duration-release) ease-out",
           className
         ),
         type: "button",

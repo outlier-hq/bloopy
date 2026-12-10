@@ -6,7 +6,7 @@ The reasons behind these rules are in [docs/design/foundations.md](docs/design/f
 
 ## The idea
 
-Bloopy is "UI that feels good to press". Things people press look like soft candy on a solid edge. They sink when pressed and spring back when released. Rewards are bright and a little silly. Everything else stays calm, so the fun parts stand out.
+Bloopy is "UI that feels good to press". Things people press look like soft candy on a solid edge. They shrink a little when pressed, and motion is quick and does not bounce. Rewards are bright and a little silly. Everything else stays calm, so the fun parts stand out.
 
 ## Install
 
@@ -303,7 +303,7 @@ Every role and candy hue has four shades. Pick one:
 
 ## Shape and depth
 
-- Make something look pressable only if it is pressable. Things people press use `Button`, `Choice`, `TabBarItem`, or the `chunky` utility. Things people only read use `Card` or `chunky-static`, which has an edge but does not sink. People press anything that looks like candy on an edge, and nothing happens.
+- Make something look pressable only if it is pressable. Things people press use `Button`, `Choice`, `TabBarItem`, or the `chunky` utility. Things people only read use `Card` or `chunky-static`, which has an edge but does not press. People press anything that looks like candy on an edge, and nothing happens.
 - Do not hardcode press depth, radii, or shadows. Use `--press-depth`, the `rounded-*` scale, and `chunky`. A theme preset changes them, and a hardcoded value does not follow.
 - Do not add drop shadows or gradients. Depth comes from the solid edge and the top shine. A soft shadow makes a surface float, so it no longer looks like it sits on its edge.
 - Keep corners round. Do not use `rounded-none` or `rounded-sm` on Bloopy surfaces. Round corners are what make Bloopy look soft and friendly, and one square card next to round ones looks like a bug.
@@ -336,13 +336,15 @@ Some screen readers read the cells of `Digits` one by one. Where people need to 
 
 ## Motion
 
-- Use the motion tokens: `ease-spring` for presses, toggles, and rewards; `ease-spring-soft` for overlays; `ease-smooth` for things that must not bounce. Bloopy bounces on purpose, but a large overlay that bounces 20% feels sick.
-- Use the duration tokens (`--duration-enter`, `--duration-exit`, `--duration-sheet`, `--duration-fill`, and others), not fixed milliseconds, so reduced motion can shorten them.
-- Start an overlay at 90% scale, not smaller, and let it leave faster than it came. People wait for what arrives, not for what leaves.
+- Ask how often people will see it. Things people use all day, or open with a key, such as the command palette or moving through a menu with the arrow keys, do not animate. Things they open now and then animate briefly. Rare moments, such as a celebration, may do more. Motion on something people see a hundred times a day makes it feel slow.
+- Keep UI motion under 300ms, and let things leave 20 to 30% faster than they came. People wait for what arrives, not for what leaves. Use the duration tokens, not fixed milliseconds, so reduced motion can shorten them: `--duration-tooltip` (125ms), `--duration-popup` (180ms) for menus, selects, and popovers, `--duration-enter` (250ms) for dialogs and toasts, and `--duration-sheet` (300ms).
+- Use the easing tokens: `ease-spring` for presses, toggles, and popups; `ease-spring-soft` for sheets and large surfaces; `ease-smooth` for colors and fills. None of them overshoot. Do not add bounce: it makes UI feel slow and toy-like.
+- A press scales to 0.96 with `chunky`, never lower. Lower looks exaggerated. Dense rows that people press all day, such as menu items, table rows, and command palette items, only change color.
+- Start a popup at 95% scale (97% for a tooltip), never smaller, and grow it from its trigger with `origin-(--transform-origin)`, so it looks like it came out of what people pressed.
 - Animate `transform` and `opacity` (`translate`, `scale`), not `width` or `height`. The browser must lay out the page again on each frame of a height change, so it stutters on phones. Height is fine only where Base UI measures it, as in `Accordion`.
 - Animate a reward when it changes, not each time it appears. A streak that is already 12 days stays still. Motion says "this just happened", so motion on every visit says nothing.
 - Do not add new keyframe animations for things Bloopy already animates.
-- Respect reduced motion. Bloopy components already do. If you add motion, use `motion-safe:` or check `prefers-reduced-motion`.
+- Respect reduced motion. Bloopy components already do: they keep short fades and drop movement. If you add motion, use `motion-safe:` or check `prefers-reduced-motion`, and keep opacity fades that help people follow a change.
 
 ## Rewards and messages
 

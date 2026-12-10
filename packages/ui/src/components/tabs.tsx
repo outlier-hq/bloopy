@@ -65,7 +65,7 @@ export const TabsTab = ({ className, ...props }: TabsTabProps) => (
   <BaseTabs.Tab
     className={cn(
       "focus-ring hit-area text-muted-foreground relative flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-extrabold whitespace-nowrap transition-[color,scale] duration-150 select-none",
-      "hover:text-foreground data-active:text-primary-ink active:scale-95 data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:size-5",
+      "hover:text-foreground data-active:text-primary-ink active:scale-[0.96] data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:size-5",
       className
     )}
     {...props}

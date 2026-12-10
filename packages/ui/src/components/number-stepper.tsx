@@ -61,7 +61,7 @@ const PlusIcon = () => (
 );
 
 /**
- * A number with big round minus and plus buttons on each side. Each button sinks when pressed,
+ * A number with big round minus and plus buttons on each side. Each button shrinks a little when pressed,
  * and turns gray at `min` or `max`. Hold a button to keep stepping.
  */
 export const NumberStepper = ({

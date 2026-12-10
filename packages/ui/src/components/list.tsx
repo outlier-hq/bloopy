@@ -28,7 +28,7 @@ const listVariants = {
   /* One raised card, with rows divided by a soft line. */
   grouped:
     "chunky-static border-border bg-card text-card-foreground divide-border overflow-hidden rounded-[calc(var(--radius-lg)+0.75rem)] border-2 divide-y-2",
-  /* A stack of raised tiles that each sink when pressed, like a list of lessons. */
+  /* A stack of raised tiles that each shrink a little when pressed, like a list of lessons. */
   separate: "gap-3",
 } as const;
 
@@ -131,12 +131,10 @@ export const ListItem = ({ className, render, ...props }: ListItemProps) =>
 const pressableRowStyles = cn(
   listRowStyles,
   "focus-ring relative cursor-pointer select-none [-webkit-tap-highlight-color:transparent] focus-visible:-outline-offset-3 [&_*]:[-webkit-user-drag:none]",
-  // Grouped: the row tints, and its content sinks a little.
+  // Grouped: a dense row, so it only tints. It does not scale when pressed.
   "group-data-[variant=grouped]/list:hover:bg-muted group-data-[variant=grouped]/list:data-pressed:bg-muted",
-  "group-data-[variant=grouped]/list:ease-spring group-data-[variant=grouped]/list:transition-[background-color] group-data-[variant=grouped]/list:duration-(--duration-release)",
-  "group-data-[variant=grouped]/list:[&>*]:ease-spring group-data-[variant=grouped]/list:[&>*]:transition-[translate] group-data-[variant=grouped]/list:[&>*]:duration-(--duration-release)",
-  "group-data-[variant=grouped]/list:data-pressed:[&>*]:translate-y-0.5 group-data-[variant=grouped]/list:data-pressed:[&>*]:duration-(--duration-press) group-data-[variant=grouped]/list:data-pressed:[&>*]:ease-out",
-  // Separate: a chunky tile that sinks into its edge.
+  "group-data-[variant=grouped]/list:transition-[background-color] group-data-[variant=grouped]/list:duration-(--duration-release) group-data-[variant=grouped]/list:ease-out",
+  // Separate: a chunky tile that presses in.
   tileStyles,
   "group-data-[variant=separate]/list:chunky group-data-[variant=separate]/list:hover:bg-[color-mix(in_oklch,var(--card),var(--muted)_60%)]",
   "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60"
@@ -150,8 +148,8 @@ export type ListItemButtonProps = WithClassName<
 };
 
 /**
- * Makes the whole row a button. In a `grouped` list it tints and its content sinks a little. In a
- * `separate` list it is a chunky tile that sinks into its edge. For a row that goes to another
+ * Makes the whole row a button. In a `grouped` list it is a dense row, so it only tints. In a
+ * `separate` list it is a chunky tile that shrinks a little when pressed. For a row that goes to another
  * page, use `ListItemLink`.
  */
 export const ListItemButton = ({

@@ -19,7 +19,7 @@ export type ButtonGroupProps = useRender.ComponentProps<"div"> & {
 
 /**
  * Joins related `Button`s into one chunky bar, such as Previous and Next, or a split button with a
- * main action and a `MenuTrigger`. The inner corners go square, and each button still sinks on its
+ * main action and a `MenuTrigger`. The inner corners go square, and each button still presses on its
  * own. Each button is a stop in the tab order. Name the group with `aria-label` or
  * `aria-labelledby`.
  */

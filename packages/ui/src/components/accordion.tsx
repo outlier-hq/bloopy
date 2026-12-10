@@ -16,7 +16,7 @@ export type AccordionProps = WithClassName<
 
 /**
  * A stack of questions that open to show their answers. Each header is a chunky surface that
- * sinks when pressed, and its panel springs open.
+ * shrinks a little when pressed, and its panel slides open.
  */
 export const Accordion = ({ className, ...props }: AccordionProps) => (
   <BaseAccordion.Root
@@ -54,8 +54,8 @@ const Chevron = () => (
 );
 
 /**
- * The header of an item: a heading with a chunky button inside. The chevron flips with a
- * spring when the panel opens.
+ * The header of an item: a heading with a chunky button inside. The chevron flips when the
+ * panel opens.
  */
 export const AccordionTrigger = ({
   className,
@@ -109,8 +109,9 @@ export const AccordionPanel = ({
   <BaseAccordion.Panel
     className={cn(
       "h-(--accordion-panel-height) overflow-hidden",
-      "ease-spring-soft transition-[height] duration-(--duration-enter)",
-      "data-ending-style:ease-smooth data-ending-style:h-0 data-ending-style:duration-(--duration-exit) data-starting-style:h-0"
+      // The height changes the layout, so reduced motion opens and closes it at once.
+      "ease-spring transition-[height] duration-(--duration-popup) motion-reduce:transition-none",
+      "data-ending-style:h-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:h-0"
     )}
     {...props}
   >

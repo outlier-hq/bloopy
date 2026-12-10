@@ -84,7 +84,7 @@ const Chevron = ({ className, orientation = "left" }: ChevronProps) => {
   );
 };
 
-/* The previous and next month buttons. They sink when pressed, like an IconButton. */
+/* The previous and next month buttons. They shrink a little when pressed, like an IconButton. */
 const NavButton = (props: ButtonHTMLAttributes<HTMLButtonElement>) => {
   const pressProps = usePress();
 
@@ -121,7 +121,7 @@ const CalendarDayButton = ({
           ? "chunky bg-primary text-primary-foreground animate-pop-in font-extrabold [--chunky-depth:var(--press-depth-sm)] [--chunky-edge:var(--primary-edge)] motion-reduce:animate-none"
           : [
               "text-foreground hover:bg-muted ease-spring transition-[scale,background-color,color] duration-(--duration-release)",
-              "data-pressed:scale-90 data-pressed:duration-(--duration-press) data-pressed:ease-out",
+              "data-pressed:scale-[0.96] data-pressed:duration-(--duration-press) data-pressed:ease-out",
 
               modifiers.today &&
                 "bg-primary-soft text-primary-ink hover:bg-primary-soft font-extrabold",
@@ -175,7 +175,7 @@ export type CalendarProps = DayPickerProps & {
 };
 
 /**
- * A month of big round days. Pressing a day sinks it, and the chosen day pops up as a raised
+ * A month of big round days. Pressing a day shrinks it a little, and the chosen day pops up as a raised
  * bubble. Today has a soft tint. Built on DayPicker, which gives the grid its keyboard support and
  * screen reader names. Pass `mode="single"` or `mode="range"` with `selected` and `onSelect`.
  */
