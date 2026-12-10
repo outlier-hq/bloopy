@@ -8,6 +8,7 @@ import { cn } from "../lib/cn.ts";
 import { Digits } from "../lib/digits.tsx";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 
 const tones = {
   primary: { fill: "stroke-primary", outline: "stroke-primary-ink" },
@@ -62,136 +63,139 @@ export type ProgressRingProps = Omit<
  * the ring fills while it is on screen, the middle bumps, the success cue plays, and screen
  * readers hear `completeLabel`.
  */
-export const ProgressRing = ({
-  className,
-  value,
-  min = 0,
-  max = 100,
-  tone = "primary",
-  size = "md",
-  label,
-  children,
-  cue = true,
-  completeLabel: completeLabelProp,
-  getAriaValueText,
-  locale,
-  ...props
-}: ProgressRingProps) => {
-  const { play } = useFeedback();
-  const { locale: providerLocale, messages } = useLocale();
-  const completeLabel = completeLabelProp ?? messages.progressRing.complete;
+export const ProgressRing = definePart(
+  "ProgressRing",
+  ({
+    className,
+    value,
+    min = 0,
+    max = 100,
+    tone = "primary",
+    size = "md",
+    label,
+    children,
+    cue = true,
+    completeLabel: completeLabelProp,
+    getAriaValueText,
+    locale,
+    ...props
+  }: ProgressRingProps) => {
+    const { play } = useFeedback();
+    const { locale: providerLocale, messages } = useLocale();
+    const completeLabel = completeLabelProp ?? messages.progressRing.complete;
 
-  const filled =
-    max <= min ? 1 : Math.min(Math.max((value - min) / (max - min), 0), 1);
+    const filled =
+      max <= min ? 1 : Math.min(Math.max((value - min) / (max - min), 0), 1);
 
-  const complete = filled === 1;
+    const complete = filled === 1;
 
-  // Count the times the ring filled since it appeared. A ring that starts full stays still.
-  const [wasComplete, setWasComplete] = useState(complete);
-  const [completions, setCompletions] = useState(0);
+    // Count the times the ring filled since it appeared. A ring that starts full stays still.
+    const [wasComplete, setWasComplete] = useState(complete);
+    const [completions, setCompletions] = useState(0);
 
-  if (complete !== wasComplete) {
-    setWasComplete(complete);
+    if (complete !== wasComplete) {
+      setWasComplete(complete);
 
-    if (complete) {
-      setCompletions(completions + 1);
-    }
-  }
-
-  const played = useRef(0);
-
-  useEffect(() => {
-    if (completions > played.current) {
-      played.current = completions;
-
-      if (cue) {
-        play("success");
+      if (complete) {
+        setCompletions(completions + 1);
       }
     }
-  }, [completions, cue, play]);
 
-  const celebrate = complete && completions > 0;
+    const played = useRef(0);
 
-  const arc = {
-    // The empty ring hides the fill, so no round cap shows as a dot at the top.
-    className: cn(
-      "ease-spring-soft transition-[stroke-dashoffset,opacity] duration-(--duration-fill)",
-      filled === 0 && "opacity-0"
-    ),
-    d: fillPath,
-    fill: "none",
-    pathLength: turn * 1.1,
-    strokeDasharray: `${turn} ${turn * 10}`,
-    strokeLinecap: "round",
-    strokeWidth: stroke,
-    style: { strokeDashoffset: turn - turn * filled },
-  } as const;
+    useEffect(() => {
+      if (completions > played.current) {
+        played.current = completions;
 
-  return (
-    <>
-      <BaseProgress.Root
-        className={cn(
-          "inline-flex shrink-0 flex-col items-center gap-2",
-          className
-        )}
-        value={value}
-        min={min}
-        max={max}
-        getAriaValueText={
-          getAriaValueText ??
-          ((_formatted, current) =>
-            messages.progressRing.value(current ?? 0, max))
+        if (cue) {
+          play("success");
         }
-        locale={locale ?? providerLocale}
-        {...props}
-      >
-        <span className={cn("relative", sizes[size].ring)}>
-          <svg
-            viewBox="0 0 100 100"
-            aria-hidden="true"
-            className="size-full overflow-visible"
-          >
-            <circle
-              cx={50}
-              cy={center}
-              r={radius}
-              fill="none"
-              strokeWidth={stroke}
-              className="stroke-border"
-            />
-            <path
-              {...arc}
-              strokeWidth={stroke + outline * 2}
-              className={cn(arc.className, tones[tone].outline)}
-            />
-            <path {...arc} className={cn(arc.className, tones[tone].fill)} />
-          </svg>
-          {children === undefined ? null : (
-            <span
-              key={completions}
-              className={cn(
-                "font-display text-foreground absolute inset-0 flex items-center justify-center leading-none font-semibold tabular-nums",
-                sizes[size].text,
-                celebrate && "animate-bump motion-reduce:animate-none"
-              )}
-            >
-              <Digits>{children}</Digits>
-            </span>
+      }
+    }, [completions, cue, play]);
+
+    const celebrate = complete && completions > 0;
+
+    const arc = {
+      // The empty ring hides the fill, so no round cap shows as a dot at the top.
+      className: cn(
+        "ease-spring-soft transition-[stroke-dashoffset,opacity] duration-(--duration-fill)",
+        filled === 0 && "opacity-0"
+      ),
+      d: fillPath,
+      fill: "none",
+      pathLength: turn * 1.1,
+      strokeDasharray: `${turn} ${turn * 10}`,
+      strokeLinecap: "round",
+      strokeWidth: stroke,
+      style: { strokeDashoffset: turn - turn * filled },
+    } as const;
+
+    return (
+      <>
+        <BaseProgress.Root
+          className={cn(
+            "inline-flex shrink-0 flex-col items-center gap-2",
+            className
           )}
-        </span>
-        {label === undefined ? null : (
-          <BaseProgress.Label className="text-sm font-semibold">
-            {label}
-          </BaseProgress.Label>
-        )}
-      </BaseProgress.Root>
-      {/*
+          value={value}
+          min={min}
+          max={max}
+          getAriaValueText={
+            getAriaValueText ??
+            ((_formatted, current) =>
+              messages.progressRing.value(current ?? 0, max))
+          }
+          locale={locale ?? providerLocale}
+          {...props}
+        >
+          <span className={cn("relative", sizes[size].ring)}>
+            <svg
+              viewBox="0 0 100 100"
+              aria-hidden="true"
+              className="size-full overflow-visible"
+            >
+              <circle
+                cx={50}
+                cy={center}
+                r={radius}
+                fill="none"
+                strokeWidth={stroke}
+                className="stroke-border"
+              />
+              <path
+                {...arc}
+                strokeWidth={stroke + outline * 2}
+                className={cn(arc.className, tones[tone].outline)}
+              />
+              <path {...arc} className={cn(arc.className, tones[tone].fill)} />
+            </svg>
+            {children === undefined ? null : (
+              <span
+                key={completions}
+                className={cn(
+                  "font-display text-foreground absolute inset-0 flex items-center justify-center leading-none font-semibold tabular-nums",
+                  sizes[size].text,
+                  celebrate && "animate-bump motion-reduce:animate-none"
+                )}
+              >
+                <Digits>{children}</Digits>
+              </span>
+            )}
+          </span>
+          {label === undefined ? null : (
+            <BaseProgress.Label className="text-sm font-semibold">
+              {label}
+            </BaseProgress.Label>
+          )}
+        </BaseProgress.Root>
+        {/*
         The live region stays in the page and outside the progress bar, so screen readers
         announce it. They skip what is inside a progress bar.
       */}
-      <span aria-live="polite" className="sr-only">
-        {celebrate ? completeLabel : ""}
-      </span>
-    </>
-  );
-};
+        <span aria-live="polite" className="sr-only">
+          {celebrate ? completeLabel : ""}
+        </span>
+      </>
+    );
+  }
+);

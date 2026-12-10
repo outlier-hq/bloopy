@@ -38,12 +38,14 @@ import type {
   RowData,
   TableOptions,
 } from "@tanstack/react-table";
-import { createContext, use, useId } from "react";
+import { createContext, forwardRef, use, useId } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
+import { defineGenericPart, definePart } from "../lib/part.tsx";
+import type { GenericPartProps } from "../lib/part.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { useSheetQuery } from "../lib/use-sheet-query.ts";
 import { Button } from "./button.tsx";
@@ -199,54 +201,58 @@ export type DataTableProps<TData extends RowData = RowData> =
  * parts inside it: a `DataTableToolbar`, the `DataTableContent`, and a `DataTableFooter`. On a
  * phone, the toolbar and the footer stack, and the table scrolls sideways inside its card.
  */
-export const DataTable = <TData extends RowData>({
-  table,
-  className,
-  render,
-  ...props
-}: DataTableProps<TData>) => {
-  const element = useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        className: cn(
-          "@container flex w-full min-w-0 flex-col gap-4",
-          className
-        ),
-      },
-      props
-    ),
+export const DataTable = defineGenericPart(
+  "DataTable",
+  <TData extends RowData>({
+    table,
+    className,
     render,
-    state: { slot: "data-table" },
-  });
+    ...props
+  }: GenericPartProps<DataTableProps<TData>>) => {
+    const element = useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          className: cn(
+            "@container flex w-full min-w-0 flex-col gap-4",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+      state: { slot: "data-table" },
+    });
 
-  return (
-    // SAFETY: The parts only pass rows, columns, and cells back to the table they came from, so
-    // the row type never meets another. TanStack's types are invariant in it, so it needs the cast.
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- See the SAFETY note above.
-    <DataTableContext value={table as AnyDataTable}>{element}</DataTableContext>
-  );
-};
+    return (
+      // SAFETY: The parts only pass rows, columns, and cells back to the table they came from, so
+      // the row type never meets another. TanStack's types are invariant in it, so it needs the cast.
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- See the SAFETY note above.
+      <DataTableContext value={table as AnyDataTable}>
+        {element}
+      </DataTableContext>
+    );
+  }
+);
 
 /** The row of controls over the table, such as a search and the column menu. It stacks on a phone. */
-export const DataTableToolbar = ({
-  className,
-  render,
-  ...props
-}: useRender.ComponentProps<"div">) =>
-  useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        className: cn(
-          "flex flex-col gap-3 @xl:flex-row @xl:items-center @xl:[&>[data-slot=input-group]]:max-w-sm",
-          className
-        ),
-      },
-      props
-    ),
-    render,
-  });
+export const DataTableToolbar = definePart(
+  "DataTableToolbar",
+  ({ className, render, ...props }: useRender.ComponentProps<"div">) =>
+    useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          className: cn(
+            "flex flex-col gap-3 @xl:flex-row @xl:items-center @xl:[&>[data-slot=input-group]]:max-w-sm",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+    })
+);
 
 export type DataTableSearchProps = Omit<
   SearchInputProps,
@@ -260,37 +266,42 @@ export type DataTableSearchProps = Omit<
  * A search input that filters the rows as people type. It searches every column, or the one in
  * `column`. Name it with an `aria-label` or a `FieldLabel`.
  */
-export const DataTableSearch = ({
-  column: columnId,
-  className,
-  placeholder,
-  ...props
-}: DataTableSearchProps) => {
-  const table = useDataTableContext();
-  const { messages } = useLocale();
-  const column = columnId === undefined ? undefined : table.getColumn(columnId);
+export const DataTableSearch = definePart(
+  "DataTableSearch",
+  ({
+    column: columnId,
+    className,
+    placeholder,
+    ...props
+  }: DataTableSearchProps) => {
+    const table = useDataTableContext();
+    const { messages } = useLocale();
 
-  const value: unknown =
-    column === undefined ? table.state.globalFilter : column.getFilterValue();
+    const column =
+      columnId === undefined ? undefined : table.getColumn(columnId);
 
-  return (
-    <SearchInput
-      className={cn("@xl:flex-1", className)}
-      placeholder={placeholder ?? messages.dataTable.search}
-      // TanStack types filter values as `unknown`. This search only writes text.
-      // oxlint-disable-next-line anti-slop/no-runtime-typeof -- The value comes from table state, not from input.
-      value={typeof value === "string" ? value : ""}
-      onValueChange={(next) => {
-        if (column === undefined) {
-          table.setGlobalFilter(next);
-        } else {
-          column.setFilterValue(next);
-        }
-      }}
-      {...props}
-    />
-  );
-};
+    const value: unknown =
+      column === undefined ? table.state.globalFilter : column.getFilterValue();
+
+    return (
+      <SearchInput
+        className={cn("@xl:flex-1", className)}
+        placeholder={placeholder ?? messages.dataTable.search}
+        // TanStack types filter values as `unknown`. This search only writes text.
+        // oxlint-disable-next-line anti-slop/no-runtime-typeof -- The value comes from table state, not from input.
+        value={typeof value === "string" ? value : ""}
+        onValueChange={(next) => {
+          if (column === undefined) {
+            table.setGlobalFilter(next);
+          } else {
+            column.setFilterValue(next);
+          }
+        }}
+        {...props}
+      />
+    );
+  }
+);
 
 /** The name of a column in the column menu: `meta.label`, a text header, or the column id. */
 const columnLabel = <TData extends RowData>(
@@ -335,97 +346,100 @@ export type DataTableColumnToggleProps = Omit<ButtonProps, "children"> & {
  * The last column that shows cannot be hidden. Pass `enableHiding: false` on a column to keep it
  * out of the list.
  */
-export const DataTableColumnToggle = ({
-  children: childrenProp,
-  title: titleProp,
-  sheet,
-  variant = "secondary",
-  size = "sm",
-  ...props
-}: DataTableColumnToggleProps) => {
-  const table = useDataTableContext();
-  const { messages } = useLocale();
+export const DataTableColumnToggle = definePart(
+  "DataTableColumnToggle",
+  ({
+    children: childrenProp,
+    title: titleProp,
+    sheet,
+    variant = "secondary",
+    size = "sm",
+    ...props
+  }: DataTableColumnToggleProps) => {
+    const table = useDataTableContext();
+    const { messages } = useLocale();
 
-  const children =
-    childrenProp === undefined ? messages.dataTable.columns : childrenProp;
+    const children =
+      childrenProp === undefined ? messages.dataTable.columns : childrenProp;
 
-  const title = titleProp ?? messages.dataTable.showColumns;
-  const phone = useSheetQuery(sheet === undefined);
-  const asSheet = sheet ?? phone;
-  const titleId = useId();
+    const title = titleProp ?? messages.dataTable.showColumns;
+    const phone = useSheetQuery(sheet === undefined);
+    const asSheet = sheet ?? phone;
+    const titleId = useId();
 
-  const columns = table
-    .getAllLeafColumns()
-    .filter((column) => column.getCanHide());
+    const columns = table
+      .getAllLeafColumns()
+      .filter((column) => column.getCanHide());
 
-  const shown = columns
-    .filter((column) => column.getIsVisible())
-    .map((column) => column.id);
+    const shown = columns
+      .filter((column) => column.getIsVisible())
+      .map((column) => column.id);
 
-  const list = (
-    <CheckboxGroup
-      // In a sheet, the sheet title names the list. In a popover, the group label does.
-      {...(asSheet && { "aria-labelledby": titleId })}
-      value={shown}
-      onValueChange={(next) => {
-        table.setColumnVisibility((old) => ({
-          ...old,
-          ...Object.fromEntries(
-            columns.map((column) => [column.id, next.includes(column.id)])
-          ),
-        }));
-      }}
-      className="gap-1"
-    >
-      {!asSheet && (
-        <CheckboxGroupLabel className="text-muted-foreground mb-1 text-sm">
-          {title}
-        </CheckboxGroupLabel>
-      )}
-      {columns.map((column) => (
-        <CheckboxGroupItem
-          key={column.id}
-          value={column.id}
-          // The table needs one column, so the last one that shows stays.
-          disabled={shown.length === 1 && shown[0] === column.id}
-          className="min-h-11 w-full rounded-md px-1"
-        >
-          {columnLabel(column)}
-        </CheckboxGroupItem>
-      ))}
-    </CheckboxGroup>
-  );
+    const list = (
+      <CheckboxGroup
+        // In a sheet, the sheet title names the list. In a popover, the group label does.
+        {...(asSheet && { "aria-labelledby": titleId })}
+        value={shown}
+        onValueChange={(next) => {
+          table.setColumnVisibility((old) => ({
+            ...old,
+            ...Object.fromEntries(
+              columns.map((column) => [column.id, next.includes(column.id)])
+            ),
+          }));
+        }}
+        className="gap-1"
+      >
+        {!asSheet && (
+          <CheckboxGroupLabel className="text-muted-foreground mb-1 text-sm">
+            {title}
+          </CheckboxGroupLabel>
+        )}
+        {columns.map((column) => (
+          <CheckboxGroupItem
+            key={column.id}
+            value={column.id}
+            // The table needs one column, so the last one that shows stays.
+            disabled={shown.length === 1 && shown[0] === column.id}
+            className="min-h-11 w-full rounded-md px-1"
+          >
+            {columnLabel(column)}
+          </CheckboxGroupItem>
+        ))}
+      </CheckboxGroup>
+    );
 
-  const button = (
-    <Button variant={variant} size={size} {...props}>
-      <ColumnsIcon />
-      {children}
-    </Button>
-  );
+    const button = (
+      <Button variant={variant} size={size} {...props}>
+        <ColumnsIcon />
+        {children}
+      </Button>
+    );
 
-  if (asSheet) {
+    if (asSheet) {
+      return (
+        <Sheet>
+          <SheetTrigger asChild>{button}</SheetTrigger>
+          <SheetContent>
+            <SheetTitle id={titleId}>{title}</SheetTitle>
+            {list}
+            {/* Swiping and the backdrop are hard to reach with a screen reader on a touch screen. */}
+            <SheetClose className="sr-only">{messages.sheet.close}</SheetClose>
+          </SheetContent>
+        </Sheet>
+      );
+    }
+
     return (
-      <Sheet>
-        <SheetTrigger render={button} />
-        <SheetContent>
-          <SheetTitle id={titleId}>{title}</SheetTitle>
+      <Popover>
+        <PopoverTrigger asChild>{button}</PopoverTrigger>
+        <PopoverContent aria-label={title} align="end" className="min-w-56">
           {list}
-          {/* Swiping and the backdrop are hard to reach with a screen reader on a touch screen. */}
-          <SheetClose className="sr-only">{messages.sheet.close}</SheetClose>
-        </SheetContent>
-      </Sheet>
+        </PopoverContent>
+      </Popover>
     );
   }
-
-  return (
-    <Popover>
-      <PopoverTrigger render={button} />
-      <PopoverContent aria-label={title} align="end" className="min-w-56">
-        {list}
-      </PopoverContent>
-    </Popover>
-  );
-};
+);
 
 const SortIcon = ({ direction }: { direction: false | "asc" | "desc" }) => (
   <svg
@@ -473,51 +487,54 @@ export type DataTableSortButtonProps<TData extends RowData = RowData> = Omit<
  * than one column. `DataTableHead` adds it for you, and
  * sets `aria-sort` on the header cell so screen readers read the order.
  */
-export const DataTableSortButton = <TData extends RowData>({
-  column,
-  className,
-  children,
-  cue,
-  onClick,
-  render,
-  ...props
-}: DataTableSortButtonProps<TData>) => {
-  const pressProps = usePress(cue);
-  const direction = column.getIsSorted();
-  const toggle = column.getToggleSortingHandler();
-
-  return useRender({
-    defaultTagName: "button",
-    props: mergeProps<"button">(
-      {
-        children: (
-          <>
-            {children}
-            <SortIcon direction={direction} />
-          </>
-        ),
-        className: cn(
-          "focus-ring hit-area relative -mx-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2 font-semibold whitespace-nowrap select-none [-webkit-tap-highlight-color:transparent]",
-          "hover:bg-card hover:text-foreground data-sorted:text-foreground",
-          "transition-[background-color,color] duration-(--duration-release) ease-out",
-          className
-        ),
-        type: "button",
-      },
-      pressProps,
-      props,
-      {
-        onClick: (event) => {
-          onClick?.(event);
-          toggle?.(event);
-        },
-      }
-    ),
+export const DataTableSortButton = defineGenericPart(
+  "DataTableSortButton",
+  <TData extends RowData>({
+    column,
+    className,
+    children,
+    cue,
+    onClick,
     render,
-    // Sets `data-sorted` to `asc` or `desc`.
-    state: { sorted: direction === false ? undefined : direction },
-  });
-};
+    ...props
+  }: GenericPartProps<DataTableSortButtonProps<TData>>) => {
+    const pressProps = usePress(cue);
+    const direction = column.getIsSorted();
+    const toggle = column.getToggleSortingHandler();
+
+    return useRender({
+      defaultTagName: "button",
+      props: mergeProps<"button">(
+        {
+          children: (
+            <>
+              {children}
+              <SortIcon direction={direction} />
+            </>
+          ),
+          className: cn(
+            "focus-ring hit-area relative -mx-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2 font-semibold whitespace-nowrap select-none [-webkit-tap-highlight-color:transparent]",
+            "hover:bg-card hover:text-foreground data-sorted:text-foreground",
+            "transition-[background-color,color] duration-(--duration-release) ease-out",
+            className
+          ),
+          type: "button",
+        },
+        pressProps,
+        props,
+        {
+          onClick: (event) => {
+            onClick?.(event);
+            toggle?.(event);
+          },
+        }
+      ),
+      render,
+      // Sets `data-sorted` to `asc` or `desc`.
+      state: { sorted: direction === false ? undefined : direction },
+    });
+  }
+);
 
 const sortNames = { asc: "ascending", desc: "descending" } as const;
 
@@ -534,30 +551,36 @@ export type DataTableHeadProps<TData extends RowData = RowData> =
  * One column header. A column that sorts gets a `DataTableSortButton`, and `aria-sort` when it is
  * sorted. `DataTableContent` renders it for you. Use it in your own header row.
  */
-export const DataTableHead = <TData extends RowData>({
-  header,
-  className,
-  ...props
-}: DataTableHeadProps<TData>) => {
-  const { column } = header;
-  const sorted = column.getIsSorted();
-  const content = header.isPlaceholder ? null : <FlexRender header={header} />;
+export const DataTableHead = defineGenericPart(
+  "DataTableHead",
+  <TData extends RowData>({
+    header,
+    className,
+    ...props
+  }: GenericPartProps<DataTableHeadProps<TData>>) => {
+    const { column } = header;
+    const sorted = column.getIsSorted();
 
-  return (
-    <TableHead
-      colSpan={header.colSpan}
-      aria-sort={sorted === false ? undefined : sortNames[sorted]}
-      className={cn(alignStyles(column.columnDef.meta?.align), className)}
-      {...props}
-    >
-      {column.getCanSort() && !header.isPlaceholder ? (
-        <DataTableSortButton column={column}>{content}</DataTableSortButton>
-      ) : (
-        content
-      )}
-    </TableHead>
-  );
-};
+    const content = header.isPlaceholder ? null : (
+      <FlexRender header={header} />
+    );
+
+    return (
+      <TableHead
+        colSpan={header.colSpan}
+        aria-sort={sorted === false ? undefined : sortNames[sorted]}
+        className={cn(alignStyles(column.columnDef.meta?.align), className)}
+        {...props}
+      >
+        {column.getCanSort() && !header.isPlaceholder ? (
+          <DataTableSortButton column={column}>{content}</DataTableSortButton>
+        ) : (
+          content
+        )}
+      </TableHead>
+    );
+  }
+);
 
 export type DataTableCellProps<TData extends RowData = RowData> =
   useRender.ComponentProps<"td"> & {
@@ -566,17 +589,20 @@ export type DataTableCellProps<TData extends RowData = RowData> =
   };
 
 /** One cell. `DataTableContent` renders it for you. Use it in your own rows. */
-export const DataTableCell = <TData extends RowData>({
-  cell,
-  className,
-  ...props
-}: DataTableCellProps<TData>) => (
-  <TableCell
-    className={cn(alignStyles(cell.column.columnDef.meta?.align), className)}
-    {...props}
-  >
-    <FlexRender cell={cell} />
-  </TableCell>
+export const DataTableCell = defineGenericPart(
+  "DataTableCell",
+  <TData extends RowData>({
+    cell,
+    className,
+    ...props
+  }: GenericPartProps<DataTableCellProps<TData>>) => (
+    <TableCell
+      className={cn(alignStyles(cell.column.columnDef.meta?.align), className)}
+      {...props}
+    >
+      <FlexRender cell={cell} />
+    </TableCell>
+  )
 );
 
 export type DataTableContentProps = TableProps & {
@@ -588,55 +614,57 @@ export type DataTableContentProps = TableProps & {
  * The table: a `Table` with a header row and the rows of the current page. A selected row takes
  * a primary tint. Name it with an `aria-label` or a `TableCaption` child.
  */
-export const DataTableContent = ({
-  empty: emptyProp,
-  children,
-  ...props
-}: DataTableContentProps) => {
-  const table = useDataTableContext();
-  const { messages } = useLocale();
-  const empty = emptyProp === undefined ? messages.dataTable.empty : emptyProp;
-  const { rows } = table.getRowModel();
+export const DataTableContent = definePart(
+  "DataTableContent",
+  ({ empty: emptyProp, children, ...props }: DataTableContentProps) => {
+    const table = useDataTableContext();
+    const { messages } = useLocale();
 
-  return (
-    <Table {...props}>
-      {children}
-      <TableHeader>
-        {table.getHeaderGroups().map((group) => (
-          <TableRow key={group.id}>
-            {group.headers.map((header) => (
-              <DataTableHead key={header.id} header={header} />
-            ))}
-          </TableRow>
-        ))}
-      </TableHeader>
-      <TableBody>
-        {rows.length === 0 ? (
-          <TableRow>
-            <TableCell
-              colSpan={table.getVisibleLeafColumns().length}
-              className="text-muted-foreground h-28 text-center"
-            >
-              {empty}
-            </TableCell>
-          </TableRow>
-        ) : (
-          rows.map((row) => (
-            <TableRow
-              key={row.id}
-              data-selected={row.getIsSelected() ? "" : undefined}
-              className="transition-colors duration-(--duration-release) data-selected:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_16%)]"
-            >
-              {row.getVisibleCells().map((cell) => (
-                <DataTableCell key={cell.id} cell={cell} />
+    const empty =
+      emptyProp === undefined ? messages.dataTable.empty : emptyProp;
+
+    const { rows } = table.getRowModel();
+
+    return (
+      <Table {...props}>
+        {children}
+        <TableHeader>
+          {table.getHeaderGroups().map((group) => (
+            <TableRow key={group.id}>
+              {group.headers.map((header) => (
+                <DataTableHead key={header.id} header={header} />
               ))}
             </TableRow>
-          ))
-        )}
-      </TableBody>
-    </Table>
-  );
-};
+          ))}
+        </TableHeader>
+        <TableBody>
+          {rows.length === 0 ? (
+            <TableRow>
+              <TableCell
+                colSpan={table.getVisibleLeafColumns().length}
+                className="text-muted-foreground h-28 text-center"
+              >
+                {empty}
+              </TableCell>
+            </TableRow>
+          ) : (
+            rows.map((row) => (
+              <TableRow
+                key={row.id}
+                data-selected={row.getIsSelected() ? "" : undefined}
+                className="transition-colors duration-(--duration-release) data-selected:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_16%)]"
+              >
+                {row.getVisibleCells().map((cell) => (
+                  <DataTableCell key={cell.id} cell={cell} />
+                ))}
+              </TableRow>
+            ))
+          )}
+        </TableBody>
+      </Table>
+    );
+  }
+);
 
 export type DataTableSelectAllProps = Omit<
   CheckboxProps,
@@ -647,26 +675,26 @@ export type DataTableSelectAllProps = Omit<
  * The checkbox in the header of a selection column. It selects or clears every row on the page,
  * and shows a dash when only some are selected.
  */
-export const DataTableSelectAll = ({
-  "aria-label": ariaLabel,
-  ...props
-}: DataTableSelectAllProps) => {
-  const table = useDataTableContext();
-  const { messages } = useLocale();
-  const all = table.getIsAllPageRowsSelected();
+export const DataTableSelectAll = definePart(
+  "DataTableSelectAll",
+  ({ "aria-label": ariaLabel, ...props }: DataTableSelectAllProps) => {
+    const table = useDataTableContext();
+    const { messages } = useLocale();
+    const all = table.getIsAllPageRowsSelected();
 
-  return (
-    <Checkbox
-      aria-label={ariaLabel ?? messages.dataTable.selectAll}
-      checked={all}
-      indeterminate={!all && table.getIsSomePageRowsSelected()}
-      onCheckedChange={(checked) => {
-        table.toggleAllPageRowsSelected(checked);
-      }}
-      {...props}
-    />
-  );
-};
+    return (
+      <Checkbox
+        aria-label={ariaLabel ?? messages.dataTable.selectAll}
+        checked={all}
+        indeterminate={!all && table.getIsSomePageRowsSelected()}
+        onCheckedChange={(checked) => {
+          table.toggleAllPageRowsSelected(checked);
+        }}
+        {...props}
+      />
+    );
+  }
+);
 
 export type DataTableSelectRowProps<TData extends RowData = RowData> = Omit<
   CheckboxProps,
@@ -680,30 +708,33 @@ export type DataTableSelectRowProps<TData extends RowData = RowData> = Omit<
  * The checkbox in a row of a selection column. Shift and a click select every row between this one
  * and the one before. Give it an `aria-label` that names the row, such as "Select Ada".
  */
-export const DataTableSelectRow = <TData extends RowData>({
-  row,
-  "aria-label": ariaLabel,
-  ...props
-}: DataTableSelectRowProps<TData>) => {
-  const { messages } = useLocale();
+export const DataTableSelectRow = defineGenericPart(
+  "DataTableSelectRow",
+  <TData extends RowData>({
+    row,
+    "aria-label": ariaLabel,
+    ...props
+  }: GenericPartProps<DataTableSelectRowProps<TData>>) => {
+    const { messages } = useLocale();
 
-  return (
-    <Checkbox
-      aria-label={ariaLabel ?? messages.dataTable.selectRow}
-      checked={row.getIsSelected()}
-      disabled={!row.getCanSelect()}
-      onCheckedChange={(checked, details) => {
-        // TanStack's handler reads the checked value and the Shift key from the event.
-        row.getToggleSelectedHandler()({
-          shiftKey:
-            details.event instanceof MouseEvent && details.event.shiftKey,
-          target: { checked },
-        });
-      }}
-      {...props}
-    />
-  );
-};
+    return (
+      <Checkbox
+        aria-label={ariaLabel ?? messages.dataTable.selectRow}
+        checked={row.getIsSelected()}
+        disabled={!row.getCanSelect()}
+        onCheckedChange={(checked, details) => {
+          // TanStack's handler reads the checked value and the Shift key from the event.
+          row.getToggleSelectedHandler()({
+            shiftKey:
+              details.event instanceof MouseEvent && details.event.shiftKey,
+            target: { checked },
+          });
+        }}
+        {...props}
+      />
+    );
+  }
+);
 
 export type DataTableSelectionCountProps = Omit<
   useRender.ComponentProps<"p">,
@@ -714,59 +745,56 @@ export type DataTableSelectionCountProps = Omit<
 };
 
 /** "2 of 40 rows selected". Screen readers read it again when it changes. */
-export const DataTableSelectionCount = ({
-  className,
-  children,
-  render,
-  ...props
-}: DataTableSelectionCountProps) => {
-  const table = useDataTableContext();
-  const { messages } = useLocale();
-  const count = children ?? messages.dataTable.selected;
+export const DataTableSelectionCount = definePart(
+  "DataTableSelectionCount",
+  ({ className, children, render, ...props }: DataTableSelectionCountProps) => {
+    const table = useDataTableContext();
+    const { messages } = useLocale();
+    const count = children ?? messages.dataTable.selected;
 
-  return useRender({
-    defaultTagName: "p",
-    props: mergeProps<"p">(
-      {
-        "aria-live": "polite",
-        children: (
-          <>
-            {count(
-              table.getFilteredSelectedRowModel().rows.length,
-              table.getFilteredRowModel().rows.length
-            )}
-          </>
-        ),
-        className: cn(
-          "text-muted-foreground shrink-0 text-sm font-semibold tabular-nums",
-          className
-        ),
-      },
-      props
-    ),
-    render,
-  });
-};
+    return useRender({
+      defaultTagName: "p",
+      props: mergeProps<"p">(
+        {
+          "aria-live": "polite",
+          children: (
+            <>
+              {count(
+                table.getFilteredSelectedRowModel().rows.length,
+                table.getFilteredRowModel().rows.length
+              )}
+            </>
+          ),
+          className: cn(
+            "text-muted-foreground shrink-0 text-sm font-semibold tabular-nums",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+    });
+  }
+);
 
 /** The row under the table, for the selection count and the pagination. It stacks on a phone. */
-export const DataTableFooter = ({
-  className,
-  render,
-  ...props
-}: useRender.ComponentProps<"div">) =>
-  useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        className: cn(
-          "flex flex-col items-center gap-3 @xl:flex-row @xl:justify-between",
-          className
-        ),
-      },
-      props
-    ),
-    render,
-  });
+export const DataTableFooter = definePart(
+  "DataTableFooter",
+  ({ className, render, ...props }: useRender.ComponentProps<"div">) =>
+    useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          className: cn(
+            "flex flex-col items-center gap-3 @xl:flex-row @xl:justify-between",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+    })
+);
 
 /** A page button, from 0, or a gap. */
 type PageItem = { page: number } | { gap: "start" | "end" };
@@ -800,73 +828,81 @@ const pageItems = (current: number, total: number): PageItem[] => {
  * The page controls are buttons, not links. `Pagination` gives a dimmed link `role="link"`. A
  * dimmed button keeps its own role, and stays focusable with `aria-disabled`.
  */
-const renderPageButton = ({
-  role: _linkRole,
-  ...props
-}: HTMLAttributes<HTMLElement>) => <button {...props} type="button" />;
+/* A page button. The `role` of a pagination link does not belong on a real button. */
+const PageButton = forwardRef<HTMLButtonElement, HTMLAttributes<HTMLElement>>(
+  ({ role: _linkRole, ...props }, ref) => (
+    <button {...props} ref={ref} type="button" />
+  )
+);
+
+PageButton.displayName = "PageButton";
 
 /**
  * Previous, the page numbers, and Next, wired to the table. It is a `Pagination` with buttons. On
  * a phone it shows "Page 2 of 9" in place of the page numbers.
  */
-export const DataTablePagination = ({
-  className,
-  ...props
-}: PaginationProps) => {
-  const table = useDataTableContext();
-  const { messages } = useLocale();
-  const { pageIndex } = table.state.pagination;
-  const pageCount = Math.max(1, table.getPageCount());
-  const canPrevious = table.getCanPreviousPage();
-  const canNext = table.getCanNextPage();
+export const DataTablePagination = definePart(
+  "DataTablePagination",
+  ({ className, ...props }: PaginationProps) => {
+    const table = useDataTableContext();
+    const { messages } = useLocale();
+    const { pageIndex } = table.state.pagination;
+    const pageCount = Math.max(1, table.getPageCount());
+    const canPrevious = table.getCanPreviousPage();
+    const canNext = table.getCanNextPage();
 
-  return (
-    <Pagination className={cn("@xl:justify-end", className)} {...props}>
-      <PaginationContent>
-        <PaginationItem>
-          <PaginationPrevious
-            render={renderPageButton}
-            disabled={!canPrevious}
-            onClick={() => {
-              if (canPrevious) {
-                table.previousPage();
-              }
-            }}
-          />
-        </PaginationItem>
-        {pageItems(pageIndex, pageCount).map((item) =>
-          "page" in item ? (
-            <PaginationItem key={item.page}>
-              <PaginationLink
-                render={renderPageButton}
-                aria-label={messages.pagination.page(item.page + 1)}
-                active={item.page === pageIndex}
-                onClick={() => {
-                  table.setPageIndex(item.page);
-                }}
-              >
-                {item.page + 1}
-              </PaginationLink>
-            </PaginationItem>
-          ) : (
-            <PaginationItem key={item.gap}>
-              <PaginationEllipsis />
-            </PaginationItem>
-          )
-        )}
-        <PaginationStatus page={pageIndex + 1} total={pageCount} />
-        <PaginationItem>
-          <PaginationNext
-            render={renderPageButton}
-            disabled={!canNext}
-            onClick={() => {
-              if (canNext) {
-                table.nextPage();
-              }
-            }}
-          />
-        </PaginationItem>
-      </PaginationContent>
-    </Pagination>
-  );
-};
+    return (
+      <Pagination className={cn("@xl:justify-end", className)} {...props}>
+        <PaginationContent>
+          <PaginationItem>
+            <PaginationPrevious
+              asChild
+              disabled={!canPrevious}
+              onClick={() => {
+                if (canPrevious) {
+                  table.previousPage();
+                }
+              }}
+            >
+              <PageButton />
+            </PaginationPrevious>
+          </PaginationItem>
+          {pageItems(pageIndex, pageCount).map((item) =>
+            "page" in item ? (
+              <PaginationItem key={item.page}>
+                <PaginationLink
+                  asChild
+                  aria-label={messages.pagination.page(item.page + 1)}
+                  active={item.page === pageIndex}
+                  onClick={() => {
+                    table.setPageIndex(item.page);
+                  }}
+                >
+                  <PageButton>{item.page + 1}</PageButton>
+                </PaginationLink>
+              </PaginationItem>
+            ) : (
+              <PaginationItem key={item.gap}>
+                <PaginationEllipsis />
+              </PaginationItem>
+            )
+          )}
+          <PaginationStatus page={pageIndex + 1} total={pageCount} />
+          <PaginationItem>
+            <PaginationNext
+              asChild
+              disabled={!canNext}
+              onClick={() => {
+                if (canNext) {
+                  table.nextPage();
+                }
+              }}
+            >
+              <PageButton />
+            </PaginationNext>
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
+    );
+  }
+);

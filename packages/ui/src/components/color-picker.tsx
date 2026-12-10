@@ -11,6 +11,7 @@ import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 import type { Messages } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { RadioGroup } from "./radio-group.tsx";
 
@@ -253,33 +254,36 @@ export type ColorSwatchProps = Omit<
  * A round blob of one color, on a soft shadow, to show a color people picked, such as a team color
  * next to its name. It is not pressable.
  */
-export const ColorSwatch = ({
-  color,
-  size = "md",
-  label,
-  className,
-  style,
-  render,
-  ...props
-}: ColorSwatchProps) =>
-  useRender({
-    defaultTagName: "span",
-    props: mergeProps<"span">(
-      {
-        "aria-hidden": label === undefined ? true : undefined,
-        "aria-label": label,
-        className: cn(
-          "chunky-static border-card inline-block shrink-0 rounded-full bg-(--swatch)",
-          swatchSizes[size],
-          className
-        ),
-        role: label === undefined ? undefined : "img",
-        style: { ...cssVariables({ "--swatch": cssColor(color) }), ...style },
-      },
-      props
-    ),
+export const ColorSwatch = definePart(
+  "ColorSwatch",
+  ({
+    color,
+    size = "md",
+    label,
+    className,
+    style,
     render,
-  });
+    ...props
+  }: ColorSwatchProps) =>
+    useRender({
+      defaultTagName: "span",
+      props: mergeProps<"span">(
+        {
+          "aria-hidden": label === undefined ? true : undefined,
+          "aria-label": label,
+          className: cn(
+            "chunky-static border-card inline-block shrink-0 rounded-full bg-(--swatch)",
+            swatchSizes[size],
+            className
+          ),
+          role: label === undefined ? undefined : "img",
+          style: { ...cssVariables({ "--swatch": cssColor(color) }), ...style },
+        },
+        props
+      ),
+      render,
+    })
+);
 
 /* ---------------------------------------------------------------------------------------------
  * ColorPicker
@@ -603,110 +607,113 @@ const withoutUndefined = (labels: Partial<ColorPickerLabels> | undefined) =>
     Object.entries(labels ?? {}).filter(([, word]) => word !== undefined)
   );
 
-export const ColorPicker = ({
-  value: valueProp,
-  defaultValue = null,
-  onValueChange,
-  swatches = colorPickerSwatches,
-  custom = false,
-  disabled = false,
-  name,
-  cue = true,
-  labels,
-  className,
-  render,
-  ...props
-}: ColorPickerProps) => {
-  const { messages } = useLocale();
-  const words = messages.colorPicker;
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [own, setOwn] = useState(() => hexOrNull(defaultValue));
-  const value = valueProp === undefined ? own : hexOrNull(valueProp);
+export const ColorPicker = definePart(
+  "ColorPicker",
+  ({
+    value: valueProp,
+    defaultValue = null,
+    onValueChange,
+    swatches = colorPickerSwatches,
+    custom = false,
+    disabled = false,
+    name,
+    cue = true,
+    labels,
+    className,
+    render,
+    ...props
+  }: ColorPickerProps) => {
+    const { messages } = useLocale();
+    const words = messages.colorPicker;
+    const rootRef = useRef<HTMLDivElement>(null);
+    const [own, setOwn] = useState(() => hexOrNull(defaultValue));
+    const value = valueProp === undefined ? own : hexOrNull(valueProp);
 
-  const hexes = useSwatchHexes(
-    swatches.map((swatch) => swatch.color),
-    rootRef
-  );
+    const hexes = useSwatchHexes(
+      swatches.map((swatch) => swatch.color),
+      rootRef
+    );
 
-  // The swatch people picked last. It stays checked when the theme changes its hex code.
-  const [picked, setPicked] = useState<{ index: number; hex: string } | null>(
-    null
-  );
+    // The swatch people picked last. It stays checked when the theme changes its hex code.
+    const [picked, setPicked] = useState<{ index: number; hex: string } | null>(
+      null
+    );
 
-  let checked = value === null ? -1 : hexes.indexOf(value);
+    let checked = value === null ? -1 : hexes.indexOf(value);
 
-  if (checked === -1 && picked !== null && picked.hex === value) {
-    checked = picked.index;
-  }
-
-  const change = (next: string) => {
-    setOwn(next);
-
-    if (next !== value) {
-      onValueChange?.(next);
+    if (checked === -1 && picked !== null && picked.hex === value) {
+      checked = picked.index;
     }
-  };
 
-  return useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        children: (
-          <>
-            <RadioGroup<number | null>
-              aria-label={labels?.swatches ?? words.swatches}
-              value={checked === -1 ? null : checked}
-              disabled={disabled}
-              cue={cue}
-              onValueChange={(index) => {
-                const hex = index === null ? null : hexes[index];
+    const change = (next: string) => {
+      setOwn(next);
 
-                if (index === null || hex === null || hex === undefined) {
-                  return;
-                }
+      if (next !== value) {
+        onValueChange?.(next);
+      }
+    };
 
-                setPicked({ hex, index });
-                change(hex);
-              }}
-              // Six columns, so the palette stays one row. A swatch shrinks in a narrow popover, and its
-              // hit area stays 44px.
-              className="grid grid-cols-6 gap-2"
-            >
-              {swatches.map((swatch, index) => (
-                <ColorPickerSwatchRadio
-                  // Swatches have no identity other than their place and color.
-                  // oxlint-disable-next-line react/no-array-index-key
-                  key={`${index}-${swatch.color}`}
-                  index={index}
-                  swatch={swatch}
-                  unavailable={hexes[index] === null}
-                />
-              ))}
-            </RadioGroup>
-            {custom ? (
-              <ColorPickerCustom
-                value={value}
+    return useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          children: (
+            <>
+              <RadioGroup<number | null>
+                aria-label={labels?.swatches ?? words.swatches}
+                value={checked === -1 ? null : checked}
                 disabled={disabled}
                 cue={cue}
-                labels={{ ...pick(words), ...withoutUndefined(labels) }}
-                onChange={change}
-              />
-            ) : null}
-            {name === undefined ? null : (
-              <input type="hidden" name={name} value={value ?? ""} />
-            )}
-          </>
-        ),
-        className: cn("flex w-full max-w-sm flex-col gap-5", className),
-        role: "group",
-      },
-      props
-    ),
-    ref: rootRef,
-    render,
-    state: { disabled },
-  });
-};
+                onValueChange={(index) => {
+                  const hex = index === null ? null : hexes[index];
+
+                  if (index === null || hex === null || hex === undefined) {
+                    return;
+                  }
+
+                  setPicked({ hex, index });
+                  change(hex);
+                }}
+                // Six columns, so the palette stays one row. A swatch shrinks in a narrow popover, and its
+                // hit area stays 44px.
+                className="grid grid-cols-6 gap-2"
+              >
+                {swatches.map((swatch, index) => (
+                  <ColorPickerSwatchRadio
+                    // Swatches have no identity other than their place and color.
+                    // oxlint-disable-next-line react/no-array-index-key
+                    key={`${index}-${swatch.color}`}
+                    index={index}
+                    swatch={swatch}
+                    unavailable={hexes[index] === null}
+                  />
+                ))}
+              </RadioGroup>
+              {custom ? (
+                <ColorPickerCustom
+                  value={value}
+                  disabled={disabled}
+                  cue={cue}
+                  labels={{ ...pick(words), ...withoutUndefined(labels) }}
+                  onChange={change}
+                />
+              ) : null}
+              {name === undefined ? null : (
+                <input type="hidden" name={name} value={value ?? ""} />
+              )}
+            </>
+          ),
+          className: cn("flex w-full max-w-sm flex-col gap-5", className),
+          role: "group",
+        },
+        props
+      ),
+      ref: rootRef,
+      render,
+      state: { disabled },
+    });
+  }
+);
 
 /*
  * One swatch: a chunky round radio in its color, with a check in a white bubble when it is picked,

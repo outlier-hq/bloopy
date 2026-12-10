@@ -24,14 +24,14 @@ const Icon = ({ d }: { d: string }) => (
 
 export const Demo = () => (
   <Menu>
-    <MenuTrigger
-      render={<IconButton variant="secondary" aria-label="Lesson options" />}
-    >
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <circle cx="5" cy="12" r="2.25" />
-        <circle cx="12" cy="12" r="2.25" />
-        <circle cx="19" cy="12" r="2.25" />
-      </svg>
+    <MenuTrigger asChild>
+      <IconButton variant="secondary" aria-label="Lesson options">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="5" cy="12" r="2.25" />
+          <circle cx="12" cy="12" r="2.25" />
+          <circle cx="19" cy="12" r="2.25" />
+        </svg>
+      </IconButton>
     </MenuTrigger>
     <MenuContent>
       <MenuItem

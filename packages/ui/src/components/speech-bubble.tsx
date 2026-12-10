@@ -4,6 +4,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "../lib/cn.ts";
+import { definePart } from "../lib/part.tsx";
 
 export type SpeechBubbleSide = "start" | "end" | "bottom";
 
@@ -58,55 +59,58 @@ export type SpeechBubbleProps = useRender.ComponentProps<"div"> & {
  * What Bloop, or a tutor, says: a round bubble with a tail that points at the speaker. Put it
  * next to a `Mascot` or an `Avatar`. It is a plain `div`, so screen readers read its text in place.
  */
-export const SpeechBubble = ({
-  side = "start",
-  tone = "neutral",
-  className,
-  children,
-  render,
-  ...props
-}: SpeechBubbleProps) => {
-  const tail = tails[side];
-
-  const content = (
-    <>
-      {children}
-      <svg
-        aria-hidden="true"
-        viewBox={tail.viewBox}
-        className={cn(
-          "pointer-events-none absolute overflow-visible",
-          tail.className
-        )}
-      >
-        <path d={tail.fill} fill="var(--bubble)" />
-        <path
-          d={tail.stroke}
-          fill="none"
-          stroke="var(--bubble-edge)"
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </>
-  );
-
-  return useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        children: content,
-        className: cn(
-          "chunky-static font-display relative w-fit max-w-full min-w-0 rounded-xl border-2 border-(--bubble-edge) px-4 py-3 text-lg leading-snug font-medium text-pretty",
-          tones[tone],
-          className
-        ),
-      },
-      props
-    ),
+export const SpeechBubble = definePart(
+  "SpeechBubble",
+  ({
+    side = "start",
+    tone = "neutral",
+    className,
+    children,
     render,
-    // Sets `data-side`.
-    state: { side },
-  });
-};
+    ...props
+  }: SpeechBubbleProps) => {
+    const tail = tails[side];
+
+    const content = (
+      <>
+        {children}
+        <svg
+          aria-hidden="true"
+          viewBox={tail.viewBox}
+          className={cn(
+            "pointer-events-none absolute overflow-visible",
+            tail.className
+          )}
+        >
+          <path d={tail.fill} fill="var(--bubble)" />
+          <path
+            d={tail.stroke}
+            fill="none"
+            stroke="var(--bubble-edge)"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </>
+    );
+
+    return useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          children: content,
+          className: cn(
+            "chunky-static font-display relative w-fit max-w-full min-w-0 rounded-xl border-2 border-(--bubble-edge) px-4 py-3 text-lg leading-snug font-medium text-pretty",
+            tones[tone],
+            className
+          ),
+        },
+        props
+      ),
+      render,
+      // Sets `data-side`.
+      state: { side },
+    });
+  }
+);

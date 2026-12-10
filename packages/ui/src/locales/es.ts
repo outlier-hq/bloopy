@@ -25,7 +25,6 @@ export const esMessages: Messages = {
     showSuggestions: "Mostrar sugerencias",
   },
   breadcrumb: { label: "Ruta de navegación", more: "Mostrar más páginas" },
-  button: { loading: "Cargando" },
   calendar: {
     selected: (day) => `${day}, seleccionado`,
     today: (day) => `Hoy, ${day}`,

@@ -31,11 +31,10 @@ export const Demo = () => (
     </Button>
     <ButtonGroupSeparator />
     <Menu>
-      <MenuTrigger
-        render={<Button size="icon" aria-label="More ways to publish" />}
-        className="rounded-e-full"
-      >
-        <Icon d="m6 9.5 6 6 6-6" />
+      <MenuTrigger asChild className="rounded-e-full">
+        <Button size="icon" aria-label="More ways to publish">
+          <Icon d="m6 9.5 6 6 6-6" />
+        </Button>
       </MenuTrigger>
       <MenuContent align="end">
         <MenuItem

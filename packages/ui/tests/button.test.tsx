@@ -3,13 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import type { SubmitEvent } from "react";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
-import {
-  Button,
-  FeedbackProvider,
-  IconButton,
-  LocaleProvider,
-  idMessages,
-} from "../src/index.ts";
+import { Button, FeedbackProvider, IconButton } from "../src/index.ts";
 
 describe(Button, () => {
   afterEach(cleanup);
@@ -157,68 +151,28 @@ describe(Button, () => {
   });
 });
 
-describe("a loading button", () => {
+describe("a button while its action runs", () => {
   afterEach(cleanup);
 
-  it("is busy, keeps its name, and says it is loading", () => {
-    render(<Button loading>Save</Button>);
-    const button = screen.getByRole("button", { name: /^Save/u });
-
-    expect(button.getAttribute("aria-busy")).toBe("true");
-    expect(screen.getByRole("status").textContent).toBe("Loading");
-  });
-
-  it("keeps focus and ignores presses", async () => {
-    const onClick = vi.fn<() => void>();
-    const { rerender } = render(<Button onClick={onClick}>Save</Button>);
-    const button = screen.getByRole("button");
-    button.focus();
-
-    rerender(
-      <Button loading onClick={onClick}>
-        Save
-      </Button>
-    );
-    await userEvent.click(button);
-    await userEvent.keyboard("{Enter}");
-
-    expect(document.activeElement).toBe(button);
-    expect(onClick).not.toHaveBeenCalled();
-  });
-
-  it("does not send its form", async () => {
+  // Bloopy follows Emil Kowalski here: disable the button and say what is happening in its label.
+  it("is disabled, says what it is doing, and does not send its form", async () => {
     const onSubmit = vi.fn<(event: SubmitEvent) => void>((event) => {
       event.preventDefault();
     });
 
     render(
       <form onSubmit={onSubmit}>
-        <input aria-label="Name" />
-        <Button type="submit" loading>
-          Send
+        <Button type="submit" disabled>
+          Saving…
         </Button>
       </form>
     );
 
-    await userEvent.click(screen.getByRole("button"));
-    await userEvent.type(screen.getByRole("textbox"), "Bloop{Enter}");
+    const button = screen.getByRole("button", { name: "Saving…" });
+    await userEvent.click(button);
 
+    expect(button.hasAttribute("disabled")).toBeTruthy();
     expect(onSubmit).not.toHaveBeenCalled();
-  });
-
-  it("keeps its color, and says loading in the app's language", () => {
-    render(
-      <LocaleProvider messages={idMessages}>
-        <IconButton aria-label="Simpan" loading>
-          ♥
-        </IconButton>
-      </LocaleProvider>
-    );
-
-    expect(screen.getByRole("status").textContent).toBe(
-      idMessages.button.loading
-    );
-    expect(screen.getByRole("button").className).toContain("bg-primary");
   });
 });
 

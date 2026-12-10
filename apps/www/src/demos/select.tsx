@@ -19,8 +19,8 @@ const languages = [
 
 export const Demo = () => (
   <Field className="w-full max-w-sm">
-    <FieldLabel nativeLabel={false} render={<div />}>
-      I want to learn
+    <FieldLabel asChild nativeLabel={false}>
+      <div>I want to learn</div>
     </FieldLabel>
     <Select items={languages}>
       <SelectTrigger>

@@ -7,6 +7,7 @@ import type { ComponentProps } from "react";
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import { usePress } from "../lib/use-press.ts";
 
 type WithClassName<T> = Omit<T, "className"> & { className?: string };
@@ -125,39 +126,47 @@ export type ComboboxInputProps = WithClassName<
  * button and a chunky chevron at the end. The text is 16px, so iOS does not zoom in. `className`
  * goes on the well; every other prop goes on the input.
  */
-export const ComboboxInput = ({
-  className,
-  showClear = true,
-  showTrigger = true,
-  clearLabel,
-  triggerLabel,
-  ...props
-}: ComboboxInputProps) => {
-  const { messages } = useLocale();
+export const ComboboxInput = definePart(
+  "ComboboxInput",
+  ({
+    className,
+    showClear = true,
+    showTrigger = true,
+    clearLabel,
+    triggerLabel,
+    ...props
+  }: ComboboxInputProps) => {
+    const { messages } = useLocale();
 
-  return (
-    <BaseCombobox.InputGroup className={cn(well, "h-12 gap-2 pe-2", className)}>
-      <BaseCombobox.Input className={cn(inputText, "h-full ps-4")} {...props} />
-      {showClear && (
-        <BaseCombobox.Clear
-          aria-label={clearLabel ?? messages.combobox.clear}
-          className={cn(
-            "focus-ring hit-area text-muted-foreground relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full [-webkit-tap-highlight-color:transparent]",
-            "hover:bg-muted hover:text-foreground active:scale-[0.96]",
-            "ease-spring transition-[scale,opacity,background-color,color] duration-(--duration-release) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-95 data-starting-style:opacity-0"
-          )}
-        >
-          <XIcon className="size-4" />
-        </BaseCombobox.Clear>
-      )}
-      {showTrigger && (
-        <ComboboxTriggerButton
-          label={triggerLabel ?? messages.combobox.showOptions}
+    return (
+      <BaseCombobox.InputGroup
+        className={cn(well, "h-12 gap-2 pe-2", className)}
+      >
+        <BaseCombobox.Input
+          className={cn(inputText, "h-full ps-4")}
+          {...props}
         />
-      )}
-    </BaseCombobox.InputGroup>
-  );
-};
+        {showClear && (
+          <BaseCombobox.Clear
+            aria-label={clearLabel ?? messages.combobox.clear}
+            className={cn(
+              "focus-ring hit-area text-muted-foreground relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full [-webkit-tap-highlight-color:transparent]",
+              "hover:bg-muted hover:text-foreground active:scale-[0.96]",
+              "ease-spring transition-[scale,opacity,background-color,color] duration-(--duration-release) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-95 data-starting-style:opacity-0"
+            )}
+          >
+            <XIcon className="size-4" />
+          </BaseCombobox.Clear>
+        )}
+        {showTrigger && (
+          <ComboboxTriggerButton
+            label={triggerLabel ?? messages.combobox.showOptions}
+          />
+        )}
+      </BaseCombobox.InputGroup>
+    );
+  }
+);
 
 export type ComboboxContentProps = WithClassName<
   ComponentProps<typeof BaseCombobox.Popup>
@@ -172,31 +181,34 @@ export type ComboboxContentProps = WithClassName<
  * because the on-screen keyboard leaves no room for a sheet. Put `ComboboxEmpty` and
  * `ComboboxList` in it.
  */
-export const ComboboxContent = ({
-  className,
-  side = "bottom",
-  align = "start",
-  sideOffset = 10,
-  ...props
-}: ComboboxContentProps) => (
-  <BaseCombobox.Portal>
-    <BaseCombobox.Positioner
-      side={side}
-      align={align}
-      sideOffset={sideOffset}
-      collisionPadding={12}
-      className="z-50 outline-none"
-    >
-      <BaseCombobox.Popup
-        className={cn(
-          "chunky-static bg-popover text-popover-foreground relative flex w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-xl border-2 border-transparent outline-none [--chunky-shadow:var(--elevation-overlay)]",
-          "ease-spring transition-[scale,opacity] duration-(--duration-popup) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-ending-style:ease-out data-starting-style:scale-95 data-starting-style:opacity-0",
-          className
-        )}
-        {...props}
-      />
-    </BaseCombobox.Positioner>
-  </BaseCombobox.Portal>
+export const ComboboxContent = definePart(
+  "ComboboxContent",
+  ({
+    className,
+    side = "bottom",
+    align = "start",
+    sideOffset = 10,
+    ...props
+  }: ComboboxContentProps) => (
+    <BaseCombobox.Portal>
+      <BaseCombobox.Positioner
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        collisionPadding={12}
+        className="z-50 outline-none"
+      >
+        <BaseCombobox.Popup
+          className={cn(
+            "chunky-static bg-popover text-popover-foreground relative flex w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-xl border-2 border-transparent outline-none [--chunky-shadow:var(--elevation-overlay)]",
+            "ease-spring transition-[scale,opacity] duration-(--duration-popup) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-ending-style:ease-out data-starting-style:scale-95 data-starting-style:opacity-0",
+            className
+          )}
+          {...props}
+        />
+      </BaseCombobox.Positioner>
+    </BaseCombobox.Portal>
+  )
 );
 
 export type ComboboxListProps = WithClassName<
@@ -207,14 +219,17 @@ export type ComboboxListProps = WithClassName<
  * The scrolling list of options. Pass a function as its child to render each item that matches
  * the typed text.
  */
-export const ComboboxList = ({ className, ...props }: ComboboxListProps) => (
-  <BaseCombobox.List
-    className={cn(
-      "flex max-h-[min(22rem,calc(var(--available-height)-1rem))] scroll-py-1.5 flex-col gap-1 overflow-y-auto overscroll-contain p-1.5 outline-none data-empty:p-0",
-      className
-    )}
-    {...props}
-  />
+export const ComboboxList = definePart(
+  "ComboboxList",
+  ({ className, ...props }: ComboboxListProps) => (
+    <BaseCombobox.List
+      className={cn(
+        "flex max-h-[min(22rem,calc(var(--available-height)-1rem))] scroll-py-1.5 flex-col gap-1 overflow-y-auto overscroll-contain p-1.5 outline-none data-empty:p-0",
+        className
+      )}
+      {...props}
+    />
+  )
 );
 
 export type ComboboxItemProps = WithClassName<
@@ -222,27 +237,26 @@ export type ComboboxItemProps = WithClassName<
 >;
 
 /** One option: a big touch row. The chosen option gets a tint and a check mark that pops in. */
-export const ComboboxItem = ({
-  className,
-  children,
-  ...props
-}: ComboboxItemProps) => (
-  <BaseCombobox.Item
-    className={cn(
-      "text-foreground flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-base font-semibold outline-none select-none [-webkit-tap-highlight-color:transparent]",
-      "data-highlighted:bg-muted data-selected:bg-primary-soft data-selected:text-primary-ink",
-      "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60",
-      className
-    )}
-    {...props}
-  >
-    <span className="min-w-0 flex-1">{children}</span>
-    <BaseCombobox.ItemIndicator className="bg-primary text-primary-foreground ease-spring flex size-6 shrink-0 items-center justify-center rounded-full transition-[scale,opacity] duration-(--duration-release) data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
-      <svg {...iconProps} strokeWidth={4} className="size-3.5">
-        <path d="m5 12.5 4.5 4.5L19 7.5" />
-      </svg>
-    </BaseCombobox.ItemIndicator>
-  </BaseCombobox.Item>
+export const ComboboxItem = definePart(
+  "ComboboxItem",
+  ({ className, children, ...props }: ComboboxItemProps) => (
+    <BaseCombobox.Item
+      className={cn(
+        "text-foreground flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-base font-semibold outline-none select-none [-webkit-tap-highlight-color:transparent]",
+        "data-highlighted:bg-muted data-selected:bg-primary-soft data-selected:text-primary-ink",
+        "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60",
+        className
+      )}
+      {...props}
+    >
+      <span className="min-w-0 flex-1">{children}</span>
+      <BaseCombobox.ItemIndicator className="bg-primary text-primary-foreground ease-spring flex size-6 shrink-0 items-center justify-center rounded-full transition-[scale,opacity] duration-(--duration-release) data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
+        <svg {...iconProps} strokeWidth={4} className="size-3.5">
+          <path d="m5 12.5 4.5 4.5L19 7.5" />
+        </svg>
+      </BaseCombobox.ItemIndicator>
+    </BaseCombobox.Item>
+  )
 );
 
 export type ComboboxEmptyProps = WithClassName<
@@ -253,25 +267,24 @@ export type ComboboxEmptyProps = WithClassName<
  * The message that shows when nothing matches the typed text. Write it kindly, and say what to
  * try next.
  */
-export const ComboboxEmpty = ({
-  className,
-  children,
-  ...props
-}: ComboboxEmptyProps) => {
-  const { messages } = useLocale();
+export const ComboboxEmpty = definePart(
+  "ComboboxEmpty",
+  ({ className, children, ...props }: ComboboxEmptyProps) => {
+    const { messages } = useLocale();
 
-  return (
-    <BaseCombobox.Empty
-      className={cn(
-        "text-muted-foreground px-4 text-center text-base font-semibold text-pretty not-empty:py-6",
-        className
-      )}
-      {...props}
-    >
-      {children === undefined ? messages.combobox.empty : children}
-    </BaseCombobox.Empty>
-  );
-};
+    return (
+      <BaseCombobox.Empty
+        className={cn(
+          "text-muted-foreground px-4 text-center text-base font-semibold text-pretty not-empty:py-6",
+          className
+        )}
+        {...props}
+      >
+        {children === undefined ? messages.combobox.empty : children}
+      </BaseCombobox.Empty>
+    );
+  }
+);
 
 export type ComboboxGroupProps = WithClassName<
   ComponentProps<typeof BaseCombobox.Group>
@@ -281,28 +294,31 @@ export type ComboboxGroupProps = WithClassName<
  * Groups related options under a `ComboboxGroupLabel`. Pass the group's `items`, and render them
  * with `ComboboxCollection`.
  */
-export const ComboboxGroup = ({ className, ...props }: ComboboxGroupProps) => (
-  <BaseCombobox.Group
-    className={cn("flex flex-col gap-1", className)}
-    {...props}
-  />
+export const ComboboxGroup = definePart(
+  "ComboboxGroup",
+  ({ className, ...props }: ComboboxGroupProps) => (
+    <BaseCombobox.Group
+      className={cn("flex flex-col gap-1", className)}
+      {...props}
+    />
+  )
 );
 
 export type ComboboxGroupLabelProps = WithClassName<
   ComponentProps<typeof BaseCombobox.GroupLabel>
 >;
 
-export const ComboboxGroupLabel = ({
-  className,
-  ...props
-}: ComboboxGroupLabelProps) => (
-  <BaseCombobox.GroupLabel
-    className={cn(
-      "text-muted-foreground px-3 pt-2 pb-1 text-sm font-semibold select-none",
-      className
-    )}
-    {...props}
-  />
+export const ComboboxGroupLabel = definePart(
+  "ComboboxGroupLabel",
+  ({ className, ...props }: ComboboxGroupLabelProps) => (
+    <BaseCombobox.GroupLabel
+      className={cn(
+        "text-muted-foreground px-3 pt-2 pb-1 text-sm font-semibold select-none",
+        className
+      )}
+      {...props}
+    />
+  )
 );
 
 /** Renders the matching items of a `ComboboxGroup`. Pass a function as its child. */
@@ -316,14 +332,14 @@ export type ComboboxSeparatorProps = WithClassName<
   ComponentProps<typeof BaseCombobox.Separator>
 >;
 
-export const ComboboxSeparator = ({
-  className,
-  ...props
-}: ComboboxSeparatorProps) => (
-  <BaseCombobox.Separator
-    className={cn("bg-border mx-2 my-1 h-0.5 rounded-full", className)}
-    {...props}
-  />
+export const ComboboxSeparator = definePart(
+  "ComboboxSeparator",
+  ({ className, ...props }: ComboboxSeparatorProps) => (
+    <BaseCombobox.Separator
+      className={cn("bg-border mx-2 my-1 h-0.5 rounded-full", className)}
+      {...props}
+    />
+  )
 );
 
 /** The chosen value. Pass a function as its child to render chips for a `multiple` combobox. */
@@ -344,36 +360,39 @@ export type ComboboxChipsProps = WithClassName<
  * The well of a `multiple` combobox. It holds a `ComboboxChip` for each chosen option and a
  * `ComboboxChipsInput`, and wraps onto more lines as chips are added.
  */
-export const ComboboxChips = ({
-  className,
-  children,
-  showTrigger = true,
-  triggerLabel,
-  ...props
-}: ComboboxChipsProps) => {
-  const { messages } = useLocale();
+export const ComboboxChips = definePart(
+  "ComboboxChips",
+  ({
+    className,
+    children,
+    showTrigger = true,
+    triggerLabel,
+    ...props
+  }: ComboboxChipsProps) => {
+    const { messages } = useLocale();
 
-  return (
-    <BaseCombobox.InputGroup
-      className={cn(well, "min-h-12 cursor-text gap-2 py-1.5 ps-1.5 pe-2")}
-    >
-      <BaseCombobox.Chips
-        className={cn(
-          "flex min-w-0 flex-1 flex-wrap items-center gap-1.5",
-          className
-        )}
-        {...props}
+    return (
+      <BaseCombobox.InputGroup
+        className={cn(well, "min-h-12 cursor-text gap-2 py-1.5 ps-1.5 pe-2")}
       >
-        {children}
-      </BaseCombobox.Chips>
-      {showTrigger && (
-        <ComboboxTriggerButton
-          label={triggerLabel ?? messages.combobox.showOptions}
-        />
-      )}
-    </BaseCombobox.InputGroup>
-  );
-};
+        <BaseCombobox.Chips
+          className={cn(
+            "flex min-w-0 flex-1 flex-wrap items-center gap-1.5",
+            className
+          )}
+          {...props}
+        >
+          {children}
+        </BaseCombobox.Chips>
+        {showTrigger && (
+          <ComboboxTriggerButton
+            label={triggerLabel ?? messages.combobox.showOptions}
+          />
+        )}
+      </BaseCombobox.InputGroup>
+    );
+  }
+);
 
 export type ComboboxChipProps = WithClassName<
   ComponentProps<typeof BaseCombobox.Chip>
@@ -386,50 +405,48 @@ export type ComboboxChipProps = WithClassName<
 };
 
 /** One chosen option in a `multiple` combobox. It pops in, and has a button that removes it. */
-export const ComboboxChip = ({
-  className,
-  children,
-  removeLabel,
-  ...props
-}: ComboboxChipProps) => {
-  const { messages } = useLocale();
-  const removeId = useId();
-  const textId = useId();
+export const ComboboxChip = definePart(
+  "ComboboxChip",
+  ({ className, children, removeLabel, ...props }: ComboboxChipProps) => {
+    const { messages } = useLocale();
+    const removeId = useId();
+    const textId = useId();
 
-  return (
-    <BaseCombobox.Chip
-      className={cn(
-        "focus-ring animate-pop-in bg-primary-soft text-primary-ink flex h-8 max-w-full min-w-0 items-center gap-1 rounded-full ps-3 pe-1 text-sm font-semibold select-none motion-reduce:animate-none",
-        className
-      )}
-      {...props}
-    >
-      <span id={textId} className="min-w-0 truncate">
-        {children}
-      </span>
-      <BaseCombobox.ChipRemove
-        id={removeId}
-        aria-label={removeLabel ?? messages.combobox.remove}
-        aria-labelledby={`${removeId} ${textId}`}
-        className="focus-ring hit-area relative flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_25%)] active:scale-[0.96]"
+    return (
+      <BaseCombobox.Chip
+        className={cn(
+          "focus-ring animate-pop-in bg-primary-soft text-primary-ink flex h-8 max-w-full min-w-0 items-center gap-1 rounded-full ps-3 pe-1 text-sm font-semibold select-none motion-reduce:animate-none",
+          className
+        )}
+        {...props}
       >
-        <XIcon className="size-3.5" />
-      </BaseCombobox.ChipRemove>
-    </BaseCombobox.Chip>
-  );
-};
+        <span id={textId} className="min-w-0 truncate">
+          {children}
+        </span>
+        <BaseCombobox.ChipRemove
+          id={removeId}
+          aria-label={removeLabel ?? messages.combobox.remove}
+          aria-labelledby={`${removeId} ${textId}`}
+          className="focus-ring hit-area relative flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_25%)] active:scale-[0.96]"
+        >
+          <XIcon className="size-3.5" />
+        </BaseCombobox.ChipRemove>
+      </BaseCombobox.Chip>
+    );
+  }
+);
 
 export type ComboboxChipsInputProps = WithClassName<
   ComponentProps<typeof BaseCombobox.Input>
 >;
 
 /** The text input inside `ComboboxChips`. It takes the room the chips leave. */
-export const ComboboxChipsInput = ({
-  className,
-  ...props
-}: ComboboxChipsInputProps) => (
-  <BaseCombobox.Input
-    className={cn(inputText, "h-8 min-w-20 ps-2.5", className)}
-    {...props}
-  />
+export const ComboboxChipsInput = definePart(
+  "ComboboxChipsInput",
+  ({ className, ...props }: ComboboxChipsInputProps) => (
+    <BaseCombobox.Input
+      className={cn(inputText, "h-8 min-w-20 ps-2.5", className)}
+      {...props}
+    />
+  )
 );

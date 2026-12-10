@@ -35,8 +35,10 @@ export const Demo = () => {
         }
       }}
     >
-      <SheetTrigger render={<Button variant="secondary" />}>
-        Remind me at {time.hour}:{time.minute}
+      <SheetTrigger asChild>
+        <Button variant="secondary">
+          Remind me at {time.hour}:{time.minute}
+        </Button>
       </SheetTrigger>
       <SheetContent>
         <SheetTitle>Daily reminder</SheetTitle>
@@ -83,12 +85,12 @@ export const Demo = () => {
           </WheelPicker>
         </WheelPickerGroup>
         <SheetClose
-          render={<Button block />}
+          asChild
           onClick={() => {
             setTime(draft);
           }}
         >
-          Save
+          <Button block>Save</Button>
         </SheetClose>
       </SheetContent>
     </Sheet>

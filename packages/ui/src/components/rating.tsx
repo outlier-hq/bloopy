@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { forwardPartProps, definePart } from "../lib/part.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { RadioGroup } from "./radio-group.tsx";
 import type { RadioGroupProps } from "./radio-group.tsx";
@@ -147,96 +148,99 @@ export type RatingProps = Omit<
  * up to the chosen one fill. Pass `readOnly` to show an average, which can fill part of a star.
  * Name an interactive rating with `aria-label` or `aria-labelledby`, such as "Rate this lesson".
  */
-export const Rating = ({
-  className,
-  value,
-  defaultValue,
-  onValueChange,
-  max = 5,
-  icon = star,
-  size = "md",
-  readOnly = false,
-  getItemLabel: getItemLabelProp,
-  getValueLabel: getValueLabelProp,
-  ...props
-}: RatingProps) => {
-  const { messages } = useLocale();
-  const getItemLabel = getItemLabelProp ?? messages.rating.item;
-  const getValueLabel = getValueLabelProp ?? messages.rating.value;
-  const pressProps = usePress(false);
-  const [uncontrolled, setUncontrolled] = useState(defaultValue ?? null);
-  // Counts each pick, so the chosen star bumps once per pick and not when the rating appears.
-  const [picks, setPicks] = useState(0);
-  const current = value === undefined ? uncontrolled : value;
-  const items = Array.from({ length: max }, (_, index) => index + 1);
+export const Rating = definePart(
+  "Rating",
+  ({
+    className,
+    value,
+    defaultValue,
+    onValueChange,
+    max = 5,
+    icon = star,
+    size = "md",
+    readOnly = false,
+    getItemLabel: getItemLabelProp,
+    getValueLabel: getValueLabelProp,
+    ...props
+  }: RatingProps) => {
+    const { messages } = useLocale();
+    const getItemLabel = getItemLabelProp ?? messages.rating.item;
+    const getValueLabel = getValueLabelProp ?? messages.rating.value;
+    const pressProps = usePress(false);
+    const [uncontrolled, setUncontrolled] = useState(defaultValue ?? null);
+    // Counts each pick, so the chosen star bumps once per pick and not when the rating appears.
+    const [picks, setPicks] = useState(0);
+    const current = value === undefined ? uncontrolled : value;
+    const items = Array.from({ length: max }, (_, index) => index + 1);
 
-  const rootClassName = cn(
-    "inline-flex flex-row items-center [--rating-edge:var(--xp-edge)] [--rating-fill:var(--xp)]",
-    size === "sm" ? "gap-0.5" : "gap-1",
-    className
-  );
+    const rootClassName = cn(
+      "inline-flex flex-row items-center [--rating-edge:var(--xp-edge)] [--rating-fill:var(--xp)]",
+      size === "sm" ? "gap-0.5" : "gap-1",
+      className
+    );
 
-  if (readOnly) {
-    const shown = Math.min(Math.max(current ?? 0, 0), max);
+    if (readOnly) {
+      const shown = Math.min(Math.max(current ?? 0, 0), max);
+
+      return (
+        <div
+          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- An `img` element cannot hold the stars. The role makes them one image with one name.
+          role="img"
+          aria-label={getValueLabel(shown, max)}
+          id={props.id}
+          className={cn(rootClassName, "pb-(--rating-depth)")}
+        >
+          {items.map((item) => (
+            <ChunkyIcon
+              key={item}
+              icon={icon}
+              fill={fillAt(shown, item - 1)}
+              size={size}
+            />
+          ))}
+        </div>
+      );
+    }
 
     return (
-      <div
-        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- An `img` element cannot hold the stars. The role makes them one image with one name.
-        role="img"
-        aria-label={getValueLabel(shown, max)}
-        id={props.id}
-        className={cn(rootClassName, "pb-(--rating-depth)")}
+      <RadioGroup<number | null>
+        value={value}
+        defaultValue={defaultValue}
+        onValueChange={(next, details) => {
+          if (next === null) {
+            return;
+          }
+
+          setUncontrolled(next);
+          setPicks(picks + 1);
+          onValueChange?.(next, details);
+        }}
+        className={rootClassName}
+        {...forwardPartProps(props)}
       >
         {items.map((item) => (
-          <ChunkyIcon
+          <BaseRadio.Root
             key={item}
-            icon={icon}
-            fill={fillAt(shown, item - 1)}
-            size={size}
-          />
+            value={item}
+            aria-label={getItemLabel(item, max)}
+            data-filled={current !== null && item <= current ? "" : undefined}
+            className={cn(
+              "group/rating focus-ring relative inline-flex shrink-0 cursor-pointer items-center justify-center pb-(--rating-depth)",
+              "data-disabled:cursor-not-allowed data-disabled:opacity-60",
+              sizes[size].item
+            )}
+            {...pressProps}
+          >
+            <ChunkyIcon
+              icon={icon}
+              fill={current !== null && item <= current ? 1 : 0}
+              size={size}
+              delay={item * 30}
+              bump={picks > 0 && item === current ? picks : undefined}
+            />
+          </BaseRadio.Root>
         ))}
-      </div>
+      </RadioGroup>
     );
   }
-
-  return (
-    <RadioGroup<number | null>
-      value={value}
-      defaultValue={defaultValue}
-      onValueChange={(next, details) => {
-        if (next === null) {
-          return;
-        }
-
-        setUncontrolled(next);
-        setPicks(picks + 1);
-        onValueChange?.(next, details);
-      }}
-      className={rootClassName}
-      {...props}
-    >
-      {items.map((item) => (
-        <BaseRadio.Root
-          key={item}
-          value={item}
-          aria-label={getItemLabel(item, max)}
-          data-filled={current !== null && item <= current ? "" : undefined}
-          className={cn(
-            "group/rating focus-ring relative inline-flex shrink-0 cursor-pointer items-center justify-center pb-(--rating-depth)",
-            "data-disabled:cursor-not-allowed data-disabled:opacity-60",
-            sizes[size].item
-          )}
-          {...pressProps}
-        >
-          <ChunkyIcon
-            icon={icon}
-            fill={current !== null && item <= current ? 1 : 0}
-            size={size}
-            delay={item * 30}
-            bump={picks > 0 && item === current ? picks : undefined}
-          />
-        </BaseRadio.Root>
-      ))}
-    </RadioGroup>
-  );
-};
+);

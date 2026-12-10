@@ -1,6 +1,8 @@
 "use client";
 
+import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { Field as BaseField } from "@base-ui/react/field";
+import { Popover as BasePopover } from "@base-ui/react/popover";
 import { useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -9,14 +11,8 @@ import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { useSheetQuery } from "../lib/use-sheet-query.ts";
 import { Button } from "./button.tsx";
-import { PopoverContent, Popover, PopoverTrigger } from "./popover.tsx";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
-} from "./sheet.tsx";
+import { PopoverContent, Popover } from "./popover.tsx";
+import { Sheet, SheetClose, SheetContent, SheetTitle } from "./sheet.tsx";
 import {
   WheelPicker,
   WheelPickerGroup,
@@ -237,7 +233,8 @@ const TimePickerTrigger = ({
 }: TimePickerTriggerProps) => {
   const pressProps = usePress(false);
   const labelId = useId();
-  const Trigger = sheet ? SheetTrigger : PopoverTrigger;
+  // Base UI's own triggers, so the field control can be the trigger through `render`.
+  const Trigger = sheet ? BaseDrawer.Trigger : BasePopover.Trigger;
 
   const control = (
     <BaseField.Control

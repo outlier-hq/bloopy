@@ -52,8 +52,8 @@ export const Demo = () => {
 
   return (
     <Field className="w-full max-w-sm">
-      <FieldLabel nativeLabel={false} render={<div />}>
-        Profile photo
+      <FieldLabel asChild nativeLabel={false}>
+        <div>Profile photo</div>
       </FieldLabel>
       <FileUpload
         accept="image/png,image/jpeg,image/webp"

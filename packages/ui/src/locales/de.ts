@@ -25,7 +25,6 @@ export const deMessages: Messages = {
     showSuggestions: "Vorschläge anzeigen",
   },
   breadcrumb: { label: "Pfadnavigation", more: "Weitere Seiten anzeigen" },
-  button: { loading: "Wird geladen" },
   calendar: {
     selected: (day) => `${day}, ausgewählt`,
     today: (day) => `Heute, ${day}`,

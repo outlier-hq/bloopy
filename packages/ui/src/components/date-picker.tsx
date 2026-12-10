@@ -1,6 +1,8 @@
 "use client";
 
+import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { Field as BaseField } from "@base-ui/react/field";
+import { Popover as BasePopover } from "@base-ui/react/popover";
 import { useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode, RefObject } from "react";
 import type { PropsBase } from "react-day-picker";
@@ -11,14 +13,8 @@ import { usePress } from "../lib/use-press.ts";
 import { useSheetQuery } from "../lib/use-sheet-query.ts";
 import { Button } from "./button.tsx";
 import { Calendar } from "./calendar.tsx";
-import { PopoverContent, Popover, PopoverTrigger } from "./popover.tsx";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
-} from "./sheet.tsx";
+import { PopoverContent, Popover } from "./popover.tsx";
+import { Sheet, SheetClose, SheetContent, SheetTitle } from "./sheet.tsx";
 
 /* The date as `YYYY-MM-DD` in local time, the format of `<input type="date">`. */
 const toDateString = (date: Date) =>
@@ -146,7 +142,8 @@ const DatePickerTrigger = ({
 }: DatePickerTriggerProps) => {
   const pressProps = usePress(false);
   const labelId = useId();
-  const Trigger = sheet ? SheetTrigger : PopoverTrigger;
+  // Base UI's own triggers, so the field control can be the trigger through `render`.
+  const Trigger = sheet ? BaseDrawer.Trigger : BasePopover.Trigger;
 
   const control = (
     <BaseField.Control

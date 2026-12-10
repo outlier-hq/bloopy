@@ -2,6 +2,7 @@ import { Separator as BaseSeparator } from "@base-ui/react/separator";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { definePart } from "../lib/part.tsx";
 
 /**
  * The classes of a separator: a thick, round line in the border color. It reads its orientation
@@ -22,14 +23,13 @@ export type SeparatorProps = Omit<
  * A round line between groups of content. It is horizontal by default. A vertical separator
  * stretches to the height of a flex row; elsewhere, give it a height, such as `h-6`.
  */
-export const Separator = ({
-  className,
-  orientation = "horizontal",
-  ...props
-}: SeparatorProps) => (
-  <BaseSeparator
-    orientation={orientation}
-    className={cn(separatorStyles, className)}
-    {...props}
-  />
+export const Separator = definePart(
+  "Separator",
+  ({ className, orientation = "horizontal", ...props }: SeparatorProps) => (
+    <BaseSeparator
+      orientation={orientation}
+      className={cn(separatorStyles, className)}
+      {...props}
+    />
+  )
 );

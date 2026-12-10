@@ -275,8 +275,8 @@ describe("date picker", () => {
   it("takes its name from a FieldLabel and reads the date", () => {
     render(
       <Field>
-        <FieldLabel nativeLabel={false} render={<div />}>
-          Start date
+        <FieldLabel asChild nativeLabel={false}>
+          <div>Start date</div>
         </FieldLabel>
         <DatePicker
           locale="en-US"

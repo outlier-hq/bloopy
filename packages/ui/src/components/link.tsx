@@ -5,6 +5,7 @@ import { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 
 const tones = {
   primary: "text-primary-ink decoration-primary/40 hover:decoration-primary",
@@ -53,57 +54,60 @@ export type LinkProps = useRender.ComponentProps<"a"> & {
  * gets thicker on hover. It renders an `a`. Pass `render={<NextLink href="/x" />}` to use your
  * router's link.
  */
-export const Link = ({
-  tone = "primary",
-  external = false,
-  visited = false,
-  newTabLabel,
-  className,
-  render,
-  children,
-  ...props
-}: LinkProps) => {
-  const { messages } = useLocale();
-
-  return useRender({
-    defaultTagName: "a",
-    props: mergeProps<"a">(
-      {
-        className: cn(linkStyles({ tone, visited }), className),
-        ...(external
-          ? { rel: "noopener noreferrer", target: "_blank" }
-          : undefined),
-      },
-      props,
-      {
-        children: external ? (
-          <>
-            {children}
-            <svg
-              viewBox="0 0 16 16"
-              aria-hidden="true"
-              className="ms-0.5 inline size-[0.8em] align-[-0.05em] rtl:-scale-x-100"
-            >
-              <path
-                d="M6 3.5h6.5V10M12.25 3.75 3.5 12.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.25}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            {/* The space is inside, so it does not show before punctuation after the link. */}
-            <span className="sr-only">
-              {" "}
-              {newTabLabel ?? messages.link.newTab}
-            </span>
-          </>
-        ) : (
-          children
-        ),
-      }
-    ),
+export const Link = definePart(
+  "Link",
+  ({
+    tone = "primary",
+    external = false,
+    visited = false,
+    newTabLabel,
+    className,
     render,
-  });
-};
+    children,
+    ...props
+  }: LinkProps) => {
+    const { messages } = useLocale();
+
+    return useRender({
+      defaultTagName: "a",
+      props: mergeProps<"a">(
+        {
+          className: cn(linkStyles({ tone, visited }), className),
+          ...(external
+            ? { rel: "noopener noreferrer", target: "_blank" }
+            : undefined),
+        },
+        props,
+        {
+          children: external ? (
+            <>
+              {children}
+              <svg
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                className="ms-0.5 inline size-[0.8em] align-[-0.05em] rtl:-scale-x-100"
+              >
+                <path
+                  d="M6 3.5h6.5V10M12.25 3.75 3.5 12.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.25}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              {/* The space is inside, so it does not show before punctuation after the link. */}
+              <span className="sr-only">
+                {" "}
+                {newTabLabel ?? messages.link.newTab}
+              </span>
+            </>
+          ) : (
+            children
+          ),
+        }
+      ),
+      render,
+    });
+  }
+);

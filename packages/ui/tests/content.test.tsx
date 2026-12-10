@@ -102,7 +102,9 @@ describe("typography", () => {
     render(
       <>
         <Text tone="neutral">Body</Text>
-        <Text render={<span />}>Inline</Text>
+        <Text asChild>
+          <span>Inline</span>
+        </Text>
       </>
     );
 
@@ -115,9 +117,11 @@ describe("typography", () => {
 
   it("wraps rendered HTML in prose", () => {
     render(
-      <Prose render={<article />}>
-        <h2>Greetings</h2>
-        <p>Say hola.</p>
+      <Prose asChild>
+        <article>
+          <h2>Greetings</h2>
+          <p>Say hola.</p>
+        </article>
       </Prose>
     );
 

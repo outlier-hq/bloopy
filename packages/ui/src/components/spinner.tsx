@@ -5,6 +5,7 @@ import { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 
 const sizes = {
   sm: { dot: "size-1.5", gap: "gap-1" },
@@ -35,39 +36,36 @@ export type SpinnerProps = Omit<
  * It renders an `output`, which has the `status` role, so screen readers read the label without
  * moving focus.
  */
-export const Spinner = ({
-  className,
-  size = "md",
-  label,
-  render,
-  ...props
-}: SpinnerProps) => {
-  const { messages } = useLocale();
+export const Spinner = definePart(
+  "Spinner",
+  ({ className, size = "md", label, render, ...props }: SpinnerProps) => {
+    const { messages } = useLocale();
 
-  return useRender({
-    defaultTagName: "output",
-    props: mergeProps<"output">(
-      {
-        children: (
-          <>
-            {delays.map((delay) => (
-              <span
-                key={delay}
-                aria-hidden="true"
-                className={cn(
-                  "animate-hop motion-reduce:animate-breathe shrink-0 rounded-full bg-current",
-                  sizes[size].dot,
-                  delay
-                )}
-              />
-            ))}
-            <span className="sr-only">{label ?? messages.spinner.label}</span>
-          </>
-        ),
-        className: cn("inline-flex items-center", sizes[size].gap, className),
-      },
-      props
-    ),
-    render,
-  });
-};
+    return useRender({
+      defaultTagName: "output",
+      props: mergeProps<"output">(
+        {
+          children: (
+            <>
+              {delays.map((delay) => (
+                <span
+                  key={delay}
+                  aria-hidden="true"
+                  className={cn(
+                    "animate-hop motion-reduce:animate-breathe shrink-0 rounded-full bg-current",
+                    sizes[size].dot,
+                    delay
+                  )}
+                />
+              ))}
+              <span className="sr-only">{label ?? messages.spinner.label}</span>
+            </>
+          ),
+          className: cn("inline-flex items-center", sizes[size].gap, className),
+        },
+        props
+      ),
+      render,
+    });
+  }
+);

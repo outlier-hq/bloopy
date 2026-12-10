@@ -6,6 +6,7 @@ import { Children, useMemo } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import { AvatarSizeContext, avatarSizes } from "./avatar.tsx";
 import type { AvatarSize } from "./avatar.tsx";
 
@@ -51,68 +52,71 @@ export type AvatarGroupProps = Omit<
  * `--avatar-ring` to the color of the surface behind the group, for example
  * `[--avatar-ring:var(--background)]`.
  */
-export const AvatarGroup = ({
-  label,
-  max,
-  total,
-  size = "md",
-  className,
-  children,
-  render,
-  ...props
-}: AvatarGroupProps) => {
-  // oxlint-disable-next-line react/no-react-children -- The group counts its avatars to show "+N" for the rest.
-  const avatars = Children.toArray(children);
-
-  const shown =
-    max === undefined ? avatars : avatars.slice(0, Math.max(1, max));
-
-  const { locale } = useLocale();
-
-  /* "+1204" would spill out of the circle, so large counts read "+1.2K". */
-  const compact = useMemo(
-    () =>
-      new Intl.NumberFormat(locale, {
-        maximumFractionDigits: 1,
-        notation: "compact",
-      }),
-    [locale]
-  );
-
-  const rest = Math.max(0, (total ?? avatars.length) - shown.length);
-  const count = `+${compact.format(rest)}`;
-
-  const element = useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        "aria-label": label,
-        children: (
-          <>
-            {shown}
-            {rest > 0 ? (
-              <span
-                // Keeps the plus before the number in a right-to-left layout.
-                dir="ltr"
-                className={cn(
-                  "bg-muted text-muted-foreground font-display inline-flex shrink-0 items-center justify-center rounded-full border-[color:var(--avatar-ring,var(--card))] font-semibold tabular-nums",
-                  avatarSizes[size],
-                  count.length > 3 && longCounts[size]
-                )}
-              >
-                {count}
-              </span>
-            ) : null}
-          </>
-        ),
-        className: cn("flex items-center", overlaps[size], className),
-        // An `img` element cannot hold the avatars. The role makes them one image with one name.
-        role: "img",
-      },
-      props
-    ),
+export const AvatarGroup = definePart(
+  "AvatarGroup",
+  ({
+    label,
+    max,
+    total,
+    size = "md",
+    className,
+    children,
     render,
-  });
+    ...props
+  }: AvatarGroupProps) => {
+    // oxlint-disable-next-line react/no-react-children -- The group counts its avatars to show "+N" for the rest.
+    const avatars = Children.toArray(children);
 
-  return <AvatarSizeContext value={size}>{element}</AvatarSizeContext>;
-};
+    const shown =
+      max === undefined ? avatars : avatars.slice(0, Math.max(1, max));
+
+    const { locale } = useLocale();
+
+    /* "+1204" would spill out of the circle, so large counts read "+1.2K". */
+    const compact = useMemo(
+      () =>
+        new Intl.NumberFormat(locale, {
+          maximumFractionDigits: 1,
+          notation: "compact",
+        }),
+      [locale]
+    );
+
+    const rest = Math.max(0, (total ?? avatars.length) - shown.length);
+    const count = `+${compact.format(rest)}`;
+
+    const element = useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          "aria-label": label,
+          children: (
+            <>
+              {shown}
+              {rest > 0 ? (
+                <span
+                  // Keeps the plus before the number in a right-to-left layout.
+                  dir="ltr"
+                  className={cn(
+                    "bg-muted text-muted-foreground font-display inline-flex shrink-0 items-center justify-center rounded-full border-[color:var(--avatar-ring,var(--card))] font-semibold tabular-nums",
+                    avatarSizes[size],
+                    count.length > 3 && longCounts[size]
+                  )}
+                >
+                  {count}
+                </span>
+              ) : null}
+            </>
+          ),
+          className: cn("flex items-center", overlaps[size], className),
+          // An `img` element cannot hold the avatars. The role makes them one image with one name.
+          role: "img",
+        },
+        props
+      ),
+      render,
+    });
+
+    return <AvatarSizeContext value={size}>{element}</AvatarSizeContext>;
+  }
+);

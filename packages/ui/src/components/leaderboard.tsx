@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import { Avatar } from "./avatar.tsx";
 import {
   List,
@@ -26,9 +27,14 @@ export type LeaderboardProps = Omit<ListProps, "render">;
  * and mark the promotion and demotion zones with `LeaderboardZone`. Give it a name with
  * `aria-label`, such as "Ruby league".
  */
-export const Leaderboard = (props: LeaderboardProps) => (
-  // The order means something, so it is an `ol`.
-  <List render={<ol />} {...props} />
+export const Leaderboard = definePart(
+  "Leaderboard",
+  ({ children, ...props }: LeaderboardProps) => (
+    // The order means something, so it is an `ol`.
+    <List asChild {...props}>
+      <ol>{children}</ol>
+    </List>
+  )
 );
 
 /* The top three get a candy medal, from first to third. */
@@ -61,67 +67,70 @@ export type LeaderboardItemProps = Omit<ListItemProps, "children"> & {
  * One row: the rank, the avatar, the name, and the XP. The current person's row has a grape tint
  * and `aria-current`.
  */
-export const LeaderboardItem = ({
-  rank,
-  name,
-  xp,
-  src,
-  current = false,
-  description,
-  unit,
-  locale,
-  className,
-  ...props
-}: LeaderboardItemProps) => {
-  const { messages } = useLocale();
-  const medal = medals.at(rank - 1);
+export const LeaderboardItem = definePart(
+  "LeaderboardItem",
+  ({
+    rank,
+    name,
+    xp,
+    src,
+    current = false,
+    description,
+    unit,
+    locale,
+    className,
+    ...props
+  }: LeaderboardItemProps) => {
+    const { messages } = useLocale();
+    const medal = medals.at(rank - 1);
 
-  return (
-    <ListItem
-      aria-current={current ? "true" : undefined}
-      data-current={current ? "" : undefined}
-      className={cn(
-        "gap-3 ps-3",
-        current &&
-          "bg-primary-soft group-data-[variant=separate]/list:border-primary-edge/40 group-data-[variant=separate]/list:bg-primary-soft",
-        className
-      )}
-      {...props}
-    >
-      <span
+    return (
+      <ListItem
+        aria-current={current ? "true" : undefined}
+        data-current={current ? "" : undefined}
         className={cn(
-          "font-display flex w-8 shrink-0 items-center justify-center text-lg font-semibold tabular-nums",
-          medal === undefined
-            ? "text-muted-foreground"
-            : cn("chunky-static size-8 rounded-full text-base", medal)
+          "gap-3 ps-3",
+          current &&
+            "bg-primary-soft group-data-[variant=separate]/list:border-primary-edge/40 group-data-[variant=separate]/list:bg-primary-soft",
+          className
         )}
+        {...props}
       >
-        {rank}
-      </span>
-      <ListItemStart>
-        {/* The name shows next to it, so screen readers skip the avatar. */}
-        <Avatar name={name} src={src} aria-hidden="true" />
-      </ListItemStart>
-      <ListItemContent>
-        <ListItemTitle className={cn(current && "text-primary-ink")}>
-          {name}
-        </ListItemTitle>
-        {description === undefined ? null : (
-          <ListItemDescription>{description}</ListItemDescription>
-        )}
-      </ListItemContent>
-      <ListItemEnd className="gap-1">
-        <NumberTicker
-          value={xp}
-          locale={locale}
-          cue={false}
-          className="text-foreground text-base font-semibold"
-        />
-        <span>{unit ?? messages.leaderboard.unit}</span>
-      </ListItemEnd>
-    </ListItem>
-  );
-};
+        <span
+          className={cn(
+            "font-display flex w-8 shrink-0 items-center justify-center text-lg font-semibold tabular-nums",
+            medal === undefined
+              ? "text-muted-foreground"
+              : cn("chunky-static size-8 rounded-full text-base", medal)
+          )}
+        >
+          {rank}
+        </span>
+        <ListItemStart>
+          {/* The name shows next to it, so screen readers skip the avatar. */}
+          <Avatar name={name} src={src} aria-hidden="true" />
+        </ListItemStart>
+        <ListItemContent>
+          <ListItemTitle className={cn(current && "text-primary-ink")}>
+            {name}
+          </ListItemTitle>
+          {description === undefined ? null : (
+            <ListItemDescription>{description}</ListItemDescription>
+          )}
+        </ListItemContent>
+        <ListItemEnd className="gap-1">
+          <NumberTicker
+            value={xp}
+            locale={locale}
+            cue={false}
+            className="text-foreground text-base font-semibold"
+          />
+          <span>{unit ?? messages.leaderboard.unit}</span>
+        </ListItemEnd>
+      </ListItem>
+    );
+  }
+);
 
 export type LeaderboardZoneTone = "promotion" | "demotion";
 
@@ -146,47 +155,44 @@ export type LeaderboardZoneProps = useRender.ComponentProps<"li"> & {
  * A labeled divider between rows, such as "Promotion zone". It is a plain list item, because
  * an ordered list may only own list items, so screen readers read its label in place.
  */
-export const LeaderboardZone = ({
-  tone,
-  className,
-  children,
-  render,
-  ...props
-}: LeaderboardZoneProps) => {
-  const zone = zones[tone];
+export const LeaderboardZone = definePart(
+  "LeaderboardZone",
+  ({ tone, className, children, render, ...props }: LeaderboardZoneProps) => {
+    const zone = zones[tone];
 
-  return useRender({
-    defaultTagName: "li",
-    props: mergeProps<"li">(
-      {
-        children: (
-          <>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={3}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              className="size-4 shrink-0"
-            >
-              <path d={zone.arrow} />
-            </svg>
-            <span>{children}</span>
-          </>
-        ),
-        className: cn(
-          "flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold",
-          "group-data-[variant=separate]/list:rounded-full",
-          zone.className,
-          className
-        ),
-      },
-      props
-    ),
-    render,
-    // Sets `data-tone`.
-    state: { tone },
-  });
-};
+    return useRender({
+      defaultTagName: "li",
+      props: mergeProps<"li">(
+        {
+          children: (
+            <>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={3}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="size-4 shrink-0"
+              >
+                <path d={zone.arrow} />
+              </svg>
+              <span>{children}</span>
+            </>
+          ),
+          className: cn(
+            "flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold",
+            "group-data-[variant=separate]/list:rounded-full",
+            zone.className,
+            className
+          ),
+        },
+        props
+      ),
+      render,
+      // Sets `data-tone`.
+      state: { tone },
+    });
+  }
+);

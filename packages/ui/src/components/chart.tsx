@@ -24,6 +24,7 @@ import type {
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 
 /**
  * Names and colors each series of a chart, by its data key. A color is any CSS color, usually a
@@ -110,60 +111,63 @@ export type ChartContainerProps = Omit<
  * `config` its color variable, and styles the axes, the grid, and the cursor with Bloopy tokens.
  * Name it with `aria-label` or `aria-labelledby`.
  */
-export const ChartContainer = ({
-  id,
-  className,
-  style,
-  children,
-  config,
-  initialDimension = defaultDimension,
-  render,
-  ...props
-}: ChartContainerProps) => {
-  const generated = useId();
-  const chartId = `chart-${(id ?? generated).replaceAll(/[^\w-]/gu, "")}`;
-  const context = useMemo(() => ({ config }), [config]);
-
-  const element = useRender({
-    defaultTagName: "figure",
-    props: mergeProps<"figure">(
-      {
-        children: (
-          <>
-            <ChartStyle id={chartId} config={config} />
-            <ResponsiveContainer initialDimension={initialDimension}>
-              {children}
-            </ResponsiveContainer>
-          </>
-        ),
-        className: cn(
-          "flex aspect-[4/3] w-full justify-center text-xs font-semibold tabular-nums sm:aspect-video",
-          // A sideways drag moves the tooltip on a touch screen. Scrolling and zooming still work.
-          "touch-pan-y touch-pinch-zoom",
-          "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground",
-          "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border [&_.recharts-cartesian-grid_line]:[stroke-width:2]",
-          "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-curve.recharts-tooltip-cursor]:[stroke-width:3] [&_.recharts-curve.recharts-tooltip-cursor]:[stroke-linecap:round]",
-          "[&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:stroke-transparent",
-          "[&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border",
-          "[&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-sector[stroke='#fff']]:stroke-transparent",
-          "[&_.recharts-dot[stroke='#fff']]:stroke-card",
-          // Recharts places SVG text for left-to-right. ChartXAxis and ChartYAxis do the mirroring.
-          "[&_.recharts-surface]:[direction:ltr]",
-          // The chart takes focus to move through the data with the arrow keys.
-          "[&_.recharts-layer]:outline-none [&_.recharts-sector]:outline-none",
-          "[&_.recharts-surface]:rounded-lg [&_.recharts-surface]:outline-3 [&_.recharts-surface]:outline-offset-4 [&_.recharts-surface]:outline-transparent [&_.recharts-surface:focus-visible]:outline-(--ring)",
-          className
-        ),
-        style: { ...colorVariables(config), ...style },
-      },
-      props
-    ),
+export const ChartContainer = definePart(
+  "ChartContainer",
+  ({
+    id,
+    className,
+    style,
+    children,
+    config,
+    initialDimension = defaultDimension,
     render,
-    state: { chart: chartId, slot: "chart" },
-  });
+    ...props
+  }: ChartContainerProps) => {
+    const generated = useId();
+    const chartId = `chart-${(id ?? generated).replaceAll(/[^\w-]/gu, "")}`;
+    const context = useMemo(() => ({ config }), [config]);
 
-  return <ChartContext value={context}>{element}</ChartContext>;
-};
+    const element = useRender({
+      defaultTagName: "figure",
+      props: mergeProps<"figure">(
+        {
+          children: (
+            <>
+              <ChartStyle id={chartId} config={config} />
+              <ResponsiveContainer initialDimension={initialDimension}>
+                {children}
+              </ResponsiveContainer>
+            </>
+          ),
+          className: cn(
+            "flex aspect-[4/3] w-full justify-center text-xs font-semibold tabular-nums sm:aspect-video",
+            // A sideways drag moves the tooltip on a touch screen. Scrolling and zooming still work.
+            "touch-pan-y touch-pinch-zoom",
+            "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground",
+            "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border [&_.recharts-cartesian-grid_line]:[stroke-width:2]",
+            "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-curve.recharts-tooltip-cursor]:[stroke-width:3] [&_.recharts-curve.recharts-tooltip-cursor]:[stroke-linecap:round]",
+            "[&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:stroke-transparent",
+            "[&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border",
+            "[&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-sector[stroke='#fff']]:stroke-transparent",
+            "[&_.recharts-dot[stroke='#fff']]:stroke-card",
+            // Recharts places SVG text for left-to-right. ChartXAxis and ChartYAxis do the mirroring.
+            "[&_.recharts-surface]:[direction:ltr]",
+            // The chart takes focus to move through the data with the arrow keys.
+            "[&_.recharts-layer]:outline-none [&_.recharts-sector]:outline-none",
+            "[&_.recharts-surface]:rounded-lg [&_.recharts-surface]:outline-3 [&_.recharts-surface]:outline-offset-4 [&_.recharts-surface]:outline-transparent [&_.recharts-surface:focus-visible]:outline-(--ring)",
+            className
+          ),
+          style: { ...colorVariables(config), ...style },
+        },
+        props
+      ),
+      render,
+      state: { chart: chartId, slot: "chart" },
+    });
+
+    return <ChartContext value={context}>{element}</ChartContext>;
+  }
+);
 
 /** A row of the chart's data, such as one day. A row can carry its own `fill`. */
 type DataPoint = Readonly<Partial<Record<string, string | number>>> & {

@@ -7,6 +7,7 @@ import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import type { FeedbackCue } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import { Button } from "./button.tsx";
 import type { ButtonProps } from "./button.tsx";
 
@@ -142,87 +143,90 @@ export type CopyButtonProps = Omit<ButtonProps, "children" | "cue"> & {
  * blocks the clipboard, it says so and plays the error cue. Use an icon size, such as `icon-sm`,
  * for a button with only an icon.
  */
-export const CopyButton = ({
-  value,
-  label: labelProp,
-  copiedLabel: copiedLabelProp,
-  failedLabel: failedLabelProp,
-  cue = "success",
-  resetAfter,
-  onCopyResult,
-  variant = "secondary",
-  size = "md",
-  className,
-  onClick,
-  ...props
-}: CopyButtonProps) => {
-  const { play } = useFeedback();
-  const { messages } = useLocale();
-  const label = labelProp ?? messages.copyButton.copy;
-  const copiedLabel = copiedLabelProp ?? messages.copyButton.copied;
-  const failedLabel = failedLabelProp ?? messages.copyButton.failed;
-  const { copy, state } = useCopyToClipboard({ resetAfter });
-  const iconOnly = iconSizes.has(size);
+export const CopyButton = definePart(
+  "CopyButton",
+  ({
+    value,
+    label: labelProp,
+    copiedLabel: copiedLabelProp,
+    failedLabel: failedLabelProp,
+    cue = "success",
+    resetAfter,
+    onCopyResult,
+    variant = "secondary",
+    size = "md",
+    className,
+    onClick,
+    ...props
+  }: CopyButtonProps) => {
+    const { play } = useFeedback();
+    const { messages } = useLocale();
+    const label = labelProp ?? messages.copyButton.copy;
+    const copiedLabel = copiedLabelProp ?? messages.copyButton.copied;
+    const failedLabel = failedLabelProp ?? messages.copyButton.failed;
+    const { copy, state } = useCopyToClipboard({ resetAfter });
+    const iconOnly = iconSizes.has(size);
 
-  const labels = { copied: copiedLabel, failed: failedLabel, idle: label };
+    const labels = { copied: copiedLabel, failed: failedLabel, idle: label };
 
-  const run = async () => {
-    const copied = await copy(value);
+    const run = async () => {
+      const copied = await copy(value);
 
-    if (cue !== false) {
-      play(copied ? cue : "error");
-    }
+      if (cue !== false) {
+        play(copied ? cue : "error");
+      }
 
-    onCopyResult?.(copied);
-  };
+      onCopyResult?.(copied);
+    };
 
-  return (
-    <>
-      <Button
-        data-slot="copy-button"
-        data-state={state}
-        variant={variant}
-        size={size}
-        // The cue plays once the text is on the clipboard, not on press.
-        cue={false}
-        className={className}
-        onClick={(event) => {
-          onClick?.(event);
-          void run();
-        }}
-        {...props}
-      >
-        {icons[state]}
-        {iconOnly ? (
-          // A button with only an icon keeps `label` as its name, while the live region below
-          // announces the result.
-          <span className="sr-only">{label}</span>
-        ) : (
-          // "Copy" and "Copied" share one cell, so the button keeps its width when it copies. The
-          // failure, which is rare, takes the cell alone.
-          <span className="grid">
-            {state === "failed" ? (
-              <span>{failedLabel}</span>
-            ) : (
-              (["idle", "copied"] as const).map((name) => (
-                <span
-                  key={name}
-                  aria-hidden={name === state ? undefined : "true"}
-                  className={cn(
-                    "col-start-1 row-start-1",
-                    name !== state && "invisible"
-                  )}
-                >
-                  {labels[name]}
-                </span>
-              ))
-            )}
-          </span>
-        )}
-      </Button>
-      <span aria-live="polite" className="sr-only">
-        {state === "idle" ? "" : labels[state]}
-      </span>
-    </>
-  );
-};
+    return (
+      <>
+        <Button
+          data-slot="copy-button"
+          data-state={state}
+          variant={variant}
+          size={size}
+          // The cue plays once the text is on the clipboard, not on press.
+          cue={false}
+          className={className}
+          onClick={(event) => {
+            onClick?.(event);
+            void run();
+          }}
+          {...props}
+        >
+          {icons[state]}
+          {iconOnly ? (
+            // A button with only an icon keeps `label` as its name, while the live region below
+            // announces the result.
+            <span className="sr-only">{label}</span>
+          ) : (
+            // "Copy" and "Copied" share one cell, so the button keeps its width when it copies. The
+            // failure, which is rare, takes the cell alone.
+            <span className="grid">
+              {state === "failed" ? (
+                <span>{failedLabel}</span>
+              ) : (
+                (["idle", "copied"] as const).map((name) => (
+                  <span
+                    key={name}
+                    aria-hidden={name === state ? undefined : "true"}
+                    className={cn(
+                      "col-start-1 row-start-1",
+                      name !== state && "invisible"
+                    )}
+                  >
+                    {labels[name]}
+                  </span>
+                ))
+              )}
+            </span>
+          )}
+        </Button>
+        <span aria-live="polite" className="sr-only">
+          {state === "idle" ? "" : labels[state]}
+        </span>
+      </>
+    );
+  }
+);

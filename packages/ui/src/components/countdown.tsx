@@ -10,6 +10,7 @@ import { Digits } from "../lib/digits.tsx";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 import type { Messages } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import { ProgressRing } from "./progress-ring.tsx";
 import type { ProgressRingTone } from "./progress-ring.tsx";
 
@@ -193,119 +194,122 @@ const Time = ({ seconds, ticking }: { seconds: number; ticking: boolean }) => (
  * warning color as time runs out, and can tick in the last seconds. The app owns the clock: pass
  * the seconds left as `value`. Screen readers hear the time at `announceAt`, not every second.
  */
-export const Countdown = ({
-  value,
-  max,
-  variant = "ring",
-  size = "md",
-  tone = "primary",
-  warningAt,
-  tickFrom = 5,
-  announceAt = defaultAnnounceAt,
-  getAnnouncement: getAnnouncementProp,
-  label,
-  cue = true,
-  onComplete,
-  className,
-  "aria-label": ariaLabel,
-  render,
-  ...props
-}: CountdownProps) => {
-  const labelId = useId();
-  const seconds = Math.max(Math.ceil(value), 0);
-  const { messages } = useLocale();
-
-  const getAnnouncement =
-    getAnnouncementProp ??
-    ((left: number) => announce(messages.countdown, left));
-
-  const { announcement, ticking } = useClock({
-    announceAt,
-    cue,
-    getAnnouncement,
+export const Countdown = definePart(
+  "Countdown",
+  ({
+    value,
+    max,
+    variant = "ring",
+    size = "md",
+    tone = "primary",
+    warningAt,
+    tickFrom = 5,
+    announceAt = defaultAnnounceAt,
+    getAnnouncement: getAnnouncementProp,
+    label,
+    cue = true,
     onComplete,
-    seconds,
-    tickFrom,
-  });
-
-  const warning = seconds <= (warningAt ?? Math.ceil(max / 4));
-  const named = ariaLabel === undefined && label !== undefined;
-  const time = <Time seconds={seconds} ticking={ticking} />;
-
-  const labelPart =
-    label === undefined ? null : (
-      <span
-        id={labelId}
-        className={variant === "text" ? "text-sm" : "text-sm font-semibold"}
-      >
-        {label}
-      </span>
-    );
-
-  const timer = useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        "aria-label": ariaLabel,
-        "aria-labelledby": named ? labelId : undefined,
-        children:
-          variant === "text" ? (
-            <>
-              <Stopwatch />
-              {labelPart}
-              {time}
-            </>
-          ) : (
-            <>
-              <span className="relative">
-                {/* The ring only draws the time. The timer reads it as text. */}
-                <ProgressRing
-                  aria-hidden="true"
-                  value={Math.max(value, 0)}
-                  max={max}
-                  size={size}
-                  tone={warning ? "warning" : tone}
-                  cue={false}
-                  completeLabel=""
-                />
-                <span
-                  className={cn(
-                    "absolute inset-0 flex items-center justify-center pb-[4%]",
-                    warning ? "text-warning-ink" : "text-foreground",
-                    textSizes[size]
-                  )}
-                >
-                  {time}
-                </span>
-              </span>
-              {labelPart}
-            </>
-          ),
-        className: cn(
-          variant === "text"
-            ? "bg-muted text-foreground data-warning:bg-warning-soft data-warning:text-warning-ink inline-flex h-10 shrink-0 items-center gap-2 rounded-full ps-3 pe-4 text-lg font-semibold transition-colors duration-(--duration-release)"
-            : "inline-flex shrink-0 flex-col items-center gap-2",
-          className
-        ),
-        role: "timer",
-      },
-      props
-    ),
+    className,
+    "aria-label": ariaLabel,
     render,
-    // Sets `data-warning` when time runs low.
-    state: { warning },
-  });
+    ...props
+  }: CountdownProps) => {
+    const labelId = useId();
+    const seconds = Math.max(Math.ceil(value), 0);
+    const { messages } = useLocale();
 
-  return (
-    <>
-      {timer}
-      {/*
+    const getAnnouncement =
+      getAnnouncementProp ??
+      ((left: number) => announce(messages.countdown, left));
+
+    const { announcement, ticking } = useClock({
+      announceAt,
+      cue,
+      getAnnouncement,
+      onComplete,
+      seconds,
+      tickFrom,
+    });
+
+    const warning = seconds <= (warningAt ?? Math.ceil(max / 4));
+    const named = ariaLabel === undefined && label !== undefined;
+    const time = <Time seconds={seconds} ticking={ticking} />;
+
+    const labelPart =
+      label === undefined ? null : (
+        <span
+          id={labelId}
+          className={variant === "text" ? "text-sm" : "text-sm font-semibold"}
+        >
+          {label}
+        </span>
+      );
+
+    const timer = useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          "aria-label": ariaLabel,
+          "aria-labelledby": named ? labelId : undefined,
+          children:
+            variant === "text" ? (
+              <>
+                <Stopwatch />
+                {labelPart}
+                {time}
+              </>
+            ) : (
+              <>
+                <span className="relative">
+                  {/* The ring only draws the time. The timer reads it as text. */}
+                  <ProgressRing
+                    aria-hidden="true"
+                    value={Math.max(value, 0)}
+                    max={max}
+                    size={size}
+                    tone={warning ? "warning" : tone}
+                    cue={false}
+                    completeLabel=""
+                  />
+                  <span
+                    className={cn(
+                      "absolute inset-0 flex items-center justify-center pb-[4%]",
+                      warning ? "text-warning-ink" : "text-foreground",
+                      textSizes[size]
+                    )}
+                  >
+                    {time}
+                  </span>
+                </span>
+                {labelPart}
+              </>
+            ),
+          className: cn(
+            variant === "text"
+              ? "bg-muted text-foreground data-warning:bg-warning-soft data-warning:text-warning-ink inline-flex h-10 shrink-0 items-center gap-2 rounded-full ps-3 pe-4 text-lg font-semibold transition-colors duration-(--duration-release)"
+              : "inline-flex shrink-0 flex-col items-center gap-2",
+            className
+          ),
+          role: "timer",
+        },
+        props
+      ),
+      render,
+      // Sets `data-warning` when time runs low.
+      state: { warning },
+    });
+
+    return (
+      <>
+        {timer}
+        {/*
         A timer is not live, so screen readers do not hear every second. This polite region, outside
         the timer, says the time at the set points.
       */}
-      <span aria-live="polite" className="sr-only">
-        {announcement}
-      </span>
-    </>
-  );
-};
+        <span aria-live="polite" className="sr-only">
+          {announcement}
+        </span>
+      </>
+    );
+  }
+);

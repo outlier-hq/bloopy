@@ -22,19 +22,20 @@ import {
 
 const QuitDialog = ({ onQuit }: { onQuit: () => void }) => (
   <AlertDialog>
-    <AlertDialogTrigger render={<Button />}>Quit</AlertDialogTrigger>
+    <AlertDialogTrigger asChild>
+      <Button>Quit</Button>
+    </AlertDialogTrigger>
     <AlertDialogContent>
       <AlertDialogTitle>Quit the lesson?</AlertDialogTitle>
       <AlertDialogDescription>
         You will lose your progress.
       </AlertDialogDescription>
       <AlertDialogFooter>
-        <AlertDialogClose render={<Button />}>Keep going</AlertDialogClose>
-        <AlertDialogClose
-          render={<Button variant="destructive" />}
-          onClick={onQuit}
-        >
-          Quit lesson
+        <AlertDialogClose asChild>
+          <Button>Keep going</Button>
+        </AlertDialogClose>
+        <AlertDialogClose asChild onClick={onQuit}>
+          <Button variant="destructive">Quit lesson</Button>
         </AlertDialogClose>
       </AlertDialogFooter>
     </AlertDialogContent>
@@ -86,7 +87,9 @@ const LessonMenu = ({
   onShare: () => void;
 }) => (
   <Menu sheet={sheet}>
-    <MenuTrigger render={<Button />}>Lesson options</MenuTrigger>
+    <MenuTrigger asChild>
+      <Button>Lesson options</Button>
+    </MenuTrigger>
     <MenuContent>
       <MenuGroup>
         <MenuGroupLabel>Lesson</MenuGroupLabel>

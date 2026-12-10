@@ -7,6 +7,7 @@ import { useState } from "react";
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
 import type { Messages } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 
 const tones = {
   primary: "bg-primary text-primary-foreground",
@@ -104,73 +105,81 @@ const describe = (
  * A dot or a count on the corner of another element, such as unread messages on a tab or an icon
  * button, or "online" on an avatar. It wraps the element. It pops when the count changes.
  */
-export const Indicator = ({
-  count,
-  max = 99,
-  showZero = false,
-  visible = true,
-  tone = "destructive",
-  placement = "top-end",
-  round = false,
-  label,
-  className,
-  render,
-  children,
-  ...props
-}: IndicatorProps) => {
-  const { locale, messages } = useLocale();
-
-  // Remember the last count, and whether it changed since the indicator appeared.
-  const [previousCount, setPreviousCount] = useState(count);
-  const [changed, setChanged] = useState(false);
-
-  if (count !== previousCount) {
-    setPreviousCount(count);
-    setChanged(true);
-  }
-
-  const dot = count === undefined;
-  const shown = visible && (dot || count > 0 || showZero);
-  const { name, text } = describe(count, max, locale, messages);
-  const spoken = label === undefined ? name : label;
-
-  return useRender({
-    defaultTagName: "span",
-    props: mergeProps<"span">(
-      {
-        className: cn("relative inline-flex shrink-0 align-middle", className),
-        children: (
-          <>
-            {children}
-            {shown ? (
-              <>
-                <span
-                  // A new key restarts the pop each time the count changes.
-                  key={changed ? `count-${count}` : "count"}
-                  aria-hidden="true"
-                  data-slot="indicator"
-                  className={cn(
-                    "pointer-events-none absolute z-10 flex items-center justify-center rounded-full font-semibold tabular-nums",
-                    "ring-2 ring-[var(--indicator-ring,var(--background))]",
-                    dot ? "size-3" : "h-5 min-w-5 px-1.5 text-xs leading-none",
-                    placements[placement][round ? "round" : "box"],
-                    tones[tone],
-                    // Still when it first appears, so a screen with a count on it does not pop on each visit.
-                    changed && "animate-bump motion-reduce:animate-none"
-                  )}
-                >
-                  {text}
-                </span>
-                {spoken === null ? null : (
-                  <span className="sr-only">{spoken}</span>
-                )}
-              </>
-            ) : null}
-          </>
-        ),
-      },
-      props
-    ),
+export const Indicator = definePart(
+  "Indicator",
+  ({
+    count,
+    max = 99,
+    showZero = false,
+    visible = true,
+    tone = "destructive",
+    placement = "top-end",
+    round = false,
+    label,
+    className,
     render,
-  });
-};
+    children,
+    ...props
+  }: IndicatorProps) => {
+    const { locale, messages } = useLocale();
+
+    // Remember the last count, and whether it changed since the indicator appeared.
+    const [previousCount, setPreviousCount] = useState(count);
+    const [changed, setChanged] = useState(false);
+
+    if (count !== previousCount) {
+      setPreviousCount(count);
+      setChanged(true);
+    }
+
+    const dot = count === undefined;
+    const shown = visible && (dot || count > 0 || showZero);
+    const { name, text } = describe(count, max, locale, messages);
+    const spoken = label === undefined ? name : label;
+
+    return useRender({
+      defaultTagName: "span",
+      props: mergeProps<"span">(
+        {
+          className: cn(
+            "relative inline-flex shrink-0 align-middle",
+            className
+          ),
+          children: (
+            <>
+              {children}
+              {shown ? (
+                <>
+                  <span
+                    // A new key restarts the pop each time the count changes.
+                    key={changed ? `count-${count}` : "count"}
+                    aria-hidden="true"
+                    data-slot="indicator"
+                    className={cn(
+                      "pointer-events-none absolute z-10 flex items-center justify-center rounded-full font-semibold tabular-nums",
+                      "ring-2 ring-[var(--indicator-ring,var(--background))]",
+                      dot
+                        ? "size-3"
+                        : "h-5 min-w-5 px-1.5 text-xs leading-none",
+                      placements[placement][round ? "round" : "box"],
+                      tones[tone],
+                      // Still when it first appears, so a screen with a count on it does not pop on each visit.
+                      changed && "animate-bump motion-reduce:animate-none"
+                    )}
+                  >
+                    {text}
+                  </span>
+                  {spoken === null ? null : (
+                    <span className="sr-only">{spoken}</span>
+                  )}
+                </>
+              ) : null}
+            </>
+          ),
+        },
+        props
+      ),
+      render,
+    });
+  }
+);

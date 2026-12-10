@@ -21,7 +21,9 @@ export const Demo = () => (
       <BreadcrumbSeparator />
       <BreadcrumbItem>
         <Menu>
-          <MenuTrigger render={<BreadcrumbEllipsis />} />
+          <MenuTrigger asChild>
+            <BreadcrumbEllipsis />
+          </MenuTrigger>
           <MenuContent>
             {hidden.map((page) => (
               <MenuItem

@@ -112,7 +112,6 @@ export const arMessages: Messages = {
     showSuggestions: "عرض الاقتراحات",
   },
   breadcrumb: { label: "مسار التنقّل", more: "عرض المزيد من الصفحات" },
-  button: { loading: "جارٍ التحميل" },
   calendar: {
     selected: (day) => `${day}، محدّد`,
     today: (day) => `اليوم، ${day}`,

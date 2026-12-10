@@ -46,21 +46,19 @@ const SoundToggle = () => {
 
   return (
     <Tooltip>
-      <TooltipTrigger
-        render={
-          <IconButton
-            aria-label={label}
-            aria-pressed={sound}
-            variant={sound ? "soft" : "ghost"}
-            size="sm"
-            cue={sound ? "toggle-off" : "toggle-on"}
-            onClick={() => {
-              setSound(!sound);
-            }}
-          />
-        }
-      >
-        {sound ? <SoundOnIcon /> : <SoundOffIcon />}
+      <TooltipTrigger asChild>
+        <IconButton
+          aria-label={label}
+          aria-pressed={sound}
+          variant={sound ? "soft" : "ghost"}
+          size="sm"
+          cue={sound ? "toggle-off" : "toggle-on"}
+          onClick={() => {
+            setSound(!sound);
+          }}
+        >
+          {sound ? <SoundOnIcon /> : <SoundOffIcon />}
+        </IconButton>
       </TooltipTrigger>
       <TooltipContent>{sound ? "Sound is on" : "Sound is off"}</TooltipContent>
     </Tooltip>
@@ -73,20 +71,18 @@ const DirectionToggle = () => {
 
   return (
     <Tooltip>
-      <TooltipTrigger
-        render={
-          <IconButton
-            aria-label="Right-to-left layout"
-            aria-pressed={rtl}
-            variant={rtl ? "soft" : "ghost"}
-            size="sm"
-            onClick={() => {
-              setDirection(rtl ? "ltr" : "rtl");
-            }}
-          />
-        }
-      >
-        <DirectionIcon />
+      <TooltipTrigger asChild>
+        <IconButton
+          aria-label="Right-to-left layout"
+          aria-pressed={rtl}
+          variant={rtl ? "soft" : "ghost"}
+          size="sm"
+          onClick={() => {
+            setDirection(rtl ? "ltr" : "rtl");
+          }}
+        >
+          <DirectionIcon />
+        </IconButton>
       </TooltipTrigger>
       <TooltipContent>
         {rtl ? "Right to left is on" : "Right to left is off"}
@@ -193,38 +189,32 @@ export const SiteHeader = () => {
           <GitHubLink />
         </span>
         <Sheet>
-          <SheetTrigger
-            render={
-              <IconButton
-                aria-label="Open the menu"
-                variant="ghost"
-                size="sm"
-                className="md:hidden"
-              />
-            }
-          >
-            <MenuIcon />
+          <SheetTrigger asChild>
+            <IconButton
+              aria-label="Open the menu"
+              variant="ghost"
+              size="sm"
+              className="md:hidden"
+            >
+              <MenuIcon />
+            </IconButton>
           </SheetTrigger>
           <SheetContent>
             <SheetTitle>Menu</SheetTitle>
             <nav aria-label="Main" className="flex flex-col gap-2">
               {links.map((link) => (
                 <SheetClose
+                  asChild
                   key={link.to}
-                  render={<Link to={link.to} />}
                   nativeButton={false}
                   className={menuItem}
                 >
-                  {link.title}
+                  <Link to={link.to}>{link.title}</Link>
                 </SheetClose>
               ))}
-              <SheetClose
-                render={
-                  <a href="https://github.com/outlier-hq/bloopy">GitHub</a>
-                }
-                nativeButton={false}
-                className={menuItem}
-              />
+              <SheetClose asChild nativeButton={false} className={menuItem}>
+                <a href="https://github.com/outlier-hq/bloopy">GitHub</a>
+              </SheetClose>
             </nav>
             <fieldset className="mt-4 flex min-w-0 items-center gap-2 border-0 p-0 sm:hidden">
               <legend className="sr-only">Settings</legend>

@@ -10,8 +10,8 @@ import {
 
 export const Demo = () => (
   <Menu sheet>
-    <MenuTrigger render={<Button variant="secondary" />}>
-      Practice options
+    <MenuTrigger asChild>
+      <Button variant="secondary">Practice options</Button>
     </MenuTrigger>
     <MenuContent>
       <MenuGroup>

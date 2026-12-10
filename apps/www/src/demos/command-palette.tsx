@@ -99,19 +99,21 @@ export const Demo = () => {
 
   return (
     <CommandPalette open={open} onOpenChange={setOpen}>
-      <CommandPaletteTrigger render={<Button variant="secondary" />}>
-        Search
-        <KbdGroup className="pointer-coarse:hidden">
-          {mac ? (
-            <Kbd>
-              <span aria-hidden="true">⌘</span>
-              <span className="sr-only">Command</span>
-            </Kbd>
-          ) : (
-            <Kbd>Ctrl</Kbd>
-          )}
-          <Kbd>K</Kbd>
-        </KbdGroup>
+      <CommandPaletteTrigger asChild>
+        <Button variant="secondary">
+          Search
+          <KbdGroup className="pointer-coarse:hidden">
+            {mac ? (
+              <Kbd>
+                <span aria-hidden="true">⌘</span>
+                <span className="sr-only">Command</span>
+              </Kbd>
+            ) : (
+              <Kbd>Ctrl</Kbd>
+            )}
+            <Kbd>K</Kbd>
+          </KbdGroup>
+        </Button>
       </CommandPaletteTrigger>
       <CommandPaletteContent
         items={groups}

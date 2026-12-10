@@ -2,6 +2,7 @@ import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { definePart } from "../lib/part.tsx";
 import { DialogContent } from "./dialog.tsx";
 import type { DialogContentProps } from "./dialog.tsx";
 
@@ -14,8 +15,13 @@ type WithClassName<T> = Omit<T, "className"> & { className?: string };
  */
 export const AlertDialog = BaseAlertDialog.Root;
 
-/** Opens the alert dialog. Use `render={<Button />}` to make it a Bloopy button. */
-export const AlertDialogTrigger = BaseAlertDialog.Trigger;
+/** Opens the alert dialog. Use `asChild` with a `Button` inside to make it a Bloopy button. */
+export const AlertDialogTrigger = definePart(
+  "AlertDialogTrigger",
+  (props: ComponentProps<typeof BaseAlertDialog.Trigger>) => (
+    <BaseAlertDialog.Trigger {...props} />
+  )
+);
 
 export type AlertDialogContentProps = Omit<DialogContentProps, "showClose">;
 
@@ -23,22 +29,28 @@ export type AlertDialogContentProps = Omit<DialogContentProps, "showClose">;
  * The alert dialog card, with its backdrop. It looks and moves like `DialogContent`, without the
  * close button.
  */
-export const AlertDialogContent = (props: AlertDialogContentProps) => (
-  <DialogContent showClose={false} {...props} />
+export const AlertDialogContent = definePart(
+  "AlertDialogContent",
+  (props: AlertDialogContentProps) => (
+    <DialogContent showClose={false} {...props} />
+  )
 );
 
 /** The question. Screen readers read it as the name of the alert dialog. */
-export const AlertDialogTitle = ({
-  className,
-  ...props
-}: WithClassName<ComponentProps<typeof BaseAlertDialog.Title>>) => (
-  <BaseAlertDialog.Title
-    className={cn(
-      "font-display text-2xl leading-tight font-semibold text-balance",
-      className
-    )}
-    {...props}
-  />
+export const AlertDialogTitle = definePart(
+  "AlertDialogTitle",
+  ({
+    className,
+    ...props
+  }: WithClassName<ComponentProps<typeof BaseAlertDialog.Title>>) => (
+    <BaseAlertDialog.Title
+      className={cn(
+        "font-display text-2xl leading-tight font-semibold text-balance",
+        className
+      )}
+      {...props}
+    />
+  )
 );
 
 /*
@@ -51,5 +63,10 @@ export {
   DialogFooter as AlertDialogFooter,
 } from "./dialog.tsx";
 
-/** Closes the alert dialog. Use `render={<Button />}` to make it a Bloopy button. */
-export const AlertDialogClose = BaseAlertDialog.Close;
+/** Closes the alert dialog. Use `asChild` with a `Button` inside to make it a Bloopy button. */
+export const AlertDialogClose = definePart(
+  "AlertDialogClose",
+  (props: ComponentProps<typeof BaseAlertDialog.Close>) => (
+    <BaseAlertDialog.Close {...props} />
+  )
+);

@@ -110,7 +110,9 @@ describe("breadcrumb", () => {
           <BreadcrumbSeparator />
           <BreadcrumbItem>
             <Menu sheet={false}>
-              <MenuTrigger render={<BreadcrumbEllipsis />} />
+              <MenuTrigger asChild>
+                <BreadcrumbEllipsis />
+              </MenuTrigger>
               <MenuContent>
                 <MenuItem onClick={onOpen}>Spanish</MenuItem>
               </MenuContent>

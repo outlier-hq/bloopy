@@ -6,6 +6,7 @@ import type { ComponentProps } from "react";
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import {
   ComboboxCollection,
   ComboboxContent,
@@ -77,21 +78,20 @@ export type AutocompleteInputProps = ComboboxInputProps;
  * end. The chevron button is off by default, because people type first; pass `showTrigger` to show
  * every suggestion with one press. `className` goes on the well; every other prop goes on the input.
  */
-export const AutocompleteInput = ({
-  showTrigger = false,
-  triggerLabel,
-  ...props
-}: AutocompleteInputProps) => {
-  const { messages } = useLocale();
+export const AutocompleteInput = definePart(
+  "AutocompleteInput",
+  ({ showTrigger = false, triggerLabel, ...props }: AutocompleteInputProps) => {
+    const { messages } = useLocale();
 
-  return (
-    <ComboboxInput
-      showTrigger={showTrigger}
-      triggerLabel={triggerLabel ?? messages.autocomplete.showSuggestions}
-      {...props}
-    />
-  );
-};
+    return (
+      <ComboboxInput
+        showTrigger={showTrigger}
+        triggerLabel={triggerLabel ?? messages.autocomplete.showSuggestions}
+        {...props}
+      />
+    );
+  }
+);
 
 export type AutocompleteContentProps = ComboboxContentProps;
 
@@ -99,22 +99,25 @@ export type AutocompleteContentProps = ComboboxContentProps;
  * The popup of suggestions: the raised card of `ComboboxContent`. It stays a dropdown on phones,
  * because the on-screen keyboard leaves no room for a sheet.
  */
-export const AutocompleteContent = (props: AutocompleteContentProps) => (
-  <ComboboxContent {...props} />
+export const AutocompleteContent = definePart(
+  "AutocompleteContent",
+  (props: AutocompleteContentProps) => <ComboboxContent {...props} />
 );
 
 export type AutocompleteListProps = ComboboxListProps;
 
 /** The scrolling list of suggestions. Pass a function as its child to render each match. */
-export const AutocompleteList = (props: AutocompleteListProps) => (
-  <ComboboxList {...props} />
+export const AutocompleteList = definePart(
+  "AutocompleteList",
+  (props: AutocompleteListProps) => <ComboboxList {...props} />
 );
 
 export type AutocompleteItemProps = ComboboxItemProps;
 
 /** One suggestion: a big touch row. Picking it puts its text in the input. */
-export const AutocompleteItem = (props: AutocompleteItemProps) => (
-  <ComboboxItem {...props} />
+export const AutocompleteItem = definePart(
+  "AutocompleteItem",
+  (props: AutocompleteItemProps) => <ComboboxItem {...props} />
 );
 
 export type AutocompleteEmptyProps = ComboboxEmptyProps;
@@ -123,30 +126,32 @@ export type AutocompleteEmptyProps = ComboboxEmptyProps;
  * The message that shows when no suggestion matches. Tell people their own text still counts,
  * such as "No saved cities match. You can keep what you typed."
  */
-export const AutocompleteEmpty = ({
-  children,
-  ...props
-}: AutocompleteEmptyProps) => {
-  const { messages } = useLocale();
+export const AutocompleteEmpty = definePart(
+  "AutocompleteEmpty",
+  ({ children, ...props }: AutocompleteEmptyProps) => {
+    const { messages } = useLocale();
 
-  return (
-    <ComboboxEmpty {...props}>
-      {children ?? messages.autocomplete.empty}
-    </ComboboxEmpty>
-  );
-};
+    return (
+      <ComboboxEmpty {...props}>
+        {children ?? messages.autocomplete.empty}
+      </ComboboxEmpty>
+    );
+  }
+);
 
 export type AutocompleteGroupProps = ComboboxGroupProps;
 
 /** Groups related suggestions under an `AutocompleteGroupLabel`, such as "Recent". */
-export const AutocompleteGroup = (props: AutocompleteGroupProps) => (
-  <ComboboxGroup {...props} />
+export const AutocompleteGroup = definePart(
+  "AutocompleteGroup",
+  (props: AutocompleteGroupProps) => <ComboboxGroup {...props} />
 );
 
 export type AutocompleteGroupLabelProps = ComboboxGroupLabelProps;
 
-export const AutocompleteGroupLabel = (props: AutocompleteGroupLabelProps) => (
-  <ComboboxGroupLabel {...props} />
+export const AutocompleteGroupLabel = definePart(
+  "AutocompleteGroupLabel",
+  (props: AutocompleteGroupLabelProps) => <ComboboxGroupLabel {...props} />
 );
 
 export type AutocompleteCollectionProps = ComboboxCollectionProps;
@@ -158,8 +163,9 @@ export const AutocompleteCollection = (props: AutocompleteCollectionProps) => (
 
 export type AutocompleteSeparatorProps = ComboboxSeparatorProps;
 
-export const AutocompleteSeparator = (props: AutocompleteSeparatorProps) => (
-  <ComboboxSeparator {...props} />
+export const AutocompleteSeparator = definePart(
+  "AutocompleteSeparator",
+  (props: AutocompleteSeparatorProps) => <ComboboxSeparator {...props} />
 );
 
 export type AutocompleteStatusProps = WithClassName<
@@ -170,15 +176,15 @@ export type AutocompleteStatusProps = WithClassName<
  * A polite live region at the top of the popup, for suggestions that load from a server. Put
  * "Searching…" or "3 people found" in it, and screen readers announce it.
  */
-export const AutocompleteStatus = ({
-  className,
-  ...props
-}: AutocompleteStatusProps) => (
-  <BaseAutocomplete.Status
-    className={cn(
-      "text-muted-foreground flex items-center gap-2 px-4 text-base font-semibold text-pretty not-empty:pt-3 not-empty:pb-1.5 empty:hidden [&_svg]:size-5 [&_svg]:shrink-0",
-      className
-    )}
-    {...props}
-  />
+export const AutocompleteStatus = definePart(
+  "AutocompleteStatus",
+  ({ className, ...props }: AutocompleteStatusProps) => (
+    <BaseAutocomplete.Status
+      className={cn(
+        "text-muted-foreground flex items-center gap-2 px-4 text-base font-semibold text-pretty not-empty:pt-3 not-empty:pb-1.5 empty:hidden [&_svg]:size-5 [&_svg]:shrink-0",
+        className
+      )}
+      {...props}
+    />
+  )
 );

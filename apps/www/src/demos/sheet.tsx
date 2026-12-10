@@ -10,8 +10,8 @@ import {
 
 export const Demo = () => (
   <Sheet>
-    <SheetTrigger render={<Button variant="secondary" />}>
-      Open the sheet
+    <SheetTrigger asChild>
+      <Button variant="secondary">Open the sheet</Button>
     </SheetTrigger>
     <SheetContent>
       <SheetTitle>Nice work!</SheetTitle>
@@ -19,8 +19,10 @@ export const Demo = () => (
         Sheets slide up from the bottom, where thumbs can reach. Swipe down to
         close.
       </SheetDescription>
-      <SheetClose render={<Button block variant="success" />}>
-        Continue
+      <SheetClose asChild>
+        <Button block variant="success">
+          Continue
+        </Button>
       </SheetClose>
     </SheetContent>
   </Sheet>

@@ -20,6 +20,7 @@ import { cn } from "../lib/cn.ts";
 import { Digits } from "../lib/digits.tsx";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import { usePress } from "../lib/use-press.ts";
 
 /**
@@ -124,161 +125,163 @@ export type PollProps = Omit<
  * fills to its share with a spring, the percentage, the count, and a check on their own choice.
  * Your app owns the counts. Screen readers hear the results once, right after the vote.
  */
-export const Poll = ({
-  results,
-  value,
-  defaultValue = null,
-  onValueChange,
-  revealed = false,
-  disabled = false,
-  cue = true,
-  getCountLabel: getCountLabelProp,
-  yourVoteLabel: yourVoteLabelProp,
-  className,
-  children,
-  render,
-  ...props
-}: PollProps) => {
-  const { play } = useFeedback();
-  const { locale, messages } = useLocale();
-  const yourVoteLabel = yourVoteLabelProp ?? messages.poll.yourVote;
+export const Poll = definePart(
+  "Poll",
+  ({
+    results,
+    value,
+    defaultValue = null,
+    onValueChange,
+    revealed = false,
+    disabled = false,
+    cue = true,
+    getCountLabel: getCountLabelProp,
+    yourVoteLabel: yourVoteLabelProp,
+    className,
+    children,
+    render,
+    ...props
+  }: PollProps) => {
+    const { play } = useFeedback();
+    const { locale, messages } = useLocale();
+    const yourVoteLabel = yourVoteLabelProp ?? messages.poll.yourVote;
 
-  const getCountLabel = useCallback(
-    (count: number) =>
-      getCountLabelProp?.(count) ??
-      messages.poll.votes(count, new Intl.NumberFormat(locale).format(count)),
-    [getCountLabelProp, messages, locale]
-  );
+    const getCountLabel = useCallback(
+      (count: number) =>
+        getCountLabelProp?.(count) ??
+        messages.poll.votes(count, new Intl.NumberFormat(locale).format(count)),
+      [getCountLabelProp, messages, locale]
+    );
 
-  const rootRef = useRef<HTMLDivElement>(null);
-  const questionId = useId();
-  const [hasQuestion, setHasQuestion] = useState(false);
-  const [own, setOwn] = useState(defaultValue);
-  const [announcement, setAnnouncement] = useState("");
-  const vote = value === undefined ? own : value;
-  const showResults = vote !== null || revealed;
+    const rootRef = useRef<HTMLDivElement>(null);
+    const questionId = useId();
+    const [hasQuestion, setHasQuestion] = useState(false);
+    const [own, setOwn] = useState(defaultValue);
+    const [announcement, setAnnouncement] = useState("");
+    const vote = value === undefined ? own : value;
+    const showResults = vote !== null || revealed;
 
-  const context = useMemo<PollContextValue>(() => {
-    const { shares, total } = sharesOf(results);
+    const context = useMemo<PollContextValue>(() => {
+      const { shares, total } = sharesOf(results);
 
-    return {
-      castVote: (next) => {
-        if (disabled || showResults) {
-          return;
-        }
-
-        if (cue) {
-          play("pop");
-        }
-
-        setOwn(next);
-        onValueChange?.(next);
-
-        // On the next frame the results are on the screen. The pressed option is gone, so focus
-        // fell to the page: keep it in the poll, and read the results out once.
-        requestAnimationFrame(() => {
-          const root = rootRef.current;
-
-          if (root === null) {
+      return {
+        castVote: (next) => {
+          if (disabled || showResults) {
             return;
           }
 
-          if (
-            document.activeElement === null ||
-            document.activeElement === document.body
-          ) {
-            root.focus({ preventScroll: true });
+          if (cue) {
+            play("pop");
           }
 
-          setAnnouncement(
-            [...root.querySelectorAll("[data-poll-summary]")]
-              .map((row) => row.textContent)
-              .join(". ")
-          );
-        });
-      },
+          setOwn(next);
+          onValueChange?.(next);
+
+          // On the next frame the results are on the screen. The pressed option is gone, so focus
+          // fell to the page: keep it in the poll, and read the results out once.
+          requestAnimationFrame(() => {
+            const root = rootRef.current;
+
+            if (root === null) {
+              return;
+            }
+
+            if (
+              document.activeElement === null ||
+              document.activeElement === document.body
+            ) {
+              root.focus({ preventScroll: true });
+            }
+
+            setAnnouncement(
+              [...root.querySelectorAll("[data-poll-summary]")]
+                .map((row) => row.textContent)
+                .join(". ")
+            );
+          });
+        },
+        disabled,
+        getCountLabel,
+        questionId,
+        results,
+        setHasQuestion,
+        shares,
+        showResults,
+        total,
+        vote,
+        yourVoteLabel,
+      };
+    }, [
+      cue,
       disabled,
       getCountLabel,
+      onValueChange,
+      play,
       questionId,
       results,
-      setHasQuestion,
-      shares,
       showResults,
-      total,
       vote,
       yourVoteLabel,
-    };
-  }, [
-    cue,
-    disabled,
-    getCountLabel,
-    onValueChange,
-    play,
-    questionId,
-    results,
-    showResults,
-    vote,
-    yourVoteLabel,
-  ]);
+    ]);
 
-  const element = useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        "aria-labelledby": hasQuestion ? questionId : undefined,
-        children: (
-          <>
-            {children}
-            <output className="sr-only">{announcement}</output>
-          </>
-        ),
-        className: cn("flex w-full flex-col gap-3 outline-none", className),
-        role: "group",
-        tabIndex: -1,
-      },
-      props
-    ),
-    ref: rootRef,
-    render,
-    state: { revealed: showResults },
-  });
+    const element = useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          "aria-labelledby": hasQuestion ? questionId : undefined,
+          children: (
+            <>
+              {children}
+              <output className="sr-only">{announcement}</output>
+            </>
+          ),
+          className: cn("flex w-full flex-col gap-3 outline-none", className),
+          role: "group",
+          tabIndex: -1,
+        },
+        props
+      ),
+      ref: rootRef,
+      render,
+      state: { revealed: showResults },
+    });
 
-  return <PollContext value={context}>{element}</PollContext>;
-};
+    return <PollContext value={context}>{element}</PollContext>;
+  }
+);
 
 export type PollQuestionProps = useRender.ComponentProps<"p">;
 
 /** The question. It names the poll. Pass `render={<h2 />}` to make it a heading. */
-export const PollQuestion = ({
-  className,
-  render,
-  ...props
-}: PollQuestionProps) => {
-  const { questionId, setHasQuestion } = usePollContext("PollQuestion");
+export const PollQuestion = definePart(
+  "PollQuestion",
+  ({ className, render, ...props }: PollQuestionProps) => {
+    const { questionId, setHasQuestion } = usePollContext("PollQuestion");
 
-  useLayoutEffect(() => {
-    setHasQuestion(true);
+    useLayoutEffect(() => {
+      setHasQuestion(true);
 
-    return () => {
-      setHasQuestion(false);
-    };
-  }, [setHasQuestion]);
+      return () => {
+        setHasQuestion(false);
+      };
+    }, [setHasQuestion]);
 
-  return useRender({
-    defaultTagName: "p",
-    props: mergeProps<"p">(
-      {
-        className: cn(
-          "font-display mb-1 text-xl leading-tight font-semibold text-balance",
-          className
-        ),
-        id: questionId,
-      },
-      props
-    ),
-    render,
-  });
-};
+    return useRender({
+      defaultTagName: "p",
+      props: mergeProps<"p">(
+        {
+          className: cn(
+            "font-display mb-1 text-xl leading-tight font-semibold text-balance",
+            className
+          ),
+          id: questionId,
+        },
+        props
+      ),
+      render,
+    });
+  }
+);
 
 export type PollOptionProps = Omit<ComponentProps<"button">, "value"> & {
   /** The key of this option in `results`. */
@@ -289,47 +292,44 @@ export type PollOptionProps = Omit<ComponentProps<"button">, "value"> & {
  * One option. Before the vote it is a big pressable choice. After the vote, or when the poll is
  * `revealed`, it shows a bar filled to its share, the percentage, and the count.
  */
-export const PollOption = ({
-  value,
-  className,
-  children,
-  onClick,
-  ...props
-}: PollOptionProps) => {
-  const context = usePollContext("PollOption");
-  const pressProps = usePress(false);
+export const PollOption = definePart(
+  "PollOption",
+  ({ value, className, children, onClick, ...props }: PollOptionProps) => {
+    const context = usePollContext("PollOption");
+    const pressProps = usePress(false);
 
-  if (context.showResults) {
+    if (context.showResults) {
+      return (
+        <PollResult value={value} className={className}>
+          {children}
+        </PollResult>
+      );
+    }
+
     return (
-      <PollResult value={value} className={className}>
+      <BaseButton
+        disabled={context.disabled}
+        className={cn(
+          "chunky focus-ring bg-card text-card-foreground flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-transparent px-4 py-3 text-start text-base font-semibold [-webkit-tap-highlight-color:transparent]",
+          "hover:bg-muted hover:border-[color-mix(in_oklch,var(--border),var(--primary)_45%)]",
+          "data-disabled:cursor-not-allowed data-disabled:opacity-60",
+          className
+        )}
+        {...mergeProps<"button">(pressProps, props, {
+          onClick: (event) => {
+            onClick?.(event);
+
+            if (!event.defaultPrevented) {
+              context.castVote(value);
+            }
+          },
+        })}
+      >
         {children}
-      </PollResult>
+      </BaseButton>
     );
   }
-
-  return (
-    <BaseButton
-      disabled={context.disabled}
-      className={cn(
-        "chunky focus-ring bg-card text-card-foreground flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-transparent px-4 py-3 text-start text-base font-semibold [-webkit-tap-highlight-color:transparent]",
-        "hover:bg-muted hover:border-[color-mix(in_oklch,var(--border),var(--primary)_45%)]",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-60",
-        className
-      )}
-      {...mergeProps<"button">(pressProps, props, {
-        onClick: (event) => {
-          onClick?.(event);
-
-          if (!event.defaultPrevented) {
-            context.castVote(value);
-          }
-        },
-      })}
-    >
-      {children}
-    </BaseButton>
-  );
-};
+);
 
 const CheckIcon = () => (
   <svg
@@ -433,26 +433,24 @@ const PollResult = ({
 export type PollTotalProps = useRender.ComponentProps<"p">;
 
 /** The total line under the options, such as "128 votes". Pass `children` to say more, such as "128 votes · Closed". */
-export const PollTotal = ({
-  className,
-  children,
-  render,
-  ...props
-}: PollTotalProps) => {
-  const { total, getCountLabel } = usePollContext("PollTotal");
+export const PollTotal = definePart(
+  "PollTotal",
+  ({ className, children, render, ...props }: PollTotalProps) => {
+    const { total, getCountLabel } = usePollContext("PollTotal");
 
-  return useRender({
-    defaultTagName: "p",
-    props: mergeProps<"p">(
-      {
-        children: children ?? getCountLabel(total),
-        className: cn(
-          "text-muted-foreground text-sm font-semibold tabular-nums",
-          className
-        ),
-      },
-      props
-    ),
-    render,
-  });
-};
+    return useRender({
+      defaultTagName: "p",
+      props: mergeProps<"p">(
+        {
+          children: children ?? getCountLabel(total),
+          className: cn(
+            "text-muted-foreground text-sm font-semibold tabular-nums",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+    });
+  }
+);

@@ -14,9 +14,11 @@ export const Demo = () => {
 
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="secondary" />}>
-        <ColorSwatch color={color} size="sm" />
-        Team color
+      <PopoverTrigger asChild>
+        <Button variant="secondary">
+          <ColorSwatch color={color} size="sm" />
+          Team color
+        </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[min(23rem,calc(100vw-2rem))] max-w-none gap-4">
         <PopoverTitle id="team-color-title">Team color</PopoverTitle>

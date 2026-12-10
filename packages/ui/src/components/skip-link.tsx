@@ -6,6 +6,7 @@ import type { MouseEvent } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 
 export type SkipLinkProps = useRender.ComponentProps<"a">;
 
@@ -42,31 +43,34 @@ const focusTarget = (event: MouseEvent<HTMLAnchorElement>) => {
  * It is hidden until it gets focus. Put it first in the page, so it is the first Tab stop. It
  * goes to `#main`, so give your `main` element `id="main"`, or pass another `href`.
  */
-export const SkipLink = ({
-  href = "#main",
-  className,
-  render,
-  children,
-  ...props
-}: SkipLinkProps) => {
-  const { messages } = useLocale();
-
-  return useRender({
-    defaultTagName: "a",
-    props: mergeProps<"a">(
-      {
-        children: children ?? messages.skipLink.label,
-        className: cn(
-          "focus-ring bg-primary text-primary-foreground chunky sr-only z-[100] rounded-xl font-semibold",
-          // `not-sr-only` sets the padding to 0, so the padding comes after it.
-          "focus:start-safe-offset-3 focus:top-safe-offset-3 focus:not-sr-only focus:fixed focus:px-5 focus:py-3",
-          className
-        ),
-        href,
-        onClick: focusTarget,
-      },
-      props
-    ),
+export const SkipLink = definePart(
+  "SkipLink",
+  ({
+    href = "#main",
+    className,
     render,
-  });
-};
+    children,
+    ...props
+  }: SkipLinkProps) => {
+    const { messages } = useLocale();
+
+    return useRender({
+      defaultTagName: "a",
+      props: mergeProps<"a">(
+        {
+          children: children ?? messages.skipLink.label,
+          className: cn(
+            "focus-ring bg-primary text-primary-foreground chunky sr-only z-[100] rounded-xl font-semibold",
+            // `not-sr-only` sets the padding to 0, so the padding comes after it.
+            "focus:start-safe-offset-3 focus:top-safe-offset-3 focus:not-sr-only focus:fixed focus:px-5 focus:py-3",
+            className
+          ),
+          href,
+          onClick: focusTarget,
+        },
+        props
+      ),
+      render,
+    });
+  }
+);

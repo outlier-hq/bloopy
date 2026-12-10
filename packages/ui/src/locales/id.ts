@@ -18,7 +18,6 @@ export const idMessages: Messages = {
     showSuggestions: "Tampilkan saran",
   },
   breadcrumb: { label: "Jejak halaman", more: "Tampilkan halaman lain" },
-  button: { loading: "Memuat" },
   calendar: {
     selected: (day) => `${day}, dipilih`,
     today: (day) => `Hari ini, ${day}`,

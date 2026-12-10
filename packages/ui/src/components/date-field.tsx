@@ -10,6 +10,7 @@ import type { ClipboardEvent, KeyboardEvent, RefObject } from "react";
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
 import type { Messages } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 
 type Part = "day" | "month" | "year";
 
@@ -383,77 +384,88 @@ export type DateFieldProps = Omit<
  * when full, and go back with Backspace. It checks for a real date and for `min` and `max`, and
  * works with `Field` and `Form` like an input. Put it in a `Field` with a `FieldLabel`.
  */
-export const DateField = ({
-  value,
-  defaultValue,
-  onValueChange,
-  min,
-  max,
-  name,
-  required,
-  disabled,
-  locale: localeProp,
-  autoComplete,
-  ...groupProps
-}: DateFieldProps) => {
-  const { locale: providerLocale, messages } = useLocale();
-  const locale = localeProp ?? providerLocale;
-  const order = useMemo(() => orderOf(locale), [locale]);
-  const [parts, setParts] = useState(() => partsOf(value ?? defaultValue));
-  const [seenValue, setSeenValue] = useState(value);
+export const DateField = definePart(
+  "DateField",
+  ({
+    value,
+    defaultValue,
+    onValueChange,
+    min,
+    max,
+    name,
+    required,
+    disabled,
+    locale: localeProp,
+    autoComplete,
+    ...groupProps
+  }: DateFieldProps) => {
+    const { locale: providerLocale, messages } = useLocale();
+    const locale = localeProp ?? providerLocale;
+    const order = useMemo(() => orderOf(locale), [locale]);
+    const [parts, setParts] = useState(() => partsOf(value ?? defaultValue));
+    const [seenValue, setSeenValue] = useState(value);
 
-  // A new value from the app fills the boxes, unless it is already the date in them.
-  if (value !== seenValue) {
-    setSeenValue(value);
+    // A new value from the app fills the boxes, unless it is already the date in them.
+    if (value !== seenValue) {
+      setSeenValue(value);
 
-    if (value !== undefined && value !== isoOf(parts)) {
-      setParts(partsOf(value));
+      if (value !== undefined && value !== isoOf(parts)) {
+        setParts(partsOf(value));
+      }
     }
-  }
 
-  const format = useMemo(() => {
-    const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
+    const format = useMemo(() => {
+      const dateFormat = new Intl.DateTimeFormat(locale, {
+        dateStyle: "medium",
+      });
 
-    return (iso: string) => {
-      const { day, month, year } = partsOf(iso);
+      return (iso: string) => {
+        const { day, month, year } = partsOf(iso);
 
-      return dateFormat.format(
-        new Date(Number(year), Number(month) - 1, Number(day))
-      );
+        return dateFormat.format(
+          new Date(Number(year), Number(month) - 1, Number(day))
+        );
+      };
+    }, [locale]);
+
+    const error = errorOf({
+      format,
+      max,
+      min,
+      parts,
+      words: messages.dateField,
+    });
+
+    const changeParts = (next: Parts) => {
+      setParts(next);
+
+      const iso = isoOf(next);
+
+      if (iso !== isoOf(parts)) {
+        onValueChange?.(iso);
+      }
     };
-  }, [locale]);
 
-  const error = errorOf({ format, max, min, parts, words: messages.dateField });
-
-  const changeParts = (next: Parts) => {
-    setParts(next);
-
-    const iso = isoOf(next);
-
-    if (iso !== isoOf(parts)) {
-      onValueChange?.(iso);
-    }
-  };
-
-  return (
-    <BaseField.Control
-      value={rawOf(parts)}
-      name={name}
-      required={required}
-      disabled={disabled}
-      render={(controlProps, state) => (
-        <DateFieldGroup
-          controlProps={controlProps}
-          invalid={state.valid === false}
-          disabled={state.disabled}
-          parts={parts}
-          order={order}
-          error={error}
-          autoComplete={autoComplete}
-          onPartsChange={changeParts}
-          groupProps={groupProps}
-        />
-      )}
-    />
-  );
-};
+    return (
+      <BaseField.Control
+        value={rawOf(parts)}
+        name={name}
+        required={required}
+        disabled={disabled}
+        render={(controlProps, state) => (
+          <DateFieldGroup
+            controlProps={controlProps}
+            invalid={state.valid === false}
+            disabled={state.disabled}
+            parts={parts}
+            order={order}
+            error={error}
+            autoComplete={autoComplete}
+            onPartsChange={changeParts}
+            groupProps={groupProps}
+          />
+        )}
+      />
+    );
+  }
+);

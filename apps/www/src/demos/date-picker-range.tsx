@@ -26,8 +26,8 @@ export const Demo = () => {
 
   return (
     <Field className="w-full max-w-sm">
-      <FieldLabel nativeLabel={false} render={<div />}>
-        Show practice from
+      <FieldLabel asChild nativeLabel={false}>
+        <div>Show practice from</div>
       </FieldLabel>
       <DatePicker
         mode="range"
