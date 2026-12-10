@@ -25,6 +25,7 @@ Bloopy is an open-source React component library from Outlier. Its style is chun
 | --- | --- |
 | `packages/ui` | `@bloopy/ui`. Components in `src/components/`, tokens in `src/styles.css`, tests in `tests/`. |
 | `apps/www` | The playground site. It imports `@bloopy/ui` from source. |
+| `DESIGN.md`, `design/` | Style rules for apps. `DESIGN.md` holds the rules for every screen and links one file per topic in `design/`. The site build reads `design/components.md`. |
 | `docs/` | Product and engineering documentation. |
 | `skills/` | Agent skills for people who build with Bloopy, in the Agent Skills format. A test in `packages/ui/tests/skill.test.ts` keeps them in step with the code. |
 
@@ -52,18 +53,36 @@ Do not create empty directories for future work. Add a package or app only when 
 
 ## Design skills from outside the repo
 
-You may have general design skills installed, such as Emil Kowalski's `emil-*` skills. Use them to find bugs: gestures that jump, contrast, layout shift, truncation, and frame drops. Bloopy follows the skills on motion: durations, bounce, the press, and reduced motion ([ADR-0013](docs/engineering/decision-records/0013-follow-emil-kowalski-on-motion.md), `proposed`). It also follows them on depth, pop-ins, and style: layered shadows, no pop-in from `scale-0`, an ink primary, modest radii, and semibold labels ([ADR-0014](docs/engineering/decision-records/0014-follow-emil-kowalski-on-depth-and-style.md), `proposed`). It follows them on the API: `asChild` and `forwardRef` on every part, and no `loading` on `Button` ([ADR-0015](docs/engineering/decision-records/0015-take-aschild-and-forward-refs-and-drop-button-loading.md), `proposed`). It builds on their libraries: cmdk, Sonner, input-otp, and Motion ([ADR-0016](docs/engineering/decision-records/0016-build-on-cmdk-sonner-input-otp-and-motion.md), `proposed`). Where they still disagree with Bloopy, Bloopy's docs win.
+You may have general design skills installed, such as Emil Kowalski's `emil-*` skills. Bloopy follows them. Use them to build and to find bugs: gestures that jump, contrast, layout shift, truncation, and frame drops. Each area has a `proposed` ADR:
 
-| Topic | The skills say | Bloopy does |
+| Area | What Bloopy does | ADR |
 | --- | --- | --- |
-| Docs | Split `DESIGN.md` into small files. | Keep one `DESIGN.md`. The build reads it. |
-| Writing | A personal voice. | The rules under Writing below. |
+| Motion | Under 300ms, no bounce, a `scale(0.96)` press, no motion on things people use all day, and opacity fades under reduced motion. | [ADR-0013](docs/engineering/decision-records/0013-follow-emil-kowalski-on-motion.md) |
+| Depth and style | Layered shadows, no pop-in from `scale-0`, an ink primary, modest radii, and semibold labels. | [ADR-0014](docs/engineering/decision-records/0014-follow-emil-kowalski-on-depth-and-style.md) |
+| Component API | `asChild` and `forwardRef` on every part, and no `loading` on `Button`. | [ADR-0015](docs/engineering/decision-records/0015-take-aschild-and-forward-refs-and-drop-button-loading.md) |
+| Libraries | cmdk, Sonner, input-otp, and Motion. | [ADR-0016](docs/engineering/decision-records/0016-build-on-cmdk-sonner-input-otp-and-motion.md) |
+| Docs and writing | A short `DESIGN.md` that links one file per topic in `design/`, and the unslop-writing voice. | [ADR-0017](docs/engineering/decision-records/0017-follow-emil-kowalski-on-design-docs-and-writing.md) |
 
-Do not use `remove-animations` on Bloopy. It removes the rewards. `pick-ui-library` and `ask-sonner` are allowed: Bloopy now uses the libraries they pick, and Sonner for toasts. `emil-surfaces` is allowed: Bloopy now uses its layered shadows. A skill that saves design rules to `DESIGN.md`, such as `learn-taste`, must put rules for contributors in this file instead. Apps read `DESIGN.md`.
+Where a skill and a file in this repo still disagree, the repo wins, and the disagreement is a bug in one of them: say which.
+
+Do not use `remove-animations` on Bloopy. Bloopy already keeps motion short, and the skill would also strip the rewards, such as `Celebration` and `confetti()`, which are a rare moment the motion skills allow. `pick-ui-library`, `ask-sonner`, and `emil-surfaces` are allowed.
+
+A skill that saves design rules, such as `learn-taste`, puts rules for apps in the topic file in `design/` that covers them, and links any new file from `DESIGN.md`. The build fails when a file in `design/` has no link. Rules for contributors go in this file, because apps read `DESIGN.md` and `design/`, not this file.
 
 ## Writing
 
-Write documentation in plain English. Use short sentences, active voice, and the same term for the same thing.
+Follow Emil Kowalski's `emil-unslop-writing` skill. Strip the tells of generated text, then put a person back in.
+
+- Use the plain word: "use", not "leverage"; "is" and "has", not "serves as" or "boasts". Cut filler such as "in order to".
+- Use the same term for the same thing. Repeating a word is fine. Cycling synonyms is not.
+- Count the real items. Don't round a list up to three.
+- Don't use em dashes. Use a period, a comma, or a colon before a list or an example.
+- Write headings in sentence case. No decorative emoji, and no puffery: say what happened or what it does.
+- Vary the rhythm. Short sentences, then a longer one when the thought needs room. Use "we" for the Bloopy team, and give an opinion when the reader would want one.
+- Keep rules exact. A rule for agents has a number or a never/always, and a reason. Voice goes around the rules, not into them.
+- Read it once more and ask: "Which sentence would make a reader think a model wrote this?" Fix it.
+
+The rules for words inside apps that use Bloopy are in [design/writing.md](design/writing.md).
 
 <!--VITE PLUS START-->
 

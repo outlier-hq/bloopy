@@ -14,7 +14,7 @@ The site is https://outlier-hq.github.io/bloopy. Every link below starts there.
 Fetch these before you write UI. They are always current; this skill is only the short version.
 
 1. `https://outlier-hq.github.io/bloopy/llms.txt`: every component and block, with its install command and a link to its docs.
-2. `https://github.com/outlier-hq/bloopy/blob/main/DESIGN.md`: the style rules and the "Pick the right component" table.
+2. `https://github.com/outlier-hq/bloopy/blob/main/DESIGN.md`: the rules for every screen, and which file in `design/` to read for each task. Fetch the topic files the task needs, such as `design/components.md` for the "Pick the right component" table.
 3. Before you use a component for the first time, fetch its docs page as Markdown: `https://outlier-hq.github.io/bloopy/docs/<name>.md`, for example `docs/sheet.md`. It has examples, the API, keyboard keys, and accessibility notes.
 4. When a tool needs the API as data, fetch `https://outlier-hq.github.io/bloopy/components.json`: every component with its parts, props, keyboard keys, accessibility notes, and example source.
 
@@ -51,7 +51,7 @@ npx shadcn@latest add @bloopy/lesson-complete   # a block: a whole screen
 
 ## Build a screen
 
-Walk these steps in order for each screen. `DESIGN.md` has the full tables and flowcharts that each step names.
+Walk these steps in order for each screen. The files in `design/` have the full tables and flowcharts that each step names: `components.md`, `choosing.md`, `buttons.md`, and `color.md`.
 
 1. **Decide if changes count at once or on Save.** A settings screen applies each change at once: `Switch`, `SegmentedControl`, or `Select`, no Save button, and no toast for each change, because the control already shows it. Show a `toast()` only when a save fails. A profile or a sign-up saves the changes together: a `Form` with `Checkbox` and `RadioGroup`, and one Save button. Never put a `Switch` above a Save button, because each one tells people the opposite.
 2. **Pick each control from the "Pick the right component" table.** For one option from a list, walk the "Pick one option from a list" flowchart: 2 to 4 options show at once, and 5 or more go in a list. A list that people would rather type to find, such as 40 languages, is a `Combobox`.

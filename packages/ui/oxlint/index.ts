@@ -1,5 +1,5 @@
 /**
- * Lint rules for apps that use Bloopy. Each rule turns a rule in DESIGN.md into a check, so an
+ * Lint rules for apps that use Bloopy. Each rule turns a rule in DESIGN.md or design/ into a check, so an
  * agent or a person sees the mistake while they write the code. See ADR-0011.
  *
  * The plugin uses the ESLint rule API, so it works in Oxlint as a JS plugin and in ESLint.
@@ -38,7 +38,7 @@ export const recommended = {
 
 /**
  * Bloopy's nested corners: a surface that holds controls has the control radius plus its padding,
- * as DESIGN.md says. They are arbitrary values on purpose, because they follow `--radius`.
+ * as design/shape.md says. They are arbitrary values on purpose, because they follow `--radius`.
  */
 export const nestedCorners = [
   "rounded-[calc(var(--radius-lg)+0.75rem)]",

@@ -13,19 +13,19 @@
   <a href="DESIGN.md">Style rules</a>
 </p>
 
-Bloopy is a chunky, bubbly React component library with a reward kit built in: streaks, XP bars, achievements, confetti, and a friendly blob named Bloop. It is built on [Base UI](https://base-ui.com) and Tailwind CSS v4, and it ships as a [shadcn](https://ui.shadcn.com) registry, so you own the code.
+Bloopy is a React component library for apps that should feel a bit like a game. It has the usual parts, and then the ones you'd otherwise build yourself: streaks, XP bars, achievements, confetti, and a blob named Bloop who cheers people on. We build it on [Base UI](https://base-ui.com) and Tailwind CSS v4, and ship it as a [shadcn](https://ui.shadcn.com) registry, so the code ends up in your repo and you can change any of it.
 
 ![The Bloopy landing page: a big headline, "UI that feels good to press", next to a press-me button and the mascot Bloop](docs/assets/hero.png)
 
 ## Why Bloopy
 
-- **A press you can feel.** Every button, tile, and toggle floats on a soft shadow and shrinks a little when you touch it, then glides back when you let go. It works with touch, mouse, and keyboard.
-- **A reward kit, built in.** XP bars, streaks, achievements, level-up celebrations, and confetti are real components, not something you build yourself.
+- **A press you can feel.** Every button, tile, and toggle floats on a soft shadow and shrinks a little when you touch it. It's quick, and it doesn't wobble. Touch, mouse, and keyboard all get the same press.
+- **A reward kit.** XP bars, streaks, achievements, level-up celebrations, and confetti are components you install. We think rewards are where most gamified apps go wrong, so each one comes with rules for when to use it.
 - **Made for thumbs.** Large targets, bottom sheets, a tab bar, and safe areas by default.
 - **Right to left.** Every component mirrors for Arabic, Hebrew, Persian, and Urdu.
 - **Your people's language.** A `LocaleProvider` and language packs for Indonesian, Spanish, Brazilian Portuguese, French, German, Japanese, Simplified Chinese, and Arabic translate every word that components show or say, and format numbers and dates.
-- **Sound and haptics, if you want them.** Tiny synthesized sounds and short vibrations, off by default.
-- **Easy for AI agents.** A shadcn registry with a `@bloopy` namespace, an [`llms.txt`](https://outlier-hq.github.io/bloopy/llms.txt), a [`components.json`](https://outlier-hq.github.io/bloopy/components.json) with every prop and example, [`DESIGN.md`](DESIGN.md) style rules, an agent skill (`npx skills add outlier-hq/bloopy`), and lint rules that tell an agent how to fix a mistake.
+- **Sound and haptics, if you want them.** Small synthesized sounds and short vibrations. They're off until the person turns them on, because a surprise sound on a train is nobody's idea of fun.
+- **Easy for AI agents.** A shadcn registry with a `@bloopy` namespace, an [`llms.txt`](https://outlier-hq.github.io/bloopy/llms.txt), a [`components.json`](https://outlier-hq.github.io/bloopy/components.json) with every prop and example, style rules in [`DESIGN.md`](DESIGN.md) and one short file per topic in [`design/`](design), an agent skill (`npx skills add outlier-hq/bloopy`), and lint rules that tell an agent how to fix a mistake.
 
 <p align="center">
   <img src="docs/assets/demo.gif" width="320" alt="The demo quiz app: a lesson with a right answer, a wrong answer that shakes, and a celebration with confetti" />
@@ -108,7 +108,8 @@ Read the [getting started guide](https://outlier-hq.github.io/bloopy/docs/gettin
 | [`packages/ui`](packages/ui) | The components, the design tokens, and the registry manifest |
 | [`apps/www`](apps/www) | The website, the docs, the demo app, and the registry build |
 | [`docs`](docs/README.md) | Product, design, and engineering decisions |
-| [`DESIGN.md`](DESIGN.md) | Style rules for agents and contributors |
+| [`DESIGN.md`](DESIGN.md) | The rules for every screen, and an index of the topic files |
+| [`design`](design) | Style rules for agents and contributors, one file per topic |
 | [`skills/bloopy`](skills/bloopy/SKILL.md) | The agent skill for people who build with Bloopy |
 
 ## Development

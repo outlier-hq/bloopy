@@ -443,7 +443,7 @@ export const HomePage = () => {
             ],
             [
               "DESIGN.md",
-              "When to use which variant, which tokens to use, and what to avoid.",
+              "The rules for every screen, and one short file per topic: which variant, which tokens, and what to avoid.",
             ],
             [
               "shadcn registry",

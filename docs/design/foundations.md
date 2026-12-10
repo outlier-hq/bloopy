@@ -7,7 +7,7 @@ updated: 2026-12-10
 
 # Design foundations
 
-This document records the decisions behind the Bloopy look and feel. The tokens live in [`packages/ui/src/styles.css`](../../packages/ui/src/styles.css). The rules that agents and contributors follow are in [`DESIGN.md`](../../DESIGN.md).
+This document records the decisions behind the Bloopy look and feel. The tokens live in [`packages/ui/src/styles.css`](../../packages/ui/src/styles.css). The rules that agents and contributors follow are in [`DESIGN.md`](../../DESIGN.md) and the topic files in [`design/`](../../design).
 
 ## Shape and depth
 

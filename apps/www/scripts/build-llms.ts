@@ -10,15 +10,23 @@
  * It also writes `public/components.json`: the same component and block data as JSON, for agents
  * and tools that want props, parts, and examples without parsing Markdown.
  *
- * It also writes `public/llms-full.txt`: `DESIGN.md` and every component and block page in one
- * file, for agents that read everything at once.
+ * It also writes `public/llms-full.txt`: `DESIGN.md`, each topic file in `design/` in the order
+ * `DESIGN.md` links them, and every component and block page in one file, for agents that read
+ * everything at once. The build fails when a file in `design/` has no link from `DESIGN.md`.
  *
  * Each component page says what the component is not for. That comes from the "Pick the right
- * component" table in `DESIGN.md`, and the build fails when a row of the table cannot be read.
+ * component" table in `design/components.md`, and the build fails when a row of the table cannot
+ * be read.
  *
  * It also copies the changelog of `@bloopy/ui` to `public/changelog.md`.
  */
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 
 import uiPackage from "../../../packages/ui/package.json" with { type: "json" };
@@ -50,16 +58,37 @@ const publicDir = path.resolve(import.meta.dirname, "../public");
 
 const demosDir = path.resolve(import.meta.dirname, "../src/demos");
 
-const design = readFileSync(
-  path.resolve(import.meta.dirname, "../../../DESIGN.md"),
-  "utf-8"
+const root = path.resolve(import.meta.dirname, "../../..");
+
+const design = readFileSync(path.join(root, "DESIGN.md"), "utf-8");
+
+/** The topic files in `design/`, in the order that `DESIGN.md` links them. */
+const topics = [
+  ...new Set(
+    Array.from(
+      design.matchAll(/\]\((?<file>design\/[a-z-]+\.md)\)/gu),
+      (link) => link.groups?.file ?? ""
+    )
+  ),
+];
+
+for (const file of readdirSync(path.join(root, "design"))) {
+  if (!topics.includes(`design/${file}`)) {
+    throw new Error(`DESIGN.md does not link design/${file}.`);
+  }
+}
+
+const topicText = new Map(
+  topics.map((topic) => [topic, readFileSync(path.join(root, topic), "utf-8")])
 );
 
-const picks = parsePicks(design);
+const picks = parsePicks(topicText.get("design/components.md") ?? "");
 const parts = slugsByPart(componentDocs);
 
 if (picks.length === 0) {
-  throw new Error('DESIGN.md has no "Pick the right component" table.');
+  throw new Error(
+    'design/components.md has no "Pick the right component" table.'
+  );
 }
 
 for (const pick of picks) {
@@ -67,7 +96,7 @@ for (const pick of picks) {
 
   if (pick.not === "" || !(named || pick.use.includes("block"))) {
     throw new Error(
-      `This row of "Pick the right component" in DESIGN.md needs three cells, and a component or block in backticks in "Use": ${pick.task}`
+      `This row of "Pick the right component" in design/components.md needs three cells, and a component or block in backticks in "Use": ${pick.task}`
     );
   }
 }
@@ -317,13 +346,17 @@ const text = [
   "",
   "Each component link below opens its docs page as Markdown, with examples, the API reference, keyboard keys, and accessibility notes. Drop `.md` from the link for the web page.",
   "",
-  `- [DESIGN.md](${repo}/blob/main/DESIGN.md): the full style rules. Read it before you build UI with Bloopy.`,
+  `- [DESIGN.md](${repo}/blob/main/DESIGN.md): the rules for every screen, and which topic file to read for which task. Read it before you build UI with Bloopy.`,
+  ...topics.map(
+    (topic) =>
+      `- [${topic}](${repo}/blob/main/${topic}): ${/^# (?<title>.+)$/mu.exec(topicText.get(topic) ?? "")?.groups?.title ?? topic}`
+  ),
   ...guides.map((link) => `- [${link.title}](${siteUrl}/docs/${link.slug})`),
   `- [Registry index](${siteUrl}/r/registry.json): every registry item, for the shadcn CLI and MCP server.`,
   `- [Component data](${siteUrl}/components.json): every component as JSON, with its parts, props, keyboard keys, accessibility notes, and example source. Use it when you need the API without reading Markdown.`,
   `- [Agent skill](${repo}/blob/main/skills/bloopy/SKILL.md): the \`bloopy\` skill in the Agent Skills format. Install it with \`npx skills add outlier-hq/bloopy\`.`,
   `- [Changelog](${siteUrl}/changelog.md): what changed in each release, newest first.`,
-  `- [Everything in one file](${siteUrl}/llms-full.txt): \`DESIGN.md\` and every component and block page. It is large. Read it only when you need all of it.`,
+  `- [Everything in one file](${siteUrl}/llms-full.txt): \`DESIGN.md\`, the topic files in \`design/\`, and every component and block page. It is large. Read it only when you need all of it.`,
   "",
   "## Components",
   ...components,
@@ -363,6 +396,7 @@ writeFileSync(
     "# Bloopy: the full docs",
     `> Every Bloopy docs page in one file, for @bloopy/ui ${uiPackage.version}. The short map is ${siteUrl}/llms.txt.`,
     nest(design.trim()),
+    ...topics.map((topic) => nest((topicText.get(topic) ?? "").trim())),
     ...pages.map((page) => nest(page.trim())),
   ].join("\n\n")}\n`
 );

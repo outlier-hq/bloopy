@@ -474,10 +474,11 @@ const Principles = () => (
 
     <H2>Check your own screens</H2>
     <P>
-      The repository has the full rules in <Code>DESIGN.md</Code>, and a review
-      checklist in <Code>docs/engineering/adding-a-component.md</Code>. Check
-      each screen in a browser, with a mouse, a finger, a keyboard, and reduced
-      motion, at phone width and in dark mode.
+      The repository has the full rules in <Code>DESIGN.md</Code> and the files
+      in <Code>design/</Code>, and a review checklist in{" "}
+      <Code>docs/engineering/adding-a-component.md</Code>. Check each screen in
+      a browser, with a mouse, a finger, a keyboard, and reduced motion, at
+      phone width and in dark mode.
     </P>
   </>
 );
@@ -1058,7 +1059,7 @@ const ForAgents = () => (
       items={[
         `\`${__SITE_URL__}/llms.txt\` lists every component with its install command and its docs. Each docs page has a Markdown copy: add \`.md\` to its URL.`,
         `\`${__SITE_URL__}/r/registry.json\` is the shadcn registry. Agents with the shadcn MCP server can search it.`,
-        "`DESIGN.md` in the repository holds the style rules: which variant to use where, which tokens to use, and what not to do.",
+        "`DESIGN.md` in the repository holds the rules for every screen, and points to one short file in `design/` for each task: which variant to use where, which tokens to use, and what not to do.",
         "The `bloopy` agent skill teaches an agent to set up Bloopy, pick the right component, and keep the style.",
         "The Bloopy lint rules check the code an agent writes, and each warning says how to fix it. See Lint rules.",
       ]}
@@ -1103,7 +1104,7 @@ npx shadcn@latest search @bloopy -q streak`}
       language="text"
       title="Prompt"
       code={`Use Bloopy for the UI. Read ${__SITE_URL__}/llms.txt first.
-Install components with the shadcn CLI and follow the rules in DESIGN.md.`}
+Install components with the shadcn CLI and follow the rules in DESIGN.md and the design/ file for each task.`}
     />
     <H2>The short version of the rules</H2>
     <List
@@ -1167,7 +1168,7 @@ const lintRules = [
 <input type="password" />`,
     id: "prefer-bloopy-input",
     summary:
-      'Flags an `input` with `type` `date`, `time`, `color`, `file`, `number`, or `password`, and a bare `select`. The warning names the Bloopy component that does the job, from the "Pick the right component" table in `DESIGN.md`.',
+      'Flags an `input` with `type` `date`, `time`, `color`, `file`, `number`, or `password`, and a bare `select`. The warning names the Bloopy component that does the job, from the "Pick the right component" table in `design/components.md`.',
   },
   {
     after: `<a href="/lessons" className={buttonStyles()}>Lessons</a>
@@ -1190,9 +1191,9 @@ const LintRules = () => (
   <>
     <P>
       Bloopy has lint rules that check how an app uses it. Each rule turns a
-      rule in <Code>DESIGN.md</Code> into a warning, so an agent or a person
-      sees the mistake while they write the code, with the fix in the message.
-      The rules work in Oxlint and in ESLint.
+      rule in <Code>DESIGN.md</Code> or <Code>design/</Code> into a warning, so
+      an agent or a person sees the mistake while they write the code, with the
+      fix in the message. The rules work in Oxlint and in ESLint.
     </P>
     <P>
       Bloopy&apos;s own rules check what is special to Bloopy. For hardcoded

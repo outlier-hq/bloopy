@@ -1,5 +1,5 @@
 /**
- * Reads the "Pick the right component" table in `DESIGN.md`, so each component page can say what
+ * Reads the "Pick the right component" table in `design/components.md`, so each component page can say what
  * the component is not for, and what to use instead. The table stays the one place to write this.
  *
  * A row names components in backticks. A part named in the "Not" column, and not in the "Use"
