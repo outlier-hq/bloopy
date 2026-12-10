@@ -143,8 +143,6 @@ const allowed = new Map([
   ["tabs.tsx", ["left-0"]],
   // `offsetLeft` measures the chosen segment from the physical left edge.
   ["segmented-control.tsx", ["left-0"]],
-  // The toast spans the full width, and the swipe directions are physical.
-  ["toast.tsx", ["left-0", "right-0", "left-4", "right-4"]],
   // A shine that sweeps across a round medal.
   ["achievement.tsx", ["left-0"]],
 ]);

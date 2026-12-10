@@ -1,8 +1,8 @@
 "use client";
 
-import { Toast as BaseToast } from "@base-ui/react/toast";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
+import { Toaster as SonnerToaster, toast as sonnerToast } from "sonner";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
@@ -17,11 +17,6 @@ export type ToastTone =
   | "info"
   | "xp";
 
-interface ToastData {
-  /** Replaces the default icon in the bubble. */
-  icon?: ReactNode;
-}
-
 export interface ToastOptions {
   title: ReactNode;
   description?: ReactNode;
@@ -32,16 +27,8 @@ export interface ToastOptions {
   timeout?: number;
 }
 
-const manager = BaseToast.createToastManager();
-
-/** Shows a toast. Render one `<Toaster />` near the root of the app first. */
-export const toast = ({ icon, tone, ...options }: ToastOptions) =>
-  manager.add<ToastData>({ ...options, data: { icon }, type: tone });
-
-/** Closes one toast by its ID, or every toast without one. */
-export const dismissToast = (id?: string) => {
-  manager.close(id);
-};
+/** The ID of a toast, from `toast()`. Sonner makes it a string or a number. */
+export type ToastId = string | number;
 
 const styles: Record<
   ToastTone,
@@ -81,17 +68,20 @@ const styles: Record<
   },
 };
 
-const isToastTone = (type: string | undefined): type is ToastTone =>
-  type !== undefined && Object.hasOwn(styles, type);
+interface ToastCardProps extends Omit<ToastOptions, "timeout"> {
+  id: ToastId;
+}
 
-const ToastItem = ({
-  item,
-}: {
-  item: BaseToast.Root.ToastObject<ToastData>;
-}) => {
+/* One toast. Sonner stacks it, times it, and lets people swipe it away. */
+const ToastCard = ({
+  id,
+  title,
+  description,
+  tone = "primary",
+  icon,
+}: ToastCardProps) => {
   const { play } = useFeedback();
   const { messages } = useLocale();
-  const tone = isToastTone(item.type) ? item.type : "primary";
   const style = styles[tone];
 
   useEffect(() => {
@@ -101,78 +91,70 @@ const ToastItem = ({
   }, [play, style.cue]);
 
   return (
-    <BaseToast.Root
-      toast={item}
-      swipeDirection={["up", "left", "right"]}
-      className={cn(
-        "[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)+(var(--toast-index)*var(--gap))+var(--toast-swipe-movement-y))] [--peek:0.6rem] [--scale:calc(max(0,1-(var(--toast-index)*0.08)))] [--shrink:calc(1-var(--scale))]",
-        "chunky-static bg-popover text-popover-foreground absolute top-0 right-0 left-0 z-[calc(1000-var(--toast-index))] mx-auto w-full origin-top rounded-xl border-2 border-transparent select-none [--chunky-shadow:var(--elevation-overlay)]",
-        "h-(--height) data-expanded:h-(--toast-height)",
-        "[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+(var(--toast-index)*var(--peek))+(var(--shrink)*var(--height))))_scale(var(--scale))]",
-        "data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]",
-        "[transition:transform_var(--duration-enter)_var(--spring-soft),opacity_var(--duration-enter),height_var(--duration-exit)]",
-        // With reduced motion, a toast appears in place instead of sliding in.
-        "motion-reduce:[transition:transform_var(--duration-enter),opacity_var(--duration-enter),height_var(--duration-enter)]",
-        // Leaving is quicker and calmer than arriving.
-        "data-ending-style:[transition:transform_var(--duration-exit)_var(--smooth),opacity_var(--duration-exit),height_var(--duration-exit)]",
-        "data-limited:opacity-0 data-starting-style:[transform:translateY(-150%)_scale(0.95)]",
-        "[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(-150%)]",
-        "data-ending-style:opacity-0 data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]",
-        "data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]",
-        "data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",
-        "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']"
-      )}
-    >
-      <BaseToast.Content className="flex items-center gap-3 overflow-hidden p-3 pe-2 transition-opacity duration-200 data-behind:opacity-0 data-expanded:opacity-100">
-        <span
-          aria-hidden="true"
-          className={cn(
-            "animate-pop-in flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-5",
-            style.bubble
-          )}
-        >
-          {item.data?.icon ?? (
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={3.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {style.icon}
-            </svg>
-          )}
-        </span>
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <BaseToast.Title className="text-base leading-tight font-semibold text-balance" />
-          <BaseToast.Description className="text-muted-foreground text-sm font-medium text-pretty" />
-        </div>
-        <BaseToast.Close
-          aria-label={messages.toast.dismiss}
-          className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-[0.96]"
-        >
+    <div className="chunky-static bg-popover text-popover-foreground flex w-full items-center gap-3 rounded-xl border-2 border-transparent p-3 pe-2 select-none [--chunky-shadow:var(--elevation-overlay)]">
+      <span
+        aria-hidden="true"
+        className={cn(
+          "animate-pop-in flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-5",
+          style.bubble
+        )}
+      >
+        {icon ?? (
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth={3}
+            strokeWidth={3.5}
             strokeLinecap="round"
-            className="size-4"
-            aria-hidden="true"
+            strokeLinejoin="round"
           >
-            <path d="M6 6l12 12M18 6 6 18" />
+            {style.icon}
           </svg>
-        </BaseToast.Close>
-      </BaseToast.Content>
-    </BaseToast.Root>
+        )}
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <div className="text-base leading-tight font-semibold text-balance">
+          {title}
+        </div>
+        {description !== undefined && (
+          <div className="text-muted-foreground text-sm font-medium text-pretty">
+            {description}
+          </div>
+        )}
+      </div>
+      <button
+        type="button"
+        aria-label={messages.toast.dismiss}
+        onClick={() => {
+          sonnerToast.dismiss(id);
+        }}
+        className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-[0.96]"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={3}
+          strokeLinecap="round"
+          className="size-4"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
   );
 };
 
-const ToastList = () => {
-  const { toasts } = BaseToast.useToastManager<ToastData>();
+/** Shows a toast and returns its ID. Render one `<Toaster />` near the root of the app first. */
+export const toast = ({ timeout, ...options }: ToastOptions): ToastId =>
+  sonnerToast.custom((id) => <ToastCard id={id} {...options} />, {
+    duration: timeout === 0 ? Number.POSITIVE_INFINITY : timeout,
+  });
 
-  return toasts.map((item) => <ToastItem key={item.id} item={item} />);
+/** Closes one toast by its ID, or every toast without one. */
+export const dismissToast = (id?: ToastId) => {
+  sonnerToast.dismiss(id);
 };
 
 export interface ToasterProps {
@@ -183,24 +165,21 @@ export interface ToasterProps {
 
 /**
  * Renders toasts at the top of the screen, below the safe area, where a thumb does not cover them.
- * Render it once near the root of the app.
+ * It is Sonner's `Toaster` with the Bloopy card. Render it once near the root of the app.
  */
 export const Toaster = ({ limit = 3, className }: ToasterProps) => {
   const { messages } = useLocale();
 
   return (
-    <BaseToast.Provider toastManager={manager} limit={limit}>
-      <BaseToast.Portal>
-        <BaseToast.Viewport
-          aria-label={messages.toast.region}
-          className={cn(
-            "fixed top-[calc(env(safe-area-inset-top,0px)+1rem)] right-4 left-4 z-[60] mx-auto max-w-sm",
-            className
-          )}
-        >
-          <ToastList />
-        </BaseToast.Viewport>
-      </BaseToast.Portal>
-    </BaseToast.Provider>
+    <SonnerToaster
+      position="top-center"
+      visibleToasts={limit}
+      containerAriaLabel={messages.toast.region}
+      offset="calc(env(safe-area-inset-top, 0px) + 1rem)"
+      mobileOffset="calc(env(safe-area-inset-top, 0px) + 1rem)"
+      swipeDirections={["top", "left", "right"]}
+      className={className}
+      toastOptions={{ unstyled: true, className: "w-full" }}
+    />
   );
 };
