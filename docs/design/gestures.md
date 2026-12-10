@@ -2,12 +2,12 @@
 title: Gestures
 status: draft
 owner: Founder
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Gestures
 
-This page records how the gestures in Bloopy behave, so new gestures feel the same: swipe actions, pull to refresh, the hold button, slide to confirm, and the wheel picker. The numbers live at the top of each component's file.
+This page records how the gestures in Bloopy behave, so new gestures feel the same: swipe actions, pull to refresh, the hold button, slide to confirm, the slider, and the wheel picker. The numbers live at the top of each component's file.
 
 Base UI has no primitive for these gestures. Bloopy writes the pointer handling itself, and keeps Base UI for everything people focus and press: each swipe action and the hold button are a Base UI `Button`, slide to confirm is a Base UI `Slider`, and the wheel picker is a Base UI `RadioGroup`.
 
@@ -88,6 +88,20 @@ Not in v0.5: a full swipe that runs the outermost action, as in some mail apps. 
 | Reset | It stays done. A controlled `done` that turns back to `false` returns the thumb to the start, for example after a payment fails. |
 | Right to left | Base UI reads the direction, and the thumb starts at the right edge. The chevron flips. |
 | Reduced motion | The thumb and the fill go back with a short ease-out, without a bounce. |
+
+## Slider
+
+[ADR-0012](../engineering/decision-records/0012-let-the-page-scroll-over-a-slider.md) records why a slider works this way.
+
+| Topic | Decision |
+| --- | --- |
+| Primitive | A Base UI `Slider`. Base UI gives the drag, the keys, the direction, and the `slider` role. `useSliderTouch` (`src/lib/use-slider-touch.ts`) sits in front of Base UI's pointer handling for a finger on the track. `Slider` and the sliders in `ColorPicker` share it. |
+| Axis | The root has `touch-action: pan-y` (`pan-x` when vertical), so a vertical move scrolls the page. Each thumb has `touch-action: none`, so a finger on a thumb drags at once. |
+| Start | A finger on the track does nothing on `pointerdown`. After it moves 8px, a move mostly along the slider starts a drag from where the finger is, and a move mostly across it lets the page scroll. The value does not change. |
+| Tap | A finger that lifts before it moves 8px jumps the value to that point, on `pointerup`. |
+| Mouse and pen | A press on the track jumps the value at once, and a drag follows, as in Base UI. |
+| Cancel | `pointercancel` before the finger decides changes nothing. After a drag starts, Base UI handles it. |
+| Keys and screen readers | Unchanged. The arrow keys, Page Up, Page Down, Home, and End come from Base UI. |
 
 ## Wheel picker
 

@@ -12,6 +12,7 @@ import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 import type { Messages } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
+import { useSliderTouch } from "../lib/use-slider-touch.ts";
 import { RadioGroup } from "./radio-group.tsx";
 
 /* ---------------------------------------------------------------------------------------------
@@ -357,41 +358,48 @@ const ColorSlider = ({
   color,
   disabled,
   onChange,
-}: ColorSliderProps) => (
-  <BaseSlider.Root<number>
-    value={value}
-    min={0}
-    max={max}
-    disabled={disabled}
-    onValueChange={(next, details) => {
-      onChange(next, details.event.timeStamp);
-    }}
-    className="w-full touch-none select-none data-disabled:opacity-50"
-  >
-    <BaseSlider.Control className="relative flex h-11 w-full items-center px-4">
-      <span
-        aria-hidden="true"
-        className="border-border absolute inset-x-0 top-1/2 h-7 -translate-y-1/2 rounded-full border-2 shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_88%)] rtl:-scale-x-100"
-        style={{ background: trackGradient(track) }}
-      />
-      <BaseSlider.Track className="relative h-7 w-full">
-        <BaseSlider.Thumb
-          aria-label={label}
-          getAriaValueText={(_formatted, current) =>
-            unit === "degrees" ? `${current} degrees` : `${current}%`
-          }
-          className={cn(
-            "border-knob size-9 cursor-grab rounded-full border-4 bg-(--thumb) shadow-[0_3px_0_0_var(--knob-edge)]",
-            "ease-spring transition-[scale] duration-(--duration-release)",
-            "has-focus-visible:outline-ring has-focus-visible:outline-3 has-focus-visible:outline-offset-3",
-            "data-dragging:scale-115 data-dragging:cursor-grabbing"
-          )}
-          style={cssVariables({ "--thumb": color })}
+}: ColorSliderProps) => {
+  const touch = useSliderTouch();
+
+  return (
+    <BaseSlider.Root<number>
+      value={value}
+      min={0}
+      max={max}
+      disabled={disabled}
+      onValueChange={(next, details) => {
+        onChange(next, details.event.timeStamp);
+      }}
+      className="w-full touch-pan-y select-none data-disabled:opacity-50"
+    >
+      <BaseSlider.Control
+        {...touch}
+        className="relative flex h-11 w-full items-center px-4"
+      >
+        <span
+          aria-hidden="true"
+          className="border-border absolute inset-x-0 top-1/2 h-7 -translate-y-1/2 rounded-full border-2 shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_88%)] rtl:-scale-x-100"
+          style={{ background: trackGradient(track) }}
         />
-      </BaseSlider.Track>
-    </BaseSlider.Control>
-  </BaseSlider.Root>
-);
+        <BaseSlider.Track className="relative h-7 w-full">
+          <BaseSlider.Thumb
+            aria-label={label}
+            getAriaValueText={(_formatted, current) =>
+              unit === "degrees" ? `${current} degrees` : `${current}%`
+            }
+            className={cn(
+              "border-knob size-9 cursor-grab touch-none rounded-full border-4 bg-(--thumb) shadow-[0_3px_0_0_var(--knob-edge)]",
+              "ease-spring transition-[scale] duration-(--duration-release)",
+              "has-focus-visible:outline-ring has-focus-visible:outline-3 has-focus-visible:outline-offset-3",
+              "data-dragging:scale-115 data-dragging:cursor-grabbing"
+            )}
+            style={cssVariables({ "--thumb": color })}
+          />
+        </BaseSlider.Track>
+      </BaseSlider.Control>
+    </BaseSlider.Root>
+  );
+};
 
 export type ColorPickerProps = Omit<
   useRender.ComponentProps<"div">,

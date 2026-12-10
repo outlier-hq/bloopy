@@ -1,6 +1,6 @@
 ---
 title: "ADR-0012: Let the page scroll over a slider"
-status: proposed
+status: approved
 owner: Founder
 updated: 2026-12-10
 ---
@@ -9,7 +9,7 @@ updated: 2026-12-10
 
 | Field | Value |
 | --- | --- |
-| Status | `proposed` |
+| Status | `approved` |
 | Date | 2026-12-10 |
 | Owner | Founder |
 | Scope | `Slider`, the hue and lightness sliders in `ColorPicker`, and [Gestures](../../design/gestures.md) |
@@ -29,7 +29,9 @@ The simple fix does not work. With `touch-action: pan-y` on the root, the browse
 
 ## Decision
 
-None yet. This ADR lists the options for the founder. The recommendation is option D. Until a decision, `Slider` and `ColorPicker` keep `touch-action: none`.
+We will use option D. A finger on the track of a slider waits until it has moved 8px. A move mostly along the slider starts a drag, a move mostly across it scrolls the page, and a tap jumps the value on `pointerup`. A finger on a thumb, a mouse, and a pen keep Base UI's behavior.
+
+`useSliderTouch` (`src/lib/use-slider-touch.ts`) does this, and `Slider` and the `ColorPicker` sliders share it. The root has `touch-action: pan-y` (`pan-x` when vertical), and each thumb has `touch-action: none`. [Gestures](../../design/gestures.md#slider) records the behavior.
 
 ## Alternatives considered
 
@@ -55,4 +57,4 @@ None yet. This ADR lists the options for the founder. The recommendation is opti
 
 **Follow-up:**
 
-- Whichever option wins, check it on a real phone in the playground, with a slider at the top, the middle, and the bottom of a page that scrolls.
+- Check option D on a real phone (iOS Safari and Chrome on Android) in the playground, with a slider at the top, the middle, and the bottom of a page that scrolls.

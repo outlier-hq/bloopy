@@ -685,6 +685,8 @@ export { zhCNMessages } from "./locales/zh-cn.ts";
 
 export { usePress } from "./lib/use-press.ts";
 
+export { useSliderTouch } from "./lib/use-slider-touch.ts";
+
 export { useSheetQuery } from "./lib/use-sheet-query.ts";
 
 export { cn } from "./lib/cn.ts";
