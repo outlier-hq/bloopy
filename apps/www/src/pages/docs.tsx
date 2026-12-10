@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
+import design from "../../../../DESIGN.md?raw";
 import { CodeBlock, installCommand } from "../components/code-block.tsx";
 import { DemoFrame } from "../components/demo-frame.tsx";
 import { BookIcon } from "../components/icons.tsx";
@@ -19,6 +20,7 @@ import { ApiReference, KeyboardTable } from "../components/reference.tsx";
 import { blockDocs } from "../docs/blocks.ts";
 import { componentDocs } from "../docs/components.ts";
 import { docGroups, docLinks } from "../docs/nav.ts";
+import { notForBySlug, parsePicks, pickSentence } from "../docs/pickers.ts";
 import { Link } from "../lib/router.tsx";
 import { guides } from "./guides.tsx";
 
@@ -121,8 +123,12 @@ const Pager = ({ slug }: { slug: string }) => {
   );
 };
 
+/** What each component is not for, from the "Pick the right component" table in DESIGN.md. */
+const notFor = notForBySlug(parsePicks(design), componentDocs);
+
 const ComponentPage = ({ slug }: { slug: string }) => {
   const doc = componentDocs.get(slug);
+  const picks = notFor.get(slug) ?? [];
   const title = docLinks.find((link) => link.slug === slug)?.title ?? slug;
 
   if (doc === undefined) {
@@ -157,6 +163,12 @@ const ComponentPage = ({ slug }: { slug: string }) => {
       )}
       <H2>Use it well</H2>
       <List items={doc.notes} />
+      {picks.length === 0 ? null : (
+        <>
+          <H2 id="not-for">Not for</H2>
+          <List items={picks.map(pickSentence)} />
+        </>
+      )}
       <H2 id="api">API reference</H2>
       <ApiReference parts={doc.api} baseUi={doc.baseUi} />
       {doc.keyboard.length === 0 ? null : (

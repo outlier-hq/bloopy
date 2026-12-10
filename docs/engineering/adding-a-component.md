@@ -79,7 +79,7 @@ The site, the docs page, and `llms.txt` all read the same data.
 2. Add an entry to `apps/www/src/docs/components.ts`: a lede, the registry item, the demo names, and short usage notes.
    - A compound component, one with parts such as `Dialog` and `DialogContent`, also adds an `anatomy`: a JSX skeleton of how the parts nest, with no props. The docs page, its Markdown page, and `llms.txt` show it in an "Anatomy" section.
 3. Add a link to `apps/www/src/docs/nav.ts`, in the right group. Site search reads the same data, so the component is searchable without more work.
-4. Add a row to the "Pick the right component" table in `DESIGN.md` when the component changes which component people should pick.
+4. Add a row to the "Pick the right component" table in `DESIGN.md` when the component changes which component people should pick. Name components in backticks. Each component named in the "Not" column, and not in the "Use" column, shows the row in a "Not for" section on its docs page. The build fails when a row lacks a cell, or names no component or block in "Use".
 5. Add the component to the table in `README.md`.
 
 ## 7. Finish
