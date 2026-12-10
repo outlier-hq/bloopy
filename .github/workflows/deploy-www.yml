@@ -21,6 +21,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          # The changelog feed dates each release from its git tag.
+          fetch-depth: 0
       - uses: voidzero-dev/setup-vp@v1.22.0
         with:
           node-version-file: .node-version

@@ -2,19 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!--
+      interactive-widget=resizes-content: the Android keyboard shrinks the page instead of
+      covering it, so a bottom Sheet moves up and keeps its inputs in view.
+    -->
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <title>Bloopy: UI that feels good to press</title>
+    <!-- The title, description, and link preview of the page. See vite.config.ts. -->
+    <!-- bloopy:page-head -->
+    <!-- The --background token of the light and dark themes, as hex. -->
     <meta
-      name="description"
-      content="A chunky, bubbly React component library with a reward kit built in: streaks, XP bars, confetti, and a friendly blob named Bloop. Built on Base UI and Tailwind CSS."
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#f7f5fe"
     />
-    <meta property="og:title" content="Bloopy: UI that feels good to press" />
     <meta
-      property="og:description"
-      content="A chunky, bubbly React component library with a reward kit built in."
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#19152d"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>

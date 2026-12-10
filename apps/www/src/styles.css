@@ -4,3 +4,88 @@
 body {
   @apply bg-background text-foreground font-sans antialiased;
 }
+
+/*
+ * Arial, sized to the width and height of Nunito and Fredoka. The page shows it until the web
+ * fonts arrive, so text keeps its width and lines wrap the same when they swap in. The numbers
+ * come from measuring a long English sentence in Chromium at each weight: `size-adjust` is the
+ * width of the web font over the width of Arial, and the overrides are the web font's ascent and
+ * descent divided by `size-adjust`. Arial has two weights, so each web font weight that Bloopy
+ * uses gets its own face. `unicode-range` keeps the fallback to Latin text, the same range the web
+ * fonts cover, so Arabic, Hebrew, and other scripts still use the system font.
+ */
+@font-face {
+  font-family: "Nunito Fallback";
+  font-weight: 200 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 101.5%;
+  ascent-override: 99.6%;
+  descent-override: 34.8%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Nunito Fallback";
+  font-weight: 600;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 95.7%;
+  ascent-override: 105.6%;
+  descent-override: 36.9%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Nunito Fallback";
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 97.6%;
+  ascent-override: 103.6%;
+  descent-override: 36.2%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Nunito Fallback";
+  font-weight: 800 1000;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 99.8%;
+  ascent-override: 101.3%;
+  descent-override: 35.4%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Fredoka Fallback";
+  font-weight: 300 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 100.1%;
+  ascent-override: 97.3%;
+  descent-override: 23.6%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Fredoka Fallback";
+  font-weight: 600 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 93.3%;
+  ascent-override: 104.4%;
+  descent-override: 25.3%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+/* The theme's font stacks, with the fallbacks above before the system fonts. */
+@theme inline {
+  --font-sans:
+    "Nunito Variable", "Nunito", "Nunito Fallback", ui-rounded, system-ui,
+    sans-serif;
+  --font-display:
+    "Fredoka Variable", "Fredoka", "Fredoka Fallback", "Nunito Variable",
+    ui-rounded, system-ui, sans-serif;
+}

@@ -75,6 +75,9 @@ const seriousViolations = async (page: Visit) => {
 
 const modes: Mode[] = ["light", "dark"];
 
+/* Every page, plus one unknown path for the "not found" page. */
+const paths = [...routes, "/not-a-page"];
+
 /* Pages that mirror the most: forms, overlays, navigation, and a whole screen. */
 const rtlPaths = [
   "/",
@@ -96,7 +99,7 @@ describe("accessibility", () => {
   });
 
   describe.each(modes)("%s mode", (mode) => {
-    it.each(routes)("%s", async (path) => {
+    it.each(paths)("%s", async (path) => {
       await expect(seriousViolations({ mode, path })).resolves.toStrictEqual(
         []
       );

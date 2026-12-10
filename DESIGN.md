@@ -380,6 +380,7 @@ toast({ title: "Could not save", tone: "error" });
 - A gesture is a shortcut, never the only way. `SwipeAction`s are buttons in the tab order, and `PullToRefresh` has a Refresh button for the keyboard. Keep the same rule in your own gestures. See [docs/design/gestures.md](docs/design/gestures.md).
 - Keep inputs at 16px text, so iOS does not zoom in.
 - Respect safe areas. `Sheet`, `TabBar`, `TopAppBar`, `Fab`, `Toaster`, and the `lesson-complete` block already do. In your own screens, set `viewport-fit=cover` in the viewport meta tag and use the safe-area utilities, such as `pt-safe` and `pb-safe-offset-4`. Do not write `env(safe-area-inset-*)` by hand.
+- Add `interactive-widget=resizes-content` to the viewport meta tag too. Then the Android keyboard shrinks the page instead of covering it, and a bottom `Sheet` with an input moves up above the keyboard. Safari on iOS ignores it.
 
 ## Right to left
 

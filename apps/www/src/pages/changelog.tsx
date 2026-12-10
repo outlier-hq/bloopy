@@ -96,8 +96,15 @@ const ChangeItem = ({ change }: { change: Change }) => (
 
 /** Every release of `@bloopy/ui`, newest first, from the changelog that changesets writes. */
 export const ChangelogPage = () => {
+  // The feed links to a release, such as #v0.13.0. The page loads after the browser looks for it.
   useEffect(() => {
-    document.title = "Changelog | Bloopy";
+    if (window.location.hash !== "") {
+      document
+        .querySelector(
+          `#${CSS.escape(decodeURIComponent(window.location.hash.slice(1)))}`
+        )
+        ?.scrollIntoView();
+    }
   }, []);
 
   return (
@@ -111,12 +118,20 @@ export const ChangelogPage = () => {
           What changed in each release of Bloopy. The latest is v
           {__BLOOPY_VERSION__}.
         </Lede>
-        <a
-          href={`${import.meta.env.BASE_URL}changelog.md`}
-          className="focus-ring text-primary-ink w-fit rounded text-sm font-bold underline underline-offset-2"
-        >
-          View this page as Markdown
-        </a>
+        <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <a
+            href={`${import.meta.env.BASE_URL}changelog.xml`}
+            className={linkClass}
+          >
+            Follow new releases with RSS
+          </a>
+          <a
+            href={`${import.meta.env.BASE_URL}changelog.md`}
+            className={linkClass}
+          >
+            View this page as Markdown
+          </a>
+        </p>
       </header>
       {releases.map((release) => (
         <section

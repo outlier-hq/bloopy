@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import tailwindcss from "@tailwindcss/vite";
@@ -9,6 +9,7 @@ import { playwright } from "vite-plus/test/browser-playwright";
 
 import uiPackage from "../../packages/ui/package.json" with { type: "json" };
 import { routes } from "./src/docs/nav.ts";
+import { pageMeta } from "./src/docs/pages.ts";
 
 // The production URL. The site and the registry build both read it.
 const siteUrl = new URL(
@@ -20,25 +21,126 @@ const ui = path.resolve(import.meta.dirname, "../../packages/ui/src");
 // The released version of @bloopy/ui. The site shows it, so it never falls behind a release.
 const { version } = uiPackage;
 
+/* The site URL without the trailing slash, for absolute links in the head. */
+const site = siteUrl.href.replace(/\/$/u, "");
+
+const escapeHtml = (value: string) =>
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+
+/* index.html marks where the head of each page goes. */
+const headMarker = "<!-- bloopy:page-head -->";
+
 /*
- * GitHub Pages serves static files only. Copy index.html to each route, so deep links load with
- * status 200, and to 404.html for any other path.
+ * The title, description, and link preview of a page. A chat app or a search engine reads them
+ * without running JavaScript, so a shared docs link shows that page, not the home page. A path
+ * that is not a route gets the not-found title and stays out of search results.
  */
-const routePages = (): Plugin => ({
-  apply: "build",
-  closeBundle() {
-    const dist = path.resolve(import.meta.dirname, "dist");
-    const index = path.join(dist, "index.html");
+const pageHead = (route: string) => {
+  const { title, description } = pageMeta(route);
+  const known = routes.includes(route);
+  // GitHub Pages serves each route from a folder, so the URL it answers without a redirect ends in a slash.
+  // /docs shows the first guide, so it points search engines there.
+  const canonical = route === "/docs" ? "/docs/getting-started" : route;
+  const url = `${site}${canonical === "/" ? "" : canonical}/`;
 
-    for (const route of routes.filter((entry) => entry !== "/")) {
-      mkdirSync(path.join(dist, route), { recursive: true });
-      copyFileSync(index, path.join(dist, route, "index.html"));
-    }
+  return [
+    `<title>${escapeHtml(title)}</title>`,
+    `<meta name="description" content="${escapeHtml(description)}" />`,
+    known
+      ? `<link rel="canonical" href="${url}" />`
+      : '<meta name="robots" content="noindex" />',
+    `<meta property="og:title" content="${escapeHtml(title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`,
+    ...(known ? [`<meta property="og:url" content="${url}" />`] : []),
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:site_name" content="Bloopy" />',
+    `<meta property="og:image" content="${site}/og.png" />`,
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta property="og:image:alt" content="Bloop, the Bloopy mascot, next to the words: UI that feels good to press." />',
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<link rel="alternate" type="application/rss+xml" title="Bloopy changelog" href="${site}/changelog.xml" />`,
+  ].join("\n    ");
+};
 
-    copyFileSync(index, path.join(dist, "404.html"));
-  },
-  name: "bloopy-route-pages",
-});
+/* The latin files of the two fonts. Every page shows them above the fold. */
+const preloadFonts =
+  /^assets\/(?:fredoka|nunito)-latin-wght-normal-[\w-]+\.woff2$/u;
+
+/*
+ * GitHub Pages serves static files only. Write index.html for each route, with the head of that
+ * page, so deep links load with status 200 and unfurl as that page. 404.html serves any other path.
+ *
+ * The fonts load from the CSS, which asks for them only once the app renders text. Preload the two
+ * that every page uses, so they arrive with the JavaScript instead of after it.
+ */
+const routePages = (): Plugin => {
+  let build = false;
+
+  return {
+    closeBundle() {
+      if (!build) {
+        return;
+      }
+
+      const dist = path.resolve(import.meta.dirname, "dist");
+      const index = readFileSync(path.join(dist, "index.html"), "utf-8");
+
+      if (!index.includes(headMarker)) {
+        throw new Error(`index.html has no ${headMarker}.`);
+      }
+
+      for (const route of routes) {
+        mkdirSync(path.join(dist, route), { recursive: true });
+        writeFileSync(
+          path.join(dist, route, "index.html"),
+          index.replace(headMarker, pageHead(route))
+        );
+      }
+
+      writeFileSync(
+        path.join(dist, "404.html"),
+        index.replace(headMarker, pageHead("/404"))
+      );
+    },
+    configResolved(config) {
+      build = config.command === "build";
+    },
+    name: "bloopy-route-pages",
+    transformIndexHtml: {
+      handler(html, context) {
+        // The dev server writes the head of the page it serves. The build writes each one in closeBundle.
+        if (context.server !== undefined) {
+          const route = (context.originalUrl ?? "/").split(/[?#]/u)[0] ?? "/";
+
+          return html.replace(
+            headMarker,
+            pageHead(route.replace(/(?<=.)\/$/u, ""))
+          );
+        }
+
+        return Object.values(context.bundle ?? {})
+          .filter((file) => preloadFonts.test(file.fileName))
+          .map((file) => ({
+            attrs: {
+              as: "font",
+              crossorigin: "",
+              href: `${siteUrl.pathname.replace(/\/$/u, "")}/${file.fileName}`,
+              rel: "preload",
+              type: "font/woff2",
+            },
+            injectTo: "head" as const,
+            tag: "link",
+          }));
+      },
+      order: "post",
+    },
+  };
+};
 
 /*
  * The browser tests (see docs/engineering/browser-tests.md). They run in Chromium through
