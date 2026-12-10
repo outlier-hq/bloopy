@@ -10,7 +10,7 @@ export const Demo = () => (
         toast({
           description: "Your answer was right.",
           title: "Correct!",
-          type: "success",
+          tone: "success",
         });
       }}
     >
@@ -22,7 +22,7 @@ export const Demo = () => (
         toast({
           description: "Check your connection.",
           title: "Could not save",
-          type: "destructive",
+          tone: "destructive",
         });
       }}
     >
@@ -31,7 +31,7 @@ export const Demo = () => (
     <Button
       variant="info"
       onClick={() => {
-        toast({ title: "New lesson unlocked", type: "info" });
+        toast({ title: "New lesson unlocked", tone: "info" });
       }}
     >
       Info
@@ -42,7 +42,7 @@ export const Demo = () => (
         toast({
           description: "You reached level 5.",
           title: "+50 XP",
-          type: "reward",
+          tone: "xp",
         });
       }}
     >

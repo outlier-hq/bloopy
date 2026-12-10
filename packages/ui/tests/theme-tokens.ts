@@ -158,6 +158,12 @@ export const contrastPairs: Pair[] = [
     { min: 3, on, text: "ring" },
     { min: 3, on, text: "input" },
   ]),
+  // The outline of a progress fill shows how far it reaches, so it needs 3:1 on the track.
+  ...["primary", "success", "warning", "info", "xp", "streak"].map((role) => ({
+    min: 3,
+    on: "muted",
+    text: `${role}-ink`,
+  })),
   // Chart marks are graphics that people need to read, so they need 3:1 too.
   ...["background", "card"].flatMap((on) =>
     [1, 2, 3, 4, 5].map((series) => ({ min: 3, on, text: `chart-${series}` }))

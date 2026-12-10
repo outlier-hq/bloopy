@@ -439,7 +439,7 @@ export const QuizApp = ({ className }: { className?: string }) => {
             toast({
               description: `Your streak is ${progress.streak} days.`,
               title: `+${win.xp} XP`,
-              type: "reward",
+              tone: "xp",
             });
             setWin(null);
           }

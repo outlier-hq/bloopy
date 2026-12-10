@@ -23,7 +23,7 @@ export const Demo = () => {
       <Poll
         results={results}
         value={vote}
-        onVote={(choice) => {
+        onValueChange={(choice) => {
           // Count the vote at once. Send it to your server here too.
           setResults({
             ...results,

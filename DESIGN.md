@@ -216,7 +216,7 @@ In Next.js, server components can render Bloopy components and `BloopyProvider`.
 ## Rewards
 
 - Reward real progress: a finished lesson, a goal met, a streak kept. Do not reward a click.
-- Use `Celebration` rarely, for a level up or a finished course. Use a reward `toast()` for small wins.
+- Use `Celebration` rarely, for a level up or a finished course. Use a `toast()` with `tone: "xp"` for small wins.
 - Show the reward right after the action that earned it.
 - A lost streak or a wrong answer is gentle: a sad mascot and a clear next step, not a punishment.
 

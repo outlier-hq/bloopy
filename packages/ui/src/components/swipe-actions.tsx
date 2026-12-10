@@ -91,6 +91,21 @@ const isRtl = (element: HTMLElement) => {
     : direction === "rtl";
 };
 
+/*
+ * Where the row is on screen, as an offset. While it springs, this is not the offset it is moving
+ * to. Gives `fallback` when the browser has no value.
+ */
+const liveOffset = (element: HTMLElement, rtl: boolean, fallback: number) => {
+  const [x = ""] = getComputedStyle(element).translate.split(" ");
+  const pixels = /^-?[\d.]+(?=px$)/u.exec(x)?.[0];
+
+  if (pixels === undefined) {
+    return fallback;
+  }
+
+  return rtl ? -Number(pixels) : Number(pixels);
+};
+
 /* Where the row rests. A positive offset moves it toward the end and shows the start actions. */
 const restOffset = (side: SwipeSide | null, widths: Widths) => {
   if (side === "start") {
@@ -363,7 +378,7 @@ interface Gesture {
   pointer: number;
   x: number;
   y: number;
-  /** The offset when the gesture started. */
+  /** The offset the drag moves from: where the row was on screen when the drag started. */
   base: number;
   rtl: boolean;
   dragging: boolean;
@@ -411,7 +426,7 @@ export const SwipeItemContent = ({
     delete element.dataset.swiping;
 
     if (cancelled) {
-      move(current.base, true);
+      move(restOffset(open, current.widths), true);
 
       return;
     }
@@ -524,6 +539,8 @@ export const SwipeItemContent = ({
       }
 
       current.dragging = true;
+      // Catch the row where it is, so a drag that starts while it springs does not jump.
+      current.base = liveOffset(event.currentTarget, current.rtl, current.base);
       event.currentTarget.setPointerCapture(event.pointerId);
     }
 

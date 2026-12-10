@@ -5,11 +5,11 @@
       "lazy": 0
     },
     "achievement": {
-      "initial": 15700,
+      "initial": 16700,
       "lazy": 0
     },
     "alert-dialog": {
-      "initial": 33300,
+      "initial": 34200,
       "lazy": 0
     },
     "alert": {
@@ -25,11 +25,11 @@
       "lazy": 0
     },
     "autocomplete": {
-      "initial": 59600,
+      "initial": 61800,
       "lazy": 0
     },
     "avatar-group": {
-      "initial": 14000,
+      "initial": 14400,
       "lazy": 0
     },
     "avatar": {
@@ -41,7 +41,7 @@
       "lazy": 0
     },
     "breadcrumb": {
-      "initial": 15500,
+      "initial": 16300,
       "lazy": 0
     },
     "button-group": {
@@ -49,11 +49,11 @@
       "lazy": 0
     },
     "button": {
-      "initial": 16300,
+      "initial": 16700,
       "lazy": 0
     },
     "calendar": {
-      "initial": 33900,
+      "initial": 34800,
       "lazy": 0
     },
     "card": {
@@ -65,11 +65,11 @@
       "lazy": 0
     },
     "celebration": {
-      "initial": 34800,
+      "initial": 36100,
       "lazy": 0
     },
     "chart": {
-      "initial": 132300,
+      "initial": 134700,
       "lazy": 0
     },
     "checkbox-group": {
@@ -89,27 +89,27 @@
       "lazy": 0
     },
     "coach-marks": {
-      "initial": 50900,
+      "initial": 52200,
       "lazy": 0
     },
     "code-block": {
-      "initial": 25600,
+      "initial": 26000,
       "lazy": 243600
     },
     "collapsible": {
-      "initial": 19700,
+      "initial": 20100,
       "lazy": 0
     },
     "color-picker": {
-      "initial": 33800,
+      "initial": 34300,
       "lazy": 0
     },
     "combobox": {
-      "initial": 61600,
+      "initial": 62500,
       "lazy": 0
     },
     "command-palette": {
-      "initial": 62600,
+      "initial": 63600,
       "lazy": 0
     },
     "confetti": {
@@ -117,31 +117,31 @@
       "lazy": 0
     },
     "context-menu": {
-      "initial": 53900,
+      "initial": 54700,
       "lazy": 0
     },
     "copy-button": {
-      "initial": 16700,
+      "initial": 17500,
       "lazy": 0
     },
     "countdown": {
-      "initial": 17300,
+      "initial": 17200,
       "lazy": 0
     },
     "data-table": {
-      "initial": 87200,
+      "initial": 88700,
       "lazy": 0
     },
     "date-field": {
-      "initial": 17900,
+      "initial": 18100,
       "lazy": 0
     },
     "date-picker": {
-      "initial": 86300,
+      "initial": 89000,
       "lazy": 0
     },
     "dialog": {
-      "initial": 33400,
+      "initial": 34300,
       "lazy": 0
     },
     "direction": {
@@ -153,11 +153,11 @@
       "lazy": 0
     },
     "fab": {
-      "initial": 16400,
+      "initial": 16800,
       "lazy": 0
     },
     "field": {
-      "initial": 21900,
+      "initial": 22000,
       "lazy": 0
     },
     "fieldset": {
@@ -165,7 +165,7 @@
       "lazy": 0
     },
     "file-upload": {
-      "initial": 23700,
+      "initial": 24600,
       "lazy": 0
     },
     "form": {
@@ -173,19 +173,19 @@
       "lazy": 0
     },
     "hearts": {
-      "initial": 14900,
+      "initial": 15800,
       "lazy": 0
     },
     "hold-button": {
-      "initial": 16500,
+      "initial": 16900,
       "lazy": 0
     },
     "indicator": {
-      "initial": 14400,
+      "initial": 14700,
       "lazy": 0
     },
     "infinite-scroll": {
-      "initial": 16700,
+      "initial": 17300,
       "lazy": 0
     },
     "input-group": {
@@ -197,15 +197,15 @@
       "lazy": 0
     },
     "leaderboard": {
-      "initial": 19000,
+      "initial": 18900,
       "lazy": 0
     },
     "link": {
-      "initial": 14200,
+      "initial": 14500,
       "lazy": 0
     },
     "list": {
-      "initial": 14400,
+      "initial": 14500,
       "lazy": 0
     },
     "mascot": {
@@ -213,15 +213,15 @@
       "lazy": 0
     },
     "menu": {
-      "initial": 73300,
+      "initial": 74200,
       "lazy": 0
     },
     "menubar": {
-      "initial": 73900,
+      "initial": 74800,
       "lazy": 0
     },
     "meter": {
-      "initial": 14700,
+      "initial": 15600,
       "lazy": 0
     },
     "native-select": {
@@ -233,27 +233,27 @@
       "lazy": 0
     },
     "number-stepper": {
-      "initial": 23400,
+      "initial": 24300,
       "lazy": 0
     },
     "number-ticker": {
-      "initial": 14200,
-      "lazy": 0
-    },
-    "otp-field": {
-      "initial": 20000,
-      "lazy": 0
-    },
-    "pagination": {
       "initial": 14700,
       "lazy": 0
     },
+    "otp-field": {
+      "initial": 20800,
+      "lazy": 0
+    },
+    "pagination": {
+      "initial": 15600,
+      "lazy": 0
+    },
     "points-counter": {
-      "initial": 14800,
+      "initial": 15200,
       "lazy": 0
     },
     "poll": {
-      "initial": 17100,
+      "initial": 17600,
       "lazy": 0
     },
     "popover": {
@@ -265,19 +265,19 @@
       "lazy": 0
     },
     "progress-ring": {
-      "initial": 15300,
+      "initial": 16200,
       "lazy": 0
     },
     "progress": {
-      "initial": 14900,
+      "initial": 15800,
       "lazy": 0
     },
     "provider": {
-      "initial": 4100,
+      "initial": 4400,
       "lazy": 0
     },
     "pull-to-refresh": {
-      "initial": 18400,
+      "initial": 18500,
       "lazy": 0
     },
     "radio-group": {
@@ -285,7 +285,7 @@
       "lazy": 0
     },
     "rating": {
-      "initial": 23400,
+      "initial": 24300,
       "lazy": 0
     },
     "resizable": {
@@ -313,7 +313,7 @@
       "lazy": 0
     },
     "sidebar": {
-      "initial": 63600,
+      "initial": 64600,
       "lazy": 0
     },
     "skeleton": {
@@ -321,15 +321,15 @@
       "lazy": 0
     },
     "skip-link": {
-      "initial": 13900,
+      "initial": 14200,
       "lazy": 0
     },
     "slide-to-confirm": {
-      "initial": 25300,
+      "initial": 25900,
       "lazy": 0
     },
     "slider": {
-      "initial": 23900,
+      "initial": 24800,
       "lazy": 0
     },
     "speech-bubble": {
@@ -337,23 +337,23 @@
       "lazy": 0
     },
     "spinner": {
-      "initial": 13800,
-      "lazy": 0
-    },
-    "stat": {
-      "initial": 14500,
-      "lazy": 0
-    },
-    "steps": {
       "initial": 14100,
       "lazy": 0
     },
-    "streak": {
+    "stat": {
+      "initial": 14700,
+      "lazy": 0
+    },
+    "steps": {
       "initial": 14500,
       "lazy": 0
     },
+    "streak": {
+      "initial": 14900,
+      "lazy": 0
+    },
     "swipe-actions": {
-      "initial": 16100,
+      "initial": 16300,
       "lazy": 0
     },
     "switch": {
@@ -361,15 +361,15 @@
       "lazy": 0
     },
     "tab-bar": {
-      "initial": 13900,
+      "initial": 14000,
+      "lazy": 0
+    },
+    "table-of-contents": {
+      "initial": 22000,
       "lazy": 0
     },
     "table": {
       "initial": 12200,
-      "lazy": 0
-    },
-    "table-of-contents": {
-      "initial": 21400,
       "lazy": 0
     },
     "tabs": {
@@ -377,23 +377,23 @@
       "lazy": 0
     },
     "time-picker": {
-      "initial": 73600,
+      "initial": 76600,
       "lazy": 0
     },
     "timeline": {
-      "initial": 15000,
+      "initial": 15200,
       "lazy": 0
     },
     "toast": {
-      "initial": 25800,
+      "initial": 26700,
       "lazy": 0
     },
     "toggle-button": {
-      "initial": 17100,
+      "initial": 17500,
       "lazy": 0
     },
     "toggle-group": {
-      "initial": 20800,
+      "initial": 21200,
       "lazy": 0
     },
     "toolbar": {
@@ -421,15 +421,15 @@
       "lazy": 0
     },
     "xp-bar": {
-      "initial": 15100,
+      "initial": 16000,
       "lazy": 0
     },
     "lesson-complete": {
-      "initial": 23300,
+      "initial": 23400,
       "lazy": 0
     }
   },
   "site": {
-    "main": 199000
+    "main": 204300
   }
 }

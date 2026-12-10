@@ -236,7 +236,7 @@ const Gallery = () => {
             toast({
               description: "That toast popped in with a spring.",
               title: "Nice!",
-              type: "success",
+              tone: "success",
             });
           }}
         >

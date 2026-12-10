@@ -419,7 +419,11 @@ describe("color picker", () => {
   });
 });
 
-const ControlledPoll = ({ onVote }: { onVote?: (value: string) => void }) => {
+const ControlledPoll = ({
+  onValueChange,
+}: {
+  onValueChange?: (value: string) => void;
+}) => {
   const [results, setResults] = useState<Record<string, number>>({
     cats: 1,
     dogs: 1,
@@ -429,9 +433,9 @@ const ControlledPoll = ({ onVote }: { onVote?: (value: string) => void }) => {
   return (
     <Poll
       results={results}
-      onVote={(choice) => {
+      onValueChange={(choice) => {
         setResults({ ...results, [choice]: (results[choice] ?? 0) + 1 });
-        onVote?.(choice);
+        onValueChange?.(choice);
       }}
     >
       <PollQuestion>Best mascot?</PollQuestion>
@@ -462,12 +466,12 @@ describe("poll", () => {
   });
 
   it("votes with one press, then shows the results and reads them once", async () => {
-    const onVote = vi.fn<(value: string) => void>();
+    const onValueChange = vi.fn<(value: string) => void>();
 
-    render(<ControlledPoll onVote={onVote} />);
+    render(<ControlledPoll onValueChange={onValueChange} />);
     await userEvent.click(screen.getByRole("button", { name: "Owls" }));
 
-    expect(onVote).toHaveBeenCalledWith("owls");
+    expect(onValueChange).toHaveBeenCalledWith("owls");
     expect(screen.queryByRole("button")).toBeNull();
     expect(screen.getByText("4 votes")).toBeTruthy();
 
@@ -516,16 +520,21 @@ describe("poll", () => {
   });
 
   it("does not vote while disabled", async () => {
-    const onVote = vi.fn<(value: string) => void>();
+    const onValueChange = vi.fn<(value: string) => void>();
 
     render(
-      <Poll results={{ a: 0 }} disabled onVote={onVote} aria-label="Closed">
+      <Poll
+        results={{ a: 0 }}
+        disabled
+        onValueChange={onValueChange}
+        aria-label="Closed"
+      >
         <PollOption value="a">A</PollOption>
       </Poll>
     );
 
     await userEvent.click(screen.getByRole("button", { name: "A" }));
 
-    expect(onVote).not.toHaveBeenCalled();
+    expect(onValueChange).not.toHaveBeenCalled();
   });
 });

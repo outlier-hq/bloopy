@@ -105,7 +105,7 @@ export type PollProps = Omit<
   /** The vote at the start, when the poll controls itself. */
   defaultValue?: string | null;
   /** Called when the person votes. Add the vote to `results` here. */
-  onVote?: (value: string) => void;
+  onValueChange?: (value: string) => void;
   /** Shows the results without a vote, such as after the poll closes. People cannot vote. */
   revealed?: boolean;
   /** Stops people from voting, such as before they sign in. */
@@ -127,7 +127,7 @@ export const Poll = ({
   results,
   value,
   defaultValue = null,
-  onVote,
+  onValueChange,
   revealed = false,
   disabled = false,
   cue = true,
@@ -171,7 +171,7 @@ export const Poll = ({
         }
 
         setOwn(next);
-        onVote?.(next);
+        onValueChange?.(next);
 
         // On the next frame the results are on the screen. The pressed option is gone, so focus
         // fell to the page: keep it in the poll, and read the results out once.
@@ -211,7 +211,7 @@ export const Poll = ({
     cue,
     disabled,
     getCountLabel,
-    onVote,
+    onValueChange,
     play,
     questionId,
     results,

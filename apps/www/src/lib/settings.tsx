@@ -148,8 +148,24 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
 
     const apply = () => {
       const dark = theme === "dark" || (theme === "system" && media.matches);
-      document.documentElement.classList.toggle("dark", dark);
-      document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      const root = document.documentElement;
+
+      if (root.classList.contains("dark") === dark) {
+        return;
+      }
+
+      // Switch every color at once. Otherwise each surface fades on its own transition.
+      const pause = document.createElement("style");
+      pause.textContent =
+        "*, *::before, *::after { transition: none !important; }";
+      document.head.append(pause);
+      root.classList.toggle("dark", dark);
+      root.style.colorScheme = dark ? "dark" : "light";
+      // Read a style, so the browser applies the new colors, and bring transitions back after.
+      getComputedStyle(document.body).getPropertyValue("color");
+      window.setTimeout(() => {
+        pause.remove();
+      }, 1);
     };
 
     apply();
