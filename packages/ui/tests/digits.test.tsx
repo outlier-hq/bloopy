@@ -25,6 +25,16 @@ describe(Digits, () => {
     expect(container.textContent).toBe("1:05");
   });
 
+  it("keeps the cells left to right in right-to-left text", () => {
+    const { container } = render(
+      <div dir="rtl">
+        <Digits>30</Digits>
+      </div>
+    );
+
+    expect(container.querySelector("[dir='ltr']")?.textContent).toBe("30");
+  });
+
   it("splits a number", () => {
     const { container } = render(<Digits>{120}</Digits>);
 

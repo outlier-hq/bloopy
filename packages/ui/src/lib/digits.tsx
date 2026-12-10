@@ -17,6 +17,9 @@ export interface DigitsProps {
  * Each cell is `1ch` wide, the width of the font's zero. Other characters, such as `:` and `,`,
  * keep their own width. It splits a string or a number, and passes any other node through.
  *
+ * The cells sit in a left-to-right span. In right-to-left text, the browser orders each cell like
+ * a punctuation mark, so without it "30" shows as "03". A plain number reads left to right there too.
+ *
  * Some screen readers read the cells one by one. Where they read the number, hide the cells with
  * `aria-hidden` and put the plain text next to them in an `sr-only` span.
  */
@@ -26,15 +29,19 @@ export const Digits = ({ children }: DigitsProps): ReactNode => {
     return children;
   }
 
-  return Array.from(String(children), (character, index) =>
-    digit.test(character) ? (
-      // A cell has no identity other than its position.
-      // oxlint-disable-next-line react/no-array-index-key
-      <span key={index} className="inline-block w-[1ch] text-center">
-        {character}
-      </span>
-    ) : (
-      character
-    )
+  return (
+    <span dir="ltr">
+      {Array.from(String(children), (character, index) =>
+        digit.test(character) ? (
+          // A cell has no identity other than its position.
+          // oxlint-disable-next-line react/no-array-index-key
+          <span key={index} className="inline-block w-[1ch] text-center">
+            {character}
+          </span>
+        ) : (
+          character
+        )
+      )}
+    </span>
   );
 };
