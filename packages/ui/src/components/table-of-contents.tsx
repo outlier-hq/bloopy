@@ -7,6 +7,7 @@ import type { MouseEvent, RefObject } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import {
   Collapsible,
   CollapsiblePanel,
@@ -298,113 +299,116 @@ export type TableOfContentsProps = Omit<
  * this page" on a phone. A click scrolls to the heading, smoothly unless people ask for reduced
  * motion.
  */
-export const TableOfContents = ({
-  items,
-  label: labelProp,
-  variant = "responsive",
-  className,
-  render,
-  ...props
-}: TableOfContentsProps) => {
-  const { messages } = useLocale();
-  const label = labelProp ?? messages.tableOfContents.label;
-  const { active, jump } = useScrollSpy(items.map((item) => item.id));
-  const [open, setOpen] = useState(false);
-  const nodes = nest(items);
+export const TableOfContents = definePart(
+  "TableOfContents",
+  ({
+    items,
+    label: labelProp,
+    variant = "responsive",
+    className,
+    render,
+    ...props
+  }: TableOfContentsProps) => {
+    const { messages } = useLocale();
+    const label = labelProp ?? messages.tableOfContents.label;
+    const { active, jump } = useScrollSpy(items.map((item) => item.id));
+    const [open, setOpen] = useState(false);
+    const nodes = nest(items);
 
-  const pick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-    const heading = byId(id);
+    const pick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+      const heading = byId(id);
 
-    if (
-      heading === null ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.button !== 0
-    ) {
-      return;
-    }
+      if (
+        heading === null ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        event.button !== 0
+      ) {
+        return;
+      }
 
-    event.preventDefault();
-    jump(id);
-    setOpen(false);
-    scrollToHeading(heading);
-  };
+      event.preventDefault();
+      jump(id);
+      setOpen(false);
+      scrollToHeading(heading);
+    };
 
-  const current = items.find((item) => item.id === active)?.title;
+    const current = items.find((item) => item.id === active)?.title;
 
-  return useRender({
-    defaultTagName: "nav",
-    props: mergeProps<"nav">(
-      {
-        "aria-label": label,
-        children: (
-          <>
-            {variant === "list" ? null : (
-              <Collapsible
-                open={open}
-                onOpenChange={setOpen}
-                className={cn(variant === "responsive" && "lg:hidden")}
-              >
-                <CollapsibleTrigger
-                  variant="secondary"
-                  size="md"
-                  className="w-full justify-between gap-3 px-4"
+    return useRender({
+      defaultTagName: "nav",
+      props: mergeProps<"nav">(
+        {
+          "aria-label": label,
+          children: (
+            <>
+              {variant === "list" ? null : (
+                <Collapsible
+                  open={open}
+                  onOpenChange={setOpen}
+                  className={cn(variant === "responsive" && "lg:hidden")}
                 >
-                  <span className="flex min-w-0 flex-1 items-baseline gap-2">
-                    <span className="shrink-0">{label}</span>
-                    {current !== undefined && (
-                      <span
-                        aria-hidden="true"
-                        className="text-muted-foreground min-w-0 truncate text-sm font-semibold"
-                      >
-                        {current}
-                      </span>
-                    )}
-                  </span>
-                </CollapsibleTrigger>
-                <CollapsiblePanel>
+                  <CollapsibleTrigger
+                    variant="secondary"
+                    size="md"
+                    className="w-full justify-between gap-3 px-4"
+                  >
+                    <span className="flex min-w-0 flex-1 items-baseline gap-2">
+                      <span className="shrink-0">{label}</span>
+                      {current !== undefined && (
+                        <span
+                          aria-hidden="true"
+                          className="text-muted-foreground min-w-0 truncate text-sm font-semibold"
+                        >
+                          {current}
+                        </span>
+                      )}
+                    </span>
+                  </CollapsibleTrigger>
+                  <CollapsiblePanel>
+                    <TocList
+                      nodes={nodes}
+                      depth={0}
+                      active={active}
+                      onPick={pick}
+                    />
+                  </CollapsiblePanel>
+                </Collapsible>
+              )}
+              {variant === "collapsible" ? null : (
+                <div
+                  className={cn(
+                    "flex flex-col gap-3",
+                    variant === "responsive" && "max-lg:hidden"
+                  )}
+                >
+                  <p
+                    aria-hidden="true"
+                    className="font-display text-sm font-semibold"
+                  >
+                    {label}
+                  </p>
                   <TocList
                     nodes={nodes}
                     depth={0}
                     active={active}
                     onPick={pick}
                   />
-                </CollapsiblePanel>
-              </Collapsible>
-            )}
-            {variant === "collapsible" ? null : (
-              <div
-                className={cn(
-                  "flex flex-col gap-3",
-                  variant === "responsive" && "max-lg:hidden"
-                )}
-              >
-                <p
-                  aria-hidden="true"
-                  className="font-display text-sm font-semibold"
-                >
-                  {label}
-                </p>
-                <TocList
-                  nodes={nodes}
-                  depth={0}
-                  active={active}
-                  onPick={pick}
-                />
-              </div>
-            )}
-          </>
-        ),
-        className: cn("min-w-0", className),
-      },
-      props
-    ),
-    render,
-    state: { slot: "table-of-contents" },
-  });
-};
+                </div>
+              )}
+            </>
+          ),
+          className: cn("min-w-0", className),
+        },
+        props
+      ),
+      render,
+      state: { slot: "table-of-contents" },
+    });
+  }
+);
 
 export interface UseHeadingsOptions {
   /** Which headings to read. */

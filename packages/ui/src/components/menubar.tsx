@@ -7,6 +7,7 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { definePart } from "../lib/part.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { Menu, MenuContent } from "./menu.tsx";
 import type { MenuContentProps, MenuProps } from "./menu.tsx";
@@ -19,15 +20,18 @@ export type MenubarProps = WithClassName<ComponentProps<typeof BaseMenubar>>;
  * A bar of menus at the top of a desktop app, such as File, Edit, and View. People move along it
  * with the arrow keys, and each menu looks like `Menu`.
  */
-export const Menubar = ({ className, ...props }: MenubarProps) => (
-  <BaseMenubar
-    className={cn(
-      "chunky-static bg-card text-card-foreground flex w-fit max-w-full items-center gap-1 rounded-[calc(var(--radius-lg)+0.25rem)] border-2 border-transparent p-1",
-      "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
-      className
-    )}
-    {...props}
-  />
+export const Menubar = definePart(
+  "Menubar",
+  ({ className, ...props }: MenubarProps) => (
+    <BaseMenubar
+      className={cn(
+        "chunky-static bg-card text-card-foreground flex w-fit max-w-full items-center gap-1 rounded-[calc(var(--radius-lg)+0.25rem)] border-2 border-transparent p-1",
+        "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+        className
+      )}
+      {...props}
+    />
+  )
 );
 
 export type MenubarMenuProps = Omit<MenuProps, "sheet">;
@@ -51,27 +55,26 @@ export type MenubarTriggerProps = WithClassName<
 };
 
 /** The name of a menu in the bar, such as "File". It tints on hover and while its menu is open. */
-export const MenubarTrigger = ({
-  className,
-  cue,
-  ...props
-}: MenubarTriggerProps) => {
-  // Base UI sets `data-pressed` while the menu is open, so the press uses `data-held`.
-  const pressProps = usePress(cue, "held");
+export const MenubarTrigger = definePart(
+  "MenubarTrigger",
+  ({ className, cue, ...props }: MenubarTriggerProps) => {
+    // Base UI sets `data-pressed` while the menu is open, so the press uses `data-held`.
+    const pressProps = usePress(cue, "held");
 
-  return (
-    <BaseMenu.Trigger
-      className={cn(
-        "focus-ring relative flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3 text-base font-semibold whitespace-nowrap select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
-        "[&_svg]:size-[1.15em] [&_svg]:shrink-0",
-        "hover:bg-muted data-popup-open:bg-primary-soft data-popup-open:text-primary-ink",
-        "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60 data-disabled:hover:bg-transparent",
-        className
-      )}
-      {...mergeProps(pressProps, props)}
-    />
-  );
-};
+    return (
+      <BaseMenu.Trigger
+        className={cn(
+          "focus-ring relative flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3 text-base font-semibold whitespace-nowrap select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
+          "[&_svg]:size-[1.15em] [&_svg]:shrink-0",
+          "hover:bg-muted data-popup-open:bg-primary-soft data-popup-open:text-primary-ink",
+          "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60 data-disabled:hover:bg-transparent",
+          className
+        )}
+        {...mergeProps(pressProps, props)}
+      />
+    );
+  }
+);
 
 export type MenubarContentProps = MenuContentProps;
 

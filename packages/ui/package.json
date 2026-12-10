@@ -33,11 +33,15 @@
     "@base-ui/react": "catalog:",
     "@tanstack/react-table": "catalog:",
     "clsx": "catalog:",
+    "cmdk": "catalog:",
+    "input-otp": "catalog:",
+    "motion": "catalog:",
     "react-day-picker": "catalog:",
     "react-is": "catalog:",
     "react-resizable-panels": "catalog:",
     "recharts": "catalog:",
     "shiki": "catalog:",
+    "sonner": "catalog:",
     "tailwind-merge": "catalog:"
   },
   "devDependencies": {

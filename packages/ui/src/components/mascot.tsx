@@ -5,6 +5,7 @@ import { useRender } from "@base-ui/react/use-render";
 import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { definePart } from "../lib/part.tsx";
 
 export type MascotMood = "happy" | "cheer" | "wow" | "sad" | "sleepy";
 
@@ -101,71 +102,74 @@ const HappyEyes = () => (
  * Bloop, the Bloopy mascot: a soft candy blob. Use it in empty states, celebrations, and
  * onboarding, not as decoration on every screen.
  */
-export const Mascot = ({
-  mood = "happy",
-  color = "grape",
-  animated = false,
-  label,
-  className,
-  render,
-  ...props
-}: MascotProps) =>
-  useRender({
-    defaultTagName: "svg",
-    props: mergeProps<"svg">(
-      {
-        "aria-hidden": label === undefined ? true : undefined,
-        "aria-label": label,
-        children: (
-          <>
-            <path
-              d={body}
-              transform="translate(0 6)"
-              fill={`var(--${color}-edge)`}
-            />
-            <path d={body} fill={`var(--${color})`} />
-            <ellipse
-              cx="40"
-              cy="34"
-              rx="13"
-              ry="7"
-              transform="rotate(-32 40 34)"
-              fill="white"
-              opacity={0.45}
-            />
-            <ellipse
-              cx="33"
-              cy="76"
-              rx="7.5"
-              ry="4.5"
-              fill="var(--bubblegum)"
-              opacity={0.55}
-            />
-            <ellipse
-              cx="87"
-              cy="76"
-              rx="7.5"
-              ry="4.5"
-              fill="var(--bubblegum)"
-              opacity={0.55}
-            />
-            {mood === "sleepy" ? <ClosedEyes /> : null}
-            {mood === "cheer" ? <HappyEyes /> : null}
-            {mood === "sleepy" || mood === "cheer" ? null : (
-              <OpenEyes animated={animated} />
-            )}
-            {mouths[mood]}
-          </>
-        ),
-        className: cn(
-          "size-24 overflow-visible",
-          animated && "motion-safe:animate-float",
-          className
-        ),
-        role: label === undefined ? undefined : "img",
-        viewBox: "0 0 120 120",
-      },
-      props
-    ),
+export const Mascot = definePart(
+  "Mascot",
+  ({
+    mood = "happy",
+    color = "grape",
+    animated = false,
+    label,
+    className,
     render,
-  });
+    ...props
+  }: MascotProps) =>
+    useRender({
+      defaultTagName: "svg",
+      props: mergeProps<"svg">(
+        {
+          "aria-hidden": label === undefined ? true : undefined,
+          "aria-label": label,
+          children: (
+            <>
+              <path
+                d={body}
+                transform="translate(0 6)"
+                fill={`var(--${color}-edge)`}
+              />
+              <path d={body} fill={`var(--${color})`} />
+              <ellipse
+                cx="40"
+                cy="34"
+                rx="13"
+                ry="7"
+                transform="rotate(-32 40 34)"
+                fill="white"
+                opacity={0.45}
+              />
+              <ellipse
+                cx="33"
+                cy="76"
+                rx="7.5"
+                ry="4.5"
+                fill="var(--bubblegum)"
+                opacity={0.55}
+              />
+              <ellipse
+                cx="87"
+                cy="76"
+                rx="7.5"
+                ry="4.5"
+                fill="var(--bubblegum)"
+                opacity={0.55}
+              />
+              {mood === "sleepy" ? <ClosedEyes /> : null}
+              {mood === "cheer" ? <HappyEyes /> : null}
+              {mood === "sleepy" || mood === "cheer" ? null : (
+                <OpenEyes animated={animated} />
+              )}
+              {mouths[mood]}
+            </>
+          ),
+          className: cn(
+            "size-24 overflow-visible",
+            animated && "motion-safe:animate-float",
+            className
+          ),
+          role: label === undefined ? undefined : "img",
+          viewBox: "0 0 120 120",
+        },
+        props
+      ),
+      render,
+    })
+);

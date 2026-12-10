@@ -56,7 +56,9 @@ const QuitDialog = ({
         You will lose the XP from this lesson.
       </DialogDescription>
       <DialogFooter>
-        <DialogClose render={<Button block />}>Keep going</DialogClose>
+        <DialogClose asChild>
+          <Button block>Keep going</Button>
+        </DialogClose>
         <Button block variant="ghost" onClick={onQuit}>
           Quit
         </Button>

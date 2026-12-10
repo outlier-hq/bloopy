@@ -25,7 +25,6 @@ export const esMessages: Messages = {
     showSuggestions: "Mostrar sugerencias",
   },
   breadcrumb: { label: "Ruta de navegación", more: "Mostrar más páginas" },
-  button: { loading: "Cargando" },
   calendar: {
     selected: (day) => `${day}, seleccionado`,
     today: (day) => `Hoy, ${day}`,
@@ -166,9 +165,6 @@ export const esMessages: Messages = {
   leaderboard: { unit: "XP" },
   link: { newTab: "(se abre en una pestaña nueva)" },
   numberStepper: { decrement: "Disminuir", increment: "Aumentar" },
-  otpField: {
-    character: (index, length) => `Carácter ${index} de ${length}`,
-  },
   pagination: {
     label: "Paginación",
     more: "Más páginas",

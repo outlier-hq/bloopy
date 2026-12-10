@@ -9,6 +9,7 @@ import type { ComponentProps } from "react";
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { definePart } from "../lib/part.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { separatorStyles } from "./separator.tsx";
 
@@ -22,19 +23,22 @@ export type ToolbarProps = WithClassName<
  * A raised bar of tools, such as Bold, Italic, and Undo above an editor. Tab reaches it once, and
  * the arrow keys move between its tools in the reading direction. Name it with `aria-label`.
  */
-export const Toolbar = ({ className, ...props }: ToolbarProps) => (
-  <BaseToolbar.Root
-    className={cn(
-      // The corner radius is the radius of the tools inside plus the padding, so the corners nest.
-      "chunky-static bg-card text-card-foreground flex w-fit max-w-full items-center gap-1 rounded-[calc(var(--radius-lg)+0.375rem)] border-2 border-transparent p-1.5",
-      // On a narrow screen the bar scrolls sideways instead of wrapping. The padding leaves room
-      // for the focus ring, and the arrow keys scroll the focused tool into view.
-      "[scrollbar-width:none] overflow-x-auto overscroll-x-contain",
-      "data-[orientation=vertical]:flex-col",
-      className
-    )}
-    {...props}
-  />
+export const Toolbar = definePart(
+  "Toolbar",
+  ({ className, ...props }: ToolbarProps) => (
+    <BaseToolbar.Root
+      className={cn(
+        // The corner radius is the radius of the tools inside plus the padding, so the corners nest.
+        "chunky-static bg-card text-card-foreground flex w-fit max-w-full items-center gap-1 rounded-[calc(var(--radius-lg)+0.375rem)] border-2 border-transparent p-1.5",
+        // On a narrow screen the bar scrolls sideways instead of wrapping. The padding leaves room
+        // for the focus ring, and the arrow keys scroll the focused tool into view.
+        "[scrollbar-width:none] overflow-x-auto overscroll-x-contain",
+        "data-[orientation=vertical]:flex-col",
+        className
+      )}
+      {...props}
+    />
+  )
 );
 
 /*
@@ -61,20 +65,19 @@ export type ToolbarButtonProps = WithClassName<
  * A tool that runs an action. Give a tool with only an icon an `aria-label`. Pass
  * `render={<MenuTrigger />}` to open a menu from the bar.
  */
-export const ToolbarButton = ({
-  className,
-  cue,
-  ...props
-}: ToolbarButtonProps) => {
-  const pressProps = usePress(cue, "held");
+export const ToolbarButton = definePart(
+  "ToolbarButton",
+  ({ className, cue, ...props }: ToolbarButtonProps) => {
+    const pressProps = usePress(cue, "held");
 
-  return (
-    <BaseToolbar.Button
-      className={cn(toolStyles, className)}
-      {...mergeProps(pressProps, props)}
-    />
-  );
-};
+    return (
+      <BaseToolbar.Button
+        className={cn(toolStyles, className)}
+        {...mergeProps(pressProps, props)}
+      />
+    );
+  }
+);
 
 export type ToolbarToggleProps = WithClassName<
   Omit<ComponentProps<typeof BaseToggle>, "render">
@@ -89,38 +92,41 @@ export type ToolbarToggleProps = WithClassName<
  * A tool that stays on or off, such as Bold. On, it fills with the soft primary tint. Put it in a
  * `ToolbarToggleGroup` with a `value` to make one of a set, such as text alignment.
  */
-export const ToolbarToggle = ({
-  className,
-  cue = true,
-  disabled,
-  focusableWhenDisabled,
-  onPressedChange,
-  ...props
-}: ToolbarToggleProps) => {
-  const { play } = useFeedback();
-  const pressProps = usePress(false, "held");
+export const ToolbarToggle = definePart(
+  "ToolbarToggle",
+  ({
+    className,
+    cue = true,
+    disabled,
+    focusableWhenDisabled,
+    onPressedChange,
+    ...props
+  }: ToolbarToggleProps) => {
+    const { play } = useFeedback();
+    const pressProps = usePress(false, "held");
 
-  return (
-    <BaseToolbar.Button
-      className={cn(toolStyles, className)}
-      disabled={disabled}
-      focusableWhenDisabled={focusableWhenDisabled}
-      render={
-        <BaseToggle
-          {...props}
-          onPressedChange={(pressed, details) => {
-            if (cue) {
-              play(pressed ? "toggle-on" : "toggle-off");
-            }
+    return (
+      <BaseToolbar.Button
+        className={cn(toolStyles, className)}
+        disabled={disabled}
+        focusableWhenDisabled={focusableWhenDisabled}
+        render={
+          <BaseToggle
+            {...props}
+            onPressedChange={(pressed, details) => {
+              if (cue) {
+                play(pressed ? "toggle-on" : "toggle-off");
+              }
 
-            onPressedChange?.(pressed, details);
-          }}
-        />
-      }
-      {...pressProps}
-    />
-  );
-};
+              onPressedChange?.(pressed, details);
+            }}
+          />
+        }
+        {...pressProps}
+      />
+    );
+  }
+);
 
 export type ToolbarToggleGroupProps = WithClassName<
   ComponentProps<typeof BaseToggleGroup>
@@ -130,17 +136,17 @@ export type ToolbarToggleGroupProps = WithClassName<
  * A set of `ToolbarToggle`s. One stays on at a time, unless you pass `multiple`. Name it with
  * `aria-label`, such as "Alignment".
  */
-export const ToolbarToggleGroup = ({
-  className,
-  ...props
-}: ToolbarToggleGroupProps) => (
-  <BaseToggleGroup
-    className={cn(
-      "flex items-center gap-1 data-[orientation=vertical]:flex-col",
-      className
-    )}
-    {...props}
-  />
+export const ToolbarToggleGroup = definePart(
+  "ToolbarToggleGroup",
+  ({ className, ...props }: ToolbarToggleGroupProps) => (
+    <BaseToggleGroup
+      className={cn(
+        "flex items-center gap-1 data-[orientation=vertical]:flex-col",
+        className
+      )}
+      {...props}
+    />
+  )
 );
 
 export type ToolbarGroupProps = WithClassName<
@@ -148,14 +154,17 @@ export type ToolbarGroupProps = WithClassName<
 >;
 
 /** Groups related tools, so you can disable them together. */
-export const ToolbarGroup = ({ className, ...props }: ToolbarGroupProps) => (
-  <BaseToolbar.Group
-    className={cn(
-      "flex items-center gap-1 data-[orientation=vertical]:flex-col",
-      className
-    )}
-    {...props}
-  />
+export const ToolbarGroup = definePart(
+  "ToolbarGroup",
+  ({ className, ...props }: ToolbarGroupProps) => (
+    <BaseToolbar.Group
+      className={cn(
+        "flex items-center gap-1 data-[orientation=vertical]:flex-col",
+        className
+      )}
+      {...props}
+    />
+  )
 );
 
 export type ToolbarSeparatorProps = WithClassName<
@@ -163,16 +172,16 @@ export type ToolbarSeparatorProps = WithClassName<
 >;
 
 /** A short round line between groups of tools. It runs across the bar. */
-export const ToolbarSeparator = ({
-  className,
-  ...props
-}: ToolbarSeparatorProps) => (
-  <BaseToolbar.Separator
-    className={cn(
-      separatorStyles,
-      "mx-0.5 data-[orientation=horizontal]:my-0.5 data-[orientation=horizontal]:w-6 data-[orientation=vertical]:h-6 data-[orientation=vertical]:self-center",
-      className
-    )}
-    {...props}
-  />
+export const ToolbarSeparator = definePart(
+  "ToolbarSeparator",
+  ({ className, ...props }: ToolbarSeparatorProps) => (
+    <BaseToolbar.Separator
+      className={cn(
+        separatorStyles,
+        "mx-0.5 data-[orientation=horizontal]:my-0.5 data-[orientation=horizontal]:w-6 data-[orientation=vertical]:h-6 data-[orientation=vertical]:self-center",
+        className
+      )}
+      {...props}
+    />
+  )
 );

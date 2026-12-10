@@ -77,8 +77,8 @@ export const Demo = () => {
         <FieldError match="valueMissing">Choose a password.</FieldError>
         <FieldError match="tooShort">Use at least 8 characters.</FieldError>
       </Field>
-      <Button type="submit" block loading={saving}>
-        Create account
+      <Button type="submit" block disabled={saving}>
+        {saving ? "Creating account…" : "Create account"}
       </Button>
       <output className="text-success-ink text-sm font-semibold empty:hidden">
         {done ? "Welcome aboard! Your account is ready." : null}

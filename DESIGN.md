@@ -43,7 +43,7 @@ Wrap the app once in `BloopyProvider` from `@/components/ui/provider`. Pass only
 
 It wraps `DirectionProvider`, `LocaleProvider`, `FeedbackProvider`, and Base UI's `CSPProvider`, which still work on their own. If a strict Content Security Policy blocks inline styles, pass its `nonce`, so `ScrollArea` and `Select` keep working.
 
-In Next.js, server components can render Bloopy components and `BloopyProvider`. Call style helpers such as `buttonStyles` only from client components. On the server, change the element with `render` instead, such as `<Button render={<Link href="/learn" />}>`.
+In Next.js, server components can render Bloopy components and `BloopyProvider`. Call style helpers such as `buttonStyles` only from client components. On the server, change the element with `asChild` instead, such as `<Button asChild><Link href="/learn">Learn</Link></Button>`.
 
 ## Pick the right component
 
@@ -132,7 +132,8 @@ In Next.js, server components can render Bloopy components and `BloopyProvider`.
 | Show a few of the people who do something, such as friends on a course | `AvatarGroup` with `max` | A row of `Avatar`s that each read their name |
 | Rank people by XP, as in a league | `Leaderboard` and `LeaderboardItem` | A `List` or a table you style by hand |
 | Hold the place of content that is loading | `Skeleton` | A `Spinner` in the middle of an empty card |
-| Show a short wait, such as saving | `Spinner` | A `Skeleton`, or text that says "Loading..." |
+| Show a short wait in a button, such as saving | A disabled `Button` whose label says what happens, such as "Saving…" | A `Spinner` alone, or "Loading..." |
+| Show a short wait elsewhere | `Spinner` | A `Skeleton` |
 | Show progress through a task | `Progress` | `XpBar` |
 | Show an amount in a known range, such as storage used | `Meter` | `Progress`, which screen readers read as a task |
 | Show where people are in a short flow, such as onboarding | `Steps` | `Progress` or a "2/4" `Badge` |
@@ -241,19 +242,19 @@ Use `info` only for an action about help, such as "How it works", and never as t
 - Use at most one `primary` button per screen. The bright fill tells people where to press next. Two of them, and people must stop and read both. A screen with no main action, such as a settings screen that saves at once, has none.
 - Use a role variant (`success`, `warning`, `info`, `destructive`) only for its meaning, never for its color. People learn that red loses something and green means right, so a green "Start" or a red "Close" sends them the wrong signal.
 - Write labels in sentence case, with a verb: "Start lesson", not "START" or "Lesson". The verb says what happens on the press.
-- While the action runs, pass `loading`. The button keeps its width and focus, shows a spinner, and ignores a second press. A disabled button drops keyboard focus, and a new label makes the button change width.
+- While the action runs, disable the button and change its label to say what is happening, such as "Saving…". The disabled button ignores a second press. Keep the new label about as long as the old one, so the button keeps its width.
 
 ```tsx
 // Do: one primary, and a variant on every other button
-<Button block loading={saving} onClick={save}>Save</Button>
+<Button block disabled={saving} onClick={save}>{saving ? "Saving…" : "Save"}</Button>
 <Button variant="secondary" onClick={close}>Cancel</Button>
 
 // Don't: no variant means primary, so this screen has two
 <Button onClick={save}>Save</Button>
 <Button onClick={close}>Cancel</Button>
 
-// Don't: the button loses focus and changes width
-<Button disabled={saving}>{saving ? "Saving..." : "Save"}</Button>
+// Don't: a spinner alone does not say what is happening
+<Button disabled={saving}>{saving ? <Spinner /> : "Save"}</Button>
 
 // Don't: danger does not exist, and green does not mean "go"
 <Button variant="danger">Reset progress</Button>

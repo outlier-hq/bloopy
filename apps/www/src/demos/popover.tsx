@@ -9,8 +9,8 @@ import {
 
 export const Demo = () => (
   <Popover>
-    <PopoverTrigger render={<Button variant="soft" />}>
-      What is a gem?
+    <PopoverTrigger asChild>
+      <Button variant="soft">What is a gem?</Button>
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>Gems</PopoverTitle>

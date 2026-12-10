@@ -7,6 +7,7 @@ import type { ReactNode, RefObject } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import { Button } from "./button.tsx";
 import { Spinner } from "./spinner.tsx";
 
@@ -105,121 +106,126 @@ export type InfiniteScrollProps = useRender.ComponentProps<"div"> & {
  * cannot watch the scroll. While a page loads, the button shows a spinner and the list is marked
  * busy. When there is no more, an end message shows.
  */
-export const InfiniteScroll = ({
-  hasMore,
-  loading,
-  onLoadMore,
-  root,
-  rootMargin = "0px 0px 400px 0px",
-  loadMoreLabel: loadMoreLabelProp,
-  loadingLabel: loadingLabelProp,
-  endMessage: endMessageProp,
-  className,
-  children,
-  render,
-  ...props
-}: InfiniteScrollProps) => {
-  const { messages } = useLocale();
-  const loadMoreLabel = loadMoreLabelProp ?? messages.infiniteScroll.loadMore;
-  const loadingLabel = loadingLabelProp ?? messages.infiniteScroll.loading;
-
-  // `null` hides the end message, so only `undefined` falls back to the words.
-  const endMessage =
-    endMessageProp === undefined ? messages.infiniteScroll.end : endMessageProp;
-
-  const sentinel = useRef<HTMLDivElement>(null);
-  // Where the end of the list was when the last page was asked for.
-  const lastOffset = useRef<number | undefined>(undefined);
-
-  // The latest callback, so a new function each render does not restart the observer. A ref,
-  // not `useEffectEvent`, so it works on every React 19 release.
-  const onLoadMoreRef = useRef(onLoadMore);
-
-  useEffect(() => {
-    onLoadMoreRef.current = onLoadMore;
-  }, [onLoadMore]);
-
-  useEffect(() => {
-    const end = sentinel.current;
-
-    const observer =
-      end === null ||
-      !hasMore ||
-      loading ||
-      typeof IntersectionObserver === "undefined"
-        ? undefined
-        : watchEnd(
-            end,
-            { root: resolveRoot(root, end), rootMargin },
-            lastOffset,
-            () => {
-              onLoadMoreRef.current();
-            }
-          );
-
-    return () => {
-      observer?.disconnect();
-    };
-  }, [hasMore, loading, root, rootMargin]);
-
-  return useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        "aria-busy": loading,
-        children: (
-          <>
-            {children}
-            <div
-              ref={sentinel}
-              className="flex min-h-16 items-center justify-center p-3"
-            >
-              {hasMore ? (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  disabled={loading}
-                  focusableWhenDisabled
-                  onClick={() => {
-                    if (sentinel.current) {
-                      lastOffset.current = sentinel.current.offsetTop;
-                    }
-
-                    onLoadMore();
-                  }}
-                >
-                  {loading ? (
-                    <>
-                      <Spinner
-                        size="sm"
-                        label=""
-                        aria-hidden="true"
-                        className="text-primary-ink"
-                      />
-                      {loadingLabel}
-                    </>
-                  ) : (
-                    loadMoreLabel
-                  )}
-                </Button>
-              ) : (
-                endMessage !== null && (
-                  <p className="text-muted-foreground text-center text-sm font-semibold text-pretty">
-                    {endMessage}
-                  </p>
-                )
-              )}
-            </div>
-            <div aria-live="polite" className="sr-only">
-              {loading ? loadingLabel : ""}
-            </div>
-          </>
-        ),
-        className: cn("flex min-w-0 flex-col", className),
-      },
-      props
-    ),
+export const InfiniteScroll = definePart(
+  "InfiniteScroll",
+  ({
+    hasMore,
+    loading,
+    onLoadMore,
+    root,
+    rootMargin = "0px 0px 400px 0px",
+    loadMoreLabel: loadMoreLabelProp,
+    loadingLabel: loadingLabelProp,
+    endMessage: endMessageProp,
+    className,
+    children,
     render,
-    state: { slot: "infinite-scroll" },
-  });
-};
+    ...props
+  }: InfiniteScrollProps) => {
+    const { messages } = useLocale();
+    const loadMoreLabel = loadMoreLabelProp ?? messages.infiniteScroll.loadMore;
+    const loadingLabel = loadingLabelProp ?? messages.infiniteScroll.loading;
+
+    // `null` hides the end message, so only `undefined` falls back to the words.
+    const endMessage =
+      endMessageProp === undefined
+        ? messages.infiniteScroll.end
+        : endMessageProp;
+
+    const sentinel = useRef<HTMLDivElement>(null);
+    // Where the end of the list was when the last page was asked for.
+    const lastOffset = useRef<number | undefined>(undefined);
+
+    // The latest callback, so a new function each render does not restart the observer. A ref,
+    // not `useEffectEvent`, so it works on every React 19 release.
+    const onLoadMoreRef = useRef(onLoadMore);
+
+    useEffect(() => {
+      onLoadMoreRef.current = onLoadMore;
+    }, [onLoadMore]);
+
+    useEffect(() => {
+      const end = sentinel.current;
+
+      const observer =
+        end === null ||
+        !hasMore ||
+        loading ||
+        typeof IntersectionObserver === "undefined"
+          ? undefined
+          : watchEnd(
+              end,
+              { root: resolveRoot(root, end), rootMargin },
+              lastOffset,
+              () => {
+                onLoadMoreRef.current();
+              }
+            );
+
+      return () => {
+        observer?.disconnect();
+      };
+    }, [hasMore, loading, root, rootMargin]);
+
+    return useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          "aria-busy": loading,
+          children: (
+            <>
+              {children}
+              <div
+                ref={sentinel}
+                className="flex min-h-16 items-center justify-center p-3"
+              >
+                {hasMore ? (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled={loading}
+                    focusableWhenDisabled
+                    onClick={() => {
+                      if (sentinel.current) {
+                        lastOffset.current = sentinel.current.offsetTop;
+                      }
+
+                      onLoadMore();
+                    }}
+                  >
+                    {loading ? (
+                      <>
+                        <Spinner
+                          size="sm"
+                          label=""
+                          aria-hidden="true"
+                          className="text-primary-ink"
+                        />
+                        {loadingLabel}
+                      </>
+                    ) : (
+                      loadMoreLabel
+                    )}
+                  </Button>
+                ) : (
+                  endMessage !== null && (
+                    <p className="text-muted-foreground text-center text-sm font-semibold text-pretty">
+                      {endMessage}
+                    </p>
+                  )
+                )}
+              </div>
+              <div aria-live="polite" className="sr-only">
+                {loading ? loadingLabel : ""}
+              </div>
+            </>
+          ),
+          className: cn("flex min-w-0 flex-col", className),
+        },
+        props
+      ),
+      render,
+      state: { slot: "infinite-scroll" },
+    });
+  }
+);

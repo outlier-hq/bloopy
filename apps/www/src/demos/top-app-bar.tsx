@@ -45,7 +45,9 @@ export const Demo = () => (
         </IconButton>
       </TopAppBarStart>
       {/* oxlint-disable-next-line jsx-a11y/heading-has-content -- The title passes its children to the h2. */}
-      <TopAppBarTitle render={<h2 />}>Unit 3</TopAppBarTitle>
+      <TopAppBarTitle asChild>
+        <h2>Unit 3</h2>
+      </TopAppBarTitle>
       <TopAppBarEnd>
         <IconButton variant="ghost" aria-label="Search">
           <svg

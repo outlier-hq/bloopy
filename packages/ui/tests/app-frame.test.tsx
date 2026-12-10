@@ -46,7 +46,9 @@ describe("top app bar", () => {
     render(
       <TopAppBar>
         {/* oxlint-disable-next-line jsx-a11y/heading-has-content -- The title passes its children to the h2. */}
-        <TopAppBarTitle render={<h2 />}>Settings</TopAppBarTitle>
+        <TopAppBarTitle asChild>
+          <h2>Settings</h2>
+        </TopAppBarTitle>
       </TopAppBar>
     );
 

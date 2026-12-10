@@ -6,9 +6,8 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
-import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import { usePress } from "../lib/use-press.ts";
-import { Spinner } from "./spinner.tsx";
 
 const variants = {
   primary:
@@ -54,8 +53,7 @@ export const buttonStyles = ({
   cn(
     "chunky focus-ring hit-area relative inline-flex shrink-0 cursor-pointer items-center justify-center font-semibold whitespace-nowrap select-none",
     "[-webkit-tap-highlight-color:transparent] [&_svg]:size-[1.25em] [&_svg]:shrink-0",
-    // A loading button is disabled, but it keeps its color, so it does not look broken.
-    "data-disabled:not-data-loading:bg-muted data-disabled:not-data-loading:text-muted-foreground data-disabled:not-data-loading:cursor-not-allowed data-disabled:not-data-loading:border-transparent data-loading:cursor-progress",
+    "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:border-transparent",
     variants[variant],
     sizes[size],
     // A block button may shrink, so two of them can share a row, as in a DialogFooter.
@@ -67,75 +65,25 @@ export type ButtonProps = Omit<ComponentProps<typeof BaseButton>, "className"> &
     className?: string;
     /** The feedback cue to play on press. Pass `false` for none. */
     cue?: FeedbackCue | false;
-    /**
-     * Shows a spinner in place of the content while your app works, such as while a form sends.
-     * The button keeps its width and its focus, sets `aria-busy`, and ignores presses.
-     */
-    loading?: boolean;
-    /** What screen readers hear while `loading`. The default is "Loading", in the language of the `LocaleProvider`. */
-    loadingLabel?: string;
   };
-
-/* Smaller buttons get smaller dots, so the spinner fits inside a round icon button. */
-const spinnerSizes: Record<ButtonSize, "sm" | "md"> = {
-  icon: "sm",
-  "icon-lg": "md",
-  "icon-sm": "sm",
-  lg: "md",
-  md: "md",
-  sm: "sm",
-};
 
 /**
  * The chunky button. It floats on a soft layered shadow and shrinks a little when pressed. The
  * press and the release share one quick ease-out.
  */
-export const Button = ({
-  className,
-  variant,
-  size = "md",
-  block,
-  cue,
-  loading = false,
-  loadingLabel,
-  disabled,
-  focusableWhenDisabled,
-  children,
-  ...props
-}: ButtonProps) => {
-  const pressProps = usePress(loading ? false : cue);
-  const { messages } = useLocale();
+export const Button = definePart(
+  "Button",
+  ({ className, variant, size, block, cue, ...props }: ButtonProps) => {
+    const pressProps = usePress(cue);
 
-  return (
-    <BaseButton
-      className={cn(buttonStyles({ block, size, variant }), className)}
-      aria-busy={loading || undefined}
-      data-loading={loading ? "" : undefined}
-      // A loading button stays in the tab order and keeps focus, so keyboard users do not lose
-      // their place. Base UI ignores presses on it.
-      disabled={disabled === true || loading}
-      focusableWhenDisabled={focusableWhenDisabled ?? (loading || undefined)}
-      {...mergeProps(pressProps, props)}
-    >
-      {loading ? (
-        <>
-          {/* The content stays, but clear, so the button keeps its width and its name. */}
-          <span className="inline-flex items-center gap-[inherit] opacity-0">
-            {children}
-          </span>
-          <span className="absolute inset-0 flex items-center justify-center">
-            <Spinner
-              size={spinnerSizes[size]}
-              label={loadingLabel ?? messages.button.loading}
-            />
-          </span>
-        </>
-      ) : (
-        children
-      )}
-    </BaseButton>
-  );
-};
+    return (
+      <BaseButton
+        className={cn(buttonStyles({ block, size, variant }), className)}
+        {...mergeProps(pressProps, props)}
+      />
+    );
+  }
+);
 
 export type IconButtonProps = Omit<
   ButtonProps,
@@ -149,6 +97,9 @@ export type IconButtonProps = Omit<
 const iconSizes = { lg: "icon-lg", md: "icon", sm: "icon-sm" } as const;
 
 /** A round button that holds only an icon. */
-export const IconButton = ({ size = "md", ...props }: IconButtonProps) => (
-  <Button size={iconSizes[size]} {...props} />
+export const IconButton = definePart(
+  "IconButton",
+  ({ size = "md", ...props }: IconButtonProps) => (
+    <Button size={iconSizes[size]} {...props} />
+  )
 );

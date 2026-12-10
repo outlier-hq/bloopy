@@ -4,6 +4,8 @@ import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import { createContext, use, useMemo } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { defineGenericPart } from "../lib/part.tsx";
+import type { GenericPartProps } from "../lib/part.tsx";
 import type { ButtonSize } from "./button.tsx";
 import { ToggleButton } from "./toggle-button.tsx";
 import type { ToggleButtonProps, ToggleButtonTone } from "./toggle-button.tsx";
@@ -39,29 +41,32 @@ export type ToggleGroupProps<Value extends string = string> = Omit<
  * number stay on. Tab reaches the group once, and the arrow keys move between its items. Name it
  * with `aria-label` or `aria-labelledby`.
  */
-export const ToggleGroup = <Value extends string = string>({
-  className,
-  size = "md",
-  tone = "primary",
-  cue = true,
-  ...props
-}: ToggleGroupProps<Value>) => {
-  const context = useMemo(() => ({ cue, size, tone }), [cue, size, tone]);
+export const ToggleGroup = defineGenericPart(
+  "ToggleGroup",
+  <Value extends string = string>({
+    className,
+    size = "md",
+    tone = "primary",
+    cue = true,
+    ...props
+  }: GenericPartProps<ToggleGroupProps<Value>>) => {
+    const context = useMemo(() => ({ cue, size, tone }), [cue, size, tone]);
 
-  return (
-    <ToggleGroupContext value={context}>
-      <BaseToggleGroup<Value>
-        className={cn(
-          "flex flex-wrap items-center gap-x-2 gap-y-3",
-          "data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap data-[orientation=vertical]:items-stretch",
-          "data-disabled:opacity-60",
-          className
-        )}
-        {...props}
-      />
-    </ToggleGroupContext>
-  );
-};
+    return (
+      <ToggleGroupContext value={context}>
+        <BaseToggleGroup<Value>
+          className={cn(
+            "flex flex-wrap items-center gap-x-2 gap-y-3",
+            "data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap data-[orientation=vertical]:items-stretch",
+            "data-disabled:opacity-60",
+            className
+          )}
+          {...props}
+        />
+      </ToggleGroupContext>
+    );
+  }
+);
 
 export type ToggleGroupItemProps<Value extends string = string> = Omit<
   ToggleButtonProps,
@@ -78,21 +83,27 @@ export type ToggleGroupItemProps<Value extends string = string> = Omit<
  * group's tone when on, and an outline icon in it fills in. Give an item that holds only an icon
  * an `aria-label` that does not change, such as "Bold".
  */
-export const ToggleGroupItem = <Value extends string = string>({
-  size,
-  cue,
-  className,
-  ...props
-}: ToggleGroupItemProps<Value>) => {
-  const group = use(ToggleGroupContext);
+export const ToggleGroupItem = defineGenericPart(
+  "ToggleGroupItem",
+  <Value extends string = string>({
+    size,
+    cue,
+    className,
+    ...props
+  }: GenericPartProps<ToggleGroupItemProps<Value>>) => {
+    const group = use(ToggleGroupContext);
 
-  return (
-    <ToggleButton
-      size={size ?? group.size}
-      tone={group.tone}
-      cue={cue ?? group.cue}
-      className={cn("in-data-[orientation=vertical]:justify-start", className)}
-      {...props}
-    />
-  );
-};
+    return (
+      <ToggleButton
+        size={size ?? group.size}
+        tone={group.tone}
+        cue={cue ?? group.cue}
+        className={cn(
+          "in-data-[orientation=vertical]:justify-start",
+          className
+        )}
+        {...props}
+      />
+    );
+  }
+);

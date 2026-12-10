@@ -24,8 +24,8 @@ export const Demo = () => {
       }}
     >
       <Field name="homework">
-        <FieldLabel nativeLabel={false} render={<div />}>
-          Homework
+        <FieldLabel asChild nativeLabel={false}>
+          <div>Homework</div>
         </FieldLabel>
         <FileUpload
           name="homework"

@@ -12,6 +12,7 @@ import type {
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { definePart } from "../lib/part.tsx";
 import { CopyButton } from "./copy-button.tsx";
 import type { CopyButtonProps } from "./copy-button.tsx";
 import { DirectionProvider } from "./direction.tsx";
@@ -268,111 +269,110 @@ export type CodeBlockProps = useRender.ComponentProps<"div"> & {
  * Code in a raised card, highlighted with the Bloopy candy inks. Put a `CodeBlockHeader` and a
  * `CodeBlockContent` in it. The code always reads left to right, also on a right-to-left page.
  */
-export const CodeBlock = ({
-  code,
-  language = "text",
-  className,
-  render,
-  ...props
-}: CodeBlockProps) => {
-  const trimmed = code.replace(/\n+$/u, "");
-
-  const value = useMemo(
-    () => ({ code: trimmed, language }),
-    [trimmed, language]
-  );
-
-  const element = useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        className: cn(
-          "chunky-static bg-card text-card-foreground flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 border-transparent",
-          className
-        ),
-      },
-      props
-    ),
+export const CodeBlock = definePart(
+  "CodeBlock",
+  ({
+    code,
+    language = "text",
+    className,
     render,
-    state: { slot: "code-block" },
-  });
+    ...props
+  }: CodeBlockProps) => {
+    const trimmed = code.replace(/\n+$/u, "");
 
-  return <CodeBlockContext value={value}>{element}</CodeBlockContext>;
-};
+    const value = useMemo(
+      () => ({ code: trimmed, language }),
+      [trimmed, language]
+    );
+
+    const element = useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          className: cn(
+            "chunky-static bg-card text-card-foreground flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 border-transparent",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+      state: { slot: "code-block" },
+    });
+
+    return <CodeBlockContext value={value}>{element}</CodeBlockContext>;
+  }
+);
 
 export type CodeBlockHeaderProps = useRender.ComponentProps<"div">;
 
 /** The bar above the code, for a `CodeBlockTitle`, a `CodeBlockLanguage`, and a copy button. */
-export const CodeBlockHeader = ({
-  className,
-  render,
-  ...props
-}: CodeBlockHeaderProps) =>
-  useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        className: cn(
-          "border-border bg-muted flex min-h-14 min-w-0 items-center gap-2 border-b-2 py-2 ps-4 pe-2",
-          className
-        ),
-      },
-      props
-    ),
-    render,
-    state: { slot: "code-block-header" },
-  });
+export const CodeBlockHeader = definePart(
+  "CodeBlockHeader",
+  ({ className, render, ...props }: CodeBlockHeaderProps) =>
+    useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          className: cn(
+            "border-border bg-muted flex min-h-14 min-w-0 items-center gap-2 border-b-2 py-2 ps-4 pe-2",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+      state: { slot: "code-block-header" },
+    })
+);
 
 export type CodeBlockTitleProps = useRender.ComponentProps<"span">;
 
 /** The name of the code, such as a file name. A long name ends with an ellipsis. */
-export const CodeBlockTitle = ({
-  className,
-  render,
-  ...props
-}: CodeBlockTitleProps) =>
-  useRender({
-    defaultTagName: "span",
-    props: mergeProps<"span">(
-      {
-        className: cn(
-          "min-w-0 truncate font-mono text-sm font-semibold [&_svg]:inline-block [&_svg]:size-4 [&_svg]:align-[-0.125em]",
-          className
-        ),
-      },
-      props
-    ),
-    render,
-    state: { slot: "code-block-title" },
-  });
+export const CodeBlockTitle = definePart(
+  "CodeBlockTitle",
+  ({ className, render, ...props }: CodeBlockTitleProps) =>
+    useRender({
+      defaultTagName: "span",
+      props: mergeProps<"span">(
+        {
+          className: cn(
+            "min-w-0 truncate font-mono text-sm font-semibold [&_svg]:inline-block [&_svg]:size-4 [&_svg]:align-[-0.125em]",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+      state: { slot: "code-block-title" },
+    })
+);
 
 export type CodeBlockLanguageProps = useRender.ComponentProps<"span">;
 
 /** A small pill with the name of the language, such as "Python". Pass children to name it yourself. */
-export const CodeBlockLanguage = ({
-  className,
-  children,
-  render,
-  ...props
-}: CodeBlockLanguageProps) => {
-  const { language } = useCodeBlock("CodeBlockLanguage");
+export const CodeBlockLanguage = definePart(
+  "CodeBlockLanguage",
+  ({ className, children, render, ...props }: CodeBlockLanguageProps) => {
+    const { language } = useCodeBlock("CodeBlockLanguage");
 
-  return useRender({
-    defaultTagName: "span",
-    props: mergeProps<"span">(
-      {
-        children: children ?? labels[toGrammar(language)],
-        className: cn(
-          "bg-primary-soft text-primary-ink inline-flex h-7 shrink-0 items-center rounded-full px-3 text-xs font-semibold whitespace-nowrap",
-          className
-        ),
-      },
-      props
-    ),
-    render,
-    state: { slot: "code-block-language" },
-  });
-};
+    return useRender({
+      defaultTagName: "span",
+      props: mergeProps<"span">(
+        {
+          children: children ?? labels[toGrammar(language)],
+          className: cn(
+            "bg-primary-soft text-primary-ink inline-flex h-7 shrink-0 items-center rounded-full px-3 text-xs font-semibold whitespace-nowrap",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+      state: { slot: "code-block-language" },
+    });
+  }
+);
 
 export type CodeBlockCopyButtonProps = Omit<
   CopyButtonProps,
@@ -393,26 +393,29 @@ export type CodeBlockCopyButtonProps = Omit<
  * tells screen readers. When the browser blocks the clipboard, it says so, and people can still
  * select the code.
  */
-export const CodeBlockCopyButton = ({
-  value,
-  cue = "pop",
-  size = "sm",
-  className,
-  ...props
-}: CodeBlockCopyButtonProps) => {
-  const { code } = useCodeBlock("CodeBlockCopyButton");
+export const CodeBlockCopyButton = definePart(
+  "CodeBlockCopyButton",
+  ({
+    value,
+    cue = "pop",
+    size = "sm",
+    className,
+    ...props
+  }: CodeBlockCopyButtonProps) => {
+    const { code } = useCodeBlock("CodeBlockCopyButton");
 
-  return (
-    <CopyButton
-      data-slot="code-block-copy-button"
-      value={value ?? code}
-      cue={cue}
-      size={size}
-      className={cn("ms-auto", className)}
-      {...props}
-    />
-  );
-};
+    return (
+      <CopyButton
+        data-slot="code-block-copy-button"
+        value={value ?? code}
+        cue={cue}
+        size={size}
+        className={cn("ms-auto", className)}
+        {...props}
+      />
+    );
+  }
+);
 
 const noLines: number[] = [];
 
@@ -432,93 +435,96 @@ export type CodeBlockContentProps = Omit<
  * The code itself. Long lines scroll sideways inside the block, so the page never does. It shows
  * plain code at once and colors it when the language has loaded.
  */
-export const CodeBlockContent = ({
-  lineNumbers = false,
-  startLine = 1,
-  highlightLines = noLines,
-  className,
-  render,
-  ...props
-}: CodeBlockContentProps) => {
-  const { code, language } = useCodeBlock("CodeBlockContent");
-  const tokens = useTokens(code, toGrammar(language));
-  const marked = new Set(highlightLines);
-
-  const lines: Pick<ThemedToken, "content" | "color">[][] =
-    tokens ?? code.split("\n").map((content) => [{ content }]);
-
-  const pre = useRender({
-    defaultTagName: "pre",
-    props: mergeProps<"pre">(
-      {
-        children: (
-          <code
-            className={cn(
-              "grid w-max min-w-full",
-              lineNumbers && "grid-cols-[auto_1fr]"
-            )}
-          >
-            {lines.map((line, index) => {
-              const number = startLine + index;
-              const highlighted = marked.has(number);
-
-              return (
-                <span
-                  // Lines have no identity other than their position.
-                  // oxlint-disable-next-line react/no-array-index-key
-                  key={index}
-                  data-slot="code-block-line"
-                  data-highlighted={highlighted ? "" : undefined}
-                  className={cn(
-                    "min-h-lh px-4",
-                    lineNumbers
-                      ? "col-span-full grid grid-cols-subgrid"
-                      : "block",
-                    highlighted &&
-                      "bg-primary-soft border-primary border-s-4 ps-3"
-                  )}
-                >
-                  {lineNumbers && (
-                    <span
-                      aria-hidden="true"
-                      className="text-muted-foreground pe-4 text-end tabular-nums select-none"
-                    >
-                      {number}
-                    </span>
-                  )}
-                  <span>
-                    {line.map((token, tokenIndex) => (
-                      <span
-                        // Tokens have no identity other than their position.
-                        // oxlint-disable-next-line react/no-array-index-key
-                        key={tokenIndex}
-                        className={tokenStyles.get(token.color ?? "")}
-                      >
-                        {token.content}
-                      </span>
-                    ))}
-                    {index < lines.length - 1 && "\n"}
-                  </span>
-                </span>
-              );
-            })}
-          </code>
-        ),
-        className: cn(
-          "text-foreground py-4 text-start font-mono text-sm leading-relaxed",
-          className
-        ),
-      },
-      props
-    ),
+export const CodeBlockContent = definePart(
+  "CodeBlockContent",
+  ({
+    lineNumbers = false,
+    startLine = 1,
+    highlightLines = noLines,
+    className,
     render,
-    state: { language: toGrammar(language), slot: "code-block-content" },
-  });
+    ...props
+  }: CodeBlockContentProps) => {
+    const { code, language } = useCodeBlock("CodeBlockContent");
+    const tokens = useTokens(code, toGrammar(language));
+    const marked = new Set(highlightLines);
 
-  return (
-    // Code reads left to right in every language, so the scroll area does too.
-    <DirectionProvider direction="ltr">
-      <ScrollArea dir="ltr">{pre}</ScrollArea>
-    </DirectionProvider>
-  );
-};
+    const lines: Pick<ThemedToken, "content" | "color">[][] =
+      tokens ?? code.split("\n").map((content) => [{ content }]);
+
+    const pre = useRender({
+      defaultTagName: "pre",
+      props: mergeProps<"pre">(
+        {
+          children: (
+            <code
+              className={cn(
+                "grid w-max min-w-full",
+                lineNumbers && "grid-cols-[auto_1fr]"
+              )}
+            >
+              {lines.map((line, index) => {
+                const number = startLine + index;
+                const highlighted = marked.has(number);
+
+                return (
+                  <span
+                    // Lines have no identity other than their position.
+                    // oxlint-disable-next-line react/no-array-index-key
+                    key={index}
+                    data-slot="code-block-line"
+                    data-highlighted={highlighted ? "" : undefined}
+                    className={cn(
+                      "min-h-lh px-4",
+                      lineNumbers
+                        ? "col-span-full grid grid-cols-subgrid"
+                        : "block",
+                      highlighted &&
+                        "bg-primary-soft border-primary border-s-4 ps-3"
+                    )}
+                  >
+                    {lineNumbers && (
+                      <span
+                        aria-hidden="true"
+                        className="text-muted-foreground pe-4 text-end tabular-nums select-none"
+                      >
+                        {number}
+                      </span>
+                    )}
+                    <span>
+                      {line.map((token, tokenIndex) => (
+                        <span
+                          // Tokens have no identity other than their position.
+                          // oxlint-disable-next-line react/no-array-index-key
+                          key={tokenIndex}
+                          className={tokenStyles.get(token.color ?? "")}
+                        >
+                          {token.content}
+                        </span>
+                      ))}
+                      {index < lines.length - 1 && "\n"}
+                    </span>
+                  </span>
+                );
+              })}
+            </code>
+          ),
+          className: cn(
+            "text-foreground py-4 text-start font-mono text-sm leading-relaxed",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+      state: { language: toGrammar(language), slot: "code-block-content" },
+    });
+
+    return (
+      // Code reads left to right in every language, so the scroll area does too.
+      <DirectionProvider direction="ltr">
+        <ScrollArea dir="ltr">{pre}</ScrollArea>
+      </DirectionProvider>
+    );
+  }
+);

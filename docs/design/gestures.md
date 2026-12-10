@@ -16,12 +16,12 @@ Base UI has no primitive for these gestures. Bloopy writes the pointer handling 
 1. **A gesture is a shortcut, never the only way.** Every gesture has a control that does the same thing with a keyboard, a switch, or a screen reader. Swipe actions are real buttons in the tab order. Pull to refresh has a Refresh button that shows when it gets focus.
 2. **Scrolling wins.** A gesture starts only after the finger moves 8px, and only along its own axis. When the movement is mostly along the other axis, Bloopy lets the browser scroll and ignores the rest of that touch.
 3. **The element follows the finger 1:1, then resists.** Past its limit, the element moves at a quarter of the finger's speed (swipe) or slows toward a ceiling (pull), so people feel the edge.
-4. **Release eases to a rest point.** Bloopy snaps to the nearest rest point with `ease-spring-soft`, the iOS drawer curve, and `--duration-release`. The curve does not overshoot, so no gap shows past the last action.
+4. **Release springs to a rest point with the finger's speed.** Swipe actions, pull to refresh, and slide to confirm hand the finger's speed to a Motion spring (`createGestureValue` in `src/lib/spring.ts`), so the element keeps moving as fast as the finger did, with no seam. The spring settles in about `--duration-release` and does not overshoot, so no gap shows past the last action. A drag that starts while it springs catches the element where it is. The sheet's swipe is Base UI's own, and the hold button's fill is not a drag, so both keep CSS transitions.
 5. **A cancelled gesture puts everything back.** `pointercancel`, `touchcancel`, a second finger, or Escape returns the element to where it was before the gesture. Nothing runs.
 6. **A tick marks the point of no return.** When the gesture crosses the point where release would act, it plays the `tick` cue once. Crossing back and forth plays it again each time it crosses forward. Cues need a `FeedbackProvider`, so they are off by default.
 7. **A drag is not a press.** After a drag, the click that the browser sends on release is swallowed, so a swipe never opens the row.
 8. **Logical directions.** "Start" and "end" follow the reading direction. Bloopy reads `direction` from the element's computed style when the gesture starts, so a right-to-left layout mirrors the gesture.
-9. **Reduced motion.** The reduced-motion tokens turn the curves into a plain ease-out. Pull to refresh also stops moving the content, and shows the indicator in place.
+9. **Reduced motion.** The reduced-motion tokens turn the curves into a plain ease-out, and a release is a 150ms ease-out instead of a spring. Pull to refresh also stops moving the content, and shows the indicator in place.
 
 ## Swipe actions
 
@@ -83,7 +83,7 @@ Not in v0.5: a full swipe that runs the outermost action, as in some mail apps. 
 | Axis | The thumb has `touch-action: pan-y`. A vertical move scrolls the page, and the browser cancels the drag. |
 | Range | The thumb stays inside the track (`thumbAlignment="edge"`). It moves with `translate`, not `inset-inline-start`, so the way back stays on the compositor. The fill slides in behind it, and the words in the track fade out over the first 40%. |
 | Confirm | The moment the thumb reaches the end, even before the finger lifts. The `success` cue plays, and the thumb locks at the end with a check, or a spinner while `loading`. |
-| Release early | A drag that ends before the end sends the thumb back to the start with `ease-spring-soft` and `--duration-release`. |
+| Release early | A drag that ends before the end springs the thumb back to the start, with the finger's speed. |
 | Keys | Arrow keys move a quarter of the track, so four presses confirm. End confirms at once, and Home goes back. Keys leave the thumb where it is. Screen reader swipes move the same way. A step of 1 would take 100 presses. |
 | Reset | It stays done. A controlled `done` that turns back to `false` returns the thumb to the start, for example after a payment fails. |
 | Right to left | Base UI reads the direction, and the thumb starts at the right edge. The chevron flips. |

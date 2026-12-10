@@ -12,8 +12,8 @@ import { Mascot } from "@/components/ui/mascot";
 
 export const Demo = () => (
   <AlertDialog>
-    <AlertDialogTrigger render={<Button variant="secondary" />}>
-      Quit lesson
+    <AlertDialogTrigger asChild>
+      <Button variant="secondary">Quit lesson</Button>
     </AlertDialogTrigger>
     <AlertDialogContent className="items-center text-center">
       <Mascot mood="sad" />
@@ -22,11 +22,13 @@ export const Demo = () => (
         You&apos;ll lose your progress in this lesson.
       </AlertDialogDescription>
       <AlertDialogFooter className="self-stretch">
-        <AlertDialogClose render={<Button block />}>
-          Keep going
+        <AlertDialogClose asChild>
+          <Button block>Keep going</Button>
         </AlertDialogClose>
-        <AlertDialogClose render={<Button block variant="destructive" />}>
-          Quit
+        <AlertDialogClose asChild>
+          <Button block variant="destructive">
+            Quit
+          </Button>
         </AlertDialogClose>
       </AlertDialogFooter>
     </AlertDialogContent>

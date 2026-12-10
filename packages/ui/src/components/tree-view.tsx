@@ -8,6 +8,7 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
+import { definePart } from "../lib/part.tsx";
 import { usePress } from "../lib/use-press.ts";
 
 /*
@@ -26,16 +27,19 @@ export type TreeViewProps = useRender.ComponentProps<"ul">;
  * docs navigation. Put `TreeViewBranch`, `TreeViewItem`, and `TreeViewLink` in it. Wrap it in a
  * `nav` with a name when it navigates.
  */
-export const TreeView = ({ className, render, ...props }: TreeViewProps) =>
-  useRender({
-    defaultTagName: "ul",
-    props: mergeProps<"ul">(
-      { className: cn("flex min-w-0 flex-col gap-0.5", className) },
-      props
-    ),
-    render,
-    state: { slot: "tree-view" },
-  });
+export const TreeView = definePart(
+  "TreeView",
+  ({ className, render, ...props }: TreeViewProps) =>
+    useRender({
+      defaultTagName: "ul",
+      props: mergeProps<"ul">(
+        { className: cn("flex min-w-0 flex-col gap-0.5", className) },
+        props
+      ),
+      render,
+      state: { slot: "tree-view" },
+    })
+);
 
 /* A row: a branch's trigger, or a leaf. */
 const rowStyles = cn(
@@ -66,15 +70,15 @@ export type TreeViewBranchProps = WithClassName<
  * `TreeViewTrigger` and a `TreeViewPanel` in it. Pass `defaultOpen`, or control it with `open`
  * and `onOpenChange`.
  */
-export const TreeViewBranch = ({
-  className,
-  ...props
-}: TreeViewBranchProps) => (
-  <BaseCollapsible.Root
-    render={<li />}
-    className={cn("flex min-w-0 flex-col", className)}
-    {...props}
-  />
+export const TreeViewBranch = definePart(
+  "TreeViewBranch",
+  ({ className, ...props }: TreeViewBranchProps) => (
+    <BaseCollapsible.Root
+      render={<li />}
+      className={cn("flex min-w-0 flex-col", className)}
+      {...props}
+    />
+  )
 );
 
 export type TreeViewTriggerProps = WithClassName<
@@ -88,42 +92,40 @@ export type TreeViewTriggerProps = WithClassName<
  * The button that opens and closes a branch. Its chevron points to the end of the line and turns
  * down when the branch opens. Put an icon before the label if you like.
  */
-export const TreeViewTrigger = ({
-  className,
-  children,
-  cue,
-  ...props
-}: TreeViewTriggerProps) => {
-  const pressProps = usePress(cue);
+export const TreeViewTrigger = definePart(
+  "TreeViewTrigger",
+  ({ className, children, cue, ...props }: TreeViewTriggerProps) => {
+    const pressProps = usePress(cue);
 
-  return (
-    <BaseCollapsible.Trigger
-      className={cn("group/tree-trigger", rowStyles, className)}
-      {...mergeProps(pressProps, props)}
-    >
-      <span
-        aria-hidden="true"
-        className={cn(
-          "text-muted-foreground flex shrink-0",
-          "ease-spring transition-[rotate] duration-(--duration-release) rtl:-scale-x-100",
-          "group-data-panel-open/tree-trigger:rotate-90 rtl:group-data-panel-open/tree-trigger:-rotate-90"
-        )}
+    return (
+      <BaseCollapsible.Trigger
+        className={cn("group/tree-trigger", rowStyles, className)}
+        {...mergeProps(pressProps, props)}
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={3.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
+        <span
+          aria-hidden="true"
+          className={cn(
+            "text-muted-foreground flex shrink-0",
+            "ease-spring transition-[rotate] duration-(--duration-release) rtl:-scale-x-100",
+            "group-data-panel-open/tree-trigger:rotate-90 rtl:group-data-panel-open/tree-trigger:-rotate-90"
+          )}
         >
-          <path d="m9.5 6 6 6-6 6" />
-        </svg>
-      </span>
-      {children}
-    </BaseCollapsible.Trigger>
-  );
-};
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={3.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m9.5 6 6 6-6 6" />
+          </svg>
+        </span>
+        {children}
+      </BaseCollapsible.Trigger>
+    );
+  }
+);
 
 export type TreeViewPanelProps = WithClassName<
   ComponentProps<typeof BaseCollapsible.Panel>
@@ -134,31 +136,30 @@ export type TreeViewPanelProps = WithClassName<
  * branch's chevron. Its height animates, and with reduced motion it opens at once. `className`
  * styles the nested list.
  */
-export const TreeViewPanel = ({
-  className,
-  children,
-  ...props
-}: TreeViewPanelProps) => (
-  <BaseCollapsible.Panel
-    className={cn(
-      "h-(--collapsible-panel-height) w-full overflow-hidden",
-      // The height changes the layout, so reduced motion opens and closes it at once.
-      "ease-spring transition-[height] duration-(--duration-popup) motion-reduce:transition-none",
-      "data-ending-style:h-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:h-0"
-    )}
-    {...props}
-  >
-    <ul
+export const TreeViewPanel = definePart(
+  "TreeViewPanel",
+  ({ className, children, ...props }: TreeViewPanelProps) => (
+    <BaseCollapsible.Panel
       className={cn(
-        // The guide line sits under the middle of the chevron: the row's padding plus half the
-        // chevron, less half the line.
-        "border-border ms-[calc(1.125rem-1px)] flex min-w-0 flex-col gap-0.5 border-s-2 py-0.5 ps-1.5",
-        className
+        "h-(--collapsible-panel-height) w-full overflow-hidden",
+        // The height changes the layout, so reduced motion opens and closes it at once.
+        "ease-spring transition-[height] duration-(--duration-popup) motion-reduce:transition-none",
+        "data-ending-style:h-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:h-0"
       )}
+      {...props}
     >
-      {children}
-    </ul>
-  </BaseCollapsible.Panel>
+      <ul
+        className={cn(
+          // The guide line sits under the middle of the chevron: the row's padding plus half the
+          // chevron, less half the line.
+          "border-border ms-[calc(1.125rem-1px)] flex min-w-0 flex-col gap-0.5 border-s-2 py-0.5 ps-1.5",
+          className
+        )}
+      >
+        {children}
+      </ul>
+    </BaseCollapsible.Panel>
+  )
 );
 
 export type TreeViewItemProps = WithClassName<
@@ -174,25 +175,23 @@ export type TreeViewItemProps = WithClassName<
  * A leaf that runs an action, such as opening a file in the same screen. For a leaf that goes to
  * another page, use `TreeViewLink`.
  */
-export const TreeViewItem = ({
-  className,
-  active = false,
-  cue,
-  ...props
-}: TreeViewItemProps) => {
-  const pressProps = usePress(cue);
+export const TreeViewItem = definePart(
+  "TreeViewItem",
+  ({ className, active = false, cue, ...props }: TreeViewItemProps) => {
+    const pressProps = usePress(cue);
 
-  return (
-    <li className="flex min-w-0">
-      <BaseButton
-        aria-current={active ? "true" : undefined}
-        data-active={active ? "" : undefined}
-        className={cn(leafStyles, className)}
-        {...mergeProps(pressProps, props)}
-      />
-    </li>
-  );
-};
+    return (
+      <li className="flex min-w-0">
+        <BaseButton
+          aria-current={active ? "true" : undefined}
+          data-active={active ? "" : undefined}
+          className={cn(leafStyles, className)}
+          {...mergeProps(pressProps, props)}
+        />
+      </li>
+    );
+  }
+);
 
 export type TreeViewLinkProps = useRender.ComponentProps<"a"> & {
   /** Marks the current page, such as the lesson that is open. Screen readers hear it as the current page. */
@@ -205,28 +204,25 @@ export type TreeViewLinkProps = useRender.ComponentProps<"a"> & {
  * A leaf that goes to another page, such as a lesson or a docs page. Pass
  * `render={<Link to="..." />}` to use your router's link.
  */
-export const TreeViewLink = ({
-  className,
-  active = false,
-  cue,
-  render,
-  ...props
-}: TreeViewLinkProps) => {
-  const pressProps = usePress(cue);
+export const TreeViewLink = definePart(
+  "TreeViewLink",
+  ({ className, active = false, cue, render, ...props }: TreeViewLinkProps) => {
+    const pressProps = usePress(cue);
 
-  const link = useRender({
-    defaultTagName: "a",
-    props: mergeProps<"a">(
-      {
-        "aria-current": active ? "page" : undefined,
-        className: cn(leafStyles, className),
-      },
-      pressProps,
-      props
-    ),
-    render,
-    state: { active },
-  });
+    const link = useRender({
+      defaultTagName: "a",
+      props: mergeProps<"a">(
+        {
+          "aria-current": active ? "page" : undefined,
+          className: cn(leafStyles, className),
+        },
+        pressProps,
+        props
+      ),
+      render,
+      state: { active },
+    });
 
-  return <li className="flex min-w-0">{link}</li>;
-};
+    return <li className="flex min-w-0">{link}</li>;
+  }
+);

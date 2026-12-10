@@ -81,7 +81,7 @@ export const noOnclickNavigation: Rule = {
     },
     messages: {
       navigation:
-        "`{{name}}` runs an action. To go to another page, use a link: `<a>` or your router's link, styled with `buttonStyles()`, or pass it to `render`. A link opens in a new tab and shows its address.",
+        "`{{name}}` runs an action. To go to another page, use a link: `<a>` or your router's link, styled with `buttonStyles()`, or put it inside the button with `asChild`. A link opens in a new tab and shows its address.",
     },
     schema: [],
   },

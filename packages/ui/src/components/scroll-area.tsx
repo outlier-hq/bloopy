@@ -2,6 +2,7 @@ import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { definePart } from "../lib/part.tsx";
 
 type WithClassName<T> = Omit<T, "className"> & { className?: string };
 
@@ -38,26 +39,24 @@ const Scrollbar = ({
  * scrolling. Give it a height, such as `h-72`, or a width for sideways content. On touch screens
  * it scrolls as the browser does.
  */
-export const ScrollArea = ({
-  className,
-  viewportClassName,
-  children,
-  ...props
-}: ScrollAreaProps) => (
-  <BaseScrollArea.Root
-    className={cn("relative flex min-h-0 min-w-0 overflow-hidden", className)}
-    {...props}
-  >
-    <BaseScrollArea.Viewport
-      className={cn(
-        "focus-ring h-full w-full flex-1 overscroll-contain rounded-[inherit] focus-visible:-outline-offset-3",
-        viewportClassName
-      )}
+export const ScrollArea = definePart(
+  "ScrollArea",
+  ({ className, viewportClassName, children, ...props }: ScrollAreaProps) => (
+    <BaseScrollArea.Root
+      className={cn("relative flex min-h-0 min-w-0 overflow-hidden", className)}
+      {...props}
     >
-      <BaseScrollArea.Content>{children}</BaseScrollArea.Content>
-    </BaseScrollArea.Viewport>
-    <Scrollbar orientation="vertical" />
-    <Scrollbar orientation="horizontal" />
-    <BaseScrollArea.Corner />
-  </BaseScrollArea.Root>
+      <BaseScrollArea.Viewport
+        className={cn(
+          "focus-ring h-full w-full flex-1 overscroll-contain rounded-[inherit] focus-visible:-outline-offset-3",
+          viewportClassName
+        )}
+      >
+        <BaseScrollArea.Content>{children}</BaseScrollArea.Content>
+      </BaseScrollArea.Viewport>
+      <Scrollbar orientation="vertical" />
+      <Scrollbar orientation="horizontal" />
+      <BaseScrollArea.Corner />
+    </BaseScrollArea.Root>
+  )
 );

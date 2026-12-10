@@ -89,7 +89,13 @@ describe(Link, () => {
 
   it("renders the router's link", () => {
     // oxlint-disable-next-line jsx-a11y/anchor-has-content, jsx-a11y/control-has-associated-label -- Link gives it the children.
-    render(<Link render={<a data-router="" href="/learn" />}>Learn</Link>);
+    render(
+      <Link asChild>
+        <a data-router="" href="/learn">
+          Learn
+        </a>
+      </Link>
+    );
 
     expect(
       Object.hasOwn(

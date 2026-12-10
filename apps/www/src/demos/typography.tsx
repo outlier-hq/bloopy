@@ -18,17 +18,17 @@ export const Demo = () => (
       About 12 minutes · 5 lessons
     </Text>
     <div className="flex flex-wrap gap-x-4 gap-y-1">
-      <Text size="sm" tone="success" render={<span />}>
-        3 done
+      <Text asChild size="sm" tone="success">
+        <span>3 done</span>
       </Text>
-      <Text size="sm" tone="xp" render={<span />}>
-        +60 XP
+      <Text asChild size="sm" tone="xp">
+        <span>+60 XP</span>
       </Text>
-      <Text size="sm" tone="streak" render={<span />}>
-        5 day streak
+      <Text asChild size="sm" tone="streak">
+        <span>5 day streak</span>
       </Text>
-      <Text size="sm" tone="destructive" render={<span />}>
-        1 to review
+      <Text asChild size="sm" tone="destructive">
+        <span>1 to review</span>
       </Text>
     </div>
   </div>

@@ -28,7 +28,6 @@ export const frMessages: Messages = {
     showSuggestions: "Afficher les suggestions",
   },
   breadcrumb: { label: "Fil d’Ariane", more: "Afficher plus de pages" },
-  button: { loading: "Chargement" },
   calendar: {
     selected: (day) => `${day}, sélectionné`,
     today: (day) => `Aujourd’hui, ${day}`,
@@ -163,9 +162,6 @@ export const frMessages: Messages = {
   leaderboard: { unit: "XP" },
   link: { newTab: "(s’ouvre dans un nouvel onglet)" },
   numberStepper: { decrement: "Diminuer", increment: "Augmenter" },
-  otpField: {
-    character: (index, length) => `Caractère ${index} sur ${length}`,
-  },
   pagination: {
     label: "Pagination",
     more: "Plus de pages",

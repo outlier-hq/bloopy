@@ -18,7 +18,6 @@ export const idMessages: Messages = {
     showSuggestions: "Tampilkan saran",
   },
   breadcrumb: { label: "Jejak halaman", more: "Tampilkan halaman lain" },
-  button: { loading: "Memuat" },
   calendar: {
     selected: (day) => `${day}, dipilih`,
     today: (day) => `Hari ini, ${day}`,
@@ -149,9 +148,6 @@ export const idMessages: Messages = {
   leaderboard: { unit: "XP" },
   link: { newTab: "(buka di tab baru)" },
   numberStepper: { decrement: "Kurangi", increment: "Tambah" },
-  otpField: {
-    character: (index, length) => `Karakter ${index} dari ${length}`,
-  },
   pagination: {
     label: "Navigasi halaman",
     more: "Halaman lainnya",

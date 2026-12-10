@@ -24,14 +24,14 @@ const Icon = ({ path }: { path: string }) => (
 /* An action sheet: a menu that is a bottom sheet on every screen. */
 export const Demo = () => (
   <Menu sheet>
-    <MenuTrigger
-      render={<IconButton variant="secondary" aria-label="Photo actions" />}
-    >
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-        <circle cx="5" cy="12" r="2.2" />
-        <circle cx="12" cy="12" r="2.2" />
-        <circle cx="19" cy="12" r="2.2" />
-      </svg>
+    <MenuTrigger asChild>
+      <IconButton variant="secondary" aria-label="Photo actions">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="5" cy="12" r="2.2" />
+          <circle cx="12" cy="12" r="2.2" />
+          <circle cx="19" cy="12" r="2.2" />
+        </svg>
+      </IconButton>
     </MenuTrigger>
     <MenuContent>
       <MenuItem>

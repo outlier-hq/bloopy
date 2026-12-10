@@ -23,8 +23,8 @@ const lessons = [
 
 export const Demo = () => (
   <Sheet snapPoints={[0.5, 1]}>
-    <SheetTrigger render={<Button variant="secondary" />}>
-      Pick a lesson
+    <SheetTrigger asChild>
+      <Button variant="secondary">Pick a lesson</Button>
     </SheetTrigger>
     <SheetContent>
       <SheetTitle>Pick a lesson</SheetTitle>
@@ -34,8 +34,10 @@ export const Demo = () => (
       <ul className="flex flex-col gap-3">
         {lessons.map((lesson, index) => (
           <li key={lesson} className="flex flex-col">
-            <SheetClose render={<Button variant="secondary" />}>
-              {index + 1}. {lesson}
+            <SheetClose asChild>
+              <Button variant="secondary">
+                {index + 1}. {lesson}
+              </Button>
             </SheetClose>
           </li>
         ))}

@@ -112,7 +112,9 @@ describe(ButtonGroup, () => {
         <Button>Publish</Button>
         <ButtonGroupSeparator />
         <Menu>
-          <MenuTrigger render={<Button aria-label="More ways to publish" />} />
+          <MenuTrigger asChild>
+            <Button aria-label="More ways to publish" />
+          </MenuTrigger>
           <MenuContent>
             <MenuItem>Schedule for later</MenuItem>
           </MenuContent>

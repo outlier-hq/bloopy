@@ -45,12 +45,14 @@ const DocsNav = ({
 
           return inSheet ? (
             <SheetClose
+              asChild
               key={link.slug}
               nativeButton={false}
-              render={<Link to={`/docs/${link.slug}`} aria-current={current} />}
               className={className}
             >
-              {link.title}
+              <Link to={`/docs/${link.slug}`} aria-current={current}>
+                {link.title}
+              </Link>
             </SheetClose>
           ) : (
             <Link
@@ -70,11 +72,11 @@ const DocsNav = ({
 
 const MobileNav = ({ slug }: { slug: string }) => (
   <Sheet>
-    <SheetTrigger
-      render={<Button variant="secondary" size="sm" className="lg:hidden" />}
-    >
-      <BookIcon />
-      Browse docs
+    <SheetTrigger asChild>
+      <Button variant="secondary" size="sm" className="lg:hidden">
+        <BookIcon />
+        Browse docs
+      </Button>
     </SheetTrigger>
     <SheetContent>
       <SheetTitle>Docs</SheetTitle>

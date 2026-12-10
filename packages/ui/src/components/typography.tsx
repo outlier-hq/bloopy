@@ -4,6 +4,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "../lib/cn.ts";
+import { definePart } from "../lib/part.tsx";
 
 const headingSizes = {
   sm: "text-lg",
@@ -41,27 +42,24 @@ export type HeadingProps = useRender.ComponentProps<"h2"> & {
  * A title in the round display font (Fredoka). `level` picks the element and `size` picks the
  * look, so a section title can be an `h2` that looks small, or an `h1` that looks huge.
  */
-export const Heading = ({
-  level = 2,
-  size,
-  className,
-  render,
-  ...props
-}: HeadingProps) =>
-  useRender({
-    defaultTagName: `h${level}`,
-    props: mergeProps<"h2">(
-      {
-        className: cn(
-          "font-display leading-tight font-semibold text-balance",
-          headingSizes[size ?? levelSizes[level]],
-          className
-        ),
-      },
-      props
-    ),
-    render,
-  });
+export const Heading = definePart(
+  "Heading",
+  ({ level = 2, size, className, render, ...props }: HeadingProps) =>
+    useRender({
+      defaultTagName: `h${level}`,
+      props: mergeProps<"h2">(
+        {
+          className: cn(
+            "font-display leading-tight font-semibold text-balance",
+            headingSizes[size ?? levelSizes[level]],
+            className
+          ),
+        },
+        props
+      ),
+      render,
+    })
+);
 
 const textSizes = {
   sm: "text-sm",
@@ -98,28 +96,25 @@ export type TextProps = useRender.ComponentProps<"p"> & {
  * Body text in Nunito, semibold, with lines that do not end on one lonely word. It is a `p`.
  * Pass `render={<span />}` for text inside a line.
  */
-export const Text = ({
-  size = "md",
-  tone,
-  className,
-  render,
-  ...props
-}: TextProps) =>
-  useRender({
-    defaultTagName: "p",
-    props: mergeProps<"p">(
-      {
-        className: cn(
-          "leading-relaxed font-medium text-pretty",
-          textSizes[size],
-          tone !== undefined && textTones[tone],
-          className
-        ),
-      },
-      props
-    ),
-    render,
-  });
+export const Text = definePart(
+  "Text",
+  ({ size = "md", tone, className, render, ...props }: TextProps) =>
+    useRender({
+      defaultTagName: "p",
+      props: mergeProps<"p">(
+        {
+          className: cn(
+            "leading-relaxed font-medium text-pretty",
+            textSizes[size],
+            tone !== undefined && textTones[tone],
+            className
+          ),
+        },
+        props
+      ),
+      render,
+    })
+);
 
 /*
  * Prose styles the plain elements of HTML that comes from Markdown or a CMS. Each rule starts with
@@ -177,12 +172,15 @@ export type ProseProps = useRender.ComponentProps<"div">;
  * from a CMS: headings, paragraphs, lists, links, inline code, code blocks, quotes, tables,
  * pictures, and lines. It is a `div`. Pass `render={<article />}` for a whole article.
  */
-export const Prose = ({ className, render, ...props }: ProseProps) =>
-  useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      { className: cn(proseStyles, "min-w-0", className) },
-      props
-    ),
-    render,
-  });
+export const Prose = definePart(
+  "Prose",
+  ({ className, render, ...props }: ProseProps) =>
+    useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        { className: cn(proseStyles, "min-w-0", className) },
+        props
+      ),
+      render,
+    })
+);

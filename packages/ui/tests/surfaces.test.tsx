@@ -79,7 +79,9 @@ describe("surfaces and overlays", () => {
   it("opens a dialog from its trigger", async () => {
     render(
       <Dialog>
-        <DialogTrigger render={<Button />}>Quit</DialogTrigger>
+        <DialogTrigger asChild>
+          <Button>Quit</Button>
+        </DialogTrigger>
         <DialogContent>
           <DialogTitle>Quit the lesson?</DialogTitle>
         </DialogContent>
@@ -96,7 +98,9 @@ describe("surfaces and overlays", () => {
   it("opens a sheet from its trigger", async () => {
     render(
       <Sheet>
-        <SheetTrigger render={<Button />}>Results</SheetTrigger>
+        <SheetTrigger asChild>
+          <Button>Results</Button>
+        </SheetTrigger>
         <SheetContent>
           <SheetTitle>Nice work!</SheetTitle>
         </SheetContent>

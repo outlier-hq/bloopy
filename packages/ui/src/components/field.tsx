@@ -18,6 +18,7 @@ import type { ChangeEvent, ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 
 type WithClassName<T> = Omit<T, "className"> & { className?: string };
 
@@ -126,45 +127,51 @@ const useCountReport = (
 export type FieldProps = WithClassName<ComponentProps<typeof BaseField.Root>>;
 
 /** Groups a label, a control, a description, and an error message, and connects them for screen readers. */
-export const Field = ({ className, ...props }: FieldProps) => {
-  const store = useMemo(() => createCountStore(), []);
+export const Field = definePart(
+  "Field",
+  ({ className, ...props }: FieldProps) => {
+    const store = useMemo(() => createCountStore(), []);
 
-  return (
-    <CountContext value={store}>
-      <BaseField.Root
-        className={cn("flex flex-col gap-2", className)}
-        {...props}
-      />
-    </CountContext>
-  );
-};
+    return (
+      <CountContext value={store}>
+        <BaseField.Root
+          className={cn("flex flex-col gap-2", className)}
+          {...props}
+        />
+      </CountContext>
+    );
+  }
+);
 
 export type FieldLabelProps = WithClassName<
   ComponentProps<typeof BaseField.Label>
 >;
 
-export const FieldLabel = ({ className, ...props }: FieldLabelProps) => (
-  <BaseField.Label
-    className={cn(
-      "data-disabled:text-muted-foreground text-base font-semibold",
-      className
-    )}
-    {...props}
-  />
+export const FieldLabel = definePart(
+  "FieldLabel",
+  ({ className, ...props }: FieldLabelProps) => (
+    <BaseField.Label
+      className={cn(
+        "data-disabled:text-muted-foreground text-base font-semibold",
+        className
+      )}
+      {...props}
+    />
+  )
 );
 
 export type FieldDescriptionProps = WithClassName<
   ComponentProps<typeof BaseField.Description>
 >;
 
-export const FieldDescription = ({
-  className,
-  ...props
-}: FieldDescriptionProps) => (
-  <BaseField.Description
-    className={cn("text-muted-foreground text-sm font-medium", className)}
-    {...props}
-  />
+export const FieldDescription = definePart(
+  "FieldDescription",
+  ({ className, ...props }: FieldDescriptionProps) => (
+    <BaseField.Description
+      className={cn("text-muted-foreground text-sm font-medium", className)}
+      {...props}
+    />
+  )
 );
 
 export type FieldErrorProps = WithClassName<
@@ -172,14 +179,17 @@ export type FieldErrorProps = WithClassName<
 >;
 
 /** Shows a validation message. It shakes in so the person notices it. */
-export const FieldError = ({ className, ...props }: FieldErrorProps) => (
-  <BaseField.Error
-    className={cn(
-      "animate-shake text-destructive-ink flex items-center gap-1.5 text-sm font-semibold motion-reduce:animate-none",
-      className
-    )}
-    {...props}
-  />
+export const FieldError = definePart(
+  "FieldError",
+  ({ className, ...props }: FieldErrorProps) => (
+    <BaseField.Error
+      className={cn(
+        "animate-shake text-destructive-ink flex items-center gap-1.5 text-sm font-semibold motion-reduce:animate-none",
+        className
+      )}
+      {...props}
+    />
+  )
 );
 
 export type InputProps = WithClassName<ComponentProps<typeof BaseInput>>;
@@ -188,32 +198,35 @@ export type InputProps = WithClassName<ComponentProps<typeof BaseInput>>;
  * A text input. It sits in a soft well, the opposite of a raised button, so people can tell
  * what to type in and what to press. The text is 16px, so iOS does not zoom in on focus.
  */
-export const Input = ({ className, onValueChange, ...props }: InputProps) => {
-  const report = useCountReport(
-    props.value,
-    props.defaultValue,
-    props.maxLength
-  );
+export const Input = definePart(
+  "Input",
+  ({ className, onValueChange, ...props }: InputProps) => {
+    const report = useCountReport(
+      props.value,
+      props.defaultValue,
+      props.maxLength
+    );
 
-  return (
-    <BaseInput
-      onValueChange={(value, details) => {
-        report(value);
-        onValueChange?.(value, details);
-      }}
-      className={cn(
-        "border-input bg-card text-foreground h-12 w-full min-w-0 rounded-lg border-2 px-4 text-base font-medium",
-        "transition-[border-color,box-shadow,background-color] duration-150",
-        "placeholder:text-muted-foreground placeholder:font-medium",
-        "focus:border-primary outline-none focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
-        "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
-        "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed",
-        className
-      )}
-      {...props}
-    />
-  );
-};
+    return (
+      <BaseInput
+        onValueChange={(value, details) => {
+          report(value);
+          onValueChange?.(value, details);
+        }}
+        className={cn(
+          "border-input bg-card text-foreground h-12 w-full min-w-0 rounded-lg border-2 px-4 text-base font-medium",
+          "transition-[border-color,box-shadow,background-color] duration-150",
+          "placeholder:text-muted-foreground placeholder:font-medium",
+          "focus:border-primary outline-none focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
+          "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
+          "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed",
+          className
+        )}
+        {...props}
+      />
+    );
+  }
+);
 
 export type TextareaProps = WithClassName<ComponentProps<"textarea">>;
 
@@ -221,43 +234,41 @@ export type TextareaProps = WithClassName<ComponentProps<"textarea">>;
  * A text box for longer answers, in the same soft well as `Input`. It grows with its text up to
  * a limit, in browsers that support `field-sizing`. Elsewhere, people can drag it taller.
  */
-export const Textarea = ({
-  className,
-  rows = 3,
-  onChange,
-  ...props
-}: TextareaProps) => {
-  const report = useCountReport(
-    props.value,
-    props.defaultValue,
-    props.maxLength
-  );
+export const Textarea = definePart(
+  "Textarea",
+  ({ className, rows = 3, onChange, ...props }: TextareaProps) => {
+    const report = useCountReport(
+      props.value,
+      props.defaultValue,
+      props.maxLength
+    );
 
-  return (
-    <BaseField.Control
-      render={
-        <textarea
-          rows={rows}
-          onChange={(event: ChangeEvent<HTMLTextAreaElement>) => {
-            report(event.currentTarget.value);
-            onChange?.(event);
-          }}
-          className={cn(
-            "border-input bg-card text-foreground block max-h-80 min-h-28 w-full min-w-0 resize-y rounded-lg border-2 px-4 py-3 text-base leading-snug font-medium",
-            "field-sizing-content supports-[field-sizing:content]:resize-none",
-            "transition-[border-color,box-shadow,background-color] duration-150",
-            "placeholder:text-muted-foreground placeholder:font-medium",
-            "focus:border-primary outline-none focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
-            "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
-            "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed",
-            className
-          )}
-          {...props}
-        />
-      }
-    />
-  );
-};
+    return (
+      <BaseField.Control
+        render={
+          <textarea
+            rows={rows}
+            onChange={(event: ChangeEvent<HTMLTextAreaElement>) => {
+              report(event.currentTarget.value);
+              onChange?.(event);
+            }}
+            className={cn(
+              "border-input bg-card text-foreground block max-h-80 min-h-28 w-full min-w-0 resize-y rounded-lg border-2 px-4 py-3 text-base leading-snug font-medium",
+              "field-sizing-content supports-[field-sizing:content]:resize-none",
+              "transition-[border-color,box-shadow,background-color] duration-150",
+              "placeholder:text-muted-foreground placeholder:font-medium",
+              "focus:border-primary outline-none focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
+              "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
+              "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:cursor-not-allowed",
+              className
+            )}
+            {...props}
+          />
+        }
+      />
+    );
+  }
+);
 
 export type FieldCountProps = useRender.ComponentProps<"div"> & {
   /**
@@ -309,84 +320,88 @@ const noCount = () => ({ length: 0, max: undefined });
  * color. Screen readers hear the limit with the input, and the count only near the limit, after
  * typing pauses. Put it in a `Field`, after the control.
  */
-export const FieldCount = ({
-  max: maxProp,
-  count: countProp,
-  warningAt: warningAtProp,
-  locale: localeProp,
-  className,
-  render,
-  ...props
-}: FieldCountProps) => {
-  const store = use(CountContext);
-  const { locale: providerLocale, messages } = useLocale();
-  const locale = localeProp ?? providerLocale;
-
-  const snapshot = useSyncExternalStore(
-    store?.subscribe ?? subscribeToNothing,
-    store?.get ?? noCount,
-    store?.get ?? noCount
-  );
-
-  const max = maxProp ?? snapshot.max;
-  const count = countProp ?? snapshot.length;
-  const format = useMemo(() => new Intl.NumberFormat(locale), [locale]);
-
-  const warningAt =
-    warningAtProp ??
-    (max === undefined
-      ? 0
-      : max - Math.min(warningRoom, Math.ceil(max * warningShare)));
-
-  let tone: "neutral" | "warning" | "destructive" = "neutral";
-  let message = "";
-
-  if (max !== undefined && count > max) {
-    tone = "destructive";
-    message = messages.fieldCount.over(count - max);
-  } else if (max !== undefined && count >= warningAt) {
-    tone = "warning";
-    message = messages.fieldCount.remaining(max - count);
-  }
-
-  const announced = useCountAnnouncement(message);
-
-  return useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        children: max !== undefined && (
-          <>
-            {/* The tone is the key, so the number bumps when it changes color. */}
-            <span
-              key={tone}
-              aria-hidden="true"
-              className={cn(
-                "inline-block",
-                tone !== "neutral" && "animate-bump motion-reduce:animate-none"
-              )}
-            >
-              {format.format(count)}/{format.format(max)}
-            </span>
-            <BaseField.Description className="sr-only">
-              {messages.fieldCount.limit(max)}
-            </BaseField.Description>
-            <span className="sr-only" aria-live="polite" aria-atomic="true">
-              {announced}
-            </span>
-          </>
-        ),
-        className: cn(
-          "text-muted-foreground -mt-1 self-end text-sm font-semibold tabular-nums transition-colors duration-150",
-          tone === "warning" && "text-warning-ink font-semibold",
-          tone === "destructive" && "text-destructive-ink font-semibold",
-          className
-        ),
-      },
-      props
-    ),
+export const FieldCount = definePart(
+  "FieldCount",
+  ({
+    max: maxProp,
+    count: countProp,
+    warningAt: warningAtProp,
+    locale: localeProp,
+    className,
     render,
-    // Sets `data-tone`, so apps can style each tone.
-    state: { tone },
-  });
-};
+    ...props
+  }: FieldCountProps) => {
+    const store = use(CountContext);
+    const { locale: providerLocale, messages } = useLocale();
+    const locale = localeProp ?? providerLocale;
+
+    const snapshot = useSyncExternalStore(
+      store?.subscribe ?? subscribeToNothing,
+      store?.get ?? noCount,
+      store?.get ?? noCount
+    );
+
+    const max = maxProp ?? snapshot.max;
+    const count = countProp ?? snapshot.length;
+    const format = useMemo(() => new Intl.NumberFormat(locale), [locale]);
+
+    const warningAt =
+      warningAtProp ??
+      (max === undefined
+        ? 0
+        : max - Math.min(warningRoom, Math.ceil(max * warningShare)));
+
+    let tone: "neutral" | "warning" | "destructive" = "neutral";
+    let message = "";
+
+    if (max !== undefined && count > max) {
+      tone = "destructive";
+      message = messages.fieldCount.over(count - max);
+    } else if (max !== undefined && count >= warningAt) {
+      tone = "warning";
+      message = messages.fieldCount.remaining(max - count);
+    }
+
+    const announced = useCountAnnouncement(message);
+
+    return useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          children: max !== undefined && (
+            <>
+              {/* The tone is the key, so the number bumps when it changes color. */}
+              <span
+                key={tone}
+                aria-hidden="true"
+                className={cn(
+                  "inline-block",
+                  tone !== "neutral" &&
+                    "animate-bump motion-reduce:animate-none"
+                )}
+              >
+                {format.format(count)}/{format.format(max)}
+              </span>
+              <BaseField.Description className="sr-only">
+                {messages.fieldCount.limit(max)}
+              </BaseField.Description>
+              <span className="sr-only" aria-live="polite" aria-atomic="true">
+                {announced}
+              </span>
+            </>
+          ),
+          className: cn(
+            "text-muted-foreground -mt-1 self-end text-sm font-semibold tabular-nums transition-colors duration-150",
+            tone === "warning" && "text-warning-ink font-semibold",
+            tone === "destructive" && "text-destructive-ink font-semibold",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+      // Sets `data-tone`, so apps can style each tone.
+      state: { tone },
+    });
+  }
+);

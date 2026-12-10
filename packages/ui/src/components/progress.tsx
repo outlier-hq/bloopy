@@ -5,6 +5,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 
 /* Each fill has an outline in its ink color. A bright fill alone is too close to the track (WCAG 1.4.11). */
 const tones = {
@@ -33,62 +34,65 @@ export type ProgressProps = Omit<
 /**
  * A thick candy progress bar. The fill moves forward with an ink outline, so it shows on the track.
  */
-export const Progress = ({
-  className,
-  tone = "primary",
-  label,
-  showValue = false,
-  value,
-  min = 0,
-  max = 100,
-  ...props
-}: ProgressProps) => {
-  const { locale } = useLocale();
+export const Progress = definePart(
+  "Progress",
+  ({
+    className,
+    tone = "primary",
+    label,
+    showValue = false,
+    value,
+    min = 0,
+    max = 100,
+    ...props
+  }: ProgressProps) => {
+    const { locale } = useLocale();
 
-  // Without a value, the progress is unknown, and the bar shows full.
-  const filled =
-    value === null || max <= min
-      ? 1
-      : Math.min(Math.max((value - min) / (max - min), 0), 1);
+    // Without a value, the progress is unknown, and the bar shows full.
+    const filled =
+      value === null || max <= min
+        ? 1
+        : Math.min(Math.max((value - min) / (max - min), 0), 1);
 
-  return (
-    <BaseProgress.Root
-      className={cn("flex w-full flex-col gap-2", className)}
-      value={value}
-      min={min}
-      max={max}
-      locale={locale}
-      {...props}
-    >
-      {label === undefined && !showValue ? null : (
-        <div className="flex items-center justify-between gap-3 text-sm font-semibold">
-          {label === undefined ? (
-            <span />
-          ) : (
-            <BaseProgress.Label>{label}</BaseProgress.Label>
-          )}
-          {showValue ? (
-            <BaseProgress.Value className="text-muted-foreground tabular-nums" />
-          ) : null}
-        </div>
-      )}
-      <BaseProgress.Track className="bg-muted relative h-4 w-full overflow-hidden rounded-full rtl:-scale-x-100">
-        {/*
+    return (
+      <BaseProgress.Root
+        className={cn("flex w-full flex-col gap-2", className)}
+        value={value}
+        min={min}
+        max={max}
+        locale={locale}
+        {...props}
+      >
+        {label === undefined && !showValue ? null : (
+          <div className="flex items-center justify-between gap-3 text-sm font-semibold">
+            {label === undefined ? (
+              <span />
+            ) : (
+              <BaseProgress.Label>{label}</BaseProgress.Label>
+            )}
+            {showValue ? (
+              <BaseProgress.Value className="text-muted-foreground tabular-nums" />
+            ) : null}
+          </div>
+        )}
+        <BaseProgress.Track className="bg-muted relative h-4 w-full overflow-hidden rounded-full rtl:-scale-x-100">
+          {/*
         The fill is as wide as the track, plus 2rem hidden on the left. It slides in with
         `translate`, which the compositor animates without laying out the page. The hidden 2rem
         keeps a gap from opening on the left if a theme's curve overshoots. In a right-to-left layout the
         track is mirrored, so the fill grows from the right.
       */}
-        <div
-          aria-hidden="true"
-          className={cn(
-            "absolute inset-y-0 -left-8 w-[calc(100%+2rem)] rounded-full shadow-[inset_0_0_0_2px_var(--progress-ink)]",
-            "ease-spring-soft transition-[translate] duration-(--duration-fill)",
-            tones[tone]
-          )}
-          style={{ translate: `calc((100% - 2rem) * ${filled - 1}) 0` }}
-        />
-      </BaseProgress.Track>
-    </BaseProgress.Root>
-  );
-};
+          <div
+            aria-hidden="true"
+            className={cn(
+              "absolute inset-y-0 -left-8 w-[calc(100%+2rem)] rounded-full shadow-[inset_0_0_0_2px_var(--progress-ink)]",
+              "ease-spring-soft transition-[translate] duration-(--duration-fill)",
+              tones[tone]
+            )}
+            style={{ translate: `calc((100% - 2rem) * ${filled - 1}) 0` }}
+          />
+        </BaseProgress.Track>
+      </BaseProgress.Root>
+    );
+  }
+);

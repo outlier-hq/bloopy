@@ -10,8 +10,8 @@ export const Demo = () => {
 
   return (
     <Field className="w-full max-w-sm">
-      <FieldLabel nativeLabel={false} render={<div />}>
-        Exam day
+      <FieldLabel asChild nativeLabel={false}>
+        <div>Exam day</div>
       </FieldLabel>
       <DatePicker
         sheet

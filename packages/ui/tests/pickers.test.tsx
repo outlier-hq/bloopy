@@ -47,8 +47,8 @@ const user = () => userEvent.setup({ applyAccept: false });
 
 const Upload = (props: FileUploadProps) => (
   <Field>
-    <FieldLabel nativeLabel={false} render={<div />}>
-      Profile photo
+    <FieldLabel asChild nativeLabel={false}>
+      <div>Profile photo</div>
     </FieldLabel>
     <FileUpload {...props}>
       <FileUploadDropzone data-testid="zone">

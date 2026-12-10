@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vite-plus/test";
 
 import {
   Field,
@@ -11,29 +11,30 @@ import {
 } from "../src/index.ts";
 
 describe(OtpField, () => {
+  beforeAll(() => {
+    // input-otp looks for a password manager badge at a point. jsdom has no layout.
+    document.elementFromPoint = () => null;
+  });
+
   afterEach(() => {
     cleanup();
   });
 
-  it("renders one named slot for each character, and the first asks for a one-time code", () => {
-    render(
+  it("is one text box named by the field label, with a slot for each character", () => {
+    const { container } = render(
       <Field>
         <FieldLabel>Sign-in code</FieldLabel>
         <OtpField length={6} />
       </Field>
     );
 
-    const slots = screen.getAllByRole("textbox");
+    const input = screen.getByRole("textbox", { name: "Sign-in code" });
 
-    expect(slots).toHaveLength(6);
-    expect(screen.getByRole("textbox", { name: "Sign-in code" })).toBe(
-      slots[0]
-    );
-    expect(screen.getByRole("textbox", { name: "Character 2 of 6" })).toBe(
-      slots[1]
-    );
-    expect(slots[0]?.getAttribute("autocomplete")).toBe("one-time-code");
-    expect(slots[0]?.getAttribute("inputmode")).toBe("numeric");
+    expect(screen.getAllByRole("textbox")).toHaveLength(1);
+    expect(input.getAttribute("maxlength")).toBe("6");
+    expect(input.getAttribute("autocomplete")).toBe("one-time-code");
+    expect(input.getAttribute("inputmode")).toBe("numeric");
+    expect(container.querySelectorAll("[aria-hidden='true']")).toHaveLength(6);
   });
 
   it("moves to the next slot as people type and reports the full code", async () => {
@@ -56,9 +57,10 @@ describe(OtpField, () => {
     await userEvent.keyboard("1234");
 
     expect(onValueComplete).toHaveBeenCalledWith("1234");
-    expect(document.activeElement).toBe(
-      screen.getByRole("textbox", { name: "Character 4 of 4" })
-    );
+    expect(
+      screen.getByRole<HTMLInputElement>("textbox", { name: "Sign-in code" })
+        .value
+    ).toBe("1234");
   });
 
   it("fills every slot from a paste", async () => {
@@ -82,14 +84,12 @@ describe(OtpField, () => {
 
     expect(onValueChange).toHaveBeenLastCalledWith("482913");
     expect(
-      screen
-        .getAllByRole<HTMLInputElement>("textbox")
-        .map((slot) => slot.value)
-        .join("")
+      screen.getByRole<HTMLInputElement>("textbox", { name: "Sign-in code" })
+        .value
     ).toBe("482913");
   });
 
-  it("marks every slot invalid when its field is invalid", () => {
+  it("marks the text box invalid when its field is invalid", () => {
     render(
       <Field invalid>
         <FieldLabel>Sign-in code</FieldLabel>
@@ -97,32 +97,33 @@ describe(OtpField, () => {
       </Field>
     );
 
-    for (const slot of screen.getAllByRole("textbox")) {
-      expect(slot.getAttribute("aria-invalid")).toBe("true");
-    }
+    expect(
+      screen
+        .getByRole("textbox", { name: "Sign-in code" })
+        .getAttribute("aria-invalid")
+    ).toBe("true");
   });
 
-  it("composes slots and a separator, and keeps a custom slot name", () => {
-    render(
+  it("composes slots and a separator, and shows each character in its slot", () => {
+    const { container } = render(
       <Field>
         <FieldLabel>Invite code</FieldLabel>
-        <OtpField length={4} validationType="alphanumeric">
-          <OtpFieldSlot />
-          <OtpFieldSlot aria-label="Zeichen 2 von 4" />
-          <OtpFieldSeparator />
-          <OtpFieldSlot />
-          <OtpFieldSlot />
+        <OtpField length={4} validationType="alphanumeric" defaultValue="ab12">
+          <OtpFieldSlot index={0} />
+          <OtpFieldSlot index={1} />
+          <OtpFieldSeparator data-testid="separator" />
+          <OtpFieldSlot index={2} />
+          <OtpFieldSlot index={3} />
         </OtpField>
       </Field>
     );
 
-    expect(screen.getByRole("separator")).toBeTruthy();
+    expect(screen.getByTestId("separator")).toBeTruthy();
     expect(
-      screen.getByRole("textbox", { name: "Zeichen 2 von 4" })
-    ).toBeTruthy();
-    expect(
-      screen.getByRole("textbox", { name: "Character 3 of 4" })
-    ).toBeTruthy();
+      [...container.querySelectorAll("[aria-hidden='true'][data-filled]")].map(
+        (slot) => slot.textContent
+      )
+    ).toStrictEqual(["a", "b", "1", "2"]);
   });
 
   it("ignores letters in a numeric code", () => {
@@ -133,12 +134,12 @@ describe(OtpField, () => {
       </Field>
     );
 
-    const first = screen.getByRole<HTMLInputElement>("textbox", {
+    const input = screen.getByRole<HTMLInputElement>("textbox", {
       name: "Sign-in code",
     });
 
-    fireEvent.change(first, { target: { value: "a" } });
+    fireEvent.change(input, { target: { value: "a" } });
 
-    expect(first.value).toBe("");
+    expect(input.value).toBe("");
   });
 });

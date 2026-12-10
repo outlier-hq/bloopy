@@ -11,8 +11,8 @@ import {
 
 export const Demo = () => (
   <Dialog>
-    <DialogTrigger render={<Button variant="destructive" />}>
-      Quit lesson
+    <DialogTrigger asChild>
+      <Button variant="destructive">Quit lesson</Button>
     </DialogTrigger>
     <DialogContent>
       <DialogTitle>Leave so soon?</DialogTitle>
@@ -20,9 +20,13 @@ export const Demo = () => (
         You will lose the XP from this lesson if you quit now.
       </DialogDescription>
       <DialogFooter>
-        <DialogClose render={<Button block />}>Keep going</DialogClose>
-        <DialogClose render={<Button block variant="ghost" />}>
-          Quit anyway
+        <DialogClose asChild>
+          <Button block>Keep going</Button>
+        </DialogClose>
+        <DialogClose asChild>
+          <Button block variant="ghost">
+            Quit anyway
+          </Button>
         </DialogClose>
       </DialogFooter>
     </DialogContent>

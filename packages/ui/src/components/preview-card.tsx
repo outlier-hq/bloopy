@@ -2,6 +2,7 @@ import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { definePart } from "../lib/part.tsx";
 import {
   PopoverTail,
   popoverArrowStyles,
@@ -24,17 +25,17 @@ export type PreviewCardTriggerProps = WithClassName<
  * The link that opens the preview card. It renders an `a` with a thick underline. Pass
  * `render={<Link to="..." />}` to use your router's link.
  */
-export const PreviewCardTrigger = ({
-  className,
-  ...props
-}: PreviewCardTriggerProps) => (
-  <BasePreviewCard.Trigger
-    className={cn(
-      "focus-ring text-primary-ink decoration-primary/40 hover:decoration-primary data-popup-open:decoration-primary rounded-sm font-semibold underline decoration-2 underline-offset-4 transition-[text-decoration-color] duration-(--duration-exit)",
-      className
-    )}
-    {...props}
-  />
+export const PreviewCardTrigger = definePart(
+  "PreviewCardTrigger",
+  ({ className, ...props }: PreviewCardTriggerProps) => (
+    <BasePreviewCard.Trigger
+      className={cn(
+        "focus-ring text-primary-ink decoration-primary/40 hover:decoration-primary data-popup-open:decoration-primary rounded-sm font-semibold underline decoration-2 underline-offset-4 transition-[text-decoration-color] duration-(--duration-exit)",
+        className
+      )}
+      {...props}
+    />
+  )
 );
 
 export type PreviewCardContentProps = WithClassName<
@@ -46,31 +47,34 @@ export type PreviewCardContentProps = WithClassName<
 };
 
 /** The card, with a tail. It looks and pops in like a `Popover`. */
-export const PreviewCardContent = ({
-  className,
-  children,
-  side = "bottom",
-  align = "center",
-  sideOffset = 12,
-  ...props
-}: PreviewCardContentProps) => (
-  <BasePreviewCard.Portal>
-    <BasePreviewCard.Positioner
-      side={side}
-      align={align}
-      sideOffset={sideOffset}
-      collisionPadding={12}
-      className="z-50"
-    >
-      <BasePreviewCard.Popup
-        className={cn(popoverPopupStyles, "w-72 gap-3", className)}
-        {...props}
+export const PreviewCardContent = definePart(
+  "PreviewCardContent",
+  ({
+    className,
+    children,
+    side = "bottom",
+    align = "center",
+    sideOffset = 12,
+    ...props
+  }: PreviewCardContentProps) => (
+    <BasePreviewCard.Portal>
+      <BasePreviewCard.Positioner
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        collisionPadding={12}
+        className="z-50"
       >
-        {children}
-        <BasePreviewCard.Arrow className={popoverArrowStyles}>
-          <PopoverTail />
-        </BasePreviewCard.Arrow>
-      </BasePreviewCard.Popup>
-    </BasePreviewCard.Positioner>
-  </BasePreviewCard.Portal>
+        <BasePreviewCard.Popup
+          className={cn(popoverPopupStyles, "w-72 gap-3", className)}
+          {...props}
+        >
+          {children}
+          <BasePreviewCard.Arrow className={popoverArrowStyles}>
+            <PopoverTail />
+          </BasePreviewCard.Arrow>
+        </BasePreviewCard.Popup>
+      </BasePreviewCard.Positioner>
+    </BasePreviewCard.Portal>
+  )
 );

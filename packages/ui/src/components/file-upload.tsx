@@ -20,6 +20,7 @@ import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 import type { Messages } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import { Button } from "./button.tsx";
 import type { ButtonProps } from "./button.tsx";
 import { FieldError } from "./field.tsx";
@@ -285,198 +286,202 @@ export type FileUploadProps = Omit<
  * checks the type, the size, and the count, and says why a file was not added. It does not upload:
  * your app sends the files and passes the progress to each `FileUploadItem`.
  */
-export const FileUpload = ({
-  accept,
-  multiple = false,
-  maxFiles: maxFilesProp,
-  maxSize,
-  name,
-  value,
-  defaultValue,
-  onValueChange,
-  onFileReject,
-  capture,
-  disabled = false,
-  cue = true,
-  getErrorMessage: getErrorMessageProp,
-  getAnnouncement: getAnnouncementProp,
-  getRemoveLabel: getRemoveLabelProp,
-  className,
-  children,
-  render,
-  ...props
-}: FileUploadProps) => {
-  const { play } = useFeedback();
-  const { locale, messages } = useLocale();
-  const words = messages.fileUpload;
+export const FileUpload = definePart(
+  "FileUpload",
+  ({
+    accept,
+    multiple = false,
+    maxFiles: maxFilesProp,
+    maxSize,
+    name,
+    value,
+    defaultValue,
+    onValueChange,
+    onFileReject,
+    capture,
+    disabled = false,
+    cue = true,
+    getErrorMessage: getErrorMessageProp,
+    getAnnouncement: getAnnouncementProp,
+    getRemoveLabel: getRemoveLabelProp,
+    className,
+    children,
+    render,
+    ...props
+  }: FileUploadProps) => {
+    const { play } = useFeedback();
+    const { locale, messages } = useLocale();
+    const words = messages.fileUpload;
 
-  const getErrorMessage = useCallback(
-    (rejected: FileUploadRejection[], limits: FileUploadLimits) =>
-      getErrorMessageProp?.(rejected, limits) ??
-      defaultErrorMessage(rejected, limits, words, locale),
-    [getErrorMessageProp, words, locale]
-  );
+    const getErrorMessage = useCallback(
+      (rejected: FileUploadRejection[], limits: FileUploadLimits) =>
+        getErrorMessageProp?.(rejected, limits) ??
+        defaultErrorMessage(rejected, limits, words, locale),
+      [getErrorMessageProp, words, locale]
+    );
 
-  const getAnnouncement = useCallback(
-    (change: FileUploadChange) =>
-      getAnnouncementProp?.(change) ?? defaultAnnouncement(change, words),
-    [getAnnouncementProp, words]
-  );
+    const getAnnouncement = useCallback(
+      (change: FileUploadChange) =>
+        getAnnouncementProp?.(change) ?? defaultAnnouncement(change, words),
+      [getAnnouncementProp, words]
+    );
 
-  const getRemoveLabel = useCallback(
-    (file: File) => getRemoveLabelProp?.(file) ?? words.remove(file.name),
-    [getRemoveLabelProp, words]
-  );
+    const getRemoveLabel = useCallback(
+      (file: File) => getRemoveLabelProp?.(file) ?? words.remove(file.name),
+      [getRemoveLabelProp, words]
+    );
 
-  const inputRef = useRef<HTMLInputElement>(null);
-  const triggerRef = useRef<HTMLElement>(null);
-  const [own, setOwn] = useState<File[]>(defaultValue ?? []);
-  const [rejections, setRejections] = useState<FileUploadRejection[]>([]);
-  const [errorCount, setErrorCount] = useState(0);
-  const [announcement, setAnnouncement] = useState("");
-  const files = value ?? own;
-  const maxFiles = multiple ? (maxFilesProp ?? Number.POSITIVE_INFINITY) : 1;
+    const inputRef = useRef<HTMLInputElement>(null);
+    const triggerRef = useRef<HTMLElement>(null);
+    const [own, setOwn] = useState<File[]>(defaultValue ?? []);
+    const [rejections, setRejections] = useState<FileUploadRejection[]>([]);
+    const [errorCount, setErrorCount] = useState(0);
+    const [announcement, setAnnouncement] = useState("");
+    const files = value ?? own;
+    const maxFiles = multiple ? (maxFilesProp ?? Number.POSITIVE_INFINITY) : 1;
 
-  // The native input holds the same files, so a native form submits them.
-  useLayoutEffect(() => {
-    const input = inputRef.current;
+    // The native input holds the same files, so a native form submits them.
+    useLayoutEffect(() => {
+      const input = inputRef.current;
 
-    if (input === null) {
-      return;
-    }
+      if (input === null) {
+        return;
+      }
 
-    if (typeof DataTransfer === "undefined") {
-      // Without DataTransfer the input cannot hold the list. Clear it, so people can pick the
-      // same file again after they remove it.
-      input.value = "";
+      if (typeof DataTransfer === "undefined") {
+        // Without DataTransfer the input cannot hold the list. Clear it, so people can pick the
+        // same file again after they remove it.
+        input.value = "";
 
-      return;
-    }
+        return;
+      }
 
-    const transfer = new DataTransfer();
+      const transfer = new DataTransfer();
 
-    for (const file of files) {
-      transfer.items.add(file);
-    }
+      for (const file of files) {
+        transfer.items.add(file);
+      }
 
-    input.files = transfer.files;
-  }, [files]);
+      input.files = transfer.files;
+    }, [files]);
 
-  const context = useMemo<FileUploadContextValue>(() => {
-    const limits: FileUploadLimits = { accept, maxFiles, maxSize };
+    const context = useMemo<FileUploadContextValue>(() => {
+      const limits: FileUploadLimits = { accept, maxFiles, maxSize };
 
-    const setFiles = (next: File[]) => {
-      setOwn(next);
-      onValueChange?.(next);
-    };
+      const setFiles = (next: File[]) => {
+        setOwn(next);
+        onValueChange?.(next);
+      };
 
-    return {
-      add: (picked) => {
-        if (disabled || picked.length === 0) {
-          return;
-        }
-
-        const { added, kept, rejected } = sortPick(picked, {
-          accept,
-          files,
-          maxFiles,
-          maxSize,
-          multiple,
-        });
-
-        setRejections(rejected);
-
-        if (added.length > 0) {
-          setFiles([...kept, ...added]);
-        }
-
-        if (rejected.length > 0) {
-          setErrorCount((count) => count + 1);
-          onFileReject?.(rejected);
-          setAnnouncement(getErrorMessage(rejected, limits));
-
-          if (cue) {
-            play("error");
+      return {
+        add: (picked) => {
+          if (disabled || picked.length === 0) {
+            return;
           }
-        } else if (added.length > 0) {
-          setAnnouncement(getAnnouncement({ files: added, type: "add" }));
 
-          if (cue) {
-            play("pop");
+          const { added, kept, rejected } = sortPick(picked, {
+            accept,
+            files,
+            maxFiles,
+            maxSize,
+            multiple,
+          });
+
+          setRejections(rejected);
+
+          if (added.length > 0) {
+            setFiles([...kept, ...added]);
           }
-        }
-      },
+
+          if (rejected.length > 0) {
+            setErrorCount((count) => count + 1);
+            onFileReject?.(rejected);
+            setAnnouncement(getErrorMessage(rejected, limits));
+
+            if (cue) {
+              play("error");
+            }
+          } else if (added.length > 0) {
+            setAnnouncement(getAnnouncement({ files: added, type: "add" }));
+
+            if (cue) {
+              play("pop");
+            }
+          }
+        },
+        disabled,
+        error:
+          rejections.length > 0 ? getErrorMessage(rejections, limits) : null,
+        errorCount,
+        files,
+        getRemoveLabel,
+        names: files.map((file) => file.name).join(", "),
+        open: () => {
+          if (!disabled) {
+            inputRef.current?.click();
+          }
+        },
+        remove: (file) => {
+          setRejections([]);
+          setFiles(files.filter((existing) => existing !== file));
+          setAnnouncement(getAnnouncement({ file, type: "remove" }));
+        },
+        triggerRef,
+      };
+    }, [
+      accept,
+      cue,
       disabled,
-      error: rejections.length > 0 ? getErrorMessage(rejections, limits) : null,
       errorCount,
       files,
+      getAnnouncement,
+      getErrorMessage,
       getRemoveLabel,
-      names: files.map((file) => file.name).join(", "),
-      open: () => {
-        if (!disabled) {
-          inputRef.current?.click();
-        }
-      },
-      remove: (file) => {
-        setRejections([]);
-        setFiles(files.filter((existing) => existing !== file));
-        setAnnouncement(getAnnouncement({ file, type: "remove" }));
-      },
-      triggerRef,
-    };
-  }, [
-    accept,
-    cue,
-    disabled,
-    errorCount,
-    files,
-    getAnnouncement,
-    getErrorMessage,
-    getRemoveLabel,
-    maxFiles,
-    maxSize,
-    multiple,
-    onFileReject,
-    onValueChange,
-    play,
-    rejections,
-  ]);
+      maxFiles,
+      maxSize,
+      multiple,
+      onFileReject,
+      onValueChange,
+      play,
+      rejections,
+    ]);
 
-  const element = useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        children: (
-          <>
-            <input
-              ref={inputRef}
-              type="file"
-              hidden
-              name={name}
-              accept={accept}
-              multiple={multiple}
-              capture={capture}
-              disabled={disabled}
-              onChange={(event) => {
-                context.add([...(event.currentTarget.files ?? [])]);
-              }}
-            />
-            {children}
-            <span aria-live="polite" className="sr-only">
-              {announcement}
-            </span>
-          </>
-        ),
-        className: cn("flex w-full flex-col gap-3", className),
-      },
-      props
-    ),
-    render,
-    state: { disabled },
-  });
+    const element = useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          children: (
+            <>
+              <input
+                ref={inputRef}
+                type="file"
+                hidden
+                name={name}
+                accept={accept}
+                multiple={multiple}
+                capture={capture}
+                disabled={disabled}
+                onChange={(event) => {
+                  context.add([...(event.currentTarget.files ?? [])]);
+                }}
+              />
+              {children}
+              <span aria-live="polite" className="sr-only">
+                {announcement}
+              </span>
+            </>
+          ),
+          className: cn("flex w-full flex-col gap-3", className),
+        },
+        props
+      ),
+      render,
+      state: { disabled },
+    });
 
-  return <FileUploadContext value={context}>{element}</FileUploadContext>;
-};
+    return <FileUploadContext value={context}>{element}</FileUploadContext>;
+  }
+);
 
 /* Whether a drag carries files, and not text or a link from the page. */
 const hasFiles = (event: DragEvent) =>
@@ -489,112 +494,115 @@ export type FileUploadDropzoneProps = useRender.ComponentProps<"div">;
  * words. A click anywhere in it opens the file dialog too, so on a phone the whole area is one big
  * target. It lights up while files are dragged over it.
  */
-export const FileUploadDropzone = ({
-  className,
-  onClick,
-  onDragEnter,
-  onDragOver,
-  onDragLeave,
-  onDrop,
-  render,
-  ...props
-}: FileUploadDropzoneProps) => {
-  const { add, disabled, error, open } =
-    useFileUploadContext("FileUploadDropzone");
-
-  const [dragging, setDragging] = useState(false);
-  // Entering a child fires dragleave on the parent, so count the depth instead.
-  const depth = useRef(0);
-
-  const handleClick = (event: MouseEvent<HTMLDivElement>) => {
-    onClick?.(event);
-
-    // The trigger and any other control inside open or act on their own.
-    const { target } = event;
-
-    if (
-      !event.defaultPrevented &&
-      target instanceof Element &&
-      target.closest("button, a, input, label, select, textarea") === null
-    ) {
-      open();
-    }
-  };
-
-  const handleDragEnter = (event: DragEvent<HTMLDivElement>) => {
-    onDragEnter?.(event);
-
-    if (!hasFiles(event) || disabled) {
-      return;
-    }
-
-    event.preventDefault();
-    depth.current += 1;
-    setDragging(true);
-  };
-
-  const handleDragLeave = (event: DragEvent<HTMLDivElement>) => {
-    onDragLeave?.(event);
-
-    if (!hasFiles(event)) {
-      return;
-    }
-
-    depth.current = Math.max(depth.current - 1, 0);
-
-    if (depth.current === 0) {
-      setDragging(false);
-    }
-  };
-
-  const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
-    onDragOver?.(event);
-
-    if (!hasFiles(event)) {
-      return;
-    }
-
-    event.preventDefault();
-    event.dataTransfer.dropEffect = disabled ? "none" : "copy";
-  };
-
-  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
-    onDrop?.(event);
-
-    if (!hasFiles(event)) {
-      return;
-    }
-
-    event.preventDefault();
-    depth.current = 0;
-    setDragging(false);
-    add([...event.dataTransfer.files]);
-  };
-
-  return useRender({
-    defaultTagName: "div",
-    // A plain object, not `mergeProps`: each handler below calls the one from `props` itself.
-    props: {
-      ...props,
-      className: cn(
-        "border-input bg-card text-card-foreground relative flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-[3px] border-dashed px-5 py-6 text-center",
-        "ease-spring transition-[scale,border-color,background-color] duration-(--duration-release)",
-        "hover:border-[color-mix(in_oklch,var(--input),var(--primary)_45%)]",
-        "data-dragging:border-primary data-dragging:bg-primary-soft motion-safe:data-dragging:scale-[1.02]",
-        "data-invalid:border-destructive",
-        "data-disabled:bg-muted data-disabled:hover:border-input data-disabled:cursor-not-allowed data-disabled:opacity-60",
-        className
-      ),
-      onClick: handleClick,
-      onDragEnter: handleDragEnter,
-      onDragLeave: handleDragLeave,
-      onDragOver: handleDragOver,
-      onDrop: handleDrop,
-    },
+export const FileUploadDropzone = definePart(
+  "FileUploadDropzone",
+  ({
+    className,
+    onClick,
+    onDragEnter,
+    onDragOver,
+    onDragLeave,
+    onDrop,
     render,
-    state: { disabled, dragging, invalid: error !== null },
-  });
-};
+    ...props
+  }: FileUploadDropzoneProps) => {
+    const { add, disabled, error, open } =
+      useFileUploadContext("FileUploadDropzone");
+
+    const [dragging, setDragging] = useState(false);
+    // Entering a child fires dragleave on the parent, so count the depth instead.
+    const depth = useRef(0);
+
+    const handleClick = (event: MouseEvent<HTMLDivElement>) => {
+      onClick?.(event);
+
+      // The trigger and any other control inside open or act on their own.
+      const { target } = event;
+
+      if (
+        !event.defaultPrevented &&
+        target instanceof Element &&
+        target.closest("button, a, input, label, select, textarea") === null
+      ) {
+        open();
+      }
+    };
+
+    const handleDragEnter = (event: DragEvent<HTMLDivElement>) => {
+      onDragEnter?.(event);
+
+      if (!hasFiles(event) || disabled) {
+        return;
+      }
+
+      event.preventDefault();
+      depth.current += 1;
+      setDragging(true);
+    };
+
+    const handleDragLeave = (event: DragEvent<HTMLDivElement>) => {
+      onDragLeave?.(event);
+
+      if (!hasFiles(event)) {
+        return;
+      }
+
+      depth.current = Math.max(depth.current - 1, 0);
+
+      if (depth.current === 0) {
+        setDragging(false);
+      }
+    };
+
+    const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
+      onDragOver?.(event);
+
+      if (!hasFiles(event)) {
+        return;
+      }
+
+      event.preventDefault();
+      event.dataTransfer.dropEffect = disabled ? "none" : "copy";
+    };
+
+    const handleDrop = (event: DragEvent<HTMLDivElement>) => {
+      onDrop?.(event);
+
+      if (!hasFiles(event)) {
+        return;
+      }
+
+      event.preventDefault();
+      depth.current = 0;
+      setDragging(false);
+      add([...event.dataTransfer.files]);
+    };
+
+    return useRender({
+      defaultTagName: "div",
+      // A plain object, not `mergeProps`: each handler below calls the one from `props` itself.
+      props: {
+        ...props,
+        className: cn(
+          "border-input bg-card text-card-foreground relative flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-[3px] border-dashed px-5 py-6 text-center",
+          "ease-spring transition-[scale,border-color,background-color] duration-(--duration-release)",
+          "hover:border-[color-mix(in_oklch,var(--input),var(--primary)_45%)]",
+          "data-dragging:border-primary data-dragging:bg-primary-soft motion-safe:data-dragging:scale-[1.02]",
+          "data-invalid:border-destructive",
+          "data-disabled:bg-muted data-disabled:hover:border-input data-disabled:cursor-not-allowed data-disabled:opacity-60",
+          className
+        ),
+        onClick: handleClick,
+        onDragEnter: handleDragEnter,
+        onDragLeave: handleDragLeave,
+        onDragOver: handleDragOver,
+        onDrop: handleDrop,
+      },
+      render,
+      state: { disabled, dragging, invalid: error !== null },
+    });
+  }
+);
 
 export type FileUploadTriggerProps = Omit<ButtonProps, "value" | "type">;
 
@@ -603,51 +611,54 @@ export type FileUploadTriggerProps = Omit<ButtonProps, "value" | "type">;
  * control of its `Field`: a `FieldLabel` names it, and `FieldDescription` and `FieldError` describe
  * it. Screen readers hear the label and the button text, such as "Profile photo, Choose a photo".
  */
-export const FileUploadTrigger = ({
-  variant = "soft",
-  children,
-  onClick,
-  ...props
-}: FileUploadTriggerProps) => {
-  const { disabled, names, open, triggerRef } =
-    useFileUploadContext("FileUploadTrigger");
+export const FileUploadTrigger = definePart(
+  "FileUploadTrigger",
+  ({
+    variant = "soft",
+    children,
+    onClick,
+    ...props
+  }: FileUploadTriggerProps) => {
+    const { disabled, names, open, triggerRef } =
+      useFileUploadContext("FileUploadTrigger");
 
-  const textId = useId();
+    const textId = useId();
 
-  return (
-    <BaseField.Control
-      ref={triggerRef}
-      value={names}
-      disabled={disabled || props.disabled === true}
-      render={(controlProps) => {
-        const labelledBy = controlProps["aria-labelledby"];
+    return (
+      <BaseField.Control
+        ref={triggerRef}
+        value={names}
+        disabled={disabled || props.disabled === true}
+        render={(controlProps) => {
+          const labelledBy = controlProps["aria-labelledby"];
 
-        return (
-          <Button
-            {...controlProps}
-            {...props}
-            variant={variant}
-            type="button"
-            aria-labelledby={
-              labelledBy === undefined ? undefined : `${labelledBy} ${textId}`
-            }
-            onClick={(event) => {
-              onClick?.(event);
-
-              if (!event.defaultPrevented) {
-                open();
+          return (
+            <Button
+              {...controlProps}
+              {...props}
+              variant={variant}
+              type="button"
+              aria-labelledby={
+                labelledBy === undefined ? undefined : `${labelledBy} ${textId}`
               }
-            }}
-          >
-            <span id={textId} className="contents">
-              {children}
-            </span>
-          </Button>
-        );
-      }}
-    />
-  );
-};
+              onClick={(event) => {
+                onClick?.(event);
+
+                if (!event.defaultPrevented) {
+                  open();
+                }
+              }}
+            >
+              <span id={textId} className="contents">
+                {children}
+              </span>
+            </Button>
+          );
+        }}
+      />
+    );
+  }
+);
 
 export type FileUploadErrorProps = Omit<FieldErrorProps, "match">;
 
@@ -656,23 +667,23 @@ export type FileUploadErrorProps = Omit<FieldErrorProps, "match">;
  * here." It is a `FieldError`, so it describes the trigger. Leave out `children` to show the
  * message from `getErrorMessage`.
  */
-export const FileUploadError = ({
-  children,
-  ...props
-}: FileUploadErrorProps) => {
-  const { error, errorCount } = useFileUploadContext("FileUploadError");
+export const FileUploadError = definePart(
+  "FileUploadError",
+  ({ children, ...props }: FileUploadErrorProps) => {
+    const { error, errorCount } = useFileUploadContext("FileUploadError");
 
-  return (
-    <FieldError
-      // A new key makes the message shake again for each pick that fails.
-      key={errorCount}
-      match={error !== null}
-      {...props}
-    >
-      {children ?? error}
-    </FieldError>
-  );
-};
+    return (
+      <FieldError
+        // A new key makes the message shake again for each pick that fails.
+        key={errorCount}
+        match={error !== null}
+        {...props}
+      >
+        {children ?? error}
+      </FieldError>
+    );
+  }
+);
 
 export type FileUploadListProps = Omit<
   useRender.ComponentProps<"ul">,
@@ -689,30 +700,33 @@ export type FileUploadListProps = Omit<
 const defaultRenderItem = (file: File) => <FileUploadItem file={file} />;
 
 /** The files that people added, one `FileUploadItem` each. It shows nothing when there are none. */
-export const FileUploadList = ({
-  className,
-  renderItem = defaultRenderItem,
-  render,
-  ...props
-}: FileUploadListProps) => {
-  const { files } = useFileUploadContext("FileUploadList");
-
-  return useRender({
-    defaultTagName: "ul",
-    // Renders nothing until a file is added.
-    enabled: files.length > 0,
-    props: mergeProps<"ul">(
-      {
-        children: files.map((file, index) => (
-          <Fragment key={keyOf(file)}>{renderItem(file, index)}</Fragment>
-        )),
-        className: cn("flex w-full flex-col gap-2", className),
-      },
-      props
-    ),
+export const FileUploadList = definePart(
+  "FileUploadList",
+  ({
+    className,
+    renderItem = defaultRenderItem,
     render,
-  });
-};
+    ...props
+  }: FileUploadListProps) => {
+    const { files } = useFileUploadContext("FileUploadList");
+
+    return useRender({
+      defaultTagName: "ul",
+      // Renders nothing until a file is added.
+      enabled: files.length > 0,
+      props: mergeProps<"ul">(
+        {
+          children: files.map((file, index) => (
+            <Fragment key={keyOf(file)}>{renderItem(file, index)}</Fragment>
+          )),
+          className: cn("flex w-full flex-col gap-2", className),
+        },
+        props
+      ),
+      render,
+    });
+  }
+);
 
 /*
  * Shows a local copy of an image file in an `img`, before it is uploaded. The URL lives as long as
@@ -795,126 +809,133 @@ const splitExtension = (name: string): [string, string] => {
  * One file in a `FileUploadList`: a thumbnail, the name, the size, an optional progress bar, and a
  * remove button. Removing a file moves focus to the next remove button, or to the trigger.
  */
-export const FileUploadItem = ({
-  file,
-  progress,
-  preview = true,
-  error,
-  removable = true,
-  className,
-  children,
-  render,
-  ...props
-}: FileUploadItemProps) => {
-  const { disabled, getRemoveLabel, remove, triggerRef } =
-    useFileUploadContext("FileUploadItem");
+export const FileUploadItem = definePart(
+  "FileUploadItem",
+  ({
+    file,
+    progress,
+    preview = true,
+    error,
+    removable = true,
+    className,
+    children,
+    render,
+    ...props
+  }: FileUploadItemProps) => {
+    const { disabled, getRemoveLabel, remove, triggerRef } =
+      useFileUploadContext("FileUploadItem");
 
-  const { locale } = useLocale();
+    const { locale } = useLocale();
 
-  const imageRef = useImagePreview(file);
-  const [stem, extension] = splitExtension(file.name);
-  const hasError = error !== undefined && error !== null && error !== false;
+    const imageRef = useImagePreview(file);
+    const [stem, extension] = splitExtension(file.name);
+    const hasError = error !== undefined && error !== null && error !== false;
 
-  return useRender({
-    defaultTagName: "li",
-    props: mergeProps<"li">(
-      {
-        children: (
-          <>
-            <span className="bg-muted text-muted-foreground flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg">
-              {preview && canPreview(file) ? (
-                <img ref={imageRef} alt="" className="size-full object-cover" />
-              ) : (
-                <FileIcon />
-              )}
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col gap-1">
-              {/*
-               * A file name is the person's own text, so it keeps its own direction. A long name
-               * cuts off before its extension, so people still see the type of file, and shows in
-               * full on hover. Screen readers read the whole name once, from the hidden copy.
-               */}
-              <span
-                dir="auto"
-                title={file.name}
-                className="flex min-w-0 text-start text-base font-semibold"
-              >
-                {extension === "" ? (
-                  <span className="truncate">{file.name}</span>
+    return useRender({
+      defaultTagName: "li",
+      props: mergeProps<"li">(
+        {
+          children: (
+            <>
+              <span className="bg-muted text-muted-foreground flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg">
+                {preview && canPreview(file) ? (
+                  <img
+                    ref={imageRef}
+                    alt=""
+                    className="size-full object-cover"
+                  />
                 ) : (
-                  <>
-                    <span aria-hidden="true" className="truncate">
-                      {stem}
-                    </span>
-                    <span aria-hidden="true" className="shrink-0">
-                      {extension}
-                    </span>
-                    <span className="sr-only">{file.name}</span>
-                  </>
+                  <FileIcon />
                 )}
               </span>
-              {hasError ? (
-                <span className="text-destructive-ink text-sm font-semibold">
-                  {error}
-                </span>
-              ) : (
-                <span className="text-muted-foreground text-sm font-medium tabular-nums">
-                  {formatFileSize(file.size, locale)}
-                </span>
-              )}
-              {progress === undefined || hasError ? null : (
-                <Progress
-                  value={progress}
-                  aria-label={file.name}
-                  tone={progress >= 100 ? "success" : "primary"}
-                />
-              )}
-            </span>
-            {children}
-            {removable ? (
-              <button
-                type="button"
-                data-file-upload-remove=""
-                aria-label={getRemoveLabel(file)}
-                disabled={disabled}
-                className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-60"
-                onClick={(event) => {
-                  // Move focus before the item goes, so it does not fall to the page.
-                  const item = event.currentTarget.closest("li");
-
-                  const next =
-                    removeButtonOf(item?.nextElementSibling) ??
-                    removeButtonOf(item?.previousElementSibling) ??
-                    triggerRef.current;
-
-                  next?.focus();
-                  remove(file);
-                }}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={3.5}
-                  strokeLinecap="round"
-                  className="size-5"
-                  aria-hidden="true"
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                {/*
+                 * A file name is the person's own text, so it keeps its own direction. A long name
+                 * cuts off before its extension, so people still see the type of file, and shows in
+                 * full on hover. Screen readers read the whole name once, from the hidden copy.
+                 */}
+                <span
+                  dir="auto"
+                  title={file.name}
+                  className="flex min-w-0 text-start text-base font-semibold"
                 >
-                  <path d="M6 6l12 12M18 6 6 18" />
-                </svg>
-              </button>
-            ) : null}
-          </>
-        ),
-        className: cn(
-          "chunky-static bg-card text-card-foreground flex min-h-16 w-full items-center gap-3 rounded-xl border-2 border-transparent p-2 pe-3",
-          "data-invalid:border-destructive data-invalid:bg-destructive-soft",
-          className
-        ),
-      },
-      props
-    ),
-    render,
-    state: { invalid: hasError },
-  });
-};
+                  {extension === "" ? (
+                    <span className="truncate">{file.name}</span>
+                  ) : (
+                    <>
+                      <span aria-hidden="true" className="truncate">
+                        {stem}
+                      </span>
+                      <span aria-hidden="true" className="shrink-0">
+                        {extension}
+                      </span>
+                      <span className="sr-only">{file.name}</span>
+                    </>
+                  )}
+                </span>
+                {hasError ? (
+                  <span className="text-destructive-ink text-sm font-semibold">
+                    {error}
+                  </span>
+                ) : (
+                  <span className="text-muted-foreground text-sm font-medium tabular-nums">
+                    {formatFileSize(file.size, locale)}
+                  </span>
+                )}
+                {progress === undefined || hasError ? null : (
+                  <Progress
+                    value={progress}
+                    aria-label={file.name}
+                    tone={progress >= 100 ? "success" : "primary"}
+                  />
+                )}
+              </span>
+              {children}
+              {removable ? (
+                <button
+                  type="button"
+                  data-file-upload-remove=""
+                  aria-label={getRemoveLabel(file)}
+                  disabled={disabled}
+                  className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-60"
+                  onClick={(event) => {
+                    // Move focus before the item goes, so it does not fall to the page.
+                    const item = event.currentTarget.closest("li");
+
+                    const next =
+                      removeButtonOf(item?.nextElementSibling) ??
+                      removeButtonOf(item?.previousElementSibling) ??
+                      triggerRef.current;
+
+                    next?.focus();
+                    remove(file);
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={3.5}
+                    strokeLinecap="round"
+                    className="size-5"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 6l12 12M18 6 6 18" />
+                  </svg>
+                </button>
+              ) : null}
+            </>
+          ),
+          className: cn(
+            "chunky-static bg-card text-card-foreground flex min-h-16 w-full items-center gap-3 rounded-xl border-2 border-transparent p-2 pe-3",
+            "data-invalid:border-destructive data-invalid:bg-destructive-soft",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+      state: { invalid: hasError },
+    });
+  }
+);

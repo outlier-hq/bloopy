@@ -107,8 +107,9 @@ export const App = () => (
       <Code>BloopyProvider</Code> from a server component, such as a page or a
       layout in the App Router. Style helpers such as <Code>buttonStyles</Code>{" "}
       live in client files, so call them only from client components. In a
-      server component, use the <Code>render</Code> prop instead:{" "}
-      <Code>{'<Button render={<Link href="/learn" />}>'}</Code>.
+      server component, use <Code>asChild</Code> instead:{" "}
+      <Code>{'<Button asChild><Link href="/learn">Learn</Link></Button>'}</Code>
+      .
     </P>
 
     <H2>Fonts</H2>
@@ -895,8 +896,8 @@ export const SignUp = () => {
           </Field>
         )}
       />
-      <Button type="submit" block loading={formState.isSubmitting}>
-        Create account
+      <Button type="submit" block disabled={formState.isSubmitting}>
+        {formState.isSubmitting ? "Creating account…" : "Create account"}
       </Button>
     </Form>
   );
@@ -985,8 +986,8 @@ export const SignUp = () => {
       </form.Field>
       <form.Subscribe selector={(state) => state.isSubmitting}>
         {(isSubmitting) => (
-          <Button type="submit" block loading={isSubmitting}>
-            Create account
+          <Button type="submit" block disabled={isSubmitting}>
+            {isSubmitting ? "Creating account…" : "Create account"}
           </Button>
         )}
       </form.Subscribe>
@@ -1170,7 +1171,7 @@ const lintRules = [
   },
   {
     after: `<a href="/lessons" className={buttonStyles()}>Lessons</a>
-<Button render={<Link to="/lessons" />}>Lessons</Button>`,
+<Button asChild><Link to="/lessons">Lessons</Link></Button>`,
     before: `<Button onClick={() => navigate("/lessons")}>Lessons</Button>`,
     id: "no-onclick-navigation",
     summary:

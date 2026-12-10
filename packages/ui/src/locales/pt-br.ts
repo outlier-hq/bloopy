@@ -25,7 +25,6 @@ export const ptBRMessages: Messages = {
     showSuggestions: "Mostrar sugestões",
   },
   breadcrumb: { label: "Trilha de navegação", more: "Mostrar mais páginas" },
-  button: { loading: "Carregando" },
   calendar: {
     selected: (day) => `${day}, selecionado`,
     today: (day) => `Hoje, ${day}`,
@@ -165,9 +164,6 @@ export const ptBRMessages: Messages = {
   leaderboard: { unit: "XP" },
   link: { newTab: "(abre em uma nova aba)" },
   numberStepper: { decrement: "Diminuir", increment: "Aumentar" },
-  otpField: {
-    character: (index, length) => `Caractere ${index} de ${length}`,
-  },
   pagination: {
     label: "Paginação",
     more: "Mais páginas",

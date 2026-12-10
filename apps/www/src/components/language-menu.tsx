@@ -24,20 +24,16 @@ export const LanguageMenu = () => {
   return (
     <Menu>
       <Tooltip>
-        <TooltipTrigger
-          render={
-            <MenuTrigger
-              render={
-                <IconButton
-                  aria-label="Component language"
-                  variant={language.code === "en" ? "ghost" : "soft"}
-                  size="sm"
-                />
-              }
-            />
-          }
-        >
-          <LanguageIcon />
+        <TooltipTrigger asChild>
+          <MenuTrigger asChild>
+            <IconButton
+              aria-label="Component language"
+              variant={language.code === "en" ? "ghost" : "soft"}
+              size="sm"
+            >
+              <LanguageIcon />
+            </IconButton>
+          </MenuTrigger>
         </TooltipTrigger>
         <TooltipContent>Components speak {language.name}</TooltipContent>
       </Tooltip>

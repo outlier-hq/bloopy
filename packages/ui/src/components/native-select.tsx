@@ -7,6 +7,7 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { definePart } from "../lib/part.tsx";
 
 export type NativeSelectProps = Omit<
   ComponentProps<"select">,
@@ -26,75 +27,78 @@ export type NativeSelectProps = Omit<
  * the field's name, label, and validation. Put `NativeSelectOption`s in it, and group them with
  * `NativeSelectOptGroup`.
  */
-export const NativeSelect = ({
-  className,
-  selectClassName,
-  cue = true,
-  onChange,
-  disabled,
-  ...props
-}: NativeSelectProps) => {
-  const { play } = useFeedback();
+export const NativeSelect = definePart(
+  "NativeSelect",
+  ({
+    className,
+    selectClassName,
+    cue = true,
+    onChange,
+    disabled,
+    ...props
+  }: NativeSelectProps) => {
+    const { play } = useFeedback();
 
-  return (
-    <div
-      data-slot="native-select"
-      className={cn(
-        "group/native-select text-foreground relative w-full min-w-0",
-        className
-      )}
-    >
-      <BaseField.Control
-        disabled={disabled}
-        render={
-          <select
-            className={cn(
-              "border-input bg-card text-foreground h-12 w-full min-w-0 cursor-pointer appearance-none truncate rounded-lg border-2 ps-4 pe-12 text-base font-medium",
-              "transition-[border-color,box-shadow,background-color] duration-150 [-webkit-tap-highlight-color:transparent]",
-              "hover:border-[color-mix(in_oklch,var(--input),var(--primary)_35%)]",
-              "focus-visible:border-primary outline-none focus-visible:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
-              // An empty first option, such as "Pick a language", reads as a placeholder.
-              "has-[option[value='']:checked]:text-muted-foreground",
-              "data-invalid:border-destructive data-invalid:bg-destructive-soft",
-              "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:hover:border-input data-disabled:cursor-not-allowed",
-              selectClassName
-            )}
-            onChange={(event) => {
-              if (cue) {
-                play("pop");
-              }
-
-              onChange?.(event);
-            }}
-            {...props}
-          />
-        }
-      />
-      <span
-        aria-hidden="true"
+    return (
+      <div
+        data-slot="native-select"
         className={cn(
-          "bg-primary-soft text-primary-ink pointer-events-none absolute end-2 top-2 flex size-8 items-center justify-center rounded-full",
-          "ease-spring transition-[scale] duration-(--duration-press)",
-          // The chevron presses in while a pointer holds the select down.
-          "group-has-[select:active:not(:disabled)]/native-select:scale-[0.96]",
-          "group-has-[select:disabled]/native-select:bg-border group-has-[select:disabled]/native-select:text-muted-foreground group-has-[select:disabled]/native-select:shadow-none"
+          "group/native-select text-foreground relative w-full min-w-0",
+          className
         )}
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={3.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="size-4"
+        <BaseField.Control
+          disabled={disabled}
+          render={
+            <select
+              className={cn(
+                "border-input bg-card text-foreground h-12 w-full min-w-0 cursor-pointer appearance-none truncate rounded-lg border-2 ps-4 pe-12 text-base font-medium",
+                "transition-[border-color,box-shadow,background-color] duration-150 [-webkit-tap-highlight-color:transparent]",
+                "hover:border-[color-mix(in_oklch,var(--input),var(--primary)_35%)]",
+                "focus-visible:border-primary outline-none focus-visible:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
+                // An empty first option, such as "Pick a language", reads as a placeholder.
+                "has-[option[value='']:checked]:text-muted-foreground",
+                "data-invalid:border-destructive data-invalid:bg-destructive-soft",
+                "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:hover:border-input data-disabled:cursor-not-allowed",
+                selectClassName
+              )}
+              onChange={(event) => {
+                if (cue) {
+                  play("pop");
+                }
+
+                onChange?.(event);
+              }}
+              {...props}
+            />
+          }
+        />
+        <span
+          aria-hidden="true"
+          className={cn(
+            "bg-primary-soft text-primary-ink pointer-events-none absolute end-2 top-2 flex size-8 items-center justify-center rounded-full",
+            "ease-spring transition-[scale] duration-(--duration-press)",
+            // The chevron presses in while a pointer holds the select down.
+            "group-has-[select:active:not(:disabled)]/native-select:scale-[0.96]",
+            "group-has-[select:disabled]/native-select:bg-border group-has-[select:disabled]/native-select:text-muted-foreground group-has-[select:disabled]/native-select:shadow-none"
+          )}
         >
-          <path d="m6 9.5 6 6 6-6" />
-        </svg>
-      </span>
-    </div>
-  );
-};
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={3.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-4"
+          >
+            <path d="m6 9.5 6 6 6-6" />
+          </svg>
+        </span>
+      </div>
+    );
+  }
+);
 
 export type NativeSelectOptionProps = useRender.ComponentProps<"option">;
 
@@ -102,33 +106,31 @@ export type NativeSelectOptionProps = useRender.ComponentProps<"option">;
  * One option. An option with `value=""` first in the list works as a placeholder, such as
  * "Pick a language". Add `disabled` to it so people cannot pick it again.
  */
-export const NativeSelectOption = ({
-  className,
-  render,
-  ...props
-}: NativeSelectOptionProps) =>
-  useRender({
-    defaultTagName: "option",
-    props: mergeProps<"option">(
-      { className: cn("bg-popover text-popover-foreground", className) },
-      props
-    ),
-    render,
-  });
+export const NativeSelectOption = definePart(
+  "NativeSelectOption",
+  ({ className, render, ...props }: NativeSelectOptionProps) =>
+    useRender({
+      defaultTagName: "option",
+      props: mergeProps<"option">(
+        { className: cn("bg-popover text-popover-foreground", className) },
+        props
+      ),
+      render,
+    })
+);
 
 export type NativeSelectOptGroupProps = useRender.ComponentProps<"optgroup">;
 
 /** A group of options under a heading, such as a continent. Name it with `label`. */
-export const NativeSelectOptGroup = ({
-  className,
-  render,
-  ...props
-}: NativeSelectOptGroupProps) =>
-  useRender({
-    defaultTagName: "optgroup",
-    props: mergeProps<"optgroup">(
-      { className: cn("bg-popover text-popover-foreground", className) },
-      props
-    ),
-    render,
-  });
+export const NativeSelectOptGroup = definePart(
+  "NativeSelectOptGroup",
+  ({ className, render, ...props }: NativeSelectOptGroupProps) =>
+    useRender({
+      defaultTagName: "optgroup",
+      props: mergeProps<"optgroup">(
+        { className: cn("bg-popover text-popover-foreground", className) },
+        props
+      ),
+      render,
+    })
+);

@@ -5,6 +5,7 @@ import { createContext, use } from "react";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { definePart } from "../lib/part.tsx";
 
 const colors = [
   "bg-grape text-primary-foreground",
@@ -65,37 +66,34 @@ export type AvatarProps = Omit<
 };
 
 /** A round picture of a person. Without a picture, it shows their initials on a candy color. */
-export const Avatar = ({
-  className,
-  name,
-  src,
-  size,
-  ...props
-}: AvatarProps) => {
-  const groupSize = use(AvatarSizeContext);
+export const Avatar = definePart(
+  "Avatar",
+  ({ className, name, src, size, ...props }: AvatarProps) => {
+    const groupSize = use(AvatarSizeContext);
 
-  return (
-    <BaseAvatar.Root
-      className={cn(
-        "font-display relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border-[color:var(--avatar-ring,var(--card))] font-semibold select-none",
-        avatarSizes[size ?? groupSize ?? "md"],
-        colorFor(name),
-        className
-      )}
-      {...props}
-    >
-      {src === undefined ? null : (
-        <BaseAvatar.Image
-          src={src}
-          alt={name}
-          // A thin outline inside the edge keeps a light photo apart from a light card.
-          className="outline-foreground/10 size-full rounded-full object-cover outline -outline-offset-1"
-        />
-      )}
-      <BaseAvatar.Fallback>
-        <span aria-hidden="true">{initials(name)}</span>
-        <span className="sr-only">{name}</span>
-      </BaseAvatar.Fallback>
-    </BaseAvatar.Root>
-  );
-};
+    return (
+      <BaseAvatar.Root
+        className={cn(
+          "font-display relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border-[color:var(--avatar-ring,var(--card))] font-semibold select-none",
+          avatarSizes[size ?? groupSize ?? "md"],
+          colorFor(name),
+          className
+        )}
+        {...props}
+      >
+        {src === undefined ? null : (
+          <BaseAvatar.Image
+            src={src}
+            alt={name}
+            // A thin outline inside the edge keeps a light photo apart from a light card.
+            className="outline-foreground/10 size-full rounded-full object-cover outline -outline-offset-1"
+          />
+        )}
+        <BaseAvatar.Fallback>
+          <span aria-hidden="true">{initials(name)}</span>
+          <span className="sr-only">{name}</span>
+        </BaseAvatar.Fallback>
+      </BaseAvatar.Root>
+    );
+  }
+);

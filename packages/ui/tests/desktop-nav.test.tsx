@@ -7,7 +7,14 @@ import {
 } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
-import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vite-plus/test";
 
 import {
   Breadcrumb,
@@ -18,12 +25,10 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
   CommandPalette,
-  CommandPaletteCollection,
   CommandPaletteContent,
   CommandPaletteEmpty,
   CommandPaletteFooter,
   CommandPaletteGroup,
-  CommandPaletteGroupLabel,
   CommandPaletteInput,
   CommandPaletteItem,
   CommandPaletteList,
@@ -110,7 +115,9 @@ describe("breadcrumb", () => {
           <BreadcrumbSeparator />
           <BreadcrumbItem>
             <Menu sheet={false}>
-              <MenuTrigger render={<BreadcrumbEllipsis />} />
+              <MenuTrigger asChild>
+                <BreadcrumbEllipsis />
+              </MenuTrigger>
               <MenuContent>
                 <MenuItem onClick={onOpen}>Spanish</MenuItem>
               </MenuContent>
@@ -371,11 +378,6 @@ describe("sidebar", () => {
   });
 });
 
-interface Command {
-  value: string;
-  label: string;
-}
-
 const groups = [
   {
     items: [
@@ -396,31 +398,25 @@ const Palette = ({ onRun }: { onRun: (command: string) => void }) => {
   return (
     <CommandPalette open={open} onOpenChange={setOpen} sheet={false}>
       <CommandPaletteTrigger>Search</CommandPaletteTrigger>
-      <CommandPaletteContent
-        items={groups}
-        itemToStringValue={(item: Command) => item.label}
-      >
+      <CommandPaletteContent>
         <CommandPaletteInput placeholder="Search for a command" />
-        <CommandPaletteEmpty />
         <CommandPaletteList>
-          {(group: (typeof groups)[number]) => (
-            <CommandPaletteGroup key={group.value} items={group.items}>
-              <CommandPaletteGroupLabel>{group.value}</CommandPaletteGroupLabel>
-              <CommandPaletteCollection>
-                {(item: Command) => (
-                  <CommandPaletteItem
-                    key={item.value}
-                    value={item}
-                    onClick={() => {
-                      onRun(item.value);
-                    }}
-                  >
-                    {item.label}
-                  </CommandPaletteItem>
-                )}
-              </CommandPaletteCollection>
+          <CommandPaletteEmpty />
+          {groups.map((group) => (
+            <CommandPaletteGroup key={group.value} heading={group.value}>
+              {group.items.map((item) => (
+                <CommandPaletteItem
+                  key={item.value}
+                  value={item.label}
+                  onSelect={() => {
+                    onRun(item.value);
+                  }}
+                >
+                  {item.label}
+                </CommandPaletteItem>
+              ))}
             </CommandPaletteGroup>
-          )}
+          ))}
         </CommandPaletteList>
         <CommandPaletteFooter />
       </CommandPaletteContent>
@@ -429,6 +425,22 @@ const Palette = ({ onRun }: { onRun: (command: string) => void }) => {
 };
 
 describe("command palette", () => {
+  beforeEach(() => {
+    // cmdk measures the list. jsdom has no layout, so the observer does nothing.
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe = vi.fn<() => void>();
+        unobserve = vi.fn<() => void>();
+        disconnect = vi.fn<() => void>();
+      }
+    );
+    // cmdk scrolls the chosen command into view. jsdom does not scroll.
+    Element.prototype.scrollIntoView = () => {
+      // Nothing to scroll.
+    };
+  });
+
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
@@ -484,7 +496,7 @@ describe("command palette", () => {
 
     render(
       <CommandPalette defaultOpen>
-        <CommandPaletteContent items={[]}>
+        <CommandPaletteContent>
           <CommandPaletteInput />
         </CommandPaletteContent>
       </CommandPalette>

@@ -20,7 +20,7 @@ const mockVibrate = () => {
   return vibrate;
 };
 
-const TextStyle = (props: Partial<ToggleGroupProps>) => (
+const TextStyle = (props: Partial<Omit<ToggleGroupProps, "render">>) => (
   <ToggleGroup aria-label="Text style" size="icon" {...props}>
     <ToggleGroupItem value="bold" aria-label="Bold">
       B

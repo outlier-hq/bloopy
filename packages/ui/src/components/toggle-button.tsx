@@ -5,6 +5,7 @@ import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { definePart } from "../lib/part.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { buttonStyles } from "./button.tsx";
 import type { ButtonSize } from "./button.tsx";
@@ -39,39 +40,42 @@ export type ToggleButtonProps = Omit<BaseToggle.Props, "className"> & {
  * alone. Give an icon-only toggle an `aria-label` that does not change, such as "Favorite": screen
  * readers announce on and off themselves.
  */
-export const ToggleButton = ({
-  className,
-  tone = "primary",
-  size = "md",
-  cue = true,
-  onPressedChange,
-  ...props
-}: ToggleButtonProps) => {
-  const { play } = useFeedback();
-  const pressProps = usePress(false);
+export const ToggleButton = definePart(
+  "ToggleButton",
+  ({
+    className,
+    tone = "primary",
+    size = "md",
+    cue = true,
+    onPressedChange,
+    ...props
+  }: ToggleButtonProps) => {
+    const { play } = useFeedback();
+    const pressProps = usePress(false);
 
-  return (
-    <BaseToggle
-      className={cn(
-        buttonStyles({ size, variant: "secondary" }),
-        "aria-pressed:border-transparent aria-pressed:[&_svg]:fill-current",
-        "[&_svg]:transition-[fill] [&_svg]:duration-150",
-        tones[tone],
-        className
-      )}
-      onPressedChange={(pressed, details) => {
-        if (cue) {
-          play(pressed ? "toggle-on" : "toggle-off");
-        }
+    return (
+      <BaseToggle
+        className={cn(
+          buttonStyles({ size, variant: "secondary" }),
+          "aria-pressed:border-transparent aria-pressed:[&_svg]:fill-current",
+          "[&_svg]:transition-[fill] [&_svg]:duration-150",
+          tones[tone],
+          className
+        )}
+        onPressedChange={(pressed, details) => {
+          if (cue) {
+            play(pressed ? "toggle-on" : "toggle-off");
+          }
 
-        onPressedChange?.(pressed, details);
-      }}
-      // Base UI marks an on toggle with `data-pressed`, which `chunky` reads as "held down".
-      // Drop it, so the button presses only while held. `aria-pressed` styles the on state.
-      render={(buttonProps) => (
-        <button type="button" {...buttonProps} data-pressed={undefined} />
-      )}
-      {...mergeProps(pressProps, props)}
-    />
-  );
-};
+          onPressedChange?.(pressed, details);
+        }}
+        // Base UI marks an on toggle with `data-pressed`, which `chunky` reads as "held down".
+        // Drop it, so the button presses only while held. `aria-pressed` styles the on state.
+        render={(buttonProps) => (
+          <button type="button" {...buttonProps} data-pressed={undefined} />
+        )}
+        {...mergeProps(pressProps, props)}
+      />
+    );
+  }
+);

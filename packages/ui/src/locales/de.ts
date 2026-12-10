@@ -25,7 +25,6 @@ export const deMessages: Messages = {
     showSuggestions: "Vorschläge anzeigen",
   },
   breadcrumb: { label: "Pfadnavigation", more: "Weitere Seiten anzeigen" },
-  button: { loading: "Wird geladen" },
   calendar: {
     selected: (day) => `${day}, ausgewählt`,
     today: (day) => `Heute, ${day}`,
@@ -162,9 +161,6 @@ export const deMessages: Messages = {
   leaderboard: { unit: "XP" },
   link: { newTab: "(öffnet in neuem Tab)" },
   numberStepper: { decrement: "Verringern", increment: "Erhöhen" },
-  otpField: {
-    character: (index, length) => `Zeichen ${index} von ${length}`,
-  },
   pagination: {
     label: "Seitennavigation",
     more: "Weitere Seiten",

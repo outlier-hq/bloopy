@@ -161,8 +161,8 @@ describe(TimePicker, () => {
   it("formats the time on the trigger and submits it as HH:mm", () => {
     const { container } = render(
       <Field>
-        <FieldLabel nativeLabel={false} render={<div />}>
-          Reminder
+        <FieldLabel asChild nativeLabel={false}>
+          <div>Reminder</div>
         </FieldLabel>
         <TimePicker locale="en-US" defaultValue="19:30" name="reminder" />
       </Field>
@@ -179,8 +179,8 @@ describe(TimePicker, () => {
   it("keeps its wheels out of the app's field", () => {
     render(
       <Field>
-        <FieldLabel nativeLabel={false} render={<div />}>
-          Reminder
+        <FieldLabel asChild nativeLabel={false}>
+          <div>Reminder</div>
         </FieldLabel>
         <TimePicker locale="en-US" sheet={false} defaultOpen />
       </Field>

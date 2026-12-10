@@ -1,11 +1,13 @@
 "use client";
 
 import { Slider as BaseSlider } from "@base-ui/react/slider";
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
+import { createGestureValue } from "../lib/spring.ts";
 import { Spinner } from "./spinner.tsx";
 
 /* The gesture numbers. See docs/design/gestures.md. */
@@ -104,156 +106,191 @@ const Check = () => (
  * end confirms and locks it. Letting go before the end springs the thumb back. It is a Base UI
  * slider, so the arrow keys and End work too, and it mirrors right to left.
  */
-export const SlideToConfirm = ({
-  className,
-  label,
-  doneLabel = label,
-  loadingLabel: loadingLabelProp,
-  onConfirm,
-  done: doneProp,
-  loading = false,
-  tone = "primary",
-  cue = true,
-  disabled,
-  ...props
-}: SlideToConfirmProps) => {
-  const { play } = useFeedback();
-  const { messages } = useLocale();
-  const loadingLabel = loadingLabelProp ?? messages.slideToConfirm.loading;
-  const [confirmed, setConfirmed] = useState(false);
-  const done = doneProp ?? confirmed;
-  const [position, setPosition] = useState(0);
-  const value = done ? max : position;
+export const SlideToConfirm = definePart(
+  "SlideToConfirm",
+  ({
+    className,
+    label,
+    doneLabel = label,
+    loadingLabel: loadingLabelProp,
+    onConfirm,
+    done: doneProp,
+    loading = false,
+    tone = "primary",
+    cue = true,
+    disabled,
+    ...props
+  }: SlideToConfirmProps) => {
+    const { play } = useFeedback();
+    const { messages } = useLocale();
+    const loadingLabel = loadingLabelProp ?? messages.slideToConfirm.loading;
+    const [confirmed, setConfirmed] = useState(false);
+    const done = doneProp ?? confirmed;
+    const [position, setPosition] = useState(0);
+    const value = done ? max : position;
+    const control = useRef<HTMLDivElement>(null);
+    // Where the thumb starts. After that, the spring below sets `--slide`, not React.
+    const initial = useRef(value / max);
+    // Whether the thumb follows a finger. Otherwise a new value springs.
+    const following = useRef(false);
 
-  const confirm = () => {
-    // While done, the thumb shows at the end whatever its position. Back at 0, a controlled
-    // slider that turns back to not done springs to the start.
-    setPosition(0);
-    setConfirmed(true);
+    // How far along the thumb is, from 0 to 1, also while it springs back.
+    const slide = useMemo(
+      () =>
+        createGestureValue(initial.current, (next) => {
+          control.current?.style.setProperty("--slide", String(next));
+        }),
+      []
+    );
 
-    if (cue) {
-      play("success");
+    useLayoutEffect(() => {
+      if (following.current) {
+        slide.follow(value / max);
+      } else {
+        slide.springTo(value / max);
+      }
+    }, [slide, value]);
+
+    useEffect(
+      () => () => {
+        slide.stop();
+      },
+      [slide]
+    );
+
+    const confirm = () => {
+      // While done, the thumb shows at the end whatever its position. Back at 0, a controlled
+      // slider that turns back to not done springs to the start.
+      setPosition(0);
+      setConfirmed(true);
+
+      if (cue) {
+        play("success");
+      }
+
+      onConfirm?.();
+    };
+
+    let valueText = `${value}%`;
+
+    if (done) {
+      valueText = loading ? loadingLabel : doneLabel;
     }
 
-    onConfirm?.();
-  };
+    return (
+      <BaseSlider.Root<number>
+        className={cn(
+          "group/slide bg-muted relative h-16 w-full rounded-full p-1.5 select-none",
+          "shadow-[inset_0_0_0_2px_var(--input)]",
+          // The thumb is 3.5rem wide. The fill and the thumb move by the space left beside it.
+          "[--slide-thumb-w:3.5rem]",
+          tones[tone],
+          // Disabled, it turns gray like a disabled Button, and its words keep their contrast.
+          "data-disabled:[--slide-thumb-edge:var(--input)] data-disabled:[--slide-thumb-ink:var(--muted-foreground)] data-disabled:[--slide-thumb:var(--border)]",
+          className
+        )}
+        value={value}
+        min={0}
+        max={max}
+        step={1}
+        largeStep={keyStep}
+        thumbAlignment="edge"
+        disabled={disabled}
+        data-done={done ? "" : undefined}
+        aria-busy={loading || undefined}
+        onValueChange={(next, details) => {
+          if (done || disabled === true) {
+            return;
+          }
 
-  let valueText = `${value}%`;
+          let target = next;
+          following.current = details.reason === "drag";
 
-  if (done) {
-    valueText = loading ? loadingLabel : doneLabel;
-  }
+          const keyed =
+            details.reason === "keyboard" || details.reason === "input-change";
 
-  return (
-    <BaseSlider.Root<number>
-      className={cn(
-        "group/slide bg-muted relative h-16 w-full rounded-full p-1.5 select-none",
-        "shadow-[inset_0_0_0_2px_var(--input)]",
-        // The thumb is 3.5rem wide. The fill and the thumb move by the space left beside it.
-        "[--slide-thumb-w:3.5rem]",
-        tones[tone],
-        // Disabled, it turns gray like a disabled Button, and its words keep their contrast.
-        "data-disabled:[--slide-thumb-edge:var(--input)] data-disabled:[--slide-thumb-ink:var(--muted-foreground)] data-disabled:[--slide-thumb:var(--border)]",
-        className
-      )}
-      value={value}
-      min={0}
-      max={max}
-      step={1}
-      largeStep={keyStep}
-      thumbAlignment="edge"
-      disabled={disabled}
-      data-done={done ? "" : undefined}
-      aria-busy={loading || undefined}
-      onValueChange={(next, details) => {
-        if (done || disabled === true) {
-          return;
-        }
+          if (keyed && Math.abs(next - value) < keyStep) {
+            target = Math.min(
+              max,
+              Math.max(0, value + Math.sign(next - value) * keyStep)
+            );
+          }
 
-        let target = next;
+          setPosition(target);
 
-        const keyed =
-          details.reason === "keyboard" || details.reason === "input-change";
+          if (target >= max) {
+            confirm();
+          }
+        }}
+        onValueCommitted={(_next, details) => {
+          // A drag that ends before the end goes back. Keys and screen readers leave the thumb
+          // where it is.
+          following.current = false;
 
-        if (keyed && Math.abs(next - value) < keyStep) {
-          target = Math.min(
-            max,
-            Math.max(0, value + Math.sign(next - value) * keyStep)
-          );
-        }
-
-        setPosition(target);
-
-        if (target >= max) {
-          confirm();
-        }
-      }}
-      onValueCommitted={(_next, details) => {
-        // A drag that ends before the end goes back. Keys and screen readers leave the thumb
-        // where it is.
-        if (!done && details.reason === "drag") {
-          setPosition(0);
-        }
-      }}
-      {...props}
-    >
-      {/* Only the thumb takes a pointer, so pressing the track does not jump the thumb to the end. */}
-      <BaseSlider.Control
-        className="@container pointer-events-none relative h-full w-full"
-        // React passes custom properties through. `fromEntries` types them as plain style keys.
-        style={Object.fromEntries([["--slide", String(value / max)]])}
+          if (!done && details.reason === "drag") {
+            setPosition(0);
+          }
+        }}
+        {...props}
       >
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 overflow-hidden rounded-full"
+        {/* Only the thumb takes a pointer, so pressing the track does not jump the thumb to the end. */}
+        {/* A spring moves `--slide` after a drag. See `createGestureValue`. */}
+        <BaseSlider.Control
+          ref={control}
+          className="@container pointer-events-none relative h-full w-full"
+          // React passes custom properties through. `fromEntries` types them as plain style keys.
+          style={Object.fromEntries([["--slide", String(initial.current)]])}
         >
-          {/* The fill is as wide as the track, and slides in from the start so its round end stays
-            behind the thumb. Only `translate` moves, so it stays on the compositor. */}
           <span
-            className={cn(
-              "absolute inset-0 rounded-full bg-(--slide-fill)",
-              "[translate:calc((var(--slide)-1)*(100%-var(--slide-thumb-w)))_0] rtl:[translate:calc((1-var(--slide))*(100%-var(--slide-thumb-w)))_0]",
-              "ease-spring-soft transition-[translate] duration-(--duration-release) group-data-dragging/slide:transition-none"
-            )}
-          />
-          <span
-            className={cn(
-              "absolute inset-0 flex items-center justify-center ps-(--slide-thumb-w) pe-4 text-center font-semibold",
-              "text-muted-foreground group-data-done/slide:ps-4 group-data-done/slide:pe-(--slide-thumb-w) group-data-done/slide:text-(--slide-ink)",
-              // The words fade out over the first 40% of the track.
-              "opacity-[max(0,calc(1-var(--slide)*2.5))] group-data-done/slide:opacity-100",
-              "ease-smooth transition-opacity duration-(--duration-release) group-data-dragging/slide:transition-none"
-            )}
+            aria-hidden="true"
+            className="absolute inset-0 overflow-hidden rounded-full"
           >
-            <span className="truncate">{done ? doneLabel : label}</span>
+            {/* The fill is as wide as the track, and slides in from the start so its round end stays
+            behind the thumb. Only `translate` moves, so nothing is laid out again. */}
+            <span
+              className={cn(
+                "absolute inset-0 rounded-full bg-(--slide-fill)",
+                "[translate:calc((var(--slide)-1)*(100%-var(--slide-thumb-w)))_0] rtl:[translate:calc((1-var(--slide))*(100%-var(--slide-thumb-w)))_0]"
+              )}
+            />
+            <span
+              className={cn(
+                "absolute inset-0 flex items-center justify-center ps-(--slide-thumb-w) pe-4 text-center font-semibold",
+                "text-muted-foreground group-data-done/slide:ps-4 group-data-done/slide:pe-(--slide-thumb-w) group-data-done/slide:text-(--slide-ink)",
+                // The words fade out over the first 40% of the track.
+                "opacity-[max(0,calc(1-var(--slide)*2.5))] group-data-done/slide:opacity-100",
+                "ease-smooth transition-opacity duration-(--duration-release) group-data-dragging/slide:transition-none"
+              )}
+            >
+              <span className="truncate">{done ? doneLabel : label}</span>
+            </span>
           </span>
-        </span>
-        <BaseSlider.Thumb
-          aria-label={label}
-          getAriaValueText={() => valueText}
-          className={cn(
-            "pointer-events-auto flex h-12 w-(--slide-thumb-w) cursor-grab touch-pan-y items-center justify-center rounded-full",
-            "bg-(--slide-thumb) text-(--slide-thumb-ink)",
-            // It floats on a soft shadow, and follows the finger 1:1 while dragged.
-            "shadow-raised",
-            "data-dragging:cursor-grabbing",
-            "[--slide-x:calc((100cqw-100%)*var(--slide))] rtl:[--slide-x:calc((100%-100cqw)*var(--slide))]",
-            "ease-spring-soft transition-[translate] duration-(--duration-release) data-dragging:transition-none",
-            "has-focus-visible:outline-ring has-focus-visible:outline-3 has-focus-visible:outline-offset-3",
-            "group-data-disabled/slide:cursor-not-allowed group-data-done/slide:cursor-default"
-          )}
-          // Base UI places the thumb with `inset-inline-start`. Moving it with `translate` instead
-          // keeps the way back on the compositor.
-          style={{
-            insetInlineStart: 0,
-            translate: "var(--slide-x) -50%",
-          }}
-        >
-          {done && loading && <Spinner size="sm" aria-hidden="true" />}
-          {done && !loading && <Check />}
-          {!done && <Chevron />}
-        </BaseSlider.Thumb>
-      </BaseSlider.Control>
-    </BaseSlider.Root>
-  );
-};
+          <BaseSlider.Thumb
+            aria-label={label}
+            getAriaValueText={() => valueText}
+            className={cn(
+              "pointer-events-auto flex h-12 w-(--slide-thumb-w) cursor-grab touch-pan-y items-center justify-center rounded-full",
+              "bg-(--slide-thumb) text-(--slide-thumb-ink)",
+              // It floats on a soft shadow, and follows the finger 1:1 while dragged.
+              "shadow-raised",
+              "data-dragging:cursor-grabbing",
+              "[--slide-x:calc((100cqw-100%)*var(--slide))] rtl:[--slide-x:calc((100%-100cqw)*var(--slide))]",
+              "has-focus-visible:outline-ring has-focus-visible:outline-3 has-focus-visible:outline-offset-3",
+              "group-data-disabled/slide:cursor-not-allowed group-data-done/slide:cursor-default"
+            )}
+            // Base UI places the thumb with `inset-inline-start`. Moving it with `translate` instead
+            // keeps the way back free of layout.
+            style={{
+              insetInlineStart: 0,
+              translate: "var(--slide-x) -50%",
+            }}
+          >
+            {done && loading && <Spinner size="sm" aria-hidden="true" />}
+            {done && !loading && <Check />}
+            {!done && <Chevron />}
+          </BaseSlider.Thumb>
+        </BaseSlider.Control>
+      </BaseSlider.Root>
+    );
+  }
+);

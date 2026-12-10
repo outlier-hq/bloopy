@@ -18,7 +18,6 @@ export const jaMessages: Messages = {
     showSuggestions: "候補を表示",
   },
   breadcrumb: { label: "パンくずリスト", more: "ほかのページを表示" },
-  button: { loading: "読み込み中" },
   calendar: {
     selected: (day) => `${day}、選択中`,
     today: (day) => `今日、${day}`,
@@ -140,9 +139,6 @@ export const jaMessages: Messages = {
   leaderboard: { unit: "XP" },
   link: { newTab: "（新しいタブで開きます）" },
   numberStepper: { decrement: "減らす", increment: "増やす" },
-  otpField: {
-    character: (index, length) => `${length}文字中${index}文字目`,
-  },
   pagination: {
     label: "ページ送り",
     more: "ほかのページ",

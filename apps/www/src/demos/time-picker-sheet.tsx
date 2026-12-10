@@ -8,8 +8,8 @@ export const Demo = () => {
 
   return (
     <Field className="w-full max-w-sm">
-      <FieldLabel nativeLabel={false} render={<div />}>
-        Quiet hours start
+      <FieldLabel asChild nativeLabel={false}>
+        <div>Quiet hours start</div>
       </FieldLabel>
       <TimePicker
         sheet

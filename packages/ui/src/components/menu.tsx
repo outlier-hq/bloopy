@@ -9,6 +9,7 @@ import type { CSSProperties, ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/cn.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import { usePress } from "../lib/use-press.ts";
 import { useSheetQuery } from "../lib/use-sheet-query.ts";
 import { Separator } from "./separator.tsx";
@@ -32,8 +33,11 @@ const MenuContext = createContext<MenuContextValue>(dropdownContext);
  * Shows the menu parts inside it as dropdown items, never as sheet buttons. `ContextMenu` and
  * `Menubar` use it, because their menus open at the pointer or under a bar, on every screen.
  */
-export const MenuDropdown = ({ children }: { children?: ReactNode }) => (
-  <MenuContext value={dropdownContext}>{children}</MenuContext>
+export const MenuDropdown = definePart(
+  "MenuDropdown",
+  ({ children }: { children?: ReactNode }) => (
+    <MenuContext value={dropdownContext}>{children}</MenuContext>
+  )
 );
 
 /**
@@ -109,15 +113,18 @@ export type MenuTriggerProps = WithClassName<
 >;
 
 /** Opens the menu. Use `render={<IconButton />}` or `render={<Button />}` to make it a Bloopy button. */
-export const MenuTrigger = (props: MenuTriggerProps) => {
-  const { sheet, triggerId } = use(MenuContext);
+export const MenuTrigger = definePart(
+  "MenuTrigger",
+  (props: MenuTriggerProps) => {
+    const { sheet, triggerId } = use(MenuContext);
 
-  return sheet ? (
-    <SheetTrigger id={triggerId} {...props} />
-  ) : (
-    <BaseMenu.Trigger {...props} />
-  );
-};
+    return sheet ? (
+      <SheetTrigger id={triggerId} {...props} />
+    ) : (
+      <BaseMenu.Trigger {...props} />
+    );
+  }
+);
 
 /* The popup props that both the dropdown and the sheet take. */
 export type MenuContentProps = WithClassName<
@@ -247,8 +254,11 @@ export const MenuItem = ({
 export type MenuSeparatorProps = SeparatorProps;
 
 /** A line between groups of items. It is a `Separator` with room around it. */
-export const MenuSeparator = ({ className, ...props }: MenuSeparatorProps) => (
-  <Separator className={cn("mx-3 my-1", className)} {...props} />
+export const MenuSeparator = definePart(
+  "MenuSeparator",
+  ({ className, ...props }: MenuSeparatorProps) => (
+    <Separator className={cn("mx-3 my-1", className)} {...props} />
+  )
 );
 
 export type MenuGroupProps = WithClassName<
@@ -256,8 +266,14 @@ export type MenuGroupProps = WithClassName<
 >;
 
 /** Groups related items under a `MenuGroupLabel`. It works in the dropdown and in the sheet. */
-export const MenuGroup = ({ className, ...props }: MenuGroupProps) => (
-  <BaseMenu.Group className={cn("flex flex-col gap-1", className)} {...props} />
+export const MenuGroup = definePart(
+  "MenuGroup",
+  ({ className, ...props }: MenuGroupProps) => (
+    <BaseMenu.Group
+      className={cn("flex flex-col gap-1", className)}
+      {...props}
+    />
+  )
 );
 
 export type MenuGroupLabelProps = WithClassName<
@@ -265,15 +281,15 @@ export type MenuGroupLabelProps = WithClassName<
 >;
 
 /** A small muted heading over a group. Screen readers read it as the name of the group. */
-export const MenuGroupLabel = ({
-  className,
-  ...props
-}: MenuGroupLabelProps) => (
-  <BaseMenu.GroupLabel
-    className={cn(
-      "text-muted-foreground px-3 pt-2 pb-1 text-sm font-semibold",
-      className
-    )}
-    {...props}
-  />
+export const MenuGroupLabel = definePart(
+  "MenuGroupLabel",
+  ({ className, ...props }: MenuGroupLabelProps) => (
+    <BaseMenu.GroupLabel
+      className={cn(
+        "text-muted-foreground px-3 pt-2 pb-1 text-sm font-semibold",
+        className
+      )}
+      {...props}
+    />
+  )
 );

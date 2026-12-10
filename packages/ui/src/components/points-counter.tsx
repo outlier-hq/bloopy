@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 import { NumberTicker } from "./number-ticker.tsx";
 
 const tones = {
@@ -68,80 +69,83 @@ export type PointsCounterProps = Omit<
  * `StreakCounter`. When the amount changes, the icon pops and the number counts to it. It stays
  * still when it first appears.
  */
-export const PointsCounter = ({
-  value,
-  icon,
-  label,
-  tone,
-  color,
-  size = "md",
-  cue = true,
-  locale: localeProp,
-  className,
-  render,
-  ...props
-}: PointsCounterProps) => {
-  const { locale: providerLocale, messages } = useLocale();
-  const locale = localeProp ?? providerLocale;
-
-  // Remember the last value, and whether it changed since the counter appeared.
-  const [previousValue, setPreviousValue] = useState(value);
-  const [changed, setChanged] = useState(false);
-
-  if (value !== previousValue) {
-    setPreviousValue(value);
-    setChanged(true);
-  }
-
-  const name =
-    label ??
-    messages.pointsCounter.label(
-      value,
-      new Intl.NumberFormat(locale).format(value)
-    );
-
-  return useRender({
-    defaultTagName: "output",
-    props: mergeProps<"output">(
-      {
-        "aria-label": name,
-        children: (
-          <>
-            <span
-              // A new key restarts the pop each time the value changes.
-              key={changed ? `icon-${value}` : "icon"}
-              aria-hidden="true"
-              className={cn(
-                "flex shrink-0",
-                sizes[size].icon,
-                changed && "animate-bump motion-reduce:animate-none"
-              )}
-            >
-              {icon}
-            </span>
-            <span aria-hidden="true" className="inline-flex">
-              <NumberTicker
-                value={value}
-                locale={locale}
-                cue={cue}
-                className={cn(
-                  "font-display leading-none font-semibold",
-                  sizes[size].text
-                )}
-              />
-            </span>
-          </>
-        ),
-        className: cn(
-          "inline-flex items-center gap-1.5",
-          color === undefined
-            ? tone !== undefined && tones[tone]
-            : colors[color],
-          className
-        ),
-      },
-      props
-    ),
+export const PointsCounter = definePart(
+  "PointsCounter",
+  ({
+    value,
+    icon,
+    label,
+    tone,
+    color,
+    size = "md",
+    cue = true,
+    locale: localeProp,
+    className,
     render,
-  });
-};
+    ...props
+  }: PointsCounterProps) => {
+    const { locale: providerLocale, messages } = useLocale();
+    const locale = localeProp ?? providerLocale;
+
+    // Remember the last value, and whether it changed since the counter appeared.
+    const [previousValue, setPreviousValue] = useState(value);
+    const [changed, setChanged] = useState(false);
+
+    if (value !== previousValue) {
+      setPreviousValue(value);
+      setChanged(true);
+    }
+
+    const name =
+      label ??
+      messages.pointsCounter.label(
+        value,
+        new Intl.NumberFormat(locale).format(value)
+      );
+
+    return useRender({
+      defaultTagName: "output",
+      props: mergeProps<"output">(
+        {
+          "aria-label": name,
+          children: (
+            <>
+              <span
+                // A new key restarts the pop each time the value changes.
+                key={changed ? `icon-${value}` : "icon"}
+                aria-hidden="true"
+                className={cn(
+                  "flex shrink-0",
+                  sizes[size].icon,
+                  changed && "animate-bump motion-reduce:animate-none"
+                )}
+              >
+                {icon}
+              </span>
+              <span aria-hidden="true" className="inline-flex">
+                <NumberTicker
+                  value={value}
+                  locale={locale}
+                  cue={cue}
+                  className={cn(
+                    "font-display leading-none font-semibold",
+                    sizes[size].text
+                  )}
+                />
+              </span>
+            </>
+          ),
+          className: cn(
+            "inline-flex items-center gap-1.5",
+            color === undefined
+              ? tone !== undefined && tones[tone]
+              : colors[color],
+            className
+          ),
+        },
+        props
+      ),
+      render,
+    });
+  }
+);

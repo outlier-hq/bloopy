@@ -10,6 +10,7 @@ import { cn } from "../lib/cn.ts";
 import { Digits } from "../lib/digits.tsx";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 
 export type HeartProps = useRender.ComponentProps<"svg"> & {
   /** A full heart is candy red. An empty heart is gray. */
@@ -17,46 +18,44 @@ export type HeartProps = useRender.ComponentProps<"svg"> & {
 };
 
 /** The heart icon: a plump heart with a round tip and a shine on one side. */
-export const Heart = ({
-  filled = true,
-  className,
-  render,
-  ...props
-}: HeartProps) =>
-  useRender({
-    defaultTagName: "svg",
-    props: mergeProps<"svg">(
-      {
-        "aria-hidden": "true",
-        children: (
-          <>
-            <path
-              d="M16 28c-1 0-1.9-.5-3.2-1.5C7.4 22.3 3 18.2 3 12.4 3 8.2 6.2 5 10.2 5c2.5 0 4.5 1.3 5.8 3.2C17.3 6.3 19.3 5 21.8 5 25.8 5 29 8.2 29 12.4c0 5.8-4.4 9.9-9.8 14.1-1.3 1-2.2 1.5-3.2 1.5Z"
-              fill={filled ? "var(--heart)" : "var(--muted)"}
-              stroke={filled ? "var(--heart-edge)" : "var(--input)"}
-              strokeWidth={2}
-              strokeLinejoin="round"
-            />
-            {filled ? (
-              <ellipse
-                cx="9.6"
-                cy="11"
-                rx="2.4"
-                ry="3.4"
-                transform="rotate(40 9.6 11)"
-                fill="white"
-                opacity={0.5}
+export const Heart = definePart(
+  "Heart",
+  ({ filled = true, className, render, ...props }: HeartProps) =>
+    useRender({
+      defaultTagName: "svg",
+      props: mergeProps<"svg">(
+        {
+          "aria-hidden": "true",
+          children: (
+            <>
+              <path
+                d="M16 28c-1 0-1.9-.5-3.2-1.5C7.4 22.3 3 18.2 3 12.4 3 8.2 6.2 5 10.2 5c2.5 0 4.5 1.3 5.8 3.2C17.3 6.3 19.3 5 21.8 5 25.8 5 29 8.2 29 12.4c0 5.8-4.4 9.9-9.8 14.1-1.3 1-2.2 1.5-3.2 1.5Z"
+                fill={filled ? "var(--heart)" : "var(--muted)"}
+                stroke={filled ? "var(--heart-edge)" : "var(--input)"}
+                strokeWidth={2}
+                strokeLinejoin="round"
               />
-            ) : null}
-          </>
-        ),
-        className: cn("size-8", className),
-        viewBox: "0 0 32 32",
-      },
-      props
-    ),
-    render,
-  });
+              {filled ? (
+                <ellipse
+                  cx="9.6"
+                  cy="11"
+                  rx="2.4"
+                  ry="3.4"
+                  transform="rotate(40 9.6 11)"
+                  fill="white"
+                  opacity={0.5}
+                />
+              ) : null}
+            </>
+          ),
+          className: cn("size-8", className),
+          viewBox: "0 0 32 32",
+        },
+        props
+      ),
+      render,
+    })
+);
 
 const sizes = {
   sm: { heart: "size-6", text: "text-xl" },
@@ -173,70 +172,73 @@ export type HeartsProps = Omit<
  * Lives, as hearts. When a life is lost, its heart pops off and the row shakes. A life that comes
  * back pops in. Hearts stay still when they first appear.
  */
-export const Hearts = ({
-  className,
-  value,
-  max = 5,
-  variant = "row",
-  size = "md",
-  cue = true,
-  "aria-label": ariaLabel,
-  getAriaValueText,
-  locale,
-  ...props
-}: HeartsProps) => {
-  const { play } = useFeedback();
-  const { locale: providerLocale, messages } = useLocale();
-  const lives = Math.min(Math.max(Math.round(value), 0), max);
+export const Hearts = definePart(
+  "Hearts",
+  ({
+    className,
+    value,
+    max = 5,
+    variant = "row",
+    size = "md",
+    cue = true,
+    "aria-label": ariaLabel,
+    getAriaValueText,
+    locale,
+    ...props
+  }: HeartsProps) => {
+    const { play } = useFeedback();
+    const { locale: providerLocale, messages } = useLocale();
+    const lives = Math.min(Math.max(Math.round(value), 0), max);
 
-  const valueText =
-    getAriaValueText ??
-    ((_formatted, current) => messages.hearts.value(current, max));
+    const valueText =
+      getAriaValueText ??
+      ((_formatted, current) => messages.hearts.value(current, max));
 
-  // Remember the last count, and the latest change since the hearts appeared.
-  const [previous, setPrevious] = useState(lives);
-  const [change, setChange] = useState<Change>();
+    // Remember the last count, and the latest change since the hearts appeared.
+    const [previous, setPrevious] = useState(lives);
+    const [change, setChange] = useState<Change>();
 
-  if (lives !== previous) {
-    setPrevious(lives);
-    setChange({ from: previous, id: (change?.id ?? 0) + 1, to: lives });
-  }
-
-  const played = useRef(0);
-
-  useEffect(() => {
-    if (change !== undefined && change.id > played.current) {
-      played.current = change.id;
-
-      if (cue && change.to < change.from) {
-        play("error");
-      }
+    if (lives !== previous) {
+      setPrevious(lives);
+      setChange({ from: previous, id: (change?.id ?? 0) + 1, to: lives });
     }
-  }, [change, cue, play]);
 
-  const Part = variant === "compact" ? CompactHearts : RowHearts;
+    const played = useRef(0);
 
-  return (
-    <>
-      <BaseMeter.Root
-        value={lives}
-        min={0}
-        max={max}
-        aria-label={ariaLabel ?? messages.hearts.label}
-        getAriaValueText={valueText}
-        locale={locale ?? providerLocale}
-        className={cn("inline-flex items-center", className)}
-        {...props}
-      >
-        <Part lives={lives} max={max} size={size} change={change} />
-      </BaseMeter.Root>
-      {/*
+    useEffect(() => {
+      if (change !== undefined && change.id > played.current) {
+        played.current = change.id;
+
+        if (cue && change.to < change.from) {
+          play("error");
+        }
+      }
+    }, [change, cue, play]);
+
+    const Part = variant === "compact" ? CompactHearts : RowHearts;
+
+    return (
+      <>
+        <BaseMeter.Root
+          value={lives}
+          min={0}
+          max={max}
+          aria-label={ariaLabel ?? messages.hearts.label}
+          getAriaValueText={valueText}
+          locale={locale ?? providerLocale}
+          className={cn("inline-flex items-center", className)}
+          {...props}
+        >
+          <Part lives={lives} max={max} size={size} change={change} />
+        </BaseMeter.Root>
+        {/*
         The live region stays in the page and outside the meter, so screen readers announce each
         change. They skip what is inside a meter.
       */}
-      <span aria-live="polite" className="sr-only">
-        {change === undefined ? "" : valueText(String(lives), lives)}
-      </span>
-    </>
-  );
-};
+        <span aria-live="polite" className="sr-only">
+          {change === undefined ? "" : valueText(String(lives), lives)}
+        </span>
+      </>
+    );
+  }
+);

@@ -4,6 +4,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "../lib/cn.ts";
+import { definePart } from "../lib/part.tsx";
 
 const tones = {
   primary: {
@@ -46,24 +47,27 @@ export type BadgeProps = useRender.ComponentProps<"span"> & {
 };
 
 /** A small pill for a status, a count, or a label. It does not press. It is a `span`. */
-export const Badge = ({
-  className,
-  tone = "primary",
-  variant = "soft",
-  render,
-  ...props
-}: BadgeProps) =>
-  useRender({
-    defaultTagName: "span",
-    props: mergeProps<"span">(
-      {
-        className: cn(
-          "inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-semibold whitespace-nowrap tabular-nums [&_svg]:size-4",
-          tones[tone][variant],
-          className
-        ),
-      },
-      props
-    ),
+export const Badge = definePart(
+  "Badge",
+  ({
+    className,
+    tone = "primary",
+    variant = "soft",
     render,
-  });
+    ...props
+  }: BadgeProps) =>
+    useRender({
+      defaultTagName: "span",
+      props: mergeProps<"span">(
+        {
+          className: cn(
+            "inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-semibold whitespace-nowrap tabular-nums [&_svg]:size-4",
+            tones[tone][variant],
+            className
+          ),
+        },
+        props
+      ),
+      render,
+    })
+);

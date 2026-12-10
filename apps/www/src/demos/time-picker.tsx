@@ -3,8 +3,8 @@ import { TimePicker } from "@/components/ui/time-picker";
 
 export const Demo = () => (
   <Field className="w-full max-w-sm">
-    <FieldLabel nativeLabel={false} render={<div />}>
-      Daily reminder
+    <FieldLabel asChild nativeLabel={false}>
+      <div>Daily reminder</div>
     </FieldLabel>
     <TimePicker title="Daily reminder" defaultValue="08:30" minuteStep={5} />
     <FieldDescription>

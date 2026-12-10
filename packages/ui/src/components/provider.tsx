@@ -30,6 +30,7 @@ export interface BloopyProviderProps {
   /**
    * The nonce of your Content Security Policy. Base UI puts it on the inline `style` and `script`
    * tags that some parts render, such as `ScrollArea` and `Select`, so a strict policy allows them.
+   * Sonner, which shows toasts, adds its own stylesheet without a nonce. Allow it by its hash.
    */
   nonce?: string;
   children?: ReactNode;

@@ -16,6 +16,8 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
+import { defineGenericPart, definePart } from "../lib/part.tsx";
+import type { GenericPartProps } from "../lib/part.tsx";
 
 /* The gesture numbers. See docs/design/gestures.md. */
 
@@ -188,136 +190,141 @@ export type WheelPickerProps<Value = string> = Omit<
  * trackpad all spin it. Under the wheel is a Base UI radio group, so the arrow keys, Home, and
  * End work, and screen readers read it as a list of options. Name it with `aria-label`.
  */
-export const WheelPicker = <Value = string,>({
-  className,
-  cue = true,
-  value: valueProp,
-  defaultValue,
-  onValueChange,
-  disabled,
-  onKeyDown,
-  children,
-  ...props
-}: WheelPickerProps<Value>) => {
-  const [uncontrolled, setUncontrolled] = useState(defaultValue);
-  // `null` keeps the Base UI group controlled while nothing is chosen.
-  const value = valueProp ?? uncontrolled ?? null;
-  const inGroup = use(WheelGroupContext);
-  const { play } = useFeedback();
-  const scroller = useRef<HTMLDivElement>(null);
-  const placed = useRef(false);
+export const WheelPicker = defineGenericPart(
+  "WheelPicker",
+  <Value = string,>({
+    className,
+    cue = true,
+    value: valueProp,
+    defaultValue,
+    onValueChange,
+    disabled,
+    onKeyDown,
+    children,
+    ...props
+  }: GenericPartProps<WheelPickerProps<Value>>) => {
+    const [uncontrolled, setUncontrolled] = useState(defaultValue);
+    // `null` keeps the Base UI group controlled while nothing is chosen.
+    const value = valueProp ?? uncontrolled ?? null;
+    const inGroup = use(WheelGroupContext);
+    const { play } = useFeedback();
+    const scroller = useRef<HTMLDivElement>(null);
+    const placed = useRef(false);
 
-  // Scroll the chosen row into the band when the value changes from outside the scroll: a key, a
-  // click on a row, or the app. The first time it jumps; after that it glides.
-  useLayoutEffect(() => {
-    const element = scroller.current;
+    // Scroll the chosen row into the band when the value changes from outside the scroll: a key, a
+    // click on a row, or the app. The first time it jumps; after that it glides.
+    useLayoutEffect(() => {
+      const element = scroller.current;
 
-    const row = element?.querySelector<HTMLElement>(
-      '[role="radio"][aria-checked="true"]'
-    );
+      const row = element?.querySelector<HTMLElement>(
+        '[role="radio"][aria-checked="true"]'
+      );
 
-    if (value === null || !element || !row) {
-      return;
-    }
+      if (value === null || !element || !row) {
+        return;
+      }
 
-    const top = offsetOf(element, row);
+      const top = offsetOf(element, row);
 
-    if (Math.abs(element.scrollTop - top) > 1) {
-      // `scroll-behavior` on the scroller makes the glide smooth, or instant with reduced motion.
-      element.scrollTo(placed.current ? { top } : { behavior: "instant", top });
-    }
+      if (Math.abs(element.scrollTop - top) > 1) {
+        // `scroll-behavior` on the scroller makes the glide smooth, or instant with reduced motion.
+        element.scrollTo(
+          placed.current ? { top } : { behavior: "instant", top }
+        );
+      }
 
-    placed.current = true;
-  }, [value]);
+      placed.current = true;
+    }, [value]);
 
-  // Follow the scroll while the wheel is on the page.
-  useEffect(() => {
-    const element = scroller.current;
+    // Follow the scroll while the wheel is on the page.
+    useEffect(() => {
+      const element = scroller.current;
 
-    const stop = element
-      ? followScroll(element, () => {
-          if (cue) {
-            play("tick");
-          }
-        })
-      : undefined;
+      const stop = element
+        ? followScroll(element, () => {
+            if (cue) {
+              play("tick");
+            }
+          })
+        : undefined;
 
-    return () => {
-      stop?.();
-    };
-  }, [cue, play]);
+      return () => {
+        stop?.();
+      };
+    }, [cue, play]);
 
-  return (
-    <BaseRadioGroup<Value | null>
-      className={cn(
-        "group/wheel relative h-(--wheel-height) min-w-16 [--wheel-height:calc(var(--wheel-row)*5)] [--wheel-row:2.75rem]",
-        "data-disabled:opacity-50",
-        className
-      )}
-      value={value}
-      disabled={disabled}
-      onValueChange={(next, details) => {
-        // A radio always picks a value. The `null` is only the empty state above.
-        if (next === null) {
-          return;
-        }
-
-        if (valueProp === undefined) {
-          setUncontrolled(next);
-        }
-
-        onValueChange?.(next, details);
-      }}
-      // Base UI moves with the arrow keys. Home, End, Page Up, and Page Down jump, as in a list.
-      onKeyDown={(event) => {
-        const jump = jumps.get(event.key);
-        const element = scroller.current;
-
-        if (jump !== undefined && element) {
-          event.preventDefault();
-
-          const rows = rowsOf(element).filter(
-            (row) => !Object.hasOwn(row.dataset, "disabled")
-          );
-
-          const { target } = event;
-
-          const from = rows.findIndex(
-            (row) => target instanceof Node && row.contains(target)
-          );
-
-          const to = Math.min(rows.length - 1, Math.max(0, from + jump));
-
-          const row = Number.isFinite(jump)
-            ? rows[to]
-            : rows.at(jump > 0 ? -1 : 0);
-
-          // The glide to the band scrolls the row into view, so focus does not jump there first.
-          row?.focus({ preventScroll: true });
-          row?.click();
-        }
-
-        onKeyDown?.(event);
-      }}
-      {...props}
-    >
-      {inGroup ? null : <Band />}
-      <div
-        ref={scroller}
+    return (
+      <BaseRadioGroup<Value | null>
         className={cn(
-          "relative h-full snap-y snap-mandatory overflow-y-auto scroll-smooth motion-reduce:scroll-auto",
-          "py-[calc((var(--wheel-height)-var(--wheel-row))/2)]",
-          "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-          // Rows fade toward the top and the bottom, so the band stands out.
-          "[mask-image:linear-gradient(to_bottom,transparent,black_35%,black_65%,transparent)]",
-          "group-data-disabled/wheel:overflow-hidden"
+          "group/wheel relative h-(--wheel-height) min-w-16 [--wheel-height:calc(var(--wheel-row)*5)] [--wheel-row:2.75rem]",
+          "data-disabled:opacity-50",
+          className
         )}
+        value={value}
+        disabled={disabled}
+        onValueChange={(next, details) => {
+          // A radio always picks a value. The `null` is only the empty state above.
+          if (next === null) {
+            return;
+          }
+
+          if (valueProp === undefined) {
+            setUncontrolled(next);
+          }
+
+          onValueChange?.(next, details);
+        }}
+        // Base UI moves with the arrow keys. Home, End, Page Up, and Page Down jump, as in a list.
+        onKeyDown={(event) => {
+          const jump = jumps.get(event.key);
+          const element = scroller.current;
+
+          if (jump !== undefined && element) {
+            event.preventDefault();
+
+            const rows = rowsOf(element).filter(
+              (row) => !Object.hasOwn(row.dataset, "disabled")
+            );
+
+            const { target } = event;
+
+            const from = rows.findIndex(
+              (row) => target instanceof Node && row.contains(target)
+            );
+
+            const to = Math.min(rows.length - 1, Math.max(0, from + jump));
+
+            const row = Number.isFinite(jump)
+              ? rows[to]
+              : rows.at(jump > 0 ? -1 : 0);
+
+            // The glide to the band scrolls the row into view, so focus does not jump there first.
+            row?.focus({ preventScroll: true });
+            row?.click();
+          }
+
+          onKeyDown?.(event);
+        }}
+        {...props}
       >
-        {children}
-      </div>
-    </BaseRadioGroup>
-  );
-};
+        {inGroup ? null : <Band />}
+        <div
+          ref={scroller}
+          className={cn(
+            "relative h-full snap-y snap-mandatory overflow-y-auto scroll-smooth motion-reduce:scroll-auto",
+            "py-[calc((var(--wheel-height)-var(--wheel-row))/2)]",
+            "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            // Rows fade toward the top and the bottom, so the band stands out.
+            "[mask-image:linear-gradient(to_bottom,transparent,black_35%,black_65%,transparent)]",
+            "group-data-disabled/wheel:overflow-hidden"
+          )}
+        >
+          {children}
+        </div>
+      </BaseRadioGroup>
+    );
+  }
+);
 
 export type WheelPickerItemProps = Omit<
   ComponentProps<typeof BaseRadio.Root>,
@@ -327,24 +334,23 @@ export type WheelPickerItemProps = Omit<
 };
 
 /** One row of a `WheelPicker`. Give it a `value` and the words people see. */
-export const WheelPickerItem = ({
-  className,
-  children,
-  ...props
-}: WheelPickerItemProps) => (
-  <BaseRadio.Root
-    className={cn(
-      "focus-ring flex h-(--wheel-row) w-full cursor-pointer snap-center flex-col items-center justify-center rounded-lg px-3 select-none focus-visible:-outline-offset-3",
-      "font-display text-muted-foreground text-xl font-medium whitespace-nowrap tabular-nums",
-      // The centered row changes color, not weight, so no row grows or shrinks as the wheel spins.
-      "data-centered:text-primary-ink transition-colors duration-(--duration-exit)",
-      "data-disabled:cursor-not-allowed data-disabled:opacity-40",
-      className
-    )}
-    {...props}
-  >
-    {children}
-  </BaseRadio.Root>
+export const WheelPickerItem = definePart(
+  "WheelPickerItem",
+  ({ className, children, ...props }: WheelPickerItemProps) => (
+    <BaseRadio.Root
+      className={cn(
+        "focus-ring flex h-(--wheel-row) w-full cursor-pointer snap-center flex-col items-center justify-center rounded-lg px-3 select-none focus-visible:-outline-offset-3",
+        "font-display text-muted-foreground text-xl font-medium whitespace-nowrap tabular-nums",
+        // The centered row changes color, not weight, so no row grows or shrinks as the wheel spins.
+        "data-centered:text-primary-ink transition-colors duration-(--duration-exit)",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-40",
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </BaseRadio.Root>
+  )
 );
 
 export type WheelPickerGroupProps = useRender.ComponentProps<"div">;
@@ -353,34 +359,32 @@ export type WheelPickerGroupProps = useRender.ComponentProps<"div">;
  * Wheels side by side, such as hours and minutes, or a day, a month, and a year. It draws one
  * band across all of them. Name it with `aria-label`, and name each wheel too.
  */
-export const WheelPickerGroup = ({
-  className,
-  children,
-  render,
-  ...props
-}: WheelPickerGroupProps) => {
-  const element = useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        children: (
-          <>
-            <Band />
-            {children}
-          </>
-        ),
-        className: cn(
-          // The wheels share the width. A separator between them keeps its own width.
-          "relative flex items-center gap-1 [--wheel-row:2.75rem] [&>[role=radiogroup]]:flex-1",
-          className
-        ),
-        // A fieldset would add a border and a legend; the group only names the wheels together.
-        role: "group",
-      },
-      props
-    ),
-    render,
-  });
+export const WheelPickerGroup = definePart(
+  "WheelPickerGroup",
+  ({ className, children, render, ...props }: WheelPickerGroupProps) => {
+    const element = useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          children: (
+            <>
+              <Band />
+              {children}
+            </>
+          ),
+          className: cn(
+            // The wheels share the width. A separator between them keeps its own width.
+            "relative flex items-center gap-1 [--wheel-row:2.75rem] [&>[role=radiogroup]]:flex-1",
+            className
+          ),
+          // A fieldset would add a border and a legend; the group only names the wheels together.
+          role: "group",
+        },
+        props
+      ),
+      render,
+    });
 
-  return <WheelGroupContext value>{element}</WheelGroupContext>;
-};
+    return <WheelGroupContext value>{element}</WheelGroupContext>;
+  }
+);

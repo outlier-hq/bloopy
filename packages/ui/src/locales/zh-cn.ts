@@ -18,7 +18,6 @@ export const zhCNMessages: Messages = {
     showSuggestions: "显示建议",
   },
   breadcrumb: { label: "面包屑导航", more: "显示更多页面" },
-  button: { loading: "加载中" },
   calendar: {
     selected: (day) => `${day}，已选中`,
     today: (day) => `今天，${day}`,
@@ -141,9 +140,6 @@ export const zhCNMessages: Messages = {
   leaderboard: { unit: "XP" },
   link: { newTab: "（在新标签页中打开）" },
   numberStepper: { decrement: "减少", increment: "增加" },
-  otpField: {
-    character: (index, length) => `第 ${index} 个字符，共 ${length} 个`,
-  },
   pagination: {
     label: "分页",
     more: "更多页面",

@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { definePart } from "../lib/part.tsx";
 
 const iconTones = {
   primary: "bg-primary-soft text-primary-ink",
@@ -26,20 +27,23 @@ export type StatGroupProps = useRender.ComponentProps<"div">;
  * A grid of stats, such as the stats on a profile. Each stat is at least 9rem wide, so they sit
  * in a row on a wide screen and wrap on a phone.
  */
-export const StatGroup = ({ className, render, ...props }: StatGroupProps) =>
-  useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        className: cn(
-          "grid grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))] gap-3",
-          className
-        ),
-      },
-      props
-    ),
-    render,
-  });
+export const StatGroup = definePart(
+  "StatGroup",
+  ({ className, render, ...props }: StatGroupProps) =>
+    useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          className: cn(
+            "grid grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))] gap-3",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+    })
+);
 
 export type StatProps = useRender.ComponentProps<"div"> & {
   /** An icon in a round tint at the start, such as a flame or a bolt. */
@@ -54,65 +58,71 @@ export type StatProps = useRender.ComponentProps<"div"> & {
  * One number with a label, such as "Total XP: 1,240". It holds a `StatLabel`, a `StatValue`, and
  * an optional `StatChange`, in a `dl`, so screen readers read each label with its value.
  */
-export const Stat = ({
-  icon,
-  tone = "primary",
-  variant = "card",
-  className,
-  render,
-  children,
-  ...props
-}: StatProps) =>
-  useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        children: (
-          <>
-            {icon === undefined ? null : (
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-6",
-                  iconTones[tone]
-                )}
-              >
-                {icon}
-              </span>
-            )}
-            {/* At least 7rem wide, so in a narrow tile the text wraps under the icon. */}
-            <dl className="flex min-w-28 flex-1 flex-col">{children}</dl>
-          </>
-        ),
-        className: cn(
-          "flex min-w-0 flex-wrap content-start items-center gap-x-3 gap-y-2",
-          variant === "card" &&
-            "bg-card text-card-foreground chunky-static rounded-2xl border-2 border-transparent px-4 py-3",
-          className
-        ),
-      },
-      props
-    ),
+export const Stat = definePart(
+  "Stat",
+  ({
+    icon,
+    tone = "primary",
+    variant = "card",
+    className,
     render,
-  });
+    children,
+    ...props
+  }: StatProps) =>
+    useRender({
+      defaultTagName: "div",
+      props: mergeProps<"div">(
+        {
+          children: (
+            <>
+              {icon === undefined ? null : (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-6",
+                    iconTones[tone]
+                  )}
+                >
+                  {icon}
+                </span>
+              )}
+              {/* At least 7rem wide, so in a narrow tile the text wraps under the icon. */}
+              <dl className="flex min-w-28 flex-1 flex-col">{children}</dl>
+            </>
+          ),
+          className: cn(
+            "flex min-w-0 flex-wrap content-start items-center gap-x-3 gap-y-2",
+            variant === "card" &&
+              "bg-card text-card-foreground chunky-static rounded-2xl border-2 border-transparent px-4 py-3",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+    })
+);
 
 export type StatLabelProps = useRender.ComponentProps<"dt">;
 
 /** What the number counts, such as "Total XP". It renders a `dt`. */
-export const StatLabel = ({ className, render, ...props }: StatLabelProps) =>
-  useRender({
-    defaultTagName: "dt",
-    props: mergeProps<"dt">(
-      {
-        className: cn(
-          "text-muted-foreground order-2 text-sm font-semibold text-pretty",
-          className
-        ),
-      },
-      props
-    ),
-    render,
-  });
+export const StatLabel = definePart(
+  "StatLabel",
+  ({ className, render, ...props }: StatLabelProps) =>
+    useRender({
+      defaultTagName: "dt",
+      props: mergeProps<"dt">(
+        {
+          className: cn(
+            "text-muted-foreground order-2 text-sm font-semibold text-pretty",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+    })
+);
 
 export type StatValueProps = useRender.ComponentProps<"dd">;
 
@@ -120,20 +130,23 @@ export type StatValueProps = useRender.ComponentProps<"dd">;
  * The number, in the big display font. It renders a `dd`. Put a `NumberTicker` inside to count up
  * to it.
  */
-export const StatValue = ({ className, render, ...props }: StatValueProps) =>
-  useRender({
-    defaultTagName: "dd",
-    props: mergeProps<"dd">(
-      {
-        className: cn(
-          "font-display order-1 text-2xl leading-tight font-semibold tabular-nums",
-          className
-        ),
-      },
-      props
-    ),
-    render,
-  });
+export const StatValue = definePart(
+  "StatValue",
+  ({ className, render, ...props }: StatValueProps) =>
+    useRender({
+      defaultTagName: "dd",
+      props: mergeProps<"dd">(
+        {
+          className: cn(
+            "font-display order-1 text-2xl leading-tight font-semibold tabular-nums",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+    })
+);
 
 const Arrow = ({ trend }: { trend: "up" | "down" }) => (
   <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5 shrink-0">
@@ -168,42 +181,45 @@ export type StatChangeProps = useRender.ComponentProps<"dd"> & {
  * How the number changed, such as "+12% this week", with an arrow. It renders a `dd`. Screen
  * readers hear "Up" or "Down" first, since they do not see the arrow or the color.
  */
-export const StatChange = ({
-  trend,
-  tone,
-  trendLabel,
-  className,
-  render,
-  children,
-  ...props
-}: StatChangeProps) => {
-  const { messages } = useLocale();
-  const color = tone ?? (trend === "up" ? "success" : "destructive");
-
-  return useRender({
-    defaultTagName: "dd",
-    props: mergeProps<"dd">(
-      {
-        children: (
-          <>
-            <Arrow trend={trend} />
-            <span className="sr-only">
-              {trendLabel ?? messages.stat[trend]}{" "}
-            </span>
-            {children}
-          </>
-        ),
-        className: cn(
-          "order-3 mt-0.5 inline-flex items-center gap-1 text-sm font-semibold tabular-nums",
-          color === "success" && "text-success-ink",
-          color === "destructive" && "text-destructive-ink",
-          color === "neutral" && "text-muted-foreground",
-          className
-        ),
-      },
-      props
-    ),
+export const StatChange = definePart(
+  "StatChange",
+  ({
+    trend,
+    tone,
+    trendLabel,
+    className,
     render,
-    state: { trend },
-  });
-};
+    children,
+    ...props
+  }: StatChangeProps) => {
+    const { messages } = useLocale();
+    const color = tone ?? (trend === "up" ? "success" : "destructive");
+
+    return useRender({
+      defaultTagName: "dd",
+      props: mergeProps<"dd">(
+        {
+          children: (
+            <>
+              <Arrow trend={trend} />
+              <span className="sr-only">
+                {trendLabel ?? messages.stat[trend]}{" "}
+              </span>
+              {children}
+            </>
+          ),
+          className: cn(
+            "order-3 mt-0.5 inline-flex items-center gap-1 text-sm font-semibold tabular-nums",
+            color === "success" && "text-success-ink",
+            color === "destructive" && "text-destructive-ink",
+            color === "neutral" && "text-muted-foreground",
+            className
+          ),
+        },
+        props
+      ),
+      render,
+      state: { trend },
+    });
+  }
+);
