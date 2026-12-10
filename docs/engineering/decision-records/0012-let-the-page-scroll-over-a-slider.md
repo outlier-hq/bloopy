@@ -29,7 +29,9 @@ The simple fix does not work. With `touch-action: pan-y` on the root, the browse
 
 ## Decision
 
-None yet. This ADR lists the options for the founder. The recommendation is option D. Until a decision, `Slider` and `ColorPicker` keep `touch-action: none`.
+None yet. This ADR lists the options for the founder. The recommendation is option D.
+
+A prototype of option D is in a draft pull request, so the founder can try it on a phone before deciding. It adds `useSliderTouch` (`src/lib/use-slider-touch.ts`), which `Slider` and the `ColorPicker` sliders share. Until the founder approves the ADR, `main` keeps `touch-action: none`.
 
 ## Alternatives considered
 

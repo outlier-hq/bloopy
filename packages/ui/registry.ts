@@ -96,6 +96,14 @@ export const registry = {
       files: ["src/lib/use-press.ts"],
     },
     {
+      name: "use-slider-touch",
+      type: "registry:hook",
+      title: "useSliderTouch",
+      description:
+        "Lets the page scroll over a slider on a touch screen. A finger on the track drags only after it moves along the slider.",
+      files: ["src/lib/use-slider-touch.ts"],
+    },
+    {
       name: "use-sheet-query",
       type: "registry:hook",
       title: "useSheetQuery",
