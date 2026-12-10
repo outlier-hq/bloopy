@@ -9,7 +9,7 @@
  * The structure follows shadcn/ui: raw values in `:root` and `.dark`, and Tailwind names in
  * `@theme inline`. The shadcn names (background, primary, card, ...) mean the same thing here, so
  * other shadcn components pick up the Bloopy look. Bloopy adds elevation shadows, soft tints, the
- * candy palette, and motion. Read DESIGN.md before you change a value.
+ * candy palette, and motion. Read DESIGN.md and design/ before you change a value.
  */
 
 /* Let Tailwind find the classes that Bloopy components use. */

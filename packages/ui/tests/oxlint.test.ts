@@ -25,12 +25,12 @@ const tester = new RuleTester({
 });
 
 const design = readFileSync(
-  path.join(import.meta.dirname, "../../../DESIGN.md"),
+  path.join(import.meta.dirname, "../../../design/shape.md"),
   "utf-8"
 );
 
 describe("the bloopy lint plugin", () => {
-  it("lets @shadcn/lint pass the nested corners that DESIGN.md asks for", () => {
+  it("lets @shadcn/lint pass the nested corners that design/shape.md asks for", () => {
     const asked = design.match(/rounded-\[calc\(var\(--radius[^`]*\]/gu) ?? [];
 
     expect(asked.length).toBeGreaterThan(0);

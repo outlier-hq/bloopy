@@ -2,7 +2,7 @@ import type { ESTree, Rule } from "vite-plus/lint/plugins";
 
 import { elementName, stringValue } from "../classes.ts";
 
-/** The Bloopy component for each native input type, from "Pick the right component" in DESIGN.md. */
+/** The Bloopy component for each native input type, from "Pick the right component" in design/components.md. */
 const components = new Map([
   ["color", "`ColorPicker`"],
   [

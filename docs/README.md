@@ -20,4 +20,4 @@ updated: 2026-12-09
 | [Architecture decision records](engineering/decision-records/README.md) | Important decisions, their alternatives, and their consequences |
 | [Issue tracker](agents/issue-tracker.md) | Where issues live, and how agents read and change them |
 | [Triage labels](agents/triage-labels.md) | The five triage labels and their meanings |
-| [DESIGN.md](../DESIGN.md) | Style rules for agents and contributors |
+| [DESIGN.md](../DESIGN.md) and [design/](../design) | Style rules for agents and contributors: the rules for every screen, then one file per topic |

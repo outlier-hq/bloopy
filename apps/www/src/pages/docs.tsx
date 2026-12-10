@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
-import design from "../../../../DESIGN.md?raw";
+import design from "../../../../design/components.md?raw";
 import { CodeBlock, installCommand } from "../components/code-block.tsx";
 import { DemoFrame } from "../components/demo-frame.tsx";
 import { BookIcon } from "../components/icons.tsx";
@@ -125,7 +125,7 @@ const Pager = ({ slug }: { slug: string }) => {
   );
 };
 
-/** What each component is not for, from the "Pick the right component" table in DESIGN.md. */
+/** What each component is not for, from the "Pick the right component" table in design/components.md. */
 const notFor = notForBySlug(parsePicks(design), componentDocs);
 
 const ComponentPage = ({ slug }: { slug: string }) => {
