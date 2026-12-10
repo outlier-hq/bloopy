@@ -65,7 +65,7 @@ const docs = {
 </Accordion>`,
     demos: ["accordion", "accordion-multiple"],
     item: "accordion",
-    lede: "Questions that open to show their answers. Each header sinks when you press it, and its panel springs open.",
+    lede: "Questions that open to show their answers. Each header shrinks a little when you press it, and its panel slides open.",
     notes: [
       "Use it for FAQs, settings groups, and course outlines: content that people scan, then open one part of.",
       "One panel opens at a time. Pass `multiple` to let several stay open.",
@@ -143,7 +143,7 @@ const docs = {
       {
         name: "AccordionTrigger",
         description:
-          "The header: an `h3` with a chunky button inside, and a chevron that flips with a spring.",
+          "The header: an `h3` with a chunky button inside, and a chevron that flips.",
         baseUi: "Accordion.Trigger",
         props: [
           {
@@ -175,7 +175,7 @@ const docs = {
       {
         keys: "Space Enter",
         action:
-          "Opens or closes the focused panel. The header sinks while the key is down.",
+          "Opens or closes the focused panel. The header shrinks a little while the key is down.",
       },
       {
         keys: "Tab",
@@ -188,7 +188,7 @@ const docs = {
       "Each open panel has the `region` role and is named by its header.",
       "Arrow keys do not move between headers, as the current ARIA Authoring Practices advise. Tab moves through them like any other buttons.",
       "A disabled header is a disabled `button`, so it leaves the tab order.",
-      "With reduced motion, panels open at once and the chevron flips without a bounce.",
+      "With reduced motion, panels open at once.",
     ],
   },
   achievement: {
@@ -394,7 +394,7 @@ const docs = {
       "Ask a question in `AlertDialogTitle`, and say what people lose in `AlertDialogDescription`.",
       'Give it two answers with verbs, such as "Keep going" and "Quit". Put the safe answer first in `AlertDialogFooter`, so it gets focus. Make the risky one `destructive`.',
       "It has no close button, and a tap on the backdrop does not close it. Esc closes it without an answer.",
-      "It shares its card, backdrop, and spring with `Dialog`, so it installs the `dialog` item too.",
+      "It shares its card, backdrop, and motion with `Dialog`, so it installs the `dialog` item too.",
     ],
     baseUi: "alert-dialog",
     api: [
@@ -434,7 +434,7 @@ const docs = {
         name: "AlertDialogContent",
         baseUi: "AlertDialog.Popup",
         description:
-          "The card, with its backdrop. It pops in with a spring, like `DialogContent`, and has no close button.",
+          "The card, with its backdrop. It scales in from 96%, like `DialogContent`, and has no close button.",
         props: [],
       },
       {
@@ -752,7 +752,7 @@ const docs = {
       {
         name: "AutocompleteContent",
         description:
-          "The popup: a raised card that springs open below the input. It is `ComboboxContent`.",
+          "The popup: a raised card that grows open below the input. It is `ComboboxContent`.",
         baseUi: "Autocomplete.Popup",
         props: [
           {
@@ -1024,7 +1024,7 @@ const docs = {
       {
         name: "BreadcrumbLink",
         description:
-          "A page above the current one. It renders an `a`, and sinks a little when pressed.",
+          "A page above the current one. It renders an `a`, and shrinks a little when pressed.",
         props: [
           {
             name: "render",
@@ -1089,7 +1089,7 @@ const docs = {
   button: {
     demos: ["button", "button-sizes", "button-loading"],
     item: "button",
-    lede: "The button that started it all. It sinks into its edge when you press it and springs back when you let go.",
+    lede: "The button that started it all. It shrinks a little when you press it and glides back when you let go.",
     notes: [
       "Use one `primary` button per screen for the main action.",
       "Use `IconButton` for a button with only an icon, and give it an `aria-label`.",
@@ -1187,7 +1187,8 @@ const docs = {
     keyboard: [
       {
         keys: "Space Enter",
-        action: "Presses the button. It sinks while the key is down.",
+        action:
+          "Presses the button. It shrinks a little while the key is down.",
       },
       { keys: "Tab", action: "Moves focus to the next control." },
     ],
@@ -1206,7 +1207,7 @@ const docs = {
 </ButtonGroup>`,
     demos: ["button-group", "button-group-split", "button-group-vertical"],
     item: "button-group",
-    lede: "Related buttons joined into one chunky bar, such as Previous and Next, or a split button. The inner corners go square, and each button still sinks on its own.",
+    lede: "Related buttons joined into one chunky bar, such as Previous and Next, or a split button. The inner corners go square, and each button still presses on its own.",
     notes: [
       "Use it for two or three actions that belong together, such as Previous and Next, or Zoom in and Zoom out.",
       "For a split button, put the main action first, then a `ButtonGroupSeparator`, then a `MenuTrigger` that renders an icon `Button` with a chevron. Give the trigger an `aria-label`, such as “More ways to publish”.",
@@ -1260,7 +1261,7 @@ const docs = {
   calendar: {
     demos: ["calendar", "calendar-range"],
     item: "calendar",
-    lede: "A month of big round days. Each day sinks when you press it, and the one you pick pops up as a raised candy bubble.",
+    lede: "A month of big round days. Each day shrinks a little when you press it, and the one you pick pops up as a raised candy bubble.",
     notes: [
       'Pass `mode="single"` with `selected` and `onSelect` to pick one day, or `mode="range"` to pick a start and an end.',
       "To pick a date in a form, use `DatePicker`. It opens this calendar from a field and closes it after a pick.",
@@ -1557,7 +1558,7 @@ const docs = {
     notes: [
       "Use it rarely, for a level up or a finished course, so it stays special.",
       "Pass `art` to replace the cheering mascot, and children for stats.",
-      "With reduced motion, it opens without confetti or bounce.",
+      "With reduced motion, it fades in without confetti or movement.",
     ],
     api: [
       {
@@ -1785,7 +1786,7 @@ const docs = {
       {
         name: "ChartBar",
         description:
-          "The Recharts `Bar`, drawn as candy bars: a rounded fill on a darker edge, with a shine. The bars spring up when the chart loads.",
+          "The Recharts `Bar`, drawn as candy bars: a rounded fill on a darker edge, with a shine. The bars grow up when the chart loads.",
         props: [
           {
             name: "dataKey",
@@ -1994,7 +1995,7 @@ const docs = {
     accessibility: [
       "Has the `checkbox` role, and screen readers announce whether it is ticked, unticked, or mixed.",
       "Give it a name: wrap it in a `label` with its text, or pass `aria-label`.",
-      "With reduced motion, the check mark appears without the spring.",
+      "With reduced motion, the check mark appears with a plain ease-out.",
     ],
   },
   "checkbox-group": {
@@ -2091,7 +2092,7 @@ const docs = {
     accessibility: [
       "The group has the `group` role, named by `CheckboxGroupLabel`.",
       "Each box has the `checkbox` role, named by its text. The parent box is announced as mixed when only some boxes are ticked.",
-      "With reduced motion, the check marks appear without the spring.",
+      "With reduced motion, the check marks appear with a plain ease-out.",
     ],
   },
   chip: {
@@ -2101,7 +2102,7 @@ const docs = {
 </ChipGroup>`,
     demos: ["chip"],
     item: "chip",
-    lede: "Pills that people press to pick, such as topics to learn. Each chip sinks when you press it, and its plus turns into a check mark when it is on.",
+    lede: "Pills that people press to pick, such as topics to learn. Each chip shrinks a little when you press it, and its plus turns into a check mark when it is on.",
     notes: [
       "Use chips when people pick any number of options from a short list, such as topics or interests.",
       "To pick exactly one option, use a `SegmentedControl` or a `RadioGroup`. To show a status that people do not press, use a `Badge`.",
@@ -2549,7 +2550,7 @@ const docs = {
 </Collapsible>`,
     demos: ["collapsible"],
     item: "collapsible",
-    lede: 'One section that opens and closes, such as "Show more" under a tip. The trigger presses like a button, and the panel springs open.',
+    lede: 'One section that opens and closes, such as "Show more" under a tip. The trigger presses like a button, and the panel slides open.',
     notes: [
       "Use it for one section that people may want to see, such as the rest of a tip or the details of an order.",
       "For a set of sections, such as an FAQ, use `Accordion`. It puts each header in a heading and can keep one panel open at a time.",
@@ -2650,7 +2651,7 @@ const docs = {
     accessibility: [
       "The trigger is a `button` with `aria-expanded` and `aria-controls`, so screen readers announce whether the panel is open.",
       "A closed panel is hidden from screen readers and from Tab.",
-      "With reduced motion, the panel opens and closes at once, and the chevron flips without the spring.",
+      "With reduced motion, the panel opens and closes at once, and the chevron flips with a plain ease-out.",
     ],
   },
   "color-picker": {
@@ -2791,7 +2792,7 @@ const docs = {
       "The picked swatch shows a check in a white bubble, so the choice does not rely on color alone.",
       'Each slider has the `slider` role, a name such as "Hue", and a value such as "200 degrees" or "60%". The gradient on each track shows what each position gives.',
       'The hex field has a visible label, "Hex code". A code that is not valid goes back to the picked color when you leave the field.',
-      "With reduced motion, the check appears without the spring and the slider knob does not grow.",
+      "With reduced motion, the check appears with a plain ease-out and the slider knob does not grow.",
     ],
   },
   combobox: {
@@ -2936,7 +2937,7 @@ const docs = {
       {
         name: "ComboboxContent",
         description:
-          "The popup that holds the empty message and the list. It springs open below the input.",
+          "The popup that holds the empty message and the list. It grows open below the input.",
         baseUi: "Combobox.Popup",
         props: [
           {
@@ -3340,7 +3341,7 @@ const docs = {
       "The input is a combobox, and the list is a listbox of options, so screen readers announce the highlighted command as people move.",
       "A group's label names the group for screen readers.",
       "A hidden Close button lets screen reader users on touch screens leave without picking.",
-      "With reduced motion, the dialog appears without the pop, and the sheet slides without the spring.",
+      "The palette opens and closes at once, without animation, because people open it many times a day, often with a key.",
     ],
   },
   confetti: {
@@ -3450,7 +3451,7 @@ const docs = {
         name: "ContextMenuContent",
         baseUi: "ContextMenu.Popup",
         description:
-          "The list: the same raised card as `MenuContent`, which springs open at the pointer.",
+          "The list: the same raised card as `MenuContent`, which grows open at the pointer.",
         props: [],
       },
     ],
@@ -3672,7 +3673,7 @@ const docs = {
       'A timer is not live, so screen readers do not hear every second. A polite live region outside it says the time at `announceAt`, and "Time\'s up" at zero.',
       "The ring is hidden from screen readers. The time in the middle is the text they read.",
       "The warning color comes with the time itself, so the change does not rely on color alone.",
-      "With reduced motion, the ring moves without the spring and the time does not bump.",
+      "With reduced motion, the ring moves with a plain ease-out and the time does not bump.",
       "Timed content is hard for many people. WCAG 2.2.1 asks that people can turn a time limit off, change it, or extend it, unless the limit is essential, as in a timed quiz.",
     ],
   },
@@ -3822,7 +3823,7 @@ const docs = {
       {
         name: "DataTableSortButton",
         description:
-          "The button in a sortable header. Its arrows show the order, and it sinks when pressed.",
+          "The button in a sortable header. Its arrows show the order, and it tints on hover.",
         props: [
           {
             name: "column",
@@ -4174,7 +4175,7 @@ const docs = {
       "The calendar is a `grid` with a full name for each day. See the Calendar page.",
       "The sheet has a hidden Close button, so screen reader users on touch screens can leave without picking.",
       'In a range, a polite status above the calendar says which day the next press picks: "Pick the first day", then "Now pick the last day". The presets are a group of toggle buttons, and the one that matches the range is pressed.',
-      "With reduced motion, the popover and the sheet appear without the spring, and the picked day without the pop.",
+      "With reduced motion, the popover and the sheet fade in place, and the picked day appears without the pop.",
     ],
   },
   dialog: {
@@ -4233,7 +4234,7 @@ const docs = {
         name: "DialogContent",
         baseUi: "Dialog.Popup",
         description:
-          "The dialog card, with its backdrop. It pops in with a spring.",
+          "The dialog card, with its backdrop. It scales in from 96%.",
         props: [
           {
             name: "showClose",
@@ -4408,7 +4409,8 @@ const docs = {
     keyboard: [
       {
         keys: "Enter Space",
-        action: "Presses the button. It sinks while the key is down.",
+        action:
+          "Presses the button. It shrinks a little while the key is down.",
       },
     ],
     accessibility: [
@@ -4974,7 +4976,7 @@ const docs = {
   "hold-button": {
     demos: ["hold-button", "hold-button-variants"],
     item: "hold-button",
-    lede: "A button that people press and hold to confirm. A fill sweeps across while they hold, and springs back if they let go early.",
+    lede: "A button that people press and hold to confirm. A fill sweeps across while they hold, and goes back if they let go early.",
     notes: [
       'Use it for an action that is hard to undo but does not need a dialog, such as "Hold to delete" or "Hold to reset your streak". For an action that loses a lot, use an alert dialog.',
       'Write the label as the instruction: "Hold to delete course". When it is done, change the label to what happened, such as "Course deleted".',
@@ -5061,7 +5063,7 @@ const docs = {
       "Holding Space or Enter fills it, as a finger or a mouse does. Moving focus away cancels the hold.",
       "With VoiceOver and TalkBack, double-tap and hold. For people who cannot hold, keep another way to do the same thing, such as a setting with an alert dialog, or keep the action easy to undo.",
       "A touch that turns into a scroll cancels the hold, and so does a pointer that slides off the button.",
-      "With reduced motion, the fill still sweeps at a steady speed, because it shows the progress. Letting go fades it back without a bounce, and the check does not pop.",
+      "With reduced motion, the fill still sweeps at a steady speed, because it shows the progress. Letting go fades it back, and the check does not pop.",
     ],
   },
   indicator: {
@@ -5611,7 +5613,7 @@ const docs = {
 </List>`,
     demos: ["list", "list-separate"],
     item: "list",
-    lede: "Chunky rows for an inbox, a list of lessons, or settings. Rows that people press sink a little, and a list of tiles sinks each tile into its edge.",
+    lede: "Chunky rows for an inbox, a list of lessons, or settings. Rows that people press tint, and each tile in a list of tiles shrinks a little when pressed.",
     notes: [
       'Use `variant="grouped"` (the default) for rows that belong together, such as messages or settings. Use `variant="separate"` for a short list of big things, such as lessons.',
       "Put `ListItemButton` in a row that runs an action, and `ListItemLink` in a row that goes to another page. Leave both out for a row that only shows something, or that holds its own control, such as a `Switch`.",
@@ -5651,7 +5653,7 @@ const docs = {
         name: "ListItemButton",
         baseUi: "Button",
         description:
-          "Makes the whole row a button that sinks when pressed. In a `grouped` list it tints and its content sinks a little. In a `separate` list it is a chunky tile.",
+          "Makes the whole row a button. In a `grouped` list it tints. In a `separate` list it is a chunky tile that shrinks a little when pressed.",
         props: [
           {
             name: "onClick",
@@ -5856,7 +5858,7 @@ const docs = {
         name: "MenuContent",
         baseUi: "Menu.Popup",
         description:
-          "The list. On a desktop, a raised card that springs open from the trigger. On a phone, a bottom sheet with a grab handle.",
+          "The list. On a desktop, a raised card that grows open from the trigger. On a phone, a bottom sheet with a grab handle.",
         props: [
           {
             name: "side",
@@ -5885,7 +5887,7 @@ const docs = {
         name: "MenuItem",
         baseUi: "Menu.Item",
         description:
-          "One action: a big row that sinks a little when pressed. Put an icon before the text if you like.",
+          "One action: a big row that tints when highlighted. Put an icon before the text if you like.",
         props: [
           {
             name: "variant",
@@ -5974,7 +5976,7 @@ const docs = {
       "The sheet has the `dialog` role, and each item is a button, as in a native action sheet. The trigger's name is the sheet's name. A hidden Close button lets screen reader users on touch screens leave without picking.",
       'Give an icon trigger an `aria-label`, such as "Lesson options". It names the menu too.',
       "A group's label names the group for screen readers.",
-      "With reduced motion, the dropdown appears without the pop, and the sheet slides without the spring bounce.",
+      "With reduced motion, the dropdown and the sheet fade in place.",
     ],
   },
   menubar: {
@@ -6030,7 +6032,7 @@ const docs = {
         name: "MenubarTrigger",
         baseUi: "Menu.Trigger",
         description:
-          'The name of a menu, such as "File". It sinks a little when pressed and is tinted while its menu is open.',
+          'The name of a menu, such as "File". It tints on hover and while its menu is open.',
         props: [
           {
             name: "cue",
@@ -6220,7 +6222,7 @@ const docs = {
 </NavigationMenu>`,
     demos: ["navigation-menu"],
     item: "navigation-menu",
-    lede: "The links of a site header, such as Courses and Pricing. A trigger opens a panel of links that springs open below it, and the panel glides and resizes as people move to the next trigger.",
+    lede: "The links of a site header, such as Courses and Pricing. A trigger opens a panel of links that grows open below it, and the panel glides and resizes as people move to the next trigger.",
     notes: [
       "Use it in the header of a website or a desktop app. On a phone, show the same links in a `Sidebar` or a `Sheet` behind a menu button, and hide the navigation menu.",
       "In a panel, give each `NavigationMenuLink` a title in a `span` and a short description in a second `span`. Lay several out in a grid, as in the example.",
@@ -6281,7 +6283,7 @@ const docs = {
         name: "NavigationMenuTrigger",
         baseUi: "NavigationMenu.Trigger",
         description:
-          "Opens the panel of its item. It sinks a little when pressed, is tinted while open, and its chevron flips.",
+          "Opens the panel of its item. It shrinks a little when pressed, is tinted while open, and its chevron flips.",
         props: [
           {
             name: "cue",
@@ -6302,7 +6304,8 @@ const docs = {
       {
         name: "NavigationMenuLink",
         baseUi: "NavigationMenu.Link",
-        description: "A link to a page. It sinks a little when pressed.",
+        description:
+          "A link to a page. A row in a panel tints on hover. A link in the bar shrinks a little when pressed.",
         props: [
           {
             name: "variant",
@@ -6363,7 +6366,7 @@ const docs = {
       'The menu is a `nav`. Name it with `aria-label`, such as "Site", so screen reader users can tell it from other navigation.',
       "Each trigger is a button with `aria-expanded`.",
       'The link of the current page has `aria-current="page"` when you pass `active`.',
-      "With reduced motion, the panel appears and changes size at once, without the spring.",
+      "With reduced motion, the panel fades in place and changes size at once.",
     ],
   },
   meter: {
@@ -6444,7 +6447,7 @@ const docs = {
   "number-stepper": {
     demos: ["number-stepper"],
     item: "number-stepper",
-    lede: "A number with big round minus and plus buttons. Each button sinks when you press it, and each step ticks when feedback is on.",
+    lede: "A number with big round minus and plus buttons. Each button shrinks a little when you press it, and each step ticks when feedback is on.",
     notes: [
       "Use it for small counts that people change one step at a time, such as lessons a day. For a wide range, use a slider.",
       "Pass `min` and `max`. The button at each end turns gray when the value gets there.",
@@ -6951,7 +6954,7 @@ const docs = {
 </Poll>`,
     demos: ["poll", "poll-revealed"],
     item: "poll",
-    lede: "A question people vote on with one tap. Then each option becomes a bar that fills to its share with a spring, with the percentage, the count, and a check on their own vote.",
+    lede: "A question people vote on with one tap. Then each option becomes a bar that fills to its share, with the percentage, the count, and a check on their own vote.",
     notes: [
       "Your app owns the counts. Pass them as `results`, keyed by each option's `value`. In `onValueChange`, add the vote to `results` and send it to your server.",
       "One tap votes, so there is no Submit button. Use it for quick, low-stakes questions. For a quiz answer, use `ChoiceGroup` and a Check button.",
@@ -7068,7 +7071,7 @@ const docs = {
       'Right after the vote, focus stays on the poll, and a status region reads the results once, such as "Before school or work, 31%, 45 votes, Your vote".',
       'Each result also reads as one line in browse mode, with its percentage, count, and "Your vote" on the person\'s choice. The bars are hidden from screen readers.',
       "The person's own choice has a check and a colored edge, so it does not rely on color alone.",
-      "With reduced motion, the bars appear at their share without the spring.",
+      "With reduced motion, the bars jump to their share.",
     ],
   },
   popover: {
@@ -7294,7 +7297,7 @@ const docs = {
   progress: {
     demos: ["progress"],
     item: "progress",
-    lede: "A thick, round bar with a glossy stripe. It springs forward when the value changes.",
+    lede: "A thick, round bar with a glossy stripe. It slides forward when the value changes.",
     notes: [
       "Pass `label` for a visible label, or `aria-label` when there is none.",
       "Pick a `tone` that matches what the bar counts.",
@@ -7342,13 +7345,13 @@ const docs = {
     accessibility: [
       "Has the `progressbar` role, with its value, minimum, and maximum.",
       "Give it a name: pass `label` for a visible label, or pass `aria-label`.",
-      "With reduced motion, the fill moves without the spring.",
+      "With reduced motion, the fill jumps to its value.",
     ],
   },
   "progress-ring": {
     demos: ["progress-ring", "progress-ring-sizes"],
     item: "progress-ring",
-    lede: "A chunky ring for a daily goal. The fill springs around the ring, and the middle bumps when the goal is met.",
+    lede: "A chunky ring for a daily goal. The fill slides around the ring, and the middle bumps when the goal is met.",
     notes: [
       "Use it for a daily or weekly goal. For progress through a lesson, use the progress bar.",
       'Put an icon or a short count in the middle, such as "12/20". Keep it short, so it fits inside the ring.',
@@ -7421,19 +7424,19 @@ const docs = {
       "Screen readers skip the content in the middle, so keep the value in the name or the value text.",
       'When the ring fills, a polite live region says "Goal complete".',
       "The ring fills clockwise in both left-to-right and right-to-left text, like a clock.",
-      "With reduced motion, the fill moves without the spring and the middle does not bump.",
+      "With reduced motion, the fill jumps to its value and the middle does not bump.",
     ],
   },
   "pull-to-refresh": {
     demos: ["pull-to-refresh"],
     item: "pull-to-refresh",
-    lede: "A scroll area that people pull down from the top to load new content. A ring fills as they pull, and the content springs to a spinner while it loads.",
+    lede: "A scroll area that people pull down from the top to load new content. A ring fills as they pull, and the content settles on a spinner while it loads.",
     notes: [
       "`PullToRefresh` is the scroll area. Give it a height, such as `flex-1 min-h-0` between a top bar and a `TabBar`, or a fixed height.",
       "Return a promise from `onRefresh`. The spinner shows until it settles, and for at least half a second, so a fast refresh does not flash.",
-      "Pull past 64px and let go to refresh. A shorter pull springs back. A tick plays at the threshold and a pop when the refresh is done, with a `FeedbackProvider`.",
+      "Pull past 64px and let go to refresh. A shorter pull goes back. A tick plays at the threshold and a pop when the refresh is done, with a `FeedbackProvider`.",
       "The scroll area uses `overscroll-behavior: contain`, and the pull cancels the touch, so the browser does not run its own pull to refresh as well.",
-      "If `onRefresh` rejects, the content springs back. Show the error yourself, for example with a `toast()`.",
+      "If `onRefresh` rejects, the content goes back. Show the error yourself, for example with a `toast()`.",
       "A mouse can pull too. The gesture design is in docs/design/gestures.md in the repository.",
     ],
     api: [
@@ -7589,13 +7592,13 @@ const docs = {
     accessibility: [
       "The group has the `radiogroup` role, and each option has the `radio` role.",
       "Label the group with `aria-labelledby`, and wrap each `Radio` in a `label` with its text.",
-      "With reduced motion, the dot appears without the spring.",
+      "With reduced motion, the dot appears with a plain ease-out.",
     ],
   },
   rating: {
     demos: ["rating", "rating-read-only", "rating-icon"],
     item: "rating",
-    lede: "Stars that people press to rate, such as a lesson. Each star sinks into its edge, and the stars up to the chosen one fill. A read-only mode shows an average.",
+    lede: "Stars that people press to rate, such as a lesson. Each star shrinks a little when pressed, and the stars up to the chosen one fill. A read-only mode shows an average.",
     notes: [
       'Name the rating with `aria-labelledby` that points at the question, such as "Rate this lesson", or with `aria-label`.',
       "It is a radio group: people pick one rating and cannot clear it. Arrow keys move between the stars and pick them.",
@@ -7710,7 +7713,7 @@ const docs = {
       'A read-only rating is one image with a name such as "Rated 4.3 out of 5", so screen readers do not read five separate stars.',
       "Empty stars have an outline, so the rating does not rely on color alone.",
       "The stars fill from the start side, so they mirror in right-to-left text.",
-      "With reduced motion, the stars fill without the spring and the chosen star does not bump.",
+      "With reduced motion, the stars fill with a plain ease-out and the chosen star does not bump.",
     ],
   },
   resizable: {
@@ -7721,7 +7724,7 @@ const docs = {
 </ResizablePanelGroup>`,
     demos: ["resizable", "resizable-vertical", "resizable-nested"],
     item: "resizable",
-    lede: "Panels side by side or stacked, with a line between them that people drag. Its chunky grip sinks onto its edge while you drag it, and springs back when you let go.",
+    lede: "Panels side by side or stacked, with a line between them that people drag. Its chunky grip grows a little while you drag it.",
     notes: [
       "Use it on a desktop or a tablet, for a split view such as a lesson list next to a lesson, or a sentence above its notes.",
       'On a phone there is no room for two panels. Show one panel at a time, open the second in a `Sheet`, or stack them with `orientation="vertical"`. Do not make people drag a thin line with a finger to read a screen.',
@@ -7833,7 +7836,7 @@ const docs = {
             type: "boolean",
             default: "false",
             description:
-              "Shows a chunky grip in the middle of the line. It sinks while people drag it.",
+              "Shows a chunky grip in the middle of the line. It grows a little while people drag it.",
           },
           {
             name: "aria-label",
@@ -7889,7 +7892,7 @@ const docs = {
       'Name each handle with `aria-label`, such as "Resize the lesson list", so screen readers say what it resizes.',
       "The line looks thin, but it has a hit area of 40px, or 44px on touch screens. The focus ring shows at once when you tab to it.",
       "Side by side, the first panel sits at the start side in right-to-left text, and the arrow keys and drags move the handle the way they point. When the direction from `DirectionProvider` changes, the group mounts again to follow it, so the state inside its panels starts over.",
-      "With reduced motion, the grip sinks and comes back without the spring.",
+      "With reduced motion, the grip still grows while dragged, with a short ease-out.",
     ],
   },
   "scroll-area": {
@@ -7951,7 +7954,7 @@ const docs = {
 </SegmentedControl>`,
     demos: ["segmented-control"],
     item: "segmented-control",
-    lede: "A pill of segments where exactly one is chosen. A raised bubble springs to the segment you press.",
+    lede: "A pill of segments where exactly one is chosen. A raised bubble slides to the segment you press.",
     notes: [
       "Use it for two to four short options that change a setting right away, such as a difficulty or a daily goal.",
       "To switch between panels of content, use `Tabs`. For a long list, use a `Select`.",
@@ -8384,7 +8387,7 @@ const docs = {
       "Has the `dialog` role. `SheetTitle` gives it its name.",
       "Focus moves into the sheet when it opens, and goes back to the trigger when it closes.",
       "A swipe is not the only way out. Esc and a tap on the backdrop also close it. Put a `SheetClose` in the sheet for screen reader users on touch screens.",
-      "With reduced motion, the sheet slides without the spring bounce.",
+      "With reduced motion, the sheet fades in place instead of sliding.",
     ],
   },
   sidebar: {
@@ -8481,7 +8484,7 @@ const docs = {
       {
         name: "SidebarItem",
         description:
-          "One link: a big row that sinks a little when pressed. The current page is tinted. It renders an `a` in an `li`.",
+          "One link: a big row that tints on hover. The current page is tinted. It renders an `a` in an `li`.",
         props: [
           {
             name: "icon",
@@ -8555,7 +8558,7 @@ const docs = {
       'Each group with a `label` is a named group, and the current page has `aria-current="page"`.',
       "A collapsed item keeps its name for screen readers, and shows it in a tooltip on hover and focus.",
       "The trigger has `aria-expanded` and `aria-controls`. On a phone, the sheet is a modal dialog with a hidden Close button for screen reader users on touch screens.",
-      "With reduced motion, the sidebar collapses at once, and the sheet slides without the spring.",
+      "With reduced motion, the sidebar collapses at once, and the sheet fades in place.",
     ],
   },
   skeleton: {
@@ -8726,13 +8729,13 @@ const docs = {
     accessibility: [
       "Each thumb has the `slider` role, with its value, minimum, and maximum.",
       "Give each thumb a name: pass `thumbLabel`, pass `aria-labelledby` with the ID of a visible label, or put the slider in a `Field` with a `FieldLabel`.",
-      "With reduced motion, the thumb grows without the spring.",
+      "With reduced motion, the thumb grows with a plain ease-out.",
     ],
   },
   "slide-to-confirm": {
     demos: ["slide-to-confirm", "slide-to-confirm-tones"],
     item: "slide-to-confirm",
-    lede: 'A chunky thumb that people drag across a track to confirm, such as "Slide to pay". Reaching the end confirms. Letting go early springs the thumb back.',
+    lede: 'A chunky thumb that people drag across a track to confirm, such as "Slide to pay". Reaching the end confirms. Letting go early sends the thumb back.',
     notes: [
       "Use it for one deliberate action at the bottom of a screen, such as paying or starting a timed test. For a quieter confirm in a list or a dialog, use a hold button.",
       "The thumb confirms when it reaches the end, and stays done. Pass `loading` while your app works, and change `doneLabel` to what happened.",
@@ -8822,11 +8825,11 @@ const docs = {
     accessibility: [
       "The thumb has the `slider` role. Its name is the `label`, and its value is a percentage, then the `doneLabel` when it is done, or the `loadingLabel` while it loads.",
       "The keys move a quarter of the track at a time, and End jumps to the end, so four presses or one confirm. Screen reader swipes move the same way.",
-      "The keys leave the thumb where it is. Only a drag that ends early springs back.",
+      "The keys leave the thumb where it is. Only a drag that ends early goes back.",
       "The words in the track are hidden from screen readers, because they are the thumb's name.",
       "It has `aria-busy` while `loading`.",
       "A vertical move on the thumb scrolls the page, so the slider never traps a scroll.",
-      "With reduced motion, the thumb and the fill go back without a bounce.",
+      "With reduced motion, the thumb and the fill go back with a plain ease-out.",
     ],
   },
   "speech-bubble": {
@@ -9074,7 +9077,7 @@ const docs = {
   steps: {
     demos: ["steps"],
     item: "steps",
-    lede: "Progress through a short flow, such as onboarding: step 2 of 4. Steps fill with a spring, and the current one stands out.",
+    lede: "Progress through a short flow, such as onboarding: step 2 of 4. Steps fill, and the current one stands out.",
     notes: [
       "Use it for a flow of two to seven screens, such as onboarding or a sign-up. For a long lesson, use the progress bar.",
       "`step` counts from 1, so `step={2}` with `count={4}` is step 2 of 4.",
@@ -9119,7 +9122,7 @@ const docs = {
       'The current step has `aria-current="step"`. Steps before it say "done".',
       "Pass `labels` so screen readers read the name of each step.",
       "In right-to-left text, the steps run and fill from the right.",
-      "With reduced motion, the steps fill and grow without the spring.",
+      "With reduced motion, the steps fill at once and grow with a plain ease-out.",
     ],
   },
   "swipe-actions": {
@@ -9139,7 +9142,7 @@ const docs = {
 </List>`,
     demos: ["swipe-actions"],
     item: "swipe-actions",
-    lede: "List rows that people swipe to show actions, such as Archive and Delete. The row follows the finger and springs open, and the actions are buttons that the keyboard reaches without swiping.",
+    lede: "List rows that people swipe to show actions, such as Archive and Delete. The row follows the finger and snaps open, and the actions are buttons that the keyboard reaches without swiping.",
     notes: [
       "Use `SwipeItem` in place of `ListItem` in a `List`. Put the row in `SwipeItemContent`, and the actions in `SwipeActions` on one or both sides.",
       "Swiping toward the start shows the `end` actions. Swiping toward the end shows the `start` actions. In a right-to-left layout both mirror.",
@@ -9211,7 +9214,7 @@ const docs = {
         name: "SwipeAction",
         baseUi: "Button",
         description:
-          "One action: a tall colored button with an icon over a short label. Its content sinks when pressed.",
+          "One action: a tall colored button with an icon over a short label. Its content shrinks a little when pressed.",
         props: [
           {
             name: "variant",
@@ -9256,13 +9259,13 @@ const docs = {
       "The actions are buttons in the page, next to the row. Screen readers and keyboards reach them without the gesture, and nothing is hidden from them.",
       'Give each `SwipeAction` a text label, not only an icon, so it has a name. Screen readers read it after the row, for example "Maya Chen, button. Archive, button".',
       "The gesture starts only on a mostly sideways move, so a vertical swipe still scrolls the page.",
-      "With reduced motion, the row moves to its rest point with a short ease instead of a spring.",
+      "With reduced motion, the row moves to its rest point with a plain ease-out.",
     ],
   },
   switch: {
     demos: ["switch"],
     item: "switch",
-    lede: "A pill with a knob that squishes as it slides.",
+    lede: "A pill with a knob that stretches while held and slides when it turns on.",
     notes: [
       "Use a switch for a setting that takes effect right away. In a form that people submit, use a checkbox.",
     ],
@@ -9317,7 +9320,7 @@ const docs = {
     accessibility: [
       "Has the `switch` role, and screen readers announce whether it is on.",
       "Give it a name: wrap it in a `label` with its text, or pass `aria-label`.",
-      "With reduced motion, the knob slides without the spring.",
+      "With reduced motion, the knob slides with a plain ease-out.",
     ],
   },
   "tab-bar": {
@@ -9375,7 +9378,8 @@ const docs = {
     keyboard: [
       {
         keys: "Enter Space",
-        action: "Activates the focused item. It sinks while the key is down.",
+        action:
+          "Activates the focused item. It shrinks a little while the key is down.",
       },
       { keys: "Tab", action: "Moves focus to the next item." },
     ],
@@ -9547,7 +9551,7 @@ const docs = {
       'It is a `nav` landmark named "On this page", so screen reader users can jump to it. Change the name with `label`.',
       'The link to the section people are reading has `aria-current="location"`. Its candy bar and ink color also show it, so it does not rely on color alone.',
       "The links are nested lists, so screen readers say how deep each heading is.",
-      "With reduced motion, a click jumps to the heading at once, and the bar does not spring.",
+      "With reduced motion, a click jumps to the heading at once, and the bar does not slide.",
     ],
   },
   tabs: {
@@ -9559,7 +9563,7 @@ const docs = {
 </Tabs>`,
     demos: ["tabs"],
     item: "tabs",
-    lede: "A pill of tabs with a bubble that springs to the active tab.",
+    lede: "A pill of tabs with a bubble that slides to the active tab.",
     notes: [
       "Use tabs to switch between views of the same thing, such as time ranges.",
     ],
@@ -9656,7 +9660,7 @@ const docs = {
     accessibility: [
       "The list has the `tablist` role, each tab has the `tab` role, and each panel has the `tabpanel` role.",
       "Each tab is linked to its panel, and screen readers announce which tab is selected.",
-      "With reduced motion, the pill moves to the active tab without the spring.",
+      "With reduced motion, the pill moves to the active tab with a plain ease-out.",
     ],
   },
   textarea: {
@@ -10047,7 +10051,7 @@ const docs = {
       'The toasts sit in a `region` landmark named "Notifications". It is a polite live region, so screen readers read each new toast.',
       'Each close button has the name "Dismiss".',
       "A toast closes on its own after 5 seconds. For a message people must not miss, pass `timeout: 0` or show it on the page.",
-      "With reduced motion, toasts slide in without the bounce.",
+      "With reduced motion, toasts fade in place instead of sliding.",
     ],
   },
   "toggle-button": {
@@ -10116,7 +10120,7 @@ const docs = {
     accessibility: [
       "Renders a `button` with `aria-pressed`, so screen readers announce whether it is on.",
       "An icon-only toggle needs an `aria-label`.",
-      "It sinks only while you hold it, so a button that is on does not look stuck.",
+      "It presses only while you hold it, so a button that is on does not look stuck.",
     ],
   },
   "toggle-group": {
@@ -10242,7 +10246,7 @@ const docs = {
       "Renders a `group` of `button`s with `aria-pressed`, so screen readers announce whether each item is on.",
       "Name the group with `aria-label` or `aria-labelledby`, such as “Text style”.",
       "An icon-only item needs an `aria-label`.",
-      "An item that is on fills with color and its icon fills in, so the state does not rely on color alone. It sinks only while held, so an item that is on does not look stuck.",
+      "An item that is on fills with color and its icon fills in, so the state does not rely on color alone. It presses only while held, so an item that is on does not look stuck.",
     ],
   },
   toolbar: {
@@ -10258,7 +10262,7 @@ const docs = {
 </Toolbar>`,
     demos: ["toolbar"],
     item: "toolbar",
-    lede: "A raised bar of tools, such as Bold and Undo above an editor. Each tool squishes when pressed, and the arrow keys move between them.",
+    lede: "A raised bar of tools, such as Bold and Undo above an editor. Each tool shrinks a little when pressed, and the arrow keys move between them.",
     notes: [
       "Use it for a set of tools that act on one thing, such as a note or a drawing. For the actions of a screen, use `TopAppBar` or `Button`s.",
       "Use `ToolbarToggle` for a tool that stays on, such as Bold, and `ToolbarButton` for an action, such as Undo.",
@@ -10415,7 +10419,7 @@ const docs = {
       'The bar has the `toolbar` role. Name it with `aria-label`, such as "Note formatting".',
       "Tab stops at the bar once. The arrow keys move inside it, so keyboard users do not tab through every tool.",
       "Toggles have `aria-pressed`, so screen readers announce on and off. Keep the label the same in both states.",
-      "With reduced motion, tools squish without the spring.",
+      "With reduced motion, tools still shrink a little when pressed, because it is feedback.",
     ],
   },
   tooltip: {
@@ -10922,7 +10926,7 @@ const docs = {
   "xp-bar": {
     demos: ["xp-bar"],
     item: "xp-bar",
-    lede: "An experience bar. When XP goes up, the fill springs forward, a shine sweeps across, and a +XP chip floats up.",
+    lede: "An experience bar. When XP goes up, the fill slides forward, a shine sweeps across, and a +XP chip floats up.",
     notes: [
       "Pass `level` to show it in a star at the start.",
       "It plays the reward cue when XP goes up. Pass `cue={false}` to turn it off.",
@@ -10961,7 +10965,7 @@ const docs = {
     accessibility: [
       'Has the `progressbar` role, with a name such as "Level 5 experience" and a value such as "40 of 100 XP".',
       "The +XP chip is in a polite live region, so screen readers announce each gain.",
-      "With reduced motion, the shine does not show, the fill moves without the spring, and the +XP chip fades in place instead of floating up.",
+      "With reduced motion, the shine does not show, the fill jumps to its value, and the +XP chip fades in place instead of floating up.",
     ],
   },
 } satisfies Record<string, ComponentDoc>;

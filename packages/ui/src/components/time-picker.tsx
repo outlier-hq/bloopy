@@ -224,8 +224,8 @@ interface TimePickerTriggerProps {
 }
 
 /*
- * The field: a button in the soft well of `Input`, with a chunky clock icon that sinks when
- * pressed, as on `DatePicker`. The name also reads the time, such as "Reminder, 7:30 AM".
+ * The field: a button in the soft well of `Input`, with a chunky clock icon that shrinks a little
+ * when pressed, as on `DatePicker`. The name also reads the time, such as "Reminder, 7:30 AM".
  */
 const TimePickerTrigger = ({
   sheet,
@@ -289,8 +289,8 @@ const TimePickerTrigger = ({
         className={cn(
           "bg-primary-soft text-primary-ink flex size-8 shrink-0 items-center justify-center rounded-full",
           "shadow-[0_var(--press-depth-sm)_0_0_color-mix(in_oklch,var(--primary-soft),var(--primary)_30%)]",
-          "ease-spring transition-[translate,box-shadow] duration-(--duration-release)",
-          "group-data-pressed/time-picker:translate-y-(--press-depth-sm) group-data-pressed/time-picker:shadow-none group-data-pressed/time-picker:duration-(--duration-press) group-data-pressed/time-picker:ease-out",
+          "ease-spring transition-[scale] duration-(--duration-press)",
+          "group-data-pressed/time-picker:scale-[0.96]",
           "group-data-disabled/time-picker:bg-border group-data-disabled/time-picker:text-muted-foreground group-data-disabled/time-picker:shadow-none"
         )}
       >

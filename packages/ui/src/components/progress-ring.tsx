@@ -28,7 +28,7 @@ const sizes = {
 
 /*
  * The ring lives in a 100 by 100 box. It sits 2 units high, so its edge, 4 units below, fits in
- * the box. The fill path goes 1.1 times around, so a spring that overshoots a full ring draws
+ * the box. The fill path goes 1.1 times around, so a curve that overshoots a full ring draws
  * over the start instead of opening a gap there. `pathLength` makes one turn 100 units.
  */
 const center = 48;

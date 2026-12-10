@@ -17,12 +17,12 @@ Bloopy surfaces look like soft candy that stands on a solid edge.
 | --- | --- |
 | Edge | A solid edge under each raised fill, drawn with `box-shadow`, not a border. It takes no layout space, so a press does not move other elements. |
 | Shine | A thin, light highlight on the top inside edge (`inset 0 2px`). It makes a flat fill look puffy without a gradient. |
-| Press | The surface sinks by the full edge depth and squishes a little (`scale: 1.015 0.985`). |
-| Release | The surface springs back with a bouncy curve that overshoots about 20%. |
+| Press | The surface scales to 0.96 and keeps its edge. It never goes lower, which looks exaggerated. ([ADR-0013](../engineering/decision-records/0013-follow-emil-kowalski-on-motion.md)) |
+| Release | The surface returns with the same quick ease-out (150ms), without a bounce. Letting go mid-press glides back. |
 | Corners | Large and round: 16px on a 48px control, fully round on icon buttons and pills. A surface that holds controls nests its corners: its radius is the control radius plus its padding, so 36px on a card and 40px on a dialog. |
 | Labels | Sentence case and extra bold (800). We do not use all caps. |
 
-How this differs from Duolingo: Duolingo draws a gray border on secondary buttons with a thick bottom border, uses all-caps labels, and its own green brand. Bloopy uses a shadow edge, a glossy top highlight, a squish and spring on release, sentence-case labels, and a grape primary.
+How this differs from Duolingo: Duolingo draws a gray border on secondary buttons with a thick bottom border, uses all-caps labels, and its own green brand. Bloopy uses a shadow edge, a glossy top highlight, a quick scale on press, sentence-case labels, and a grape primary.
 
 ## Color
 
@@ -52,21 +52,31 @@ How this differs from Duolingo: Duolingo draws a gray border on secondary button
 
 ## Motion
 
+Bloopy follows Emil Kowalski's rules for product motion ([ADR-0013](../engineering/decision-records/0013-follow-emil-kowalski-on-motion.md)): motion is quick, does not bounce, and depends on how often people see it.
+
+| How often | Motion |
+| --- | --- |
+| All day, or from a key | None. The command palette opens and closes at once. A highlight that the arrow keys move changes at once. |
+| Now and then | Brief, under 300ms: popups, dialogs, sheets, toasts. |
+| Rarely | May do more: a celebration and its confetti. |
+
 | Token | Value | Use |
 | --- | --- | --- |
-| `--duration-press` | 70ms, ease-out | Sinking on press. Fast, so the press feels instant. |
-| `--duration-release` | 420ms | Springing back on release |
-| `--duration-enter` | 360ms | A popup or dialog opening |
-| `--duration-exit` | 160ms | A popup, dialog, or toast closing. Leaving is quicker than arriving. |
-| `--duration-sheet` | 500ms | A sheet sliding up the screen. `--duration-sheet-exit` (350ms) for sliding down. |
-| `--duration-fill` | 700ms | A progress fill moving to its new value |
-| `--spring` | `linear()` spring, about 20% overshoot | Presses, toggles, and rewards |
-| `--spring-soft` | `linear()` spring, about 3% overshoot | Overlays and large surfaces |
-| `--smooth` | `cubic-bezier(0.22, 1, 0.36, 1)` | Things that must not bounce |
+| `--duration-press` | 150ms | The press: `chunky` scales to 0.96 |
+| `--duration-release` | 150ms | The release, toggles, and color changes. The same as the press, so letting go mid-press glides back. |
+| `--duration-tooltip` | 125ms | A tooltip, in and out |
+| `--duration-popup` | 180ms | A menu, select, combobox, popover, preview card, or navigation menu opening. `--duration-popup-exit` (130ms) for closing. |
+| `--duration-enter` | 250ms | A dialog or toast opening |
+| `--duration-exit` | 150ms | A dialog or toast closing. Leaving is quicker than arriving. |
+| `--duration-sheet` | 300ms | A sheet sliding up the screen. `--duration-sheet-exit` (200ms) for sliding down. |
+| `--duration-fill` | 300ms | A progress fill moving to its new value |
+| `--spring` | `cubic-bezier(0.23, 1, 0.32, 1)` | A strong ease-out for presses, toggles, and popups. It does not overshoot. The name stays so that apps keep working. |
+| `--spring-soft` | `cubic-bezier(0.32, 0.72, 0, 1)` | The iOS drawer curve, for sheets and large surfaces. It does not overshoot. |
+| `--smooth` | `cubic-bezier(0.22, 1, 0.36, 1)` | Colors, fills, and things that change on their own |
 
-Colors and opacity ease out. They never spring, so a hover or a switch to dark mode does not overshoot. `chunky` springs only its movement and its edge.
+Popups start at 95% scale (a tooltip at 97%, a dialog at 96%) and grow from their trigger. Dense rows that people press all day, such as menu items, table rows, sidebar links, and command palette items, change color only. They do not scale.
 
-With `prefers-reduced-motion: reduce`, the springs become a plain ease-out, enter and exit animations are instant (sheets, toasts, and progress fills too), and confetti does not play. The press still changes the edge, because that is feedback and not decoration.
+With `prefers-reduced-motion: reduce`, popups, dialogs, sheets, and toasts fade in place in 150ms instead of scaling or sliding, progress fills jump to their value, the curves become a plain ease-out, and confetti does not play. Opacity and color fades stay, because they help people follow what changed and do not move anything. The press still scales, because it is feedback.
 
 The focus ring shows at once, without a transition. `focus-ring` must not set `transition-property`, because buttons also use `chunky`, and the last `transition-property` wins: the press would stop animating. A test in `packages/ui/tests/styles.test.ts` checks this.
 

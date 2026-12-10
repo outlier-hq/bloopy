@@ -12,7 +12,7 @@ updated: 2026-12-09
 | [Product brief](product/brief.md) | Positioning, style, audience, scope, and business model |
 | [UI library landscape](product/ui-library-landscape.md) | Components, features, and docs of other UI libraries, the gaps in Bloopy, and a proposal for v0.2 |
 | [Design foundations](design/foundations.md) | The decisions behind the shape language, color, motion, type, sound, and haptics |
-| [Gestures](design/gestures.md) | How swipe actions and pull to refresh behave: thresholds, springs, cancelling, scrolling, and the keyboard path |
+| [Gestures](design/gestures.md) | How swipe actions and pull to refresh behave: thresholds, release, cancelling, scrolling, and the keyboard path |
 | [Distribution](engineering/distribution.md) | How the shadcn registry and the site are built and hosted, and why there is no npm package yet |
 | [Releases and deploys](engineering/releases.md) | The release and deploy pipelines, and what to do when something goes wrong |
 | [Add a component](engineering/adding-a-component.md) | The complete path for a new component, from Base UI to the docs page |

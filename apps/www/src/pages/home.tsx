@@ -234,7 +234,7 @@ const Gallery = () => {
           variant="success"
           onClick={() => {
             toast({
-              description: "That toast popped in with a spring.",
+              description: "That toast slid in, quick and calm.",
               title: "Nice!",
               tone: "success",
             });
@@ -351,8 +351,8 @@ export const HomePage = () => {
               </div>
             }
           >
-            Every button, tile, and toggle sinks into its edge when pressed and
-            springs back when released. It works with touch, mouse, and
+            Every button, tile, and toggle presses in quickly when you touch it,
+            and glides back when you let go. It works with touch, mouse, and
             keyboard.
           </Pillar>
           <Pillar title="A reward kit, built in" preview={<XpPreview />}>
@@ -393,7 +393,7 @@ export const HomePage = () => {
               ["Choice group", "Answer tiles that shake when you're wrong."],
               [
                 "XP bar and streak",
-                "Progress that springs forward when you earn it.",
+                "Progress that slides forward when you earn it.",
               ],
               ["Celebration", "Confetti and a cheer for a finished lesson."],
               ["Tab bar and dialog", "Phone navigation and a quit prompt."],

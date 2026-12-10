@@ -225,8 +225,8 @@ const Theme = () => (
     <List
       items={[
         "`--radius` sets how round everything is. The default is `1rem`.",
-        "`--press-depth` sets how far a surface sits above its edge, and so how far it sinks. The default is `4px`.",
-        "`--spring` is the bounce when things are released. Reduced motion turns it into a plain ease-out.",
+        "`--press-depth` sets how far a surface sits above its edge. The default is `4px`.",
+        "`--spring` is the curve for presses, toggles, and popups. It does not overshoot. Reduced motion turns it into a plain ease-out.",
       ]}
     />
 
@@ -435,7 +435,7 @@ const Principles = () => (
     <H2>Press and touch</H2>
     <List
       items={[
-        "A press sinks at once and springs back on release, with a mouse, a finger, and Space or Enter.",
+        "A press scales to 0.96 in 150ms and glides back on release, with a mouse, a finger, and Space or Enter.",
         "Every control has a hit area of at least 44px on touch screens. Small controls keep their look and grow an invisible area with `hit-area`.",
         "A touch plays its sound when the finger lifts. A touch that turns into a scroll stays silent.",
       ]}
@@ -445,10 +445,11 @@ const Principles = () => (
     <List
       items={[
         "Only `transform` and `opacity` animate, so motion stays smooth on phones.",
-        "Popups start at 90% scale from their trigger, and leave faster than they came.",
+        "Motion stays under 300ms and does not bounce. Things people use all day, such as the command palette, do not animate at all.",
+        "Popups start at 95% scale from their trigger, and leave faster than they came.",
         "Moving from one tooltip to the next shows it at once, without a second animation.",
         "Rewards move when they change, not each time they appear.",
-        "With reduced motion, nothing slides, bounces, or shakes.",
+        "With reduced motion, nothing slides, scales, or shakes. Short fades stay, so people can follow what changed.",
       ]}
     />
 

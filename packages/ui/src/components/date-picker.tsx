@@ -133,7 +133,7 @@ interface DatePickerTriggerProps {
 
 /*
  * The field: a button in the soft well of `Input` and `Select`, with a chunky calendar icon that
- * sinks when pressed. Field.Control registers it with a Field, so a FieldLabel names it. The name
+ * shrinks a little when pressed. Field.Control registers it with a Field, so a FieldLabel names it. The name
  * also reads the date, so people hear "Start date, Dec 9, 2026", not only "Start date".
  */
 const DatePickerTrigger = ({
@@ -198,8 +198,8 @@ const DatePickerTrigger = ({
         className={cn(
           "bg-primary-soft text-primary-ink flex size-8 shrink-0 items-center justify-center rounded-full",
           "shadow-[0_var(--press-depth-sm)_0_0_color-mix(in_oklch,var(--primary-soft),var(--primary)_30%)]",
-          "ease-spring transition-[translate,box-shadow] duration-(--duration-release)",
-          "group-data-pressed/date-picker:translate-y-(--press-depth-sm) group-data-pressed/date-picker:shadow-none group-data-pressed/date-picker:duration-(--duration-press) group-data-pressed/date-picker:ease-out",
+          "ease-spring transition-[scale] duration-(--duration-press)",
+          "group-data-pressed/date-picker:scale-[0.96]",
           "group-data-disabled/date-picker:bg-border group-data-disabled/date-picker:text-muted-foreground group-data-disabled/date-picker:shadow-none"
         )}
       >

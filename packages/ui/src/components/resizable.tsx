@@ -55,7 +55,7 @@ export const ResizablePanel = (props: ResizablePanelProps) => (
 );
 
 export type ResizableHandleProps = SeparatorProps & {
-  /** Shows a chunky grip in the middle of the line. It sinks while people drag it. */
+  /** Shows a chunky grip in the middle of the line. It grows a little while people drag it. */
   withHandle?: boolean;
 };
 
@@ -93,10 +93,10 @@ export const ResizableHandle = ({
           "group-focus-visible/handle:outline-ring outline-3 outline-offset-3 outline-transparent",
           "group-aria-[orientation=vertical]/handle:h-11 group-aria-[orientation=vertical]/handle:w-6 group-aria-[orientation=vertical]/handle:flex-col",
           "group-aria-[orientation=horizontal]/handle:h-6 group-aria-[orientation=horizontal]/handle:w-11",
-          // It springs back when let go, and sinks onto its edge and grows a little while dragged.
-          "ease-spring transition-[translate,scale,box-shadow,border-color] duration-(--duration-release)",
+          // It grows a little while dragged, and eases back when let go.
+          "ease-spring transition-[scale,border-color] duration-(--duration-release)",
           "group-data-[separator=hover]/handle:border-primary",
-          "group-data-[separator=active]/handle:border-primary group-data-[separator=active]/handle:translate-y-(--press-depth-sm) group-data-[separator=active]/handle:scale-110 group-data-[separator=active]/handle:shadow-none",
+          "group-data-[separator=active]/handle:border-primary group-data-[separator=active]/handle:scale-110",
           "group-data-[separator=active]/handle:duration-(--duration-press) group-data-[separator=active]/handle:ease-out"
         )}
       >

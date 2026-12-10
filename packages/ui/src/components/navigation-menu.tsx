@@ -21,7 +21,7 @@ export type NavigationMenuProps = WithClassName<
 
 /**
  * The links of a site header, such as Courses and Pricing. A trigger opens a panel of links that
- * springs open below it, and the panel glides and resizes as people move to the next trigger.
+ * grows open below it, and the panel glides and resizes as people move to the next trigger.
  * It renders a `nav`. On phones, put the same links in a `Sidebar` or a `Sheet`.
  */
 export const NavigationMenu = ({
@@ -45,7 +45,7 @@ export const NavigationMenu = ({
         className={cn(
           "z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width)",
           // Base UI moves the panel to the next trigger. It glides there with the overlay motion.
-          "ease-spring-soft transition-[top,left,right,bottom] duration-(--duration-enter) data-instant:transition-none",
+          "ease-spring-soft transition-[top,left,right,bottom] duration-(--duration-popup) data-instant:transition-none motion-reduce:transition-none",
           // An invisible bridge over the gap, so the pointer can travel from a trigger to its panel.
           "before:absolute before:inset-x-0 before:-top-2.5 before:h-2.5 before:content-['']"
         )}
@@ -54,9 +54,9 @@ export const NavigationMenu = ({
           className={cn(
             "chunky-static border-border bg-popover text-popover-foreground relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-[calc(var(--radius-lg)+0.5rem)] border-2 outline-none",
             // Base UI measures each panel, so the size may animate between them.
-            "ease-spring-soft transition-[scale,opacity,width,height] duration-(--duration-enter)",
-            "data-starting-style:scale-90 data-starting-style:opacity-0",
-            "data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-ending-style:ease-out"
+            "ease-spring transition-[scale,opacity,width,height] duration-(--duration-popup) motion-reduce:transition-opacity",
+            "data-starting-style:scale-95 data-starting-style:opacity-0",
+            "data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-ending-style:ease-out"
           )}
         >
           <BaseNavigationMenu.Viewport className="relative size-full overflow-hidden rounded-[calc(var(--radius-lg)+0.375rem)]" />
@@ -93,7 +93,7 @@ const triggerStyles = cn(
   "focus-ring relative flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-base font-extrabold whitespace-nowrap no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
   "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
   "hover:bg-muted data-popup-open:bg-primary-soft data-popup-open:text-primary-ink data-active:text-primary-ink",
-  "data-held:scale-[0.95] data-held:duration-(--duration-press) data-held:ease-out",
+  "data-held:scale-[0.96] data-held:duration-(--duration-press) data-held:ease-out",
   "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60"
 );
 
@@ -105,7 +105,7 @@ export type NavigationMenuTriggerProps = WithClassName<
 };
 
 /**
- * Opens the panel of its item, on hover or on press. It sinks a little when pressed, and its
+ * Opens the panel of its item, on hover or on press. It shrinks a little when pressed, and its
  * chevron flips while the panel is open.
  */
 export const NavigationMenuTrigger = ({
@@ -156,7 +156,7 @@ export const NavigationMenuContent = ({
   <BaseNavigationMenu.Content
     className={cn(
       "h-full w-[calc(100vw-2rem)] p-2 sm:w-max sm:max-w-xl",
-      "ease-smooth transition-[opacity,translate] duration-(--duration-enter) data-ending-style:opacity-0 data-starting-style:opacity-0",
+      "ease-smooth transition-[opacity,translate] duration-(--duration-popup) data-ending-style:opacity-0 data-starting-style:opacity-0",
       // Base UI reports the side on the screen, so these physical directions also suit right to left.
       "data-starting-style:data-[activation-direction=left]:-translate-x-1/4 data-starting-style:data-[activation-direction=right]:translate-x-1/4",
       "data-ending-style:data-[activation-direction=left]:translate-x-1/4 data-ending-style:data-[activation-direction=right]:-translate-x-1/4",
@@ -171,9 +171,7 @@ const linkVariants = {
   default: cn(
     "focus-ring relative flex w-full min-w-0 cursor-pointer flex-col gap-0.5 rounded-lg p-3 text-start no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
     "text-foreground [&>span+span]:text-muted-foreground text-base font-extrabold [&>span+span]:text-sm [&>span+span]:font-semibold [&>span+span]:text-pretty",
-    "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
-    "hover:bg-muted data-active:bg-primary-soft data-active:text-primary-ink",
-    "data-held:scale-[0.98] data-held:duration-(--duration-press) data-held:ease-out"
+    "hover:bg-muted data-active:bg-primary-soft data-active:text-primary-ink"
   ),
   /** A link in the row that opens a page instead of a panel. It looks like a trigger. */
   trigger: triggerStyles,

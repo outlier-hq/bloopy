@@ -12,7 +12,7 @@ export const Logo = ({ className }: { className?: string }) => (
       className
     )}
   >
-    <Mascot className="ease-spring size-9 transition-transform duration-(--duration-release) group-hover/logo:-rotate-12 group-active/logo:scale-90" />
+    <Mascot className="ease-spring size-9 transition-transform duration-(--duration-release) group-hover/logo:-rotate-12 group-active/logo:scale-[0.96]" />
     Bloopy
   </Link>
 );

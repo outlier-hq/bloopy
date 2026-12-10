@@ -102,7 +102,7 @@ const IconLayer = ({
   </>
 );
 
-/* An icon with its solid edge under it. The face sinks onto the edge while the item is pressed. */
+/* An icon with its solid edge under it. The icon shrinks a little while the item is pressed. */
 const ChunkyIcon = ({
   bump,
   ...props
@@ -112,7 +112,10 @@ const ChunkyIcon = ({
 }) => (
   <span
     aria-hidden="true"
-    className={cn("relative block", sizes[props.size].icon)}
+    className={cn(
+      "ease-spring relative block transition-[scale] duration-(--duration-press) group-data-pressed/rating:scale-[0.96]",
+      sizes[props.size].icon
+    )}
   >
     <span className="absolute inset-0 translate-y-(--rating-depth)">
       <IconLayer {...props} part="edge" />
@@ -120,8 +123,7 @@ const ChunkyIcon = ({
     <span
       key={bump}
       className={cn(
-        "ease-spring absolute inset-0 transition-[translate,scale] duration-(--duration-release)",
-        "group-data-pressed/rating:translate-y-(--rating-depth) group-data-pressed/rating:scale-x-[1.015] group-data-pressed/rating:scale-y-[0.985] group-data-pressed/rating:duration-(--duration-press) group-data-pressed/rating:ease-out",
+        "absolute inset-0",
         bump !== undefined && "animate-bump motion-reduce:animate-none"
       )}
     >
@@ -171,7 +173,7 @@ export type RatingProps = Omit<
 
 /**
  * Stars, or any icon, that people press to rate something, such as a lesson. It is a radio group,
- * so arrow keys move between the stars. Each star sinks into its edge when pressed, and the stars
+ * so arrow keys move between the stars. Each star shrinks a little when pressed, and the stars
  * up to the chosen one fill. Pass `readOnly` to show an average, which can fill part of a star.
  * Name an interactive rating with `aria-label` or `aria-labelledby`, such as "Rate this lesson".
  */

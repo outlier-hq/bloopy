@@ -55,7 +55,7 @@ const damp = (distance: number) =>
 const undamp = (pull: number) =>
   (-ceiling / stiffness) * Math.log(1 - Math.min(pull, ceiling - 1) / ceiling);
 
-/* How far down the content is on screen. While it springs back, this is not 0. */
+/* How far down the content is on screen. While it goes back, this is not 0. */
 const livePull = (element: HTMLElement) => {
   const [, y = ""] = getComputedStyle(element).translate.split(" ");
 
@@ -154,7 +154,7 @@ export const PullToRefresh = ({
 
     const started = performance.now();
 
-    // The spinner shows for at least `minimumSpin`, then the content springs back.
+    // The spinner shows for at least `minimumSpin`, then the content goes back.
     const settle = (succeeded: boolean) => {
       timer.current = window.setTimeout(
         () => {

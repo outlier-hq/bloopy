@@ -80,7 +80,7 @@ describe("Chip and ChipGroup", () => {
     expect(onValueChange).toHaveBeenLastCalledWith(["music", "travel"]);
   });
 
-  it("sinks only while held, not while it is on", () => {
+  it("presses only while held, not while it is on", () => {
     render(<Topics />);
     const music = screen.getByRole("button", { name: "Music" });
 

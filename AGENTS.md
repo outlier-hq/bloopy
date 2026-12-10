@@ -51,15 +51,12 @@ Do not create empty directories for future work. Add a package or app only when 
 
 ## Design skills from outside the repo
 
-You may have general design skills installed, such as Emil Kowalski's `emil-*` skills. Use them to find bugs: gestures that jump, contrast, layout shift, truncation, and frame drops. Where they disagree with Bloopy, Bloopy's docs win. The skills assume a calm, minimal interface. Bloopy is bouncy on purpose.
+You may have general design skills installed, such as Emil Kowalski's `emil-*` skills. Use them to find bugs: gestures that jump, contrast, layout shift, truncation, and frame drops. Bloopy follows the skills on motion: durations, bounce, the press, and reduced motion ([ADR-0013](docs/engineering/decision-records/0013-follow-emil-kowalski-on-motion.md), `proposed`). Where they still disagree with Bloopy, Bloopy's docs win.
 
 | Topic | The skills say | Bloopy does |
 | --- | --- | --- |
-| Duration | Keep motion under 300ms. | Use the duration tokens: 360ms to enter, 420ms to release, 500ms for a sheet. |
-| Bounce | Avoid bounce, or keep it small. | `--spring` overshoots about 20% on presses, toggles, and rewards. Overlays use `--spring-soft`. |
-| Press | `scale(0.97)` on `:active`. | `chunky` sinks by `--press-depth` and squishes. |
 | Depth | Layered soft shadows. | A solid edge and a top shine. No drop shadows or gradients. |
-| Pop in | Never animate from `scale(0)`. | A small indicator, such as a radio dot, may pop in from `scale-0` with the spring. |
+| Pop in | Never animate from `scale(0)`. | A small indicator, such as a radio dot, may pop in from `scale-0`. |
 | Style | A violet primary, big radii, and heavy labels look AI-made. | These are recorded Bloopy choices. See `docs/design/foundations.md`. |
 | Loading | Disable the button and change its label. | Pass `loading` to `Button`. |
 | Element swaps | `asChild` and `forwardRef`. | The `render` prop on every part, and `ref` as a prop. |

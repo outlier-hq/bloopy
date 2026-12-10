@@ -48,8 +48,8 @@ const Chevron = () => (
 );
 
 /**
- * The button that opens and closes the panel. It is a chunky `soft` button that sinks when
- * pressed, with a chevron that flips when the panel opens.
+ * The button that opens and closes the panel. It is a chunky `soft` button that shrinks a
+ * little when pressed, with a chevron that flips when the panel opens.
  */
 export const CollapsibleTrigger = ({
   className,
@@ -97,8 +97,9 @@ export const CollapsiblePanel = ({
   <BaseCollapsible.Panel
     className={cn(
       "h-(--collapsible-panel-height) w-full overflow-hidden",
-      "ease-spring-soft transition-[height] duration-(--duration-enter)",
-      "data-ending-style:ease-smooth data-ending-style:h-0 data-ending-style:duration-(--duration-exit) data-starting-style:h-0"
+      // The height changes the layout, so reduced motion opens and closes it at once.
+      "ease-spring transition-[height] duration-(--duration-popup) motion-reduce:transition-none",
+      "data-ending-style:h-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:h-0"
     )}
     {...props}
   >

@@ -137,9 +137,9 @@ export const SegmentedControl = <Value extends string = string>({
         className={cn(
           "chunky-static bg-card absolute top-1.5 left-0 -z-1 h-[calc(100%-1rem)] w-(--segment-width) translate-x-(--segment-left) rounded-full [--chunky-depth:var(--press-depth-sm)] [--chunky-shine:transparent]",
           "ease-spring duration-(--duration-release)",
-          // Sink the bubble while the chosen segment is held down.
-          "group-has-[[aria-pressed=true][data-held]]/segmented:translate-y-(--press-depth-sm) group-has-[[aria-pressed=true][data-held]]/segmented:shadow-none",
-          "not-group-data-placed/segmented:opacity-0 group-data-placed/segmented:transition-[translate,width,box-shadow]"
+          // Press the bubble while the chosen segment is held down.
+          "group-has-[[aria-pressed=true][data-held]]/segmented:scale-[0.96]",
+          "not-group-data-placed/segmented:opacity-0 group-data-placed/segmented:transition-[translate,width,scale]"
         )}
       />
     </BaseToggleGroup>
@@ -155,7 +155,7 @@ export type SegmentProps<Value extends string = string> = Omit<
 };
 
 /**
- * One segment of a SegmentedControl. It squishes while held. `usePress` marks it with
+ * One segment of a SegmentedControl. It shrinks a little while held. `usePress` marks it with
  * `data-held`, because Base UI Toggle already uses `data-pressed` to mean "chosen".
  */
 export const Segment = <Value extends string = string>({

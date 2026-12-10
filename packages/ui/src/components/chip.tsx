@@ -60,7 +60,7 @@ const iconProps = {
 } as const;
 
 /**
- * A pill that people press to pick it, such as a topic. It sinks when pressed. When it is on, it
+ * A pill that people press to pick it, such as a topic. It shrinks a little when pressed. When it is on, it
  * turns the primary tint and its plus turns into a check mark, so the state does not rely on
  * color alone. Put chips in a `ChipGroup`, or use one alone with `pressed` and `onPressedChange`.
  */
@@ -94,7 +94,7 @@ export const Chip = <Value extends string = string>({
         onPressedChange?.(pressed, details);
       }}
       // Base UI marks an on toggle with `data-pressed`, which `chunky` reads as "held down".
-      // Drop it, so the chip sinks only while held. `aria-pressed` styles the on state.
+      // Drop it, so the chip presses only while held. `aria-pressed` styles the on state.
       render={(buttonProps) => (
         <button type="button" {...buttonProps} data-pressed={undefined} />
       )}

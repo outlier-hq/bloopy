@@ -336,7 +336,7 @@ export const SearchInput = ({
             aria-label={clearLabel ?? messages.searchInput.clear}
             className={cn(
               "focus-ring hit-area text-muted-foreground relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full [-webkit-tap-highlight-color:transparent]",
-              "hover:bg-muted hover:text-foreground active:scale-90",
+              "hover:bg-muted hover:text-foreground active:scale-[0.96]",
               "ease-spring transition-[scale,opacity,background-color,color] duration-(--duration-release) starting:scale-50 starting:opacity-0"
             )}
             onMouseDown={(event) => {

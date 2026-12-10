@@ -110,12 +110,12 @@ const ToastItem = ({
         "h-(--height) data-expanded:h-(--toast-height)",
         "[transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+(var(--toast-index)*var(--peek))+(var(--shrink)*var(--height))))_scale(var(--scale))]",
         "data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]",
-        "[transition:transform_var(--duration-release)_var(--spring-soft),opacity_200ms,height_150ms]",
+        "[transition:transform_var(--duration-enter)_var(--spring-soft),opacity_var(--duration-enter),height_var(--duration-exit)]",
         // With reduced motion, a toast appears in place instead of sliding in.
         "motion-reduce:[transition:transform_var(--duration-enter),opacity_var(--duration-enter),height_var(--duration-enter)]",
         // Leaving is quicker and calmer than arriving.
-        "data-ending-style:[transition:transform_var(--duration-exit)_var(--smooth),opacity_var(--duration-exit),height_150ms]",
-        "data-limited:opacity-0 data-starting-style:[transform:translateY(-150%)_scale(0.9)]",
+        "data-ending-style:[transition:transform_var(--duration-exit)_var(--smooth),opacity_var(--duration-exit),height_var(--duration-exit)]",
+        "data-limited:opacity-0 data-starting-style:[transform:translateY(-150%)_scale(0.95)]",
         "[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(-150%)]",
         "data-ending-style:opacity-0 data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]",
         "data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]",
@@ -150,7 +150,7 @@ const ToastItem = ({
         </div>
         <BaseToast.Close
           aria-label={messages.toast.dismiss}
-          className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90"
+          className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-[0.96]"
         >
           <svg
             viewBox="0 0 24 24"

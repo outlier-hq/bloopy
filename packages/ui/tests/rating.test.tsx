@@ -100,7 +100,7 @@ describe("rating", () => {
     expect(filled()).toHaveLength(3);
   });
 
-  it("sinks a star while it is pressed", () => {
+  it("presses a star while it is pressed", () => {
     render(<Rating aria-label="Rate" />);
     const star = screen.getByRole("radio", { name: "4 stars" });
 

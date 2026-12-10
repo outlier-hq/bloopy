@@ -186,12 +186,12 @@ export const Sidebar = ({
         swipeDirection={direction === "rtl" ? "right" : "left"}
       >
         <BaseDrawer.Portal>
-          <BaseDrawer.Backdrop className="bg-overlay ease-smooth fixed inset-0 z-50 min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-(--duration-enter) data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*var(--duration-sheet-exit))] data-starting-style:opacity-0 data-swiping:duration-0" />
+          <BaseDrawer.Backdrop className="bg-overlay ease-spring-soft fixed inset-0 z-50 min-h-dvh opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-(--duration-sheet) data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*var(--duration-sheet-exit))] data-starting-style:opacity-0 data-swiping:duration-0" />
           <BaseDrawer.Viewport className="fixed inset-0 z-50 flex items-stretch justify-start">
             <BaseDrawer.Popup
               aria-label={ariaLabel}
               className={cn(
-                // The panel reaches 3rem past the screen edge, so the spring overshoot never shows a gap.
+                // The panel reaches 3rem past the screen edge, so a swipe past the edge never shows a gap.
                 "border-border bg-card text-card-foreground -ms-12 flex h-full w-[calc(min(20rem,100vw-3rem)+3rem)] flex-col rounded-e-[2rem] border-2 border-s-0 ps-12 outline-none",
                 "pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]",
                 "ease-spring-soft [transform:translateX(var(--drawer-swipe-movement-x))] transition-transform duration-(--duration-sheet) data-swiping:select-none",
@@ -218,8 +218,8 @@ export const Sidebar = ({
       data-state={collapsed ? "collapsed" : "expanded"}
       className={cn(
         "sticky top-0 flex max-h-svh shrink-0 flex-col self-stretch p-2",
-        // The width changes the page layout, so it moves smoothly, without a bounce.
-        "ease-smooth w-68 transition-[width] duration-(--duration-enter) data-[state=collapsed]:w-23"
+        // The width changes the page layout, so it moves smoothly.
+        "ease-smooth w-68 transition-[width] duration-(--duration-enter) data-[state=collapsed]:w-23 motion-reduce:transition-none"
       )}
     >
       <div className="chunky-static border-border bg-card text-card-foreground flex min-h-0 flex-1 flex-col rounded-[calc(var(--radius-lg)+0.75rem)] border-2">
@@ -352,7 +352,7 @@ export type SidebarItemProps = useRender.ComponentProps<"a"> & {
 };
 
 /**
- * One link in the sidebar: a big row that sinks a little when pressed. The current page is tinted.
+ * One link in the sidebar: a big row that tints on hover. The current page is tinted.
  * When the sidebar collapses, only the icon shows, and a tooltip names it. On a phone, picking an
  * item closes the sheet. Pass `render={<Link to="..." />}` to use your router's link.
  */
@@ -391,10 +391,9 @@ export const SidebarItem = ({
         className: cn(
           "focus-ring relative flex min-h-12 w-full min-w-0 cursor-pointer items-center gap-3 rounded-lg px-3 text-start text-base font-bold no-underline select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
           "[&_svg]:size-6 [&_svg]:shrink-0",
-          "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
+          "transition-[background-color,color] duration-(--duration-release) ease-out",
           "text-foreground hover:bg-muted",
           "aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-ink aria-[current=page]:font-extrabold",
-          "data-pressed:scale-[0.97] data-pressed:duration-(--duration-press) data-pressed:ease-out",
           className
         ),
         onClick: () => {

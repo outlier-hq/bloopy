@@ -877,7 +877,7 @@ export const FileUploadItem = ({
                 data-file-upload-remove=""
                 aria-label={getRemoveLabel(file)}
                 disabled={disabled}
-                className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-90 disabled:cursor-not-allowed disabled:opacity-60"
+                className="focus-ring hit-area text-muted-foreground hover:bg-muted relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-60"
                 onClick={(event) => {
                   // Move focus before the item goes, so it does not fall to the page.
                   const item = event.currentTarget.closest("li");

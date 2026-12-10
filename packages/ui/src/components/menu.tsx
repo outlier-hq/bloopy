@@ -37,12 +37,12 @@ export const MenuDropdown = ({ children }: { children?: ReactNode }) => (
 );
 
 /**
- * The look of a dropdown menu: a raised card that springs open from where it was opened.
+ * The look of a dropdown menu: a raised card that grows open from where it was opened.
  * `ContextMenuContent` shares it.
  */
 export const menuPopupStyles = cn(
   "chunky-static border-border bg-popover text-popover-foreground flex max-h-(--available-height) max-w-(--available-width) min-w-52 origin-(--transform-origin) flex-col gap-1 overflow-y-auto overscroll-contain rounded-xl border-2 p-1.5 outline-none",
-  "ease-spring-soft transition-[scale,opacity] duration-(--duration-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-ending-style:ease-out data-starting-style:scale-90 data-starting-style:opacity-0"
+  "ease-spring transition-[scale,opacity] duration-(--duration-popup) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-ending-style:ease-out data-starting-style:scale-95 data-starting-style:opacity-0"
 );
 
 export interface MenuProps {
@@ -133,7 +133,7 @@ export type MenuContentProps = WithClassName<
 };
 
 /**
- * The list of items. On a desktop it is a raised card that springs open from the trigger. On a
+ * The list of items. On a desktop it is a raised card that grows open from the trigger. On a
  * phone it is a bottom sheet that people swipe down to close.
  */
 export const MenuContent = ({
@@ -200,7 +200,7 @@ export type MenuItemProps = WithClassName<
 };
 
 /**
- * One action: a big row that sinks a little when pressed. Put an icon before the text if you like.
+ * One action: a big row that tints when highlighted. Put an icon before the text if you like.
  * The menu closes when an item is picked. Pass `closeOnClick={false}` to keep it open.
  */
 export const MenuItem = ({
@@ -217,8 +217,6 @@ export const MenuItem = ({
   const classes = cn(
     "focus-ring relative flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-lg px-3 text-start font-bold select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-0",
     "[&_svg]:size-[1.25em] [&_svg]:shrink-0",
-    "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
-    "data-pressed:scale-[0.97] data-pressed:duration-(--duration-press) data-pressed:ease-out",
     "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60",
     sheet ? "min-h-14 text-lg" : "min-h-12 text-base",
     itemVariants[variant],
