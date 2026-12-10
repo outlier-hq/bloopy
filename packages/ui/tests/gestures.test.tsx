@@ -7,9 +7,12 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { MotionGlobalConfig } from "motion";
 import type { ReactNode } from "react";
 import {
+  afterAll,
   afterEach,
+  beforeAll,
   beforeEach,
   describe,
   expect,
@@ -45,6 +48,11 @@ const mockVibrate = () => {
 
 /* jsdom has no layout. Each group of swipe actions is 160px wide. Call it inside a `describe`. */
 const mockLayout = () => {
+  // A spring after a release ends on the next frame, so a test waits one frame for it.
+  beforeAll(() => {
+    MotionGlobalConfig.skipAnimations = true;
+  });
+
   beforeEach(() => {
     vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(
       function width(this: HTMLElement) {
@@ -61,6 +69,10 @@ const mockLayout = () => {
     cleanup();
     vi.restoreAllMocks();
     Reflect.deleteProperty(navigator, "vibrate");
+  });
+
+  afterAll(() => {
+    MotionGlobalConfig.skipAnimations = false;
   });
 };
 
@@ -188,7 +200,7 @@ const drag = (element: HTMLElement, dx: number, dy = 0) => {
 describe(SwipeItem, () => {
   mockLayout();
 
-  it("opens the end actions when swiped toward the start, with a tick", () => {
+  it("opens the end actions when swiped toward the start, with a tick", async () => {
     const vibrate = mockVibrate();
     const onOpenChange = vi.fn<(open: SwipeSide | null) => void>();
     render(
@@ -201,26 +213,32 @@ describe(SwipeItem, () => {
 
     expect(onOpenChange).toHaveBeenLastCalledWith("end");
     expect(row("Maya").dataset.open).toBe("end");
-    expect(content("Maya").style.getPropertyValue("--swipe-x")).toBe("-160px");
+    await waitFor(() => {
+      expect(content("Maya").style.getPropertyValue("--swipe-x")).toBe(
+        "-160px"
+      );
+    });
     expect(vibrate).toHaveBeenCalledWith(4);
   });
 
-  it("springs back when the swipe is short", () => {
+  it("springs back when the swipe is short", async () => {
     render(<Inbox />);
 
     drag(content("Maya"), -50);
 
     expect(row("Maya").dataset.open).toBeUndefined();
-    expect(content("Maya").style.getPropertyValue("--swipe-x")).toBe("0px");
+    await waitFor(() => {
+      expect(content("Maya").style.getPropertyValue("--swipe-x")).toBe("0px");
+    });
   });
 
   it("catches a row that is still springing, without a jump", () => {
     render(<Inbox />);
+    // The release springs toward -160px from -120px. Before the next frame, the row is still at
+    // -120px. Catch it there.
     drag(content("Maya"), -120);
 
-    // The row springs toward -160px. Catch it at -100px, on its way there.
     const element = content("Maya");
-    element.style.translate = "-100px";
     fireEvent.pointerDown(element, {
       button: 0,
       clientX: 200,
@@ -233,7 +251,7 @@ describe(SwipeItem, () => {
       pointerId: 1,
     });
 
-    expect(element.style.getPropertyValue("--swipe-x")).toBe("-80px");
+    expect(element.style.getPropertyValue("--swipe-x")).toBe("-100px");
   });
 
   it("ignores a vertical move, which is a scroll", () => {
@@ -440,15 +458,23 @@ describe(PullToRefresh, () => {
     render(<Feed onRefresh={async () => {}} />);
 
     const moved = closest(screen.getByText("First post"), "div");
-    moved.style.translate = "0 40px";
     const element = scroller();
+    // A short pull springs back. Before the next frame, the content is still where it was.
+    touch(element, "touchStart", 0);
+    touch(element, "touchMove", 60);
+    touch(element, "touchEnd", 60);
+
+    const before = Number(
+      moved.style.translate.split(" ")[1]?.replace("px", "")
+    );
+
     touch(element, "touchStart", 0);
     touch(element, "touchMove", 20);
 
-    // The finger has moved 12px past the slop, so the content moves on from 40px, not from 0.
+    // The finger has moved 12px past the slop, so the content moves on from where it was, not from 0.
     expect(
       Number(moved.style.translate.split(" ")[1]?.replace("px", ""))
-    ).toBeGreaterThan(40);
+    ).toBeGreaterThan(before);
   });
 
   it("does not pull when the content is scrolled down", () => {

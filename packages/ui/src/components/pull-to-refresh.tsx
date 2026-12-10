@@ -2,13 +2,14 @@
 
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { MouseEvent, PointerEvent } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 import { definePart } from "../lib/part.tsx";
+import { createGestureValue } from "../lib/spring.ts";
 import { Button } from "./button.tsx";
 import { Spinner } from "./spinner.tsx";
 
@@ -55,13 +56,6 @@ const damp = (distance: number) =>
 /* How far the finger moves to pull the content `pull` down: the inverse of `damp`. */
 const undamp = (pull: number) =>
   (-ceiling / stiffness) * Math.log(1 - Math.min(pull, ceiling - 1) / ceiling);
-
-/* How far down the content is on screen. While it goes back, this is not 0. */
-const livePull = (element: HTMLElement) => {
-  const [, y = ""] = getComputedStyle(element).translate.split(" ");
-
-  return Math.max(0, Number(/^-?[\d.]+(?=px$)/u.exec(y)?.[0] ?? 0));
-};
 
 export type PullToRefreshProps = useRender.ComponentProps<"div"> & {
   /** Loads new content. The spinner shows until the promise settles. */
@@ -117,11 +111,32 @@ export const PullToRefresh = definePart(
     const swallowClick = useRef(false);
     const timer = useRef(0);
 
+    /*
+     * How far down the content is, also while it springs. It writes to the indicator and the
+     * content, not the root, so a move does not restyle the whole list.
+     */
+    const position = useMemo(
+      () =>
+        createGestureValue(0, (pull) => {
+          indicator.current?.style.setProperty("--pull", `${pull}px`);
+          indicator.current?.style.setProperty(
+            "--pull-progress",
+            `${Math.min(1, pull / threshold)}`
+          );
+
+          if (content.current) {
+            content.current.style.translate = `0 ${pull}px`;
+          }
+        }),
+      []
+    );
+
     useEffect(
       () => () => {
         window.clearTimeout(timer.current);
+        position.stop();
       },
-      []
+      [position]
     );
 
     const changePhase = useCallback((next: Phase) => {
@@ -130,21 +145,21 @@ export const PullToRefresh = definePart(
     }, []);
 
     /*
-     * Moves the content. `animate` springs it there; otherwise it follows the finger. It writes to
-     * the indicator and the content, not the root, so a move does not restyle the whole list.
+     * Moves the content. `animate` springs it there with the speed of the finger; otherwise it
+     * follows the finger.
      */
-    const setPull = useCallback((pull: number, animate: boolean) => {
-      root.current?.toggleAttribute("data-pulling", !animate);
-      indicator.current?.style.setProperty("--pull", `${pull}px`);
-      indicator.current?.style.setProperty(
-        "--pull-progress",
-        `${Math.min(1, pull / threshold)}`
-      );
+    const setPull = useCallback(
+      (pull: number, animate: boolean) => {
+        root.current?.toggleAttribute("data-pulling", !animate);
 
-      if (content.current) {
-        content.current.style.translate = `0 ${pull}px`;
-      }
-    }, []);
+        if (animate) {
+          position.springTo(pull);
+        } else {
+          position.follow(pull);
+        }
+      },
+      [position]
+    );
 
     const refresh = useCallback(() => {
       if (phaseRef.current === "refreshing") {
@@ -250,9 +265,7 @@ export const PullToRefresh = definePart(
 
           current.active = true;
           // Catch content that is still springing back, so it does not jump to the top.
-          current.base = content.current
-            ? undamp(livePull(content.current))
-            : 0;
+          current.base = undamp(Math.max(0, position.get()));
           changePhase("pulling");
         }
 
@@ -272,7 +285,7 @@ export const PullToRefresh = definePart(
 
         return true;
       },
-      [changePhase, cue, play, setPull]
+      [changePhase, cue, play, position, setPull]
     );
 
     const end = useCallback(
@@ -418,7 +431,6 @@ export const PullToRefresh = definePart(
                 className={cn(
                   "pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-center [--pull-progress:0] [--pull:0px]",
                   "translate-y-[calc(var(--pull)-3.25rem)] opacity-(--pull-progress) motion-reduce:translate-y-3",
-                  "ease-spring-soft transition-[translate,opacity] duration-(--duration-release) group-data-pulling/pull:transition-none",
                   "group-data-[phase=refreshing]/pull:opacity-100"
                 )}
               >
@@ -468,7 +480,8 @@ export const PullToRefresh = definePart(
               >
                 <div
                   ref={content}
-                  className="ease-spring-soft transition-[translate] duration-(--duration-release) group-data-pulling/pull:transition-none motion-reduce:translate-none!"
+                  // A spring moves the content after a pull. See `createGestureValue`.
+                  className="motion-reduce:translate-none!"
                 >
                   {children}
                 </div>

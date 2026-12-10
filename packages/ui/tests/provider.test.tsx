@@ -78,7 +78,10 @@ describe(BloopyProvider, () => {
       </BloopyProvider>
     );
 
-    const styles = [...document.querySelectorAll("style")];
+    // Sonner adds its own stylesheet when it loads, before any provider, and takes no nonce.
+    const styles = [...document.querySelectorAll("style")].filter(
+      (style) => !style.textContent?.includes("[data-sonner-toaster]")
+    );
 
     expect(styles.length).toBeGreaterThan(0);
     expect(styles.every((style) => style.nonce === "n0nce")).toBeTruthy();

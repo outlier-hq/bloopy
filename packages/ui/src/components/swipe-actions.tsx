@@ -25,6 +25,7 @@ import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 import type { FeedbackCue } from "../lib/feedback.tsx";
 import { definePart } from "../lib/part.tsx";
+import { createGestureValue } from "../lib/spring.ts";
 import { usePress } from "../lib/use-press.ts";
 import { listRowStyles, useList } from "./list.tsx";
 
@@ -65,9 +66,12 @@ interface SwipeContextValue {
   cue: boolean;
   registerContent: (element: HTMLDivElement | null) => void;
   registerActions: (side: SwipeSide, element: HTMLDivElement | null) => void;
-  /** The offset now, and the width of each group of actions. */
+  /** The offset now, also while the row springs, and the width of each group of actions. */
   measure: () => { offset: number; widths: Widths };
-  /** Moves the row to an offset. `animate` springs it there; otherwise it jumps, as while dragging. */
+  /**
+   * Moves the row to an offset. `animate` springs it there with the speed of the drag; otherwise it
+   * jumps, as while dragging. A jump stops a spring where it is.
+   */
   move: (offset: number, animate: boolean) => void;
 }
 
@@ -90,21 +94,6 @@ const isRtl = (element: HTMLElement) => {
   return direction === ""
     ? element.closest("[dir]")?.getAttribute("dir") === "rtl"
     : direction === "rtl";
-};
-
-/*
- * Where the row is on screen, as an offset. While it springs, this is not the offset it is moving
- * to. Gives `fallback` when the browser has no value.
- */
-const liveOffset = (element: HTMLElement, rtl: boolean, fallback: number) => {
-  const [x = ""] = getComputedStyle(element).translate.split(" ");
-  const pixels = /^-?[\d.]+(?=px$)/u.exec(x)?.[0];
-
-  if (pixels === undefined) {
-    return fallback;
-  }
-
-  return rtl ? -Number(pixels) : Number(pixels);
 };
 
 /* Where the row rests. A positive offset moves it toward the end and shows the start actions. */
@@ -218,7 +207,17 @@ export const SwipeItem = definePart(
     const list = useList();
     const item = useRef<HTMLLIElement>(null);
     const content = useRef<HTMLDivElement | null>(null);
-    const offset = useRef(0);
+
+    const position = useMemo(
+      () =>
+        createGestureValue(0, (value) => {
+          content.current?.style.setProperty("--swipe-x", `${value}px`);
+        }),
+      []
+    );
+
+    // The first move puts an open row in place, without a spring.
+    const placed = useRef(false);
 
     const actions = useRef<Record<SwipeSide, HTMLDivElement | null>>({
       end: null,
@@ -238,24 +237,36 @@ export const SwipeItem = definePart(
 
     const measure = useCallback(
       () => ({
-        offset: offset.current,
+        offset: position.get(),
         widths: {
           end: actions.current.end?.offsetWidth ?? 0,
           start: actions.current.start?.offsetWidth ?? 0,
         },
       }),
-      []
+      [position]
     );
 
-    const move = useCallback((next: number, animate: boolean) => {
-      offset.current = next;
-      const element = content.current;
+    const move = useCallback(
+      (next: number, animate: boolean) => {
+        content.current?.toggleAttribute("data-swiping", !animate);
 
-      if (element) {
-        element.toggleAttribute("data-swiping", !animate);
-        element.style.setProperty("--swipe-x", `${next}px`);
-      }
-    }, []);
+        if (animate && placed.current) {
+          position.springTo(next);
+        } else {
+          position.follow(next);
+        }
+
+        placed.current = true;
+      },
+      [position]
+    );
+
+    useEffect(
+      () => () => {
+        position.stop();
+      },
+      [position]
+    );
 
     const registerContent = useCallback((element: HTMLDivElement | null) => {
       content.current = element;
@@ -546,11 +557,7 @@ export const SwipeItemContent = definePart(
 
         current.dragging = true;
         // Catch the row where it is, so a drag that starts while it springs does not jump.
-        current.base = liveOffset(
-          event.currentTarget,
-          current.rtl,
-          current.base
-        );
+        current.base = measure().offset;
         event.currentTarget.setPointerCapture(event.pointerId);
       }
 
@@ -594,7 +601,8 @@ export const SwipeItemContent = definePart(
           listRowStyles,
           "bg-card relative z-10 touch-pan-y has-[>[data-list-button]]:p-0",
           "translate-x-(--swipe-x) [--swipe-x:0px] rtl:-translate-x-(--swipe-x)",
-          "ease-spring-soft transition-[translate] duration-(--duration-release) data-swiping:transition-none data-swiping:select-none",
+          // A spring moves the row after a drag. See `createGestureValue`.
+          "data-swiping:select-none",
           // In a `separate` list, a plain row is a tile of its own.
           "group-data-[variant=separate]/list:not-has-[>[data-list-button]]:chunky-static group-data-[variant=separate]/list:not-has-[>[data-list-button]]:border-border group-data-[variant=separate]/list:rounded-[calc(var(--radius-lg)+0.5rem)] group-data-[variant=separate]/list:not-has-[>[data-list-button]]:border-2 group-data-[variant=separate]/list:has-[>[data-list-button]]:bg-transparent",
           className
