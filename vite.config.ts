@@ -22,7 +22,11 @@ export default defineConfig({
     ignorePatterns,
   },
   lint: {
-    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+    jsPlugins: [
+      { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
+      // Bloopy's own lint rules for apps (ADR-0011). They check the site and the blocks here.
+      { name: "bloopy", specifier: "./packages/ui/oxlint/index.ts" },
+    ],
     extends: [core, react, vitest, antiSlop],
     options: { typeAware: true, typeCheck: true },
     rules: {
@@ -35,6 +39,21 @@ export default defineConfig({
         },
       ],
     },
+    overrides: [
+      {
+        // The site and the blocks use Bloopy as an app does, so they follow the app rules.
+        files: ["apps/www/src/**/*.tsx", "packages/ui/src/blocks/**/*.tsx"],
+        rules: {
+          "bloopy/logical-sides": "error",
+          "bloopy/no-onclick-navigation": "error",
+          "bloopy/no-raw-style": [
+            "error",
+            { sources: ["@/components/", "../components/"] },
+          ],
+          "bloopy/prefer-bloopy-input": "error",
+        },
+      },
+    ],
     ignorePatterns,
   },
   run: {

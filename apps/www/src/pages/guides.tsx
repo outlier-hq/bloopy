@@ -26,7 +26,7 @@ import type { FeedbackCue } from "@/lib/feedback";
 
 import { CodeBlock, installCommand } from "../components/code-block.tsx";
 import { DemoFrame } from "../components/demo-frame.tsx";
-import { Code, H2, List, P } from "../components/prose.tsx";
+import { Code, H2, Inline, List, P } from "../components/prose.tsx";
 import { languages } from "../lib/languages.ts";
 import { Link } from "../lib/router.tsx";
 import { useSettings } from "../lib/settings.tsx";
@@ -1058,6 +1058,7 @@ const ForAgents = () => (
         `\`${__SITE_URL__}/r/registry.json\` is the shadcn registry. Agents with the shadcn MCP server can search it.`,
         "`DESIGN.md` in the repository holds the style rules: which variant to use where, which tokens to use, and what not to do.",
         "The `bloopy` agent skill teaches an agent to set up Bloopy, pick the right component, and keep the style.",
+        "The Bloopy lint rules check the code an agent writes, and each warning says how to fix it. See Lint rules.",
       ]}
     />
     <H2>Install the agent skill</H2>
@@ -1115,11 +1116,140 @@ Install components with the shadcn CLI and follow the rules in DESIGN.md.`}
   </>
 );
 
+const lintConfig = `// vite.config.ts, with Vite+
+import { recommended } from "@bloopy/ui/oxlint";
+import { defineConfig } from "vite-plus";
+
+export default defineConfig({
+  lint: { extends: [recommended] },
+});`;
+
+const oxlintrc = `{
+  "jsPlugins": [{ "name": "bloopy", "specifier": "@bloopy/ui/oxlint" }],
+  "rules": {
+    "bloopy/logical-sides": "warn",
+    "bloopy/no-onclick-navigation": "warn",
+    "bloopy/no-raw-style": "warn",
+    "bloopy/prefer-bloopy-input": "warn"
+  }
+}`;
+
+const eslintConfig = `// eslint.config.js
+import bloopy from "@bloopy/ui/oxlint";
+
+export default [
+  {
+    plugins: { bloopy },
+    rules: {
+      "bloopy/logical-sides": "warn",
+      "bloopy/no-onclick-navigation": "warn",
+      "bloopy/no-raw-style": "warn",
+      "bloopy/prefer-bloopy-input": "warn",
+    },
+  },
+];`;
+
+const lintRules = [
+  {
+    after: `<DatePicker label="Start date" />
+<PasswordInput />`,
+    before: `<input type="date" />
+<input type="password" />`,
+    id: "prefer-bloopy-input",
+    summary:
+      'Flags an `input` with `type` `date`, `time`, `color`, `file`, `number`, or `password`, and a bare `select`. The warning names the Bloopy component that does the job, from the "Pick the right component" table in `DESIGN.md`.',
+  },
+  {
+    after: `<a href="/lessons" className={buttonStyles()}>Lessons</a>
+<Button render={<Link to="/lessons" />}>Lessons</Button>`,
+    before: `<Button onClick={() => navigate("/lessons")}>Lessons</Button>`,
+    id: "no-onclick-navigation",
+    summary:
+      "Flags a `Button` or `IconButton` whose inline `onClick` calls `navigate`, `router.push`, or `history.push`, or sets `location`. A link does that job: it opens in a new tab, and it shows where it goes.",
+  },
+  {
+    after: `<Button variant="success" className="w-full">Check</Button>
+<Card className="rounded-xl">…</Card>`,
+    before: `<Button className="bg-[#58cc02] shadow-none">Check</Button>
+<Card className="rounded-[12px]">…</Card>`,
+    id: "no-raw-style",
+    summary:
+      "Flags a hardcoded color, radius, or shadow on a Bloopy part: an arbitrary color such as `bg-[#58cc02]`, a Tailwind palette color such as `bg-red-500`, `rounded-none` or a radius such as `rounded-[12px]`, and any `shadow-` class, which breaks the press depth. Layout classes and theme tokens, such as `w-full`, `bg-primary`, and `rounded-xl`, stay allowed.",
+  },
+  {
+    after: `<div className="ps-4 text-start">…</div>`,
+    before: `<div className="pl-4 text-left">…</div>`,
+    id: "logical-sides",
+    summary:
+      "Flags a physical side, such as `pl-4`, `-left-2`, `border-r`, or `text-left`, and names the logical class to use. A class behind an `rtl:` or `ltr:` variant is physical on purpose, so it passes.",
+  },
+];
+
+const LintRules = () => (
+  <>
+    <P>
+      Bloopy has lint rules that check how an app uses it. Each rule turns a
+      rule in <Code>DESIGN.md</Code> into a warning, so an agent or a person
+      sees the mistake while they write the code, with the fix in the message.
+      The rules work in Oxlint and in ESLint.
+    </P>
+    <P>
+      The rules ship in the <Code>@bloopy/ui</Code> npm package from v1. Until
+      then, they check the site and the blocks in the Bloopy repository.
+    </P>
+    <H2>Turn them on</H2>
+    <P>
+      The <Code>recommended</Code> config turns every rule on as a warning. Set
+      a rule to <Code>&quot;error&quot;</Code> in your own <Code>rules</Code> to
+      make it fail the build.
+    </P>
+    <CodeBlock language="ts" code={lintConfig} />
+    <P>
+      With an <Code>.oxlintrc.json</Code> file:
+    </P>
+    <CodeBlock language="json" code={oxlintrc} />
+    <P>With ESLint:</P>
+    <CodeBlock language="js" code={eslintConfig} />
+    <P>
+      <Code>no-raw-style</Code> checks parts imported from{" "}
+      <Code>@/components/ui/</Code> or <Code>@bloopy/ui</Code>. When your
+      components live somewhere else, pass the import paths:{" "}
+      <Code>{'["warn", { "sources": ["@/components/bloopy/"] }]'}</Code>.
+    </P>
+    {lintRules.map((rule) => (
+      <section key={rule.id} className="flex flex-col gap-3">
+        <H2 id={rule.id}>
+          <Code>bloopy/{rule.id}</Code>
+        </H2>
+        <P>
+          <Inline text={rule.summary} />
+        </P>
+        <CodeBlock language="tsx" title="Flagged" code={rule.before} />
+        <CodeBlock language="tsx" title="Fixed" code={rule.after} />
+      </section>
+    ))}
+    <H2>Fix a warning</H2>
+    <List
+      items={[
+        "Change a prop, such as `tone` or `variant`, or use a theme token.",
+        "To change a part's layout, use width, margin, and position classes, or wrap the part.",
+        "To change the look everywhere, change the theme in the theme editor.",
+        "Do not edit the component's source to silence a rule. When a rule is wrong for your code, turn it off on that line, and say why in the comment.",
+      ]}
+    />
+  </>
+);
+
 const guidePages = {
   forms: {
     body: Forms,
     lede: "Build forms that check their fields and show server errors, with Bloopy alone or with React Hook Form or TanStack Form.",
     title: "Forms",
+  },
+  "lint-rules": {
+    body: LintRules,
+    lede: "Lint rules that catch the mistakes agents and people make with Bloopy, and tell them the fix.",
+    title: "Lint rules",
   },
   "for-agents": {
     body: ForAgents,

@@ -16,6 +16,10 @@
       "default": "./src/index.ts"
     },
     "./styles.css": "./src/styles.css",
+    "./oxlint": {
+      "types": "./oxlint/index.ts",
+      "default": "./oxlint/index.ts"
+    },
     "./registry": {
       "types": "./registry.ts",
       "default": "./registry.ts"

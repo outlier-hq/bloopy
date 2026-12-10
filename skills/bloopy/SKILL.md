@@ -88,6 +88,7 @@ Use the table in `DESIGN.md`. The choices that agents get wrong most:
 
 ## Check your work
 
+- If the project has the Bloopy lint rules (`@bloopy/ui/oxlint`), run the linter and fix each `bloopy/` warning as its message says: change a prop, use a token, or wrap the part. Do not edit a component's source to silence a rule. The rules are at https://outlier-hq.github.io/bloopy/docs/lint-rules.
 - No hex, `rgb()`, or `oklch()` values and no `blue-500`-style classes in your code.
 - No `pl-`, `pr-`, `left-`, `right-`, or `text-left` classes.
 - One `primary` button on each screen.
