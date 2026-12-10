@@ -50,6 +50,9 @@ const recharts =
 const wholeControl =
   "It is a whole control with its own props: a trigger and a popup, or a sheet on a phone. Its parts are not exported, so there is no one element to swap.";
 
+const cmdk =
+  "cmdk renders it and keeps its own element, so the palette can find each command.";
+
 const resizable =
   "react-resizable-panels renders the element and takes its own props.";
 
@@ -88,8 +91,12 @@ const withoutAsChild: Record<PartsWithoutAsChild, string> = {
   ComboboxValue:
     "It renders the text of the chosen value, and no element around it.",
   CommandPalette: noElement,
-  CommandPaletteCollection: collection,
   CommandPaletteContent: responsive,
+  CommandPaletteEmpty: cmdk,
+  CommandPaletteGroup: cmdk,
+  CommandPaletteInput: cmdk,
+  CommandPaletteItem: cmdk,
+  CommandPaletteList: cmdk,
   ContextMenu: noElement,
   DatePicker: wholeControl,
   Dialog: noElement,

@@ -300,12 +300,10 @@ export type {
 
 export {
   CommandPalette,
-  CommandPaletteCollection,
   CommandPaletteContent,
   CommandPaletteEmpty,
   CommandPaletteFooter,
   CommandPaletteGroup,
-  CommandPaletteGroupLabel,
   CommandPaletteInput,
   CommandPaletteItem,
   CommandPaletteList,
@@ -313,14 +311,11 @@ export {
 } from "./components/command-palette.tsx";
 
 export type {
-  CommandPaletteCollectionProps,
   CommandPaletteContentProps,
   CommandPaletteEmptyProps,
   CommandPaletteFooterProps,
-  CommandPaletteGroupLabelProps,
   CommandPaletteGroupProps,
   CommandPaletteInputProps,
-  CommandPaletteItemGroup,
   CommandPaletteItemProps,
   CommandPaletteListProps,
   CommandPaletteProps,
@@ -418,6 +413,7 @@ export type {
 export { Toaster, dismissToast, toast } from "./components/toast.tsx";
 
 export type {
+  ToastId,
   ToastOptions,
   ToastTone,
   ToasterProps,
@@ -610,6 +606,7 @@ export type {
   OtpFieldProps,
   OtpFieldSeparatorProps,
   OtpFieldSlotProps,
+  OtpFieldValidationType,
 } from "./components/otp-field.tsx";
 
 export { Skeleton } from "./components/skeleton.tsx";

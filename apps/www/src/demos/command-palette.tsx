@@ -3,12 +3,10 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   CommandPalette,
-  CommandPaletteCollection,
   CommandPaletteContent,
   CommandPaletteEmpty,
   CommandPaletteFooter,
   CommandPaletteGroup,
-  CommandPaletteGroupLabel,
   CommandPaletteInput,
   CommandPaletteItem,
   CommandPaletteList,
@@ -115,51 +113,43 @@ export const Demo = () => {
           </KbdGroup>
         </Button>
       </CommandPaletteTrigger>
-      <CommandPaletteContent
-        items={groups}
-        itemToStringValue={(item: Command) => item.label}
-      >
+      <CommandPaletteContent>
         <CommandPaletteInput placeholder="Search for a command" />
-        <CommandPaletteEmpty />
         <CommandPaletteList>
-          {(group: Group) => (
-            <CommandPaletteGroup key={group.value} items={group.items}>
-              <CommandPaletteGroupLabel>{group.value}</CommandPaletteGroupLabel>
-              <CommandPaletteCollection>
-                {(item: Command) => (
-                  <CommandPaletteItem
-                    key={item.value}
-                    value={item}
-                    onClick={() => {
-                      toast({ title: item.label });
-                    }}
+          <CommandPaletteEmpty />
+          {groups.map((group) => (
+            <CommandPaletteGroup key={group.value} heading={group.value}>
+              {group.items.map((item) => (
+                <CommandPaletteItem
+                  key={item.value}
+                  value={item.label}
+                  onSelect={() => {
+                    toast({ title: item.label });
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2.75}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2.75}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d={item.icon} />
-                    </svg>
-                    <span className="min-w-0 flex-1 truncate">
-                      {item.label}
-                    </span>
-                    {item.keys === undefined ? null : (
-                      <KbdGroup className="pointer-coarse:hidden">
-                        {item.keys.map((key) => (
-                          <Kbd key={key}>{key}</Kbd>
-                        ))}
-                      </KbdGroup>
-                    )}
-                  </CommandPaletteItem>
-                )}
-              </CommandPaletteCollection>
+                    <path d={item.icon} />
+                  </svg>
+                  <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                  {item.keys === undefined ? null : (
+                    <KbdGroup className="pointer-coarse:hidden">
+                      {item.keys.map((key) => (
+                        <Kbd key={key}>{key}</Kbd>
+                      ))}
+                    </KbdGroup>
+                  )}
+                </CommandPaletteItem>
+              ))}
             </CommandPaletteGroup>
-          )}
+          ))}
         </CommandPaletteList>
         <CommandPaletteFooter />
       </CommandPaletteContent>
