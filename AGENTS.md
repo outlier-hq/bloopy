@@ -10,6 +10,7 @@ Bloopy is an open-source React component library from Outlier. Its style is chun
 - Style with Tailwind CSS v4 and the tokens in `packages/ui/src/styles.css`. Do not hardcode colors, radii, or press depth in components.
 - Keep components composable, in the shadcn style. The library will ship as a shadcn registry.
 - Design for touch first: large targets, bottom sheets, and safe areas.
+- Give every number that changes `tabular-nums`. In the display font (`font-display`, Fredoka), also wrap it in `Digits` from `src/lib/digits.tsx`. Fredoka has no tabular figures, so `tabular-nums` alone does nothing there.
 - Use logical sides (`ps-`, `me-`, `start-`, `end-`, `text-start`) instead of `pl-`, `mr-`, `left-`, `right-`, or `text-left`, so components mirror right to left. Give a sideways `translate-x` an `rtl:` variant.
 - Put whole screens (blocks) in `packages/ui/src/blocks/` as `registry:block` items. Build them only from Bloopy components.
 - Take the principles of Duolingo-style UI (press depth, springs, bright colors, round shapes). Do not copy Duolingo's shapes, colors, or characters.

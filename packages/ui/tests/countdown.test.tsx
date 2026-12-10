@@ -22,6 +22,13 @@ const mockVibrate = () => {
   return vibrate;
 };
 
+/* Screen readers read the time from a hidden span, and the digit cells beside it are hidden from them. */
+const spokenTime = (timer: HTMLElement) =>
+  timer.querySelector(".sr-only")?.textContent;
+
+const shownTime = (timer: HTMLElement) =>
+  timer.querySelector(".sr-only")?.previousElementSibling?.textContent;
+
 /* The app owns the clock: it lowers the seconds left once a second, unless it is paused. */
 const Quiz = ({
   start,
@@ -96,15 +103,16 @@ describe("countdown", () => {
       <Countdown variant="text" value={3725} max={86_400} label="Ends in" />
     );
 
-    expect(screen.getByRole("timer", { name: "Ends in" }).textContent).toBe(
-      "Ends in1:02:05"
-    );
+    const timer = screen.getByRole("timer", { name: "Ends in" });
+
+    expect(shownTime(timer)).toBe("1:02:05");
+    expect(spokenTime(timer)).toBe("1:02:05");
   });
 
   it("shows a fraction of a second as the next whole second", () => {
     render(<Countdown variant="text" value={4.2} max={10} />);
 
-    expect(screen.getByRole("timer").textContent).toBe("0:05");
+    expect(shownTime(screen.getByRole("timer"))).toBe("0:05");
   });
 
   it("drains the ring as time passes", () => {

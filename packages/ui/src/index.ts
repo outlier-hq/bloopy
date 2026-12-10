@@ -689,6 +689,10 @@ export { useSheetQuery } from "./lib/use-sheet-query.ts";
 
 export { cn } from "./lib/cn.ts";
 
+export { Digits } from "./lib/digits.tsx";
+
+export type { DigitsProps } from "./lib/digits.tsx";
+
 export {
   List,
   ListItem,

@@ -5,6 +5,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { useState } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { Digits } from "../lib/digits.tsx";
 import { useLocale } from "../lib/locale.tsx";
 
 export type FlameProps = useRender.ComponentProps<"svg"> & {
@@ -119,7 +120,7 @@ export const StreakCounter = ({
                 counterSizes[size].text
               )}
             >
-              {count}
+              <Digits>{count}</Digits>
             </span>
           </>
         ),

@@ -104,6 +104,14 @@ export const registry = {
       files: ["src/lib/use-sheet-query.ts"],
     },
     {
+      name: "digits",
+      type: "registry:lib",
+      title: "Digits",
+      description:
+        "Gives each digit a cell of the same width, so a number that changes, such as a timer, keeps its width.",
+      files: ["src/lib/digits.tsx"],
+    },
+    {
       name: "locale",
       type: "registry:lib",
       title: "Locale",

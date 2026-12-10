@@ -11,6 +11,7 @@ import {
 } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { Digits } from "../lib/digits.tsx";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 
@@ -174,7 +175,7 @@ export const NumberTicker = ({
               aria-hidden="true"
               className="invisible col-start-1 row-start-1"
             >
-              {widest}
+              <Digits>{widest}</Digits>
             </span>
             <span
               key={landings}
@@ -184,7 +185,7 @@ export const NumberTicker = ({
                 landings > 0 && "motion-safe:animate-bump"
               )}
             >
-              {text}
+              <Digits>{text}</Digits>
             </span>
             <span className="sr-only">{final}</span>
           </>

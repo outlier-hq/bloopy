@@ -67,7 +67,7 @@ export const Progress = ({
             <BaseProgress.Label>{label}</BaseProgress.Label>
           )}
           {showValue ? (
-            <BaseProgress.Value className="text-muted-foreground" />
+            <BaseProgress.Value className="text-muted-foreground tabular-nums" />
           ) : null}
         </div>
       )}

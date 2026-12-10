@@ -66,6 +66,8 @@ const withoutRender: Record<PartsWithoutRender, string> = {
   Calendar:
     "react-day-picker renders the month grid and takes its own props, so there is no one element to swap.",
   Celebration: noElement,
+  Digits:
+    "It renders text and one cell per digit, not one element, so there is no element to swap.",
   ChartArea: recharts,
   ChartBar: recharts,
   ChartLegend: recharts,

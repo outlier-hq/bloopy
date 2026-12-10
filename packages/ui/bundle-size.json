@@ -125,7 +125,7 @@
       "lazy": 0
     },
     "countdown": {
-      "initial": 16200,
+      "initial": 17300,
       "lazy": 0
     },
     "data-table": {
@@ -197,7 +197,7 @@
       "lazy": 0
     },
     "leaderboard": {
-      "initial": 17900,
+      "initial": 19000,
       "lazy": 0
     },
     "link": {
