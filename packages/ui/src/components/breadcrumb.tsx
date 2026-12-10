@@ -6,6 +6,7 @@ import { useRender } from "@base-ui/react/use-render";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { showCutOffText } from "../lib/cut-off-text.ts";
 import type { FeedbackCue } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 import { usePress } from "../lib/use-press.ts";
@@ -130,6 +131,7 @@ export const BreadcrumbPage = ({
           "text-foreground min-w-0 truncate px-1.5 font-extrabold",
           className
         ),
+        onPointerEnter: showCutOffText,
       },
       props
     ),

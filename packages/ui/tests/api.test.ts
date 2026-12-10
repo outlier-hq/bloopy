@@ -40,4 +40,26 @@ describe("prop names", () => {
 
     expect(tones).toStrictEqual([]);
   });
+
+  // A cue that the component picks from what happened is only on or off. A cue for one action
+  // can be swapped. See "Cues" in "Name the props".
+  it("types `cue` as a boolean or a single cue, and says which", () => {
+    const cues = findAll(
+      /\/\*\*(?<doc>[^*]*(?:\*(?!\/)[^*]*)*)\*\/\s*cue\?: [^;]+;/gu
+    );
+
+    // Every `cue` prop has a doc comment.
+    expect(cues).toHaveLength(findAll(/^\s+cue\?:/gmu).length);
+    expect(
+      cues.filter(
+        (cue) =>
+          !(
+            (cue.endsWith("cue?: boolean;") &&
+              /Plays[\s\S]*Needs a `?FeedbackProvider`?\./u.test(cue)) ||
+            (cue.endsWith("cue?: FeedbackCue | false;") &&
+              /Pass `false` for none\./u.test(cue))
+          )
+      )
+    ).toStrictEqual([]);
+  });
 });

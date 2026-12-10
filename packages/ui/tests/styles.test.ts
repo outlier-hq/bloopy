@@ -21,4 +21,10 @@ describe("styles", () => {
     expect(focusRing).not.toMatch(/transition/u);
     expect(utility("chunky")).toMatch(/transition-property:\s*translate/u);
   });
+
+  // Every pressable surface uses `chunky`. Without `manipulation`, two quick taps on a button,
+  // such as the plus of a stepper, can zoom the page in iOS Safari.
+  it("stops a double tap on a pressable surface from zooming", () => {
+    expect(utility("chunky")).toMatch(/touch-action:\s*manipulation/u);
+  });
 });

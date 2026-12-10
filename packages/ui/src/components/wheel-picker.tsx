@@ -12,7 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
@@ -326,21 +326,36 @@ export type WheelPickerItemProps = Omit<
   className?: string;
 };
 
+/* The text of a row's label, for its hidden bold copy. A label that is not plain text has none. */
+const labelText = (children: ReactNode) =>
+  // oxlint-disable-next-line anti-slop/no-runtime-typeof -- `children` is any React node by contract. Only text can be copied into `content`.
+  typeof children === "string" || typeof children === "number"
+    ? String(children)
+    : undefined;
+
 /** One row of a `WheelPicker`. Give it a `value` and the words people see. */
 export const WheelPickerItem = ({
   className,
+  children,
   ...props
 }: WheelPickerItemProps) => (
   <BaseRadio.Root
+    data-label={labelText(children)}
     className={cn(
-      "focus-ring flex h-(--wheel-row) w-full cursor-pointer snap-center items-center justify-center rounded-lg px-3 select-none focus-visible:-outline-offset-3",
+      "focus-ring flex h-(--wheel-row) w-full cursor-pointer snap-center flex-col items-center justify-center rounded-lg px-3 select-none focus-visible:-outline-offset-3",
       "font-display text-muted-foreground text-xl font-medium whitespace-nowrap tabular-nums",
       "data-centered:text-primary-ink transition-colors duration-(--duration-exit) data-centered:font-semibold",
+      // The centered row is bolder, so wider. A hidden, flat copy of a text label at that weight
+      // keeps every row as wide as when it is centered, so a wheel that fits its content does
+      // not grow and shrink as it spins.
+      "after:invisible after:h-0 after:overflow-hidden after:font-semibold after:content-[attr(data-label)]",
       "data-disabled:cursor-not-allowed data-disabled:opacity-40",
       className
     )}
     {...props}
-  />
+  >
+    {children}
+  </BaseRadio.Root>
 );
 
 export type WheelPickerGroupProps = useRender.ComponentProps<"div">;

@@ -47,11 +47,15 @@ const rowStyles = cn(
   "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60 data-disabled:hover:bg-transparent"
 );
 
-/* A leaf leaves room for the chevron, so its label lines up with the labels of the branches. */
+/*
+ * A leaf leaves room for the chevron, so its label lines up with the labels of the branches. The
+ * active leaf is tinted but keeps its weight: a bolder label is wider, and could wrap to a new
+ * line and push the rows below it down.
+ */
 const leafStyles = cn(
   rowStyles,
   "ps-9",
-  "data-active:bg-primary-soft data-active:text-primary-ink data-active:font-extrabold"
+  "data-active:bg-primary-soft data-active:text-primary-ink"
 );
 
 export type TreeViewBranchProps = WithClassName<

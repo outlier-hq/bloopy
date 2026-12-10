@@ -5,6 +5,9 @@ import {
   Countdown,
   Digits,
   Hearts,
+  NumberStepper,
+  Poll,
+  PollOption,
   ProgressRing,
   StreakCounter,
 } from "../src/index.ts";
@@ -90,5 +93,31 @@ describe("numbers that change", () => {
     const { container } = render(<ProgressRing value={40}>40%</ProgressRing>);
 
     expect(cells(container)).toStrictEqual(["4", "0"]);
+  });
+
+  it("keep their width in a poll's shares", () => {
+    const { container } = render(
+      <Poll aria-label="Lunch" results={{ pizza: 3, soup: 1 }} revealed>
+        <PollOption value="pizza">Pizza</PollOption>
+        <PollOption value="soup">Soup</PollOption>
+      </Poll>
+    );
+
+    expect(cells(container)).toStrictEqual(["7", "5", "2", "5"]);
+  });
+
+  // An input cannot hold digit cells, so the stepper shows its number in Nunito, whose digits
+  // all have one width.
+  it("keep their width in the number stepper", () => {
+    const { getByRole } = render(
+      <NumberStepper aria-label="Cups" defaultValue={1} />
+    );
+
+    expect(getByRole("textbox", { name: "Cups" }).className).toMatch(
+      /\bfont-sans\b.*\btabular-nums\b/u
+    );
+    expect(getByRole("textbox", { name: "Cups" }).className).not.toMatch(
+      /font-display/u
+    );
   });
 });
