@@ -22,7 +22,7 @@ const Icon = ({ d }: { d: string }) => (
 
 export const Demo = () => (
   <ContextMenu>
-    <ContextMenuTrigger className="border-border text-muted-foreground flex aspect-[5/3] w-full max-w-72 items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center text-base font-bold text-balance">
+    <ContextMenuTrigger className="border-border text-muted-foreground flex aspect-[5/3] w-full max-w-72 items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center text-base font-semibold text-balance">
       Right-click here, or long-press on a touch screen
     </ContextMenuTrigger>
     <ContextMenuContent>

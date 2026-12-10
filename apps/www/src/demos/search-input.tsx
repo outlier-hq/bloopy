@@ -26,7 +26,10 @@ export const Demo = () => {
         value={query}
         onValueChange={setQuery}
       />
-      <p className="text-muted-foreground text-sm font-bold" aria-live="polite">
+      <p
+        className="text-muted-foreground text-sm font-semibold"
+        aria-live="polite"
+      >
         {matches.length === 0
           ? "No courses match."
           : `${matches.length} of ${courses.length}: ${matches.join(", ")}`}

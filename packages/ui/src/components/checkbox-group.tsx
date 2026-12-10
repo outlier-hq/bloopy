@@ -48,7 +48,7 @@ export const CheckboxGroupLabel = ({
 }: CheckboxGroupLabelProps) => (
   <BaseFieldset.Legend
     className={cn(
-      "data-disabled:text-muted-foreground text-base font-extrabold",
+      "data-disabled:text-muted-foreground text-base font-semibold",
       className
     )}
     {...props}
@@ -76,7 +76,7 @@ export const CheckboxGroupItem = ({
       parent === true ? "checkbox-group-parent" : "checkbox-group-item"
     }
     className={cn(
-      "has-data-disabled:text-muted-foreground flex cursor-pointer items-center gap-3 font-bold has-data-disabled:cursor-not-allowed",
+      "has-data-disabled:text-muted-foreground flex cursor-pointer items-center gap-3 font-semibold has-data-disabled:cursor-not-allowed",
       className
     )}
   >

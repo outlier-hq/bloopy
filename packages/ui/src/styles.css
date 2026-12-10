@@ -8,8 +8,8 @@
  *
  * The structure follows shadcn/ui: raw values in `:root` and `.dark`, and Tailwind names in
  * `@theme inline`. The shadcn names (background, primary, card, ...) mean the same thing here, so
- * other shadcn components pick up the Bloopy look. Bloopy adds edges, soft tints, the candy
- * palette, press depth, and springs. Read DESIGN.md before you change a value.
+ * other shadcn components pick up the Bloopy look. Bloopy adds elevation shadows, soft tints, the
+ * candy palette, and motion. Read DESIGN.md before you change a value.
  */
 
 /* Let Tailwind find the classes that Bloopy components use. */
@@ -18,13 +18,24 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Shape */
-  --radius: 1rem;
+  /* Shape. A 40px control gets 10px corners. */
+  --radius: 0.625rem;
 
-  /* How far a chunky surface sits above its edge. */
-  --press-depth: 4px;
-  --press-depth-sm: 3px;
-  --press-depth-lg: 6px;
+  /*
+   * Elevation. Depth comes from stacked translucent shadows, not a solid border: a 1px ring that
+   * stands in for the border, a tight shadow under the element, and a wide soft one. Translucent
+   * layers sit well on any background. Dark mode collapses each stack to a faint white ring.
+   */
+  --elevation-raised:
+    0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 3px oklch(0 0 0 / 0.08),
+    0 4px 10px -4px oklch(0 0 0 / 0.08);
+  --elevation-raised-hover:
+    0 0 0 1px oklch(0 0 0 / 0.08), 0 1px 3px oklch(0 0 0 / 0.1),
+    0 6px 14px -4px oklch(0 0 0 / 0.12);
+  /* A popup, a dialog, or a sheet floats higher. */
+  --elevation-overlay:
+    0 0 0 1px oklch(0 0 0 / 0.06), 0 4px 12px -2px oklch(0 0 0 / 0.1),
+    0 16px 32px -8px oklch(0 0 0 / 0.16);
 
   /*
    * Motion. UI motion stays under 300ms, and leaving is 20 to 30% faster than arriving. A press
@@ -62,8 +73,8 @@
   --smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   /*
-   * The candy palette. Each hue has a fill, an edge (the solid side under a raised fill),
-   * a soft tint (backgrounds), and an ink (text on the soft tint).
+   * The candy palette. Each hue has a fill, an edge (a deeper shade for lines, strokes, and
+   * borders), a soft tint (backgrounds), and an ink (text on the soft tint).
    */
   --grape: oklch(0.58 0.2 292);
   --grape-edge: oklch(0.46 0.18 292);
@@ -101,41 +112,42 @@
   --cherry-ink: oklch(0.5 0.18 22);
 
   /* Text on the bright candies (bubblegum, tangerine, lemon, mint, sky). */
-  --candy-foreground: oklch(0.3 0.06 290);
+  --candy-foreground: oklch(0.22 0.01 70);
 
-  /* Surfaces */
-  --background: oklch(0.975 0.012 295);
-  --foreground: oklch(0.3 0.06 290);
+  /*
+   * Surfaces. A warm paper neutral with an ink primary. Violet was the default nobody chose, so
+   * grape is now a candy for decoration, not the brand.
+   */
+  --background: oklch(0.98 0.004 85);
+  --foreground: oklch(0.22 0.01 70);
   --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
-  --card-edge: oklch(0.89 0.03 295);
   --popover: oklch(1 0 0);
   --popover-foreground: var(--foreground);
-  --muted: oklch(0.94 0.018 295);
-  --muted-foreground: oklch(0.52 0.05 290);
-  --border: oklch(0.89 0.03 295);
+  --muted: oklch(0.95 0.005 85);
+  --muted-foreground: oklch(0.5 0.012 70);
+  /* A translucent line, so it recedes on any surface. */
+  --border: oklch(0.22 0.01 70 / 0.1);
   /* The edge of a text box. Dark enough (3:1) to show where the box is. */
-  --input: oklch(0.65 0.04 295);
+  --input: oklch(0.63 0.01 70);
   /* The focus ring. Solid, so it stands out (3:1) from every surface. */
-  --ring: oklch(0.62 0.19 292);
-  --overlay: oklch(0.25 0.05 290 / 0.4);
+  --ring: oklch(0.45 0.015 70);
+  --overlay: oklch(0.2 0.01 70 / 0.4);
   /* The ball of a switch or a slider. It stays light in both modes. */
   --knob: oklch(1 0 0);
-  --knob-edge: oklch(0.85 0.035 295);
 
   /* Roles */
-  --primary: var(--grape);
+  --primary: oklch(0.25 0.012 70);
   --primary-foreground: oklch(1 0 0);
-  --primary-edge: var(--grape-edge);
-  --primary-soft: var(--grape-soft);
-  --primary-ink: var(--grape-ink);
+  --primary-edge: oklch(0.14 0.01 70);
+  --primary-soft: oklch(0.94 0.006 85);
+  --primary-ink: oklch(0.3 0.012 70);
 
   --secondary: var(--card);
   --secondary-foreground: var(--foreground);
-  --secondary-edge: var(--card-edge);
 
-  --accent: var(--grape-soft);
-  --accent-foreground: var(--grape-ink);
+  --accent: var(--primary-soft);
+  --accent-foreground: var(--primary-ink);
 
   --destructive: var(--cherry);
   --destructive-foreground: oklch(1 0 0);
@@ -180,15 +192,12 @@
   --heart-soft: var(--cherry-soft);
   --heart-ink: var(--cherry-ink);
 
-  /* The glossy highlight at the top of a raised fill. */
-  --shine: oklch(1 0 0 / 0.3);
-
   /*
-   * Chart series, in the order a chart uses them: grape, sky, mint, tangerine, bubblegum. Deeper
+   * Chart series, in the order a chart uses them: ink, sky, mint, tangerine, bubblegum. Deeper
    * than the candies, so each mark has 3:1 on the background and the card, and neighbors stay
    * apart for color-blind readers.
    */
-  --chart-1: oklch(0.56 0.2 292);
+  --chart-1: oklch(0.3 0.012 70);
   --chart-2: oklch(0.6 0.13 238);
   --chart-3: oklch(0.62 0.13 164);
   --chart-4: oklch(0.65 0.16 50);
@@ -232,25 +241,33 @@
   --cherry-soft: oklch(0.34 0.08 22);
   --cherry-ink: oklch(0.84 0.09 22);
 
-  --candy-foreground: oklch(0.25 0.05 290);
+  --candy-foreground: oklch(0.2 0.01 70);
 
-  --background: oklch(0.215 0.045 290);
-  --foreground: oklch(0.96 0.01 295);
-  --card: oklch(0.28 0.055 290);
-  --card-edge: oklch(0.17 0.04 290);
-  --popover: oklch(0.29 0.045 290);
-  --muted: oklch(0.31 0.04 290);
-  --muted-foreground: oklch(0.8 0.04 290);
-  --border: oklch(0.37 0.045 290);
-  --input: oklch(0.58 0.05 290);
-  --ring: oklch(0.72 0.16 292);
-  --overlay: oklch(0.1 0.03 290 / 0.6);
-  --knob: oklch(0.97 0.01 295);
-  --knob-edge: oklch(0.72 0.04 295);
+  /* A warm charcoal night. The primary flips to near-white ink. */
+  --background: oklch(0.18 0.006 70);
+  --foreground: oklch(0.97 0.004 85);
+  --card: oklch(0.235 0.007 70);
+  --popover: oklch(0.25 0.007 70);
+  --muted: oklch(0.28 0.008 70);
+  --muted-foreground: oklch(0.8 0.01 80);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(0.56 0.012 70);
+  --ring: oklch(0.8 0.01 80);
+  --overlay: oklch(0.08 0.005 70 / 0.6);
+  --knob: oklch(0.97 0.003 85);
 
-  --shine: oklch(1 0 0 / 0.2);
+  --primary: oklch(0.92 0.006 85);
+  --primary-foreground: oklch(0.2 0.01 70);
+  --primary-edge: oklch(0.62 0.01 70);
+  --primary-soft: oklch(0.31 0.01 70);
+  --primary-ink: oklch(0.93 0.006 85);
 
-  --chart-1: oklch(0.6 0.19 292);
+  /* Shadows vanish on a dark surface, so each stack becomes one faint white ring. */
+  --elevation-raised: 0 0 0 1px oklch(1 0 0 / 0.09);
+  --elevation-raised-hover: 0 0 0 1px oklch(1 0 0 / 0.14);
+  --elevation-overlay: 0 0 0 1px oklch(1 0 0 / 0.12);
+
+  --chart-1: oklch(0.88 0.008 80);
   --chart-2: oklch(0.69 0.13 236);
   --chart-3: oklch(0.67 0.14 162);
   --chart-4: oklch(0.69 0.16 52);
@@ -268,6 +285,10 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.5);
   --radius-2xl: calc(var(--radius) * 2);
+
+  --shadow-raised: var(--elevation-raised);
+  --shadow-raised-hover: var(--elevation-raised-hover);
+  --shadow-overlay: var(--elevation-overlay);
 
   --color-grape: var(--grape);
   --color-grape-edge: var(--grape-edge);
@@ -303,7 +324,6 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-card-edge: var(--card-edge);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-muted: var(--muted);
@@ -312,9 +332,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-overlay: var(--overlay);
-  --color-shine: var(--shine);
   --color-knob: var(--knob);
-  --color-knob-edge: var(--knob-edge);
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -323,7 +341,6 @@
   --color-primary-ink: var(--primary-ink);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary-edge: var(--secondary-edge);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
@@ -387,10 +404,11 @@
   --animate-breathe: breathe 1.6s ease-in-out var(--animate-delay, 0s) infinite;
 }
 
+/* Nothing appears from nothing: a pop-in starts at 95% and fades in. */
 @keyframes pop-in {
   from {
     opacity: 0;
-    scale: 0.6;
+    scale: 0.95;
   }
 }
 
@@ -453,7 +471,7 @@
   0% {
     opacity: 0;
     translate: 0 8px;
-    scale: 0.6;
+    scale: 0.95;
   }
   20% {
     opacity: 1;
@@ -523,18 +541,15 @@
 }
 
 /*
- * A raised, pressable surface: a solid edge under the fill and a glossy highlight on top.
- * Set the edge color with `--chunky-edge`, for example `[--chunky-edge:var(--color-primary-edge)]`.
- * Set `data-pressed` (the usePress hook does this) or use :active to press it: it scales to 0.96,
- * never lower, and the press and the release share one quick ease-out.
+ * A raised, pressable surface. Depth comes from the stacked translucent shadow in
+ * `--elevation-raised`. Set `--chunky-shadow` to change it, for example `[--chunky-shadow:none]`
+ * on a quiet button. Set `data-pressed` (the usePress hook does this) or use :active to press it:
+ * it scales to 0.96, never lower, and the press and the release share one quick ease-out.
  */
 @utility chunky {
-  --chunky-depth: var(--press-depth);
   /* Fast taps press the control again. Without this, iOS Safari may read two taps as a zoom. */
   touch-action: manipulation;
-  box-shadow:
-    0 var(--chunky-depth) 0 0 var(--chunky-edge, var(--card-edge)),
-    inset 0 2px 0 0 var(--chunky-shine, var(--shine));
+  box-shadow: var(--chunky-shadow, var(--elevation-raised));
   transition-property: scale, box-shadow, background-color, color, opacity;
   transition-duration: var(--duration-press);
   transition-timing-function:
@@ -551,10 +566,7 @@
 
 /* A raised surface that does not press, such as a card. */
 @utility chunky-static {
-  box-shadow:
-    0 var(--chunky-depth, var(--press-depth)) 0 0
-      var(--chunky-edge, var(--card-edge)),
-    inset 0 2px 0 0 var(--chunky-shine, transparent);
+  box-shadow: var(--chunky-shadow, var(--elevation-raised));
 }
 
 /*

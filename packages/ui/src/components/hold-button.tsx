@@ -23,12 +23,11 @@ const defaultDuration = 1500;
 const ticks = 3;
 
 /*
- * The fill is a deeper shade of the button: its edge color over the face. Text keeps its contrast
- * on it. A ghost button has no edge, so its fill is the soft primary tint.
+ * The fill is the label color over the face, faint enough that the label keeps its contrast on
+ * it. A ghost button has no face, so its fill is the soft primary tint.
  */
 const fills = {
-  default:
-    "[--hold-fill:color-mix(in_oklch,var(--chunky-edge),transparent_40%)]",
+  default: "[--hold-fill:color-mix(in_oklch,currentColor,transparent_80%)]",
   ghost: "[--hold-fill:var(--primary-soft)]",
 };
 

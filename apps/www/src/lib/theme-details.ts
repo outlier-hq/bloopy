@@ -76,8 +76,7 @@ export const presetColors = (preset: Preset, mode: "light" | "dark") => {
 
   return {
     background: resolve("--background"),
-    border: resolve("--card-edge"),
+    border: resolve("--border"),
     primary: resolve("--primary"),
-    primaryEdge: resolve("--primary-edge"),
   };
 };

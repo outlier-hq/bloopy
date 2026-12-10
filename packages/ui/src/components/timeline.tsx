@@ -230,7 +230,7 @@ export const TimelineDot = ({
           </>
         ),
         className: cn(
-          "relative z-10 flex size-(--timeline-dot) shrink-0 items-center justify-center rounded-full text-sm font-extrabold [&_svg]:size-4",
+          "relative z-10 flex size-(--timeline-dot) shrink-0 items-center justify-center rounded-full text-sm font-semibold [&_svg]:size-4",
           state === "current" &&
             cn(
               "ring-3 ring-offset-2 ring-offset-[var(--timeline-ring,var(--background))]",
@@ -239,10 +239,7 @@ export const TimelineDot = ({
           state === "upcoming" &&
             "bg-muted text-muted-foreground shadow-[inset_0_0_0_2px_var(--input)]",
           (state === undefined || state === "done") &&
-            cn(
-              "shadow-[0_3px_0_0_var(--timeline-edge),inset_0_2px_0_0_var(--shine)]",
-              tones[tone].fill
-            ),
+            cn("shadow-raised", tones[tone].fill),
           className
         ),
       },
@@ -296,7 +293,7 @@ export const TimelineTime = ({
     props: mergeProps<"time">(
       {
         className: cn(
-          "text-muted-foreground text-xs font-extrabold tabular-nums",
+          "text-muted-foreground text-xs font-semibold tabular-nums",
           className
         ),
       },
@@ -340,7 +337,7 @@ export const TimelineDescription = ({
     props: mergeProps<"p">(
       {
         className: cn(
-          "text-muted-foreground text-sm font-semibold text-pretty",
+          "text-muted-foreground text-sm font-medium text-pretty",
           className
         ),
       },

@@ -137,7 +137,7 @@ export const ChartContainer = ({
           </>
         ),
         className: cn(
-          "flex aspect-[4/3] w-full justify-center text-xs font-bold tabular-nums sm:aspect-video",
+          "flex aspect-[4/3] w-full justify-center text-xs font-semibold tabular-nums sm:aspect-video",
           // A sideways drag moves the tooltip on a touch screen. Scrolling and zooming still work.
           "touch-pan-y touch-pinch-zoom",
           "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground",
@@ -364,7 +364,7 @@ const TooltipRow = ({
           </span>
         </div>
         {item.value === undefined ? null : (
-          <span className="font-extrabold tabular-nums">
+          <span className="font-semibold tabular-nums">
             {formatValue(item.value, locale)}
           </span>
         )}
@@ -417,7 +417,7 @@ export const ChartTooltipContent = ({
   return (
     <div
       className={cn(
-        "chunky-static border-border bg-popover text-popover-foreground grid min-w-36 gap-2 rounded-xl border-2 px-3 py-2.5 text-sm font-bold",
+        "chunky-static bg-popover text-popover-foreground grid min-w-36 gap-2 rounded-xl border-2 border-transparent px-3 py-2.5 text-sm font-semibold [--chunky-shadow:var(--elevation-overlay)]",
         "ease-spring transition-[scale,opacity] duration-(--duration-tooltip) starting:scale-[0.97] starting:opacity-0 motion-reduce:starting:scale-100",
         className
       )}
@@ -515,7 +515,7 @@ export const ChartLegendContent = ({
           return (
             <li
               key={key}
-              className="bg-muted flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold"
+              className="bg-muted flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
             >
               {hideIcon ? null : mark}
               {series?.label ?? item.value}
@@ -532,9 +532,8 @@ type CandyBarProps = Pick<
 > & { fill?: string };
 
 /**
- * A candy bar: a rounded fill on a darker edge that sits just under it, like a raised Bloopy
- * surface, with a shine along the top. The edge hangs below the baseline, so the top of the fill
- * stays on the value.
+ * A candy bar: a rounded fill in the series color. It is flat, like every Bloopy surface: no edge
+ * under it and no shine on top.
  */
 const CandyBar = ({ x, y, width, height, fill, radius }: CandyBarProps) => {
   const left = Math.min(x, x + width);
@@ -543,7 +542,6 @@ const CandyBar = ({ x, y, width, height, fill, radius }: CandyBarProps) => {
   const h = Math.abs(height);
   const [corner = 0] = [radius ?? 0].flat();
   const rounded = Math.min(corner, w / 2, h / 2);
-  const shineInset = Math.max(rounded, 4);
 
   return (
     <g className="recharts-candy-bar">
@@ -553,29 +551,8 @@ const CandyBar = ({ x, y, width, height, fill, radius }: CandyBarProps) => {
         width={w}
         height={h}
         rx={rounded}
-        style={{
-          fill: `color-mix(in oklch, ${fill} 70%, black)`,
-          transform: "translateY(var(--press-depth-sm))",
-        }}
-      />
-      <rect
-        x={left}
-        y={top}
-        width={w}
-        height={h}
-        rx={rounded}
         style={{ fill }}
       />
-      {w > shineInset * 2 + 4 && h > 12 ? (
-        <rect
-          x={left + shineInset}
-          y={top + 3}
-          width={w - shineInset * 2}
-          height={3}
-          rx={1.5}
-          style={{ fill: "var(--shine)" }}
-        />
-      ) : null}
     </g>
   );
 };

@@ -37,7 +37,7 @@ export const Demo = () => {
         That code did not work. Check it and try again.
       </FieldError>
       {done ? (
-        <p className="text-success-ink text-sm font-bold">
+        <p className="text-success-ink text-sm font-semibold">
           You are in. Welcome back!
         </p>
       ) : null}

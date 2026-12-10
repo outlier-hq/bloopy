@@ -59,7 +59,7 @@ export const TabBarItem = ({
       aria-current={active ? "page" : undefined}
       data-active={active ? "" : undefined}
       className={cn(
-        "group/tab focus-ring text-muted-foreground flex min-h-14 min-w-16 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg text-xs font-extrabold select-none [-webkit-tap-highlight-color:transparent]",
+        "group/tab focus-ring text-muted-foreground flex min-h-14 min-w-16 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg text-xs font-semibold select-none [-webkit-tap-highlight-color:transparent]",
         "data-active:text-primary-ink",
         className
       )}
@@ -69,7 +69,7 @@ export const TabBarItem = ({
         aria-hidden="true"
         className={cn(
           "ease-spring flex h-9 w-14 items-center justify-center rounded-full transition-[background-color,scale,translate] duration-(--duration-release) [&_svg]:size-6",
-          "group-data-active/tab:bg-primary-soft group-data-active/tab:shadow-[inset_0_-3px_0_0_color-mix(in_oklch,var(--primary),transparent_70%)] group-data-pressed/tab:scale-[0.96]"
+          "group-data-active/tab:bg-primary-soft group-data-pressed/tab:scale-[0.96]"
         )}
       >
         {icon}

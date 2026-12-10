@@ -57,7 +57,7 @@ export const SkipLink = ({
       {
         children: children ?? messages.skipLink.label,
         className: cn(
-          "focus-ring bg-primary text-primary-foreground chunky sr-only z-[100] rounded-xl font-extrabold [--chunky-edge:var(--primary-edge)]",
+          "focus-ring bg-primary text-primary-foreground chunky sr-only z-[100] rounded-xl font-semibold",
           // `not-sr-only` sets the padding to 0, so the padding comes after it.
           "focus:start-safe-offset-3 focus:top-safe-offset-3 focus:not-sr-only focus:fixed focus:px-5 focus:py-3",
           className

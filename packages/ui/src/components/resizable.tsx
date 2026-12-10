@@ -89,7 +89,7 @@ export const ResizableHandle = ({
         data-slot="resizable-handle-grip"
         className={cn(
           "bg-knob border-input flex shrink-0 items-center justify-center gap-1 rounded-full border-2",
-          "shadow-[0_var(--press-depth-sm)_0_0_var(--knob-edge)]",
+          "shadow-raised",
           "group-focus-visible/handle:outline-ring outline-3 outline-offset-3 outline-transparent",
           "group-aria-[orientation=vertical]/handle:h-11 group-aria-[orientation=vertical]/handle:w-6 group-aria-[orientation=vertical]/handle:flex-col",
           "group-aria-[orientation=horizontal]/handle:h-6 group-aria-[orientation=horizontal]/handle:w-11",

@@ -2,7 +2,7 @@ import { Heading, Text } from "@/components/ui/typography";
 
 export const Demo = () => (
   <div className="flex w-full max-w-md flex-col gap-3">
-    <Text size="sm" tone="primary" className="font-extrabold">
+    <Text size="sm" tone="primary" className="font-semibold">
       Unit 3 · Food
     </Text>
     <Heading level={1}>Order at a café</Heading>

@@ -20,8 +20,8 @@ export const Demo = () => (
         <div key={label} className="contents">
           {index > 0 ? <Separator orientation="vertical" /> : null}
           <div className="flex flex-col items-center">
-            <span className="text-xl font-extrabold tabular-nums">{value}</span>
-            <span className="text-muted-foreground text-sm font-semibold">
+            <span className="text-xl font-semibold tabular-nums">{value}</span>
+            <span className="text-muted-foreground text-sm font-medium">
               {label}
             </span>
           </div>

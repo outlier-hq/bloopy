@@ -52,10 +52,10 @@ export const SheetContent = ({
         <BaseDrawer.Popup
           className={cn(
             // The popup reaches 3rem below the screen, so a swipe up past the top never shows a gap.
-            "group/sheet border-border bg-popover text-popover-foreground -mb-12 flex max-h-[calc(85dvh+3rem)] w-full max-w-lg flex-col rounded-t-[2rem] border-2 border-b-0 pt-3 outline-none",
+            "group/sheet bg-popover text-popover-foreground -mb-12 flex max-h-[calc(85dvh+3rem)] w-full max-w-lg flex-col rounded-t-2xl pt-3 outline-none",
             // Base UI measures snap points against the whole popup, so take the 3rem back off the
             // snap offset. Without snap points the offset is 0 and max() keeps it at 0.
-            "[transform:translateY(calc(max(0px,var(--drawer-snap-point-offset)_-_3rem)_+_var(--drawer-swipe-movement-y)))] shadow-[0_-6px_0_0_var(--card-edge)]",
+            "shadow-overlay [transform:translateY(calc(max(0px,var(--drawer-snap-point-offset)_-_3rem)_+_var(--drawer-swipe-movement-y)))]",
             "ease-spring-soft transition-transform duration-(--duration-sheet) data-swiping:select-none",
             "data-starting-style:[transform:translateY(100%)]",
             "data-ending-style:ease-smooth data-ending-style:[transform:translateY(100%)] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*var(--duration-sheet-exit))]",
@@ -100,7 +100,7 @@ export const SheetDescription = ({
 }: WithClassName<ComponentProps<typeof BaseDrawer.Description>>) => (
   <BaseDrawer.Description
     className={cn(
-      "text-muted-foreground text-base font-semibold text-pretty",
+      "text-muted-foreground text-base font-medium text-pretty",
       className
     )}
     {...props}

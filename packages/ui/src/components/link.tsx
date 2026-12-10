@@ -28,7 +28,7 @@ export const linkStyles = ({
   visited = false,
 }: { tone?: LinkTone; visited?: boolean } = {}) =>
   cn(
-    "focus-ring rounded-md font-bold underline decoration-2 underline-offset-3 hover:decoration-3",
+    "focus-ring rounded-md font-semibold underline decoration-2 underline-offset-3 hover:decoration-3",
     "ease-smooth transition-[text-decoration-color,text-decoration-thickness] duration-(--duration-exit)",
     tones[tone],
     visited && "visited:text-bubblegum-ink visited:decoration-bubblegum/50"

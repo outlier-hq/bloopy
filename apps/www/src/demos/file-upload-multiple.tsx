@@ -57,7 +57,7 @@ export const Demo = () => {
       <Button type="submit" block disabled={files.length === 0}>
         Hand in
       </Button>
-      <output className="text-success-ink text-sm font-bold empty:hidden">
+      <output className="text-success-ink text-sm font-semibold empty:hidden">
         {sent === null
           ? null
           : `Handed in ${sent === 1 ? "1 file" : `${sent} files`}. Nice work!`}

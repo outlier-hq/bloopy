@@ -23,7 +23,7 @@ export const Demo = () => {
         variant="dots"
         aria-label="Sign-up progress"
       />
-      <p className="text-muted-foreground text-sm font-extrabold">
+      <p className="text-muted-foreground text-sm font-semibold">
         Step {step} of {labels.length}: {labels[step - 1]}
       </p>
       <div className="flex gap-3">

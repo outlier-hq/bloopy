@@ -52,15 +52,15 @@ export const Combobox = <
 /* The soft well that `Input` and `SelectTrigger` use, drawn on the group around the input. */
 const well = cn(
   "border-input bg-card text-foreground relative flex w-full min-w-0 items-center rounded-lg border-2",
-  "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150",
+  "transition-[border-color,box-shadow,background-color] duration-150",
   "data-popup-open:border-primary hover:border-[color-mix(in_oklch,var(--input),var(--primary)_35%)]",
-  "has-[input:focus]:border-primary has-[input:focus]:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
+  "has-[input:focus]:border-primary has-[input:focus]:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
   "data-invalid:border-destructive data-invalid:bg-destructive-soft",
   "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:hover:border-input data-disabled:cursor-not-allowed"
 );
 
 const inputText =
-  "placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-base font-semibold outline-none placeholder:font-semibold disabled:cursor-not-allowed";
+  "placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-base font-medium outline-none placeholder:font-medium disabled:cursor-not-allowed";
 
 const iconProps = {
   "aria-hidden": true,
@@ -90,7 +90,6 @@ const ComboboxTriggerButton = ({ label }: ComboboxTriggerButtonProps) => {
       aria-label={label}
       className={cn(
         "focus-ring hit-area bg-primary-soft text-primary-ink relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full [-webkit-tap-highlight-color:transparent]",
-        "shadow-[0_var(--press-depth-sm)_0_0_color-mix(in_oklch,var(--primary-soft),var(--primary)_30%)]",
         "ease-spring transition-[scale] duration-(--duration-press)",
         "data-pressed:scale-[0.96]",
         "data-disabled:bg-border data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:shadow-none"
@@ -145,7 +144,7 @@ export const ComboboxInput = ({
           className={cn(
             "focus-ring hit-area text-muted-foreground relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full [-webkit-tap-highlight-color:transparent]",
             "hover:bg-muted hover:text-foreground active:scale-[0.96]",
-            "ease-spring transition-[scale,opacity,background-color,color] duration-(--duration-release) data-ending-style:scale-50 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-50 data-starting-style:opacity-0"
+            "ease-spring transition-[scale,opacity,background-color,color] duration-(--duration-release) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-exit) data-starting-style:scale-95 data-starting-style:opacity-0"
           )}
         >
           <XIcon className="size-4" />
@@ -190,7 +189,7 @@ export const ComboboxContent = ({
     >
       <BaseCombobox.Popup
         className={cn(
-          "chunky-static border-border bg-popover text-popover-foreground relative flex w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-xl border-2 outline-none",
+          "chunky-static bg-popover text-popover-foreground relative flex w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-xl border-2 border-transparent outline-none [--chunky-shadow:var(--elevation-overlay)]",
           "ease-spring transition-[scale,opacity] duration-(--duration-popup) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-ending-style:ease-out data-starting-style:scale-95 data-starting-style:opacity-0",
           className
         )}
@@ -230,7 +229,7 @@ export const ComboboxItem = ({
 }: ComboboxItemProps) => (
   <BaseCombobox.Item
     className={cn(
-      "text-foreground flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-base font-bold outline-none select-none [-webkit-tap-highlight-color:transparent]",
+      "text-foreground flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-base font-semibold outline-none select-none [-webkit-tap-highlight-color:transparent]",
       "data-highlighted:bg-muted data-selected:bg-primary-soft data-selected:text-primary-ink",
       "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60",
       className
@@ -238,7 +237,7 @@ export const ComboboxItem = ({
     {...props}
   >
     <span className="min-w-0 flex-1">{children}</span>
-    <BaseCombobox.ItemIndicator className="bg-primary text-primary-foreground ease-spring flex size-6 shrink-0 items-center justify-center rounded-full shadow-[inset_0_2px_0_0_var(--shine)] transition-[scale] duration-(--duration-release) data-ending-style:scale-0 data-starting-style:scale-0">
+    <BaseCombobox.ItemIndicator className="bg-primary text-primary-foreground ease-spring flex size-6 shrink-0 items-center justify-center rounded-full transition-[scale,opacity] duration-(--duration-release) data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
       <svg {...iconProps} strokeWidth={4} className="size-3.5">
         <path d="m5 12.5 4.5 4.5L19 7.5" />
       </svg>
@@ -264,7 +263,7 @@ export const ComboboxEmpty = ({
   return (
     <BaseCombobox.Empty
       className={cn(
-        "text-muted-foreground px-4 text-center text-base font-bold text-pretty not-empty:py-6",
+        "text-muted-foreground px-4 text-center text-base font-semibold text-pretty not-empty:py-6",
         className
       )}
       {...props}
@@ -299,7 +298,7 @@ export const ComboboxGroupLabel = ({
 }: ComboboxGroupLabelProps) => (
   <BaseCombobox.GroupLabel
     className={cn(
-      "text-muted-foreground px-3 pt-2 pb-1 text-sm font-extrabold select-none",
+      "text-muted-foreground px-3 pt-2 pb-1 text-sm font-semibold select-none",
       className
     )}
     {...props}
@@ -400,7 +399,7 @@ export const ComboboxChip = ({
   return (
     <BaseCombobox.Chip
       className={cn(
-        "focus-ring animate-pop-in bg-primary-soft text-primary-ink flex h-8 max-w-full min-w-0 items-center gap-1 rounded-full ps-3 pe-1 text-sm font-extrabold select-none motion-reduce:animate-none",
+        "focus-ring animate-pop-in bg-primary-soft text-primary-ink flex h-8 max-w-full min-w-0 items-center gap-1 rounded-full ps-3 pe-1 text-sm font-semibold select-none motion-reduce:animate-none",
         className
       )}
       {...props}

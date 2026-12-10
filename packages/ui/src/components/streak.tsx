@@ -163,7 +163,7 @@ export const StreakWeek = ({
               >
                 <span
                   className={cn(
-                    "text-muted-foreground text-xs font-extrabold",
+                    "text-muted-foreground text-xs font-semibold",
                     index === today && "text-streak-ink"
                   )}
                 >

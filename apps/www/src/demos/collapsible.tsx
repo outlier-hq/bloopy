@@ -20,7 +20,7 @@ export const Demo = () => {
         <CollapsibleTrigger>
           {open ? "Show less" : "Show more"}
         </CollapsibleTrigger>
-        <CollapsiblePanel className="text-muted-foreground text-sm font-semibold text-pretty">
+        <CollapsiblePanel className="text-muted-foreground text-sm font-medium text-pretty">
           <p>“Petit” sounds like “puh-tee”, and “grand” sounds like “grahn”.</p>
           <p>
             The letters C, R, F, and L at the end are often spoken. Think of the

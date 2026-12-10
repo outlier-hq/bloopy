@@ -51,11 +51,11 @@ export const Choice = ({
       value={value}
       data-status={status}
       className={cn(
-        "group/choice chunky focus-ring border-border bg-card text-card-foreground flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-3 text-start text-base font-bold",
-        "hover:bg-muted [--chunky-shine:transparent]",
-        "data-checked:border-primary data-checked:bg-primary-soft data-checked:text-primary-ink data-checked:[--chunky-edge:var(--primary)]",
-        "data-[status=correct]:border-success-edge data-[status=correct]:bg-success-soft data-[status=correct]:text-success-ink data-[status=correct]:[--chunky-edge:var(--success-edge)]",
-        "data-[status=incorrect]:animate-shake data-[status=incorrect]:border-destructive data-[status=incorrect]:bg-destructive-soft data-[status=incorrect]:text-destructive-ink data-[status=incorrect]:[--chunky-edge:var(--destructive-edge)] data-[status=incorrect]:motion-reduce:animate-none",
+        "group/choice chunky focus-ring bg-card text-card-foreground flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-transparent px-4 py-3 text-start text-base font-semibold",
+        "hover:bg-muted",
+        "data-checked:border-primary data-checked:bg-primary-soft data-checked:text-primary-ink",
+        "data-[status=correct]:border-success-edge data-[status=correct]:bg-success-soft data-[status=correct]:text-success-ink",
+        "data-[status=incorrect]:animate-shake data-[status=incorrect]:border-destructive data-[status=incorrect]:bg-destructive-soft data-[status=incorrect]:text-destructive-ink data-[status=incorrect]:motion-reduce:animate-none",
         "data-disabled:cursor-not-allowed data-disabled:not-data-status:opacity-60",
         className
       )}
@@ -64,7 +64,7 @@ export const Choice = ({
       {marker === undefined ? null : (
         <span
           aria-hidden="true"
-          className="flex size-8 shrink-0 items-center justify-center rounded-lg border-2 border-current/25 text-sm font-extrabold opacity-80"
+          className="flex size-8 shrink-0 items-center justify-center rounded-lg border-2 border-current/25 text-sm font-semibold opacity-80"
         >
           {marker}
         </span>

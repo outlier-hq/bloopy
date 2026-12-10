@@ -246,11 +246,11 @@ export const CoachMarks = ({
                   {skipLabel}
                 </BasePopover.Close>
               </div>
-              <BasePopover.Title className="text-lg font-extrabold text-balance">
+              <BasePopover.Title className="text-lg font-semibold text-balance">
                 {current.title}
               </BasePopover.Title>
               {current.description === undefined ? null : (
-                <BasePopover.Description className="text-muted-foreground text-base font-semibold text-pretty">
+                <BasePopover.Description className="text-muted-foreground text-base font-medium text-pretty">
                   {current.description}
                 </BasePopover.Description>
               )}

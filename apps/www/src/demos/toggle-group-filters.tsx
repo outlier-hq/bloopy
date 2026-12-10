@@ -19,7 +19,7 @@ export const Demo = () => {
 
   return (
     <div className="flex flex-col gap-3">
-      <p id={labelId} className="text-base font-extrabold">
+      <p id={labelId} className="text-base font-semibold">
         Show only
       </p>
       <ToggleGroup<Level>
@@ -35,7 +35,7 @@ export const Demo = () => {
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-      <p className="text-muted-foreground text-sm font-semibold">
+      <p className="text-muted-foreground text-sm font-medium">
         {chosen === undefined
           ? "Showing lessons of every level. Press a level to show only it."
           : `Showing ${names[chosen].toLowerCase()} lessons. Press it again to show all.`}

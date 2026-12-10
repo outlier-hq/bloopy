@@ -10,12 +10,12 @@ import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 
 const tones = {
-  primary: { edge: "stroke-primary-edge", fill: "stroke-primary" },
-  success: { edge: "stroke-success-edge", fill: "stroke-success" },
-  warning: { edge: "stroke-warning-edge", fill: "stroke-warning" },
-  info: { edge: "stroke-info-edge", fill: "stroke-info" },
-  xp: { edge: "stroke-xp-edge", fill: "stroke-xp" },
-  streak: { edge: "stroke-streak-edge", fill: "stroke-streak" },
+  primary: { fill: "stroke-primary", outline: "stroke-primary-ink" },
+  success: { fill: "stroke-success", outline: "stroke-success-ink" },
+  warning: { fill: "stroke-warning", outline: "stroke-warning-ink" },
+  info: { fill: "stroke-info", outline: "stroke-info-ink" },
+  xp: { fill: "stroke-xp", outline: "stroke-xp-ink" },
+  streak: { fill: "stroke-streak", outline: "stroke-streak-ink" },
 } as const;
 
 export type ProgressRingTone = keyof typeof tones;
@@ -27,14 +27,14 @@ const sizes = {
 } as const;
 
 /*
- * The ring lives in a 100 by 100 box. It sits 2 units high, so its edge, 4 units below, fits in
- * the box. The fill path goes 1.1 times around, so a curve that overshoots a full ring draws
+ * The ring lives in a 100 by 100 box. A 2-unit outline in the ink color runs around the fill, so
+ * a bright fill still stands out (3:1) from the track. The fill path goes 1.1 times around, so a curve that overshoots a full ring draws
  * over the start instead of opening a gap there. `pathLength` makes one turn 100 units.
  */
-const center = 48;
+const center = 50;
 const radius = 40;
 const stroke = 12;
-const edgeDepth = 4;
+const outline = 2;
 const turn = 100;
 const fillPath = `M50 ${center - radius} A${radius} ${radius} 0 0 1 50 ${center + radius} A${radius} ${radius} 0 0 1 50 ${center - radius} A${radius} ${radius} 0 0 1 ${50 + radius * Math.sin(Math.PI / 5)} ${center - radius * Math.cos(Math.PI / 5)}`;
 
@@ -161,8 +161,8 @@ export const ProgressRing = ({
             />
             <path
               {...arc}
-              transform={`translate(0 ${edgeDepth})`}
-              className={cn(arc.className, tones[tone].edge)}
+              strokeWidth={stroke + outline * 2}
+              className={cn(arc.className, tones[tone].outline)}
             />
             <path {...arc} className={cn(arc.className, tones[tone].fill)} />
           </svg>
@@ -170,7 +170,7 @@ export const ProgressRing = ({
             <span
               key={completions}
               className={cn(
-                "font-display text-foreground absolute inset-0 flex items-center justify-center pb-[4%] leading-none font-semibold tabular-nums",
+                "font-display text-foreground absolute inset-0 flex items-center justify-center leading-none font-semibold tabular-nums",
                 sizes[size].text,
                 celebrate && "animate-bump motion-reduce:animate-none"
               )}
@@ -180,7 +180,7 @@ export const ProgressRing = ({
           )}
         </span>
         {label === undefined ? null : (
-          <BaseProgress.Label className="text-sm font-extrabold">
+          <BaseProgress.Label className="text-sm font-semibold">
             {label}
           </BaseProgress.Label>
         )}

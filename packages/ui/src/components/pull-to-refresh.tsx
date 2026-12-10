@@ -404,7 +404,7 @@ export const PullToRefresh = ({
             >
               <div
                 className={cn(
-                  "chunky-static border-border bg-card text-primary-ink flex size-11 items-center justify-center rounded-full border-2",
+                  "chunky-static bg-card text-primary-ink flex size-11 items-center justify-center rounded-full border-2 border-transparent",
                   "ease-spring transition-[scale] duration-(--duration-release) group-data-[phase=armed]/pull:scale-110"
                 )}
               >

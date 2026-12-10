@@ -50,7 +50,7 @@ export const Demo = () => {
           </svg>
         </IconButton>
       </ButtonGroup>
-      <p className={`max-w-48 font-bold ${sizes[size] ?? "text-base"}`}>
+      <p className={`max-w-48 font-semibold ${sizes[size] ?? "text-base"}`}>
         Hola, ¿cómo estás?
       </p>
     </div>

@@ -80,7 +80,7 @@ export const Demo = () => {
       <Button type="submit" block loading={saving}>
         Create account
       </Button>
-      <output className="text-success-ink text-sm font-bold empty:hidden">
+      <output className="text-success-ink text-sm font-semibold empty:hidden">
         {done ? "Welcome aboard! Your account is ready." : null}
       </output>
     </Form>

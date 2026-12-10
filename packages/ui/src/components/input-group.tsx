@@ -39,9 +39,9 @@ export const InputGroup = ({ className, render, ...props }: InputGroupProps) =>
       {
         className: cn(
           "border-input bg-card text-foreground relative flex h-12 w-full min-w-0 cursor-text items-center gap-2 rounded-lg border-2 px-4",
-          "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150",
-          "has-[input:focus]:border-primary has-[input:focus]:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
-          "has-[input[data-invalid]]:border-destructive has-[input[data-invalid]]:bg-destructive-soft has-[input[data-invalid]:focus]:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
+          "transition-[border-color,box-shadow,background-color] duration-150",
+          "has-[input:focus]:border-primary has-[input:focus]:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
+          "has-[input[data-invalid]]:border-destructive has-[input[data-invalid]]:bg-destructive-soft has-[input[data-invalid]:focus]:shadow-[0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
           "has-[input:disabled]:bg-muted has-[input:disabled]:text-muted-foreground has-[input:disabled]:cursor-not-allowed",
           className
         ),
@@ -80,8 +80,8 @@ export const InputGroupInput = ({
 }: InputGroupInputProps) => (
   <BaseInput
     className={cn(
-      "text-foreground h-full min-w-0 flex-1 bg-transparent text-base font-semibold outline-none",
-      "placeholder:text-muted-foreground placeholder:font-semibold disabled:cursor-not-allowed",
+      "text-foreground h-full min-w-0 flex-1 bg-transparent text-base font-medium outline-none",
+      "placeholder:text-muted-foreground placeholder:font-medium disabled:cursor-not-allowed",
       "[&::-webkit-search-cancel-button]:appearance-none",
       className
     )}
@@ -105,7 +105,7 @@ export const InputGroupAddon = ({
     props: mergeProps<"div">(
       {
         className: cn(
-          "text-muted-foreground flex shrink-0 items-center gap-1.5 text-base font-bold select-none [&>svg]:size-5 [&>svg]:shrink-0",
+          "text-muted-foreground flex shrink-0 items-center gap-1.5 text-base font-semibold select-none [&>svg]:size-5 [&>svg]:shrink-0",
           "has-[button]:first:-ms-2 has-[button]:last:-me-2",
           className
         ),
@@ -337,7 +337,7 @@ export const SearchInput = ({
             className={cn(
               "focus-ring hit-area text-muted-foreground relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full [-webkit-tap-highlight-color:transparent]",
               "hover:bg-muted hover:text-foreground active:scale-[0.96]",
-              "ease-spring transition-[scale,opacity,background-color,color] duration-(--duration-release) starting:scale-50 starting:opacity-0"
+              "ease-spring transition-[scale,opacity,background-color,color] duration-(--duration-release) starting:scale-95 starting:opacity-0"
             )}
             onMouseDown={(event) => {
               event.preventDefault();

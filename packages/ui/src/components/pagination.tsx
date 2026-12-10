@@ -211,7 +211,7 @@ export const PaginationEllipsis = ({
           </>
         ),
         className: cn(
-          "text-muted-foreground flex size-12 items-center justify-center text-lg font-extrabold",
+          "text-muted-foreground flex size-12 items-center justify-center text-lg font-semibold",
           className
         ),
       },
@@ -250,7 +250,7 @@ export const PaginationStatus = ({
       {
         children: children ?? messages.pagination.status(page, total),
         className: cn(
-          "text-muted-foreground px-2 text-base font-extrabold whitespace-nowrap tabular-nums @lg:hidden",
+          "text-muted-foreground px-2 text-base font-semibold whitespace-nowrap tabular-nums @lg:hidden",
           className
         ),
       },

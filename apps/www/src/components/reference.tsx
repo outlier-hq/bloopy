@@ -28,7 +28,7 @@ const Table = ({
       <thead className="bg-muted/60">
         <tr>
           {head.map((cell) => (
-            <th key={cell} scope="col" className="px-4 py-2.5 font-extrabold">
+            <th key={cell} scope="col" className="px-4 py-2.5 font-semibold">
               {cell}
             </th>
           ))}
@@ -81,7 +81,7 @@ export const ApiReference = ({
           </Table>
         )}
         {part.baseUi === undefined || baseUi === undefined ? null : (
-          <p className="text-muted-foreground max-w-2xl text-sm font-semibold">
+          <p className="text-muted-foreground max-w-2xl text-sm font-medium">
             It also takes every prop of Base UI{" "}
             <a
               href={baseUiUrl(baseUi)}
@@ -107,7 +107,7 @@ export const KeyboardTable = ({ keys }: { keys: KeyDoc[] }) => (
             {row.keys.split(" ").map((key) => (
               <kbd
                 key={key}
-                className="border-border bg-card rounded-md border-2 border-b-4 px-1.5 py-0.5 font-mono text-xs font-bold"
+                className="border-border bg-card rounded-md border-2 border-b-4 px-1.5 py-0.5 font-mono text-xs font-semibold"
               >
                 {key}
               </kbd>

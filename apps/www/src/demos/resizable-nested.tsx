@@ -12,7 +12,7 @@ const Pane = ({ title, hint }: { title: string; hint: string }) => (
 );
 
 export const Demo = () => (
-  <div className="border-border bg-card chunky-static h-80 w-full max-w-2xl rounded-xl border-2">
+  <div className="bg-card chunky-static h-80 w-full max-w-2xl rounded-xl border-2 border-transparent">
     <ResizablePanelGroup>
       <ResizablePanel
         defaultSize="30%"

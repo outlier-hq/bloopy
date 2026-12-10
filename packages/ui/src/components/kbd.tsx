@@ -8,7 +8,7 @@ import { cn } from "../lib/cn.ts";
 export type KbdProps = useRender.ComponentProps<"kbd">;
 
 /**
- * One key on a keyboard, such as `Esc` or `K`. It looks like a small chunky key on a solid edge.
+ * One key on a keyboard, such as `Esc` or `K`. It looks like a small raised key.
  * Put a symbol, such as ⌘, next to a hidden name, so screen readers say "Command".
  */
 export const Kbd = ({ className, render, ...props }: KbdProps) =>
@@ -17,7 +17,7 @@ export const Kbd = ({ className, render, ...props }: KbdProps) =>
     props: mergeProps<"kbd">(
       {
         className: cn(
-          "chunky-static border-border bg-card text-muted-foreground inline-flex h-6 min-w-6 shrink-0 items-center justify-center gap-1 rounded-md border-2 px-1.5 font-sans text-xs leading-none font-extrabold whitespace-nowrap select-none [--chunky-depth:var(--press-depth-sm)]",
+          "chunky-static bg-card text-muted-foreground inline-flex h-6 min-w-6 shrink-0 items-center justify-center gap-1 rounded-md border-2 border-transparent px-1.5 font-sans text-xs leading-none font-semibold whitespace-nowrap select-none",
           "[&_svg]:size-3.5 [&_svg]:shrink-0",
           className
         ),
@@ -36,7 +36,7 @@ export const KbdGroup = ({ className, render, ...props }: KbdGroupProps) =>
     props: mergeProps<"kbd">(
       {
         className: cn(
-          "text-muted-foreground inline-flex shrink-0 items-center gap-1 font-sans text-xs font-extrabold",
+          "text-muted-foreground inline-flex shrink-0 items-center gap-1 font-sans text-xs font-semibold",
           className
         ),
       },

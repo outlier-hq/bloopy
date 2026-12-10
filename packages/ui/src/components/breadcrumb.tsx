@@ -49,7 +49,7 @@ export const BreadcrumbList = ({
     props: mergeProps<"ol">(
       {
         className: cn(
-          "text-muted-foreground flex min-w-0 flex-wrap items-center gap-1 text-sm font-bold",
+          "text-muted-foreground flex min-w-0 flex-wrap items-center gap-1 text-sm font-semibold",
           className
         ),
       },
@@ -128,7 +128,7 @@ export const BreadcrumbPage = ({
       {
         "aria-current": "page",
         className: cn(
-          "text-foreground min-w-0 truncate px-1.5 font-extrabold",
+          "text-foreground min-w-0 truncate px-1.5 font-semibold",
           className
         ),
         onPointerEnter: showCutOffText,

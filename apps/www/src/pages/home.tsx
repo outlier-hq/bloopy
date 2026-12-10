@@ -67,7 +67,7 @@ const PressDemo = () => {
           label="Bloop"
         />
         <output
-          className="bg-muted min-h-12 rounded-xl px-4 py-2 font-extrabold text-balance"
+          className="bg-muted min-h-12 rounded-xl px-4 py-2 font-semibold text-balance"
           aria-live="polite"
         >
           {current?.say}
@@ -84,7 +84,7 @@ const PressDemo = () => {
       >
         Press me
       </Button>
-      <p className="text-muted-foreground text-sm font-bold">
+      <p className="text-muted-foreground text-sm font-semibold">
         Pressed <span className="text-primary-ink tabular-nums">{count}</span>{" "}
         {count === 1 ? "time" : "times"}
       </p>
@@ -138,7 +138,7 @@ const FeedbackPreview = () => {
 
   return (
     <div className="flex flex-col gap-3">
-      <label className="flex items-center justify-between gap-6 font-extrabold">
+      <label className="flex items-center justify-between gap-6 font-semibold">
         Sound
         <Switch
           checked={sound}
@@ -147,7 +147,7 @@ const FeedbackPreview = () => {
           }}
         />
       </label>
-      <label className="flex items-center justify-between gap-6 font-extrabold">
+      <label className="flex items-center justify-between gap-6 font-semibold">
         Haptics
         <Switch
           checked={haptics}
@@ -184,7 +184,7 @@ const Gallery = () => {
         </ChoiceGroup>
       </Card>
       <Card className="gap-5">
-        <label className="flex items-center gap-3 font-extrabold">
+        <label className="flex items-center gap-3 font-semibold">
           <Checkbox defaultChecked /> Remind me at 7 PM
         </label>
         <Slider defaultValue={40} thumbLabel="Volume" />
@@ -270,7 +270,7 @@ const Section = ({
     className="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-8 px-4 py-16 sm:py-24"
   >
     <header className="flex max-w-2xl flex-col gap-3">
-      <p className="text-primary-ink text-sm font-extrabold tracking-wider uppercase">
+      <p className="text-primary-ink text-sm font-semibold tracking-wider uppercase">
         {eyebrow}
       </p>
       <h2 className="font-display text-3xl font-semibold text-balance sm:text-4xl">
@@ -305,7 +305,7 @@ export const HomePage = () => {
             UI that feels good to{" "}
             <span className="text-primary-ink">press</span>.
           </h1>
-          <p className="text-muted-foreground max-w-xl text-xl font-semibold text-pretty">
+          <p className="text-muted-foreground max-w-xl text-xl font-medium text-pretty">
             Bloopy is a chunky, bubbly React component library with a reward kit
             built in: streaks, XP bars, confetti, and a friendly blob named
             Bloop. Built on Base UI and Tailwind CSS, delivered as a shadcn
@@ -451,10 +451,10 @@ export const HomePage = () => {
             ],
           ].map(([title, text]) => (
             <Card key={title} className="gap-2">
-              <p className="text-primary-ink font-mono text-lg font-bold">
+              <p className="text-primary-ink font-mono text-lg font-semibold">
                 {title}
               </p>
-              <p className="text-muted-foreground font-semibold">{text}</p>
+              <p className="text-muted-foreground font-medium">{text}</p>
             </Card>
           ))}
         </div>
@@ -470,7 +470,7 @@ export const HomePage = () => {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-10 sm:flex-row">
           <div className="flex items-center gap-3">
             <Mascot className="size-10" mood="sleepy" />
-            <p className="text-muted-foreground font-semibold">
+            <p className="text-muted-foreground font-medium">
               Made by Outlier. Free to use under the MIT license.
             </p>
           </div>

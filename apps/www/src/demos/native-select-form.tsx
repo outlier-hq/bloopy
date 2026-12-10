@@ -64,7 +64,7 @@ export const Demo = () => {
       <Button type="submit" block>
         Save
       </Button>
-      <output className="text-success-ink text-sm font-bold empty:hidden">
+      <output className="text-success-ink text-sm font-semibold empty:hidden">
         {saved === ""
           ? null
           : `Saved. Your day now ends at midnight in ${saved}.`}

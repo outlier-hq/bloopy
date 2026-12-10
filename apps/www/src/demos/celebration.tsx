@@ -22,7 +22,7 @@ export const Demo = () => {
         title="Level 5!"
         description="You have practiced 7 days in a row. Keep it up."
       >
-        <div className="flex justify-center gap-3 font-extrabold">
+        <div className="flex justify-center gap-3 font-semibold">
           <span className="bg-xp-soft text-xp-ink rounded-full px-4 py-2">
             +120 XP
           </span>

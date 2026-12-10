@@ -287,7 +287,7 @@ export const CodeBlock = ({
     props: mergeProps<"div">(
       {
         className: cn(
-          "chunky-static border-border bg-card text-card-foreground flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 [--chunky-depth:var(--press-depth-sm)]",
+          "chunky-static bg-card text-card-foreground flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 border-transparent",
           className
         ),
       },
@@ -336,7 +336,7 @@ export const CodeBlockTitle = ({
     props: mergeProps<"span">(
       {
         className: cn(
-          "min-w-0 truncate font-mono text-sm font-bold [&_svg]:inline-block [&_svg]:size-4 [&_svg]:align-[-0.125em]",
+          "min-w-0 truncate font-mono text-sm font-semibold [&_svg]:inline-block [&_svg]:size-4 [&_svg]:align-[-0.125em]",
           className
         ),
       },
@@ -363,7 +363,7 @@ export const CodeBlockLanguage = ({
       {
         children: children ?? labels[toGrammar(language)],
         className: cn(
-          "bg-primary-soft text-primary-ink inline-flex h-7 shrink-0 items-center rounded-full px-3 text-xs font-extrabold whitespace-nowrap",
+          "bg-primary-soft text-primary-ink inline-flex h-7 shrink-0 items-center rounded-full px-3 text-xs font-semibold whitespace-nowrap",
           className
         ),
       },

@@ -26,7 +26,7 @@ export const Toolbar = ({ className, ...props }: ToolbarProps) => (
   <BaseToolbar.Root
     className={cn(
       // The corner radius is the radius of the tools inside plus the padding, so the corners nest.
-      "chunky-static border-border bg-card text-card-foreground flex w-fit max-w-full items-center gap-1 rounded-[calc(var(--radius-lg)+0.375rem)] border-2 p-1.5",
+      "chunky-static bg-card text-card-foreground flex w-fit max-w-full items-center gap-1 rounded-[calc(var(--radius-lg)+0.375rem)] border-2 border-transparent p-1.5",
       // On a narrow screen the bar scrolls sideways instead of wrapping. The padding leaves room
       // for the focus ring, and the arrow keys scroll the focused tool into view.
       "[scrollbar-width:none] overflow-x-auto overscroll-x-contain",
@@ -42,7 +42,7 @@ export const Toolbar = ({ className, ...props }: ToolbarProps) => (
  * because Base UI Toggle already uses `data-pressed` to mean "on".
  */
 const toolStyles = cn(
-  "focus-ring relative inline-flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 text-base font-extrabold whitespace-nowrap select-none focus-visible:outline-offset-0",
+  "focus-ring relative inline-flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 text-base font-semibold whitespace-nowrap select-none focus-visible:outline-offset-0",
   "[-webkit-tap-highlight-color:transparent] [&_svg]:size-5 [&_svg]:shrink-0",
   "ease-spring transition-[background-color,color,scale] duration-(--duration-release)",
   "not-data-disabled:hover:bg-muted data-held:scale-[0.96] data-held:duration-(--duration-press) data-held:ease-out",

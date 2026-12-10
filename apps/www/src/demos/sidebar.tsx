@@ -53,7 +53,7 @@ const Brand = () => {
 
   return (
     <SidebarHeader>
-      <span className="chunky-static bg-primary text-primary-foreground font-display flex size-10 shrink-0 items-center justify-center rounded-xl text-xl font-semibold [--chunky-edge:var(--primary-edge)]">
+      <span className="chunky-static bg-primary text-primary-foreground font-display flex size-10 shrink-0 items-center justify-center rounded-xl text-xl font-semibold">
         B
       </span>
       {collapsed ? null : (
@@ -73,7 +73,7 @@ const Person = () => {
       <div className="flex min-w-0 items-center gap-3 px-1">
         <Avatar name="Ada Lovelace" size="sm" className="ms-1" />
         {collapsed ? null : (
-          <span className="truncate text-sm font-extrabold">Ada Lovelace</span>
+          <span className="truncate text-sm font-semibold">Ada Lovelace</span>
         )}
       </div>
     </SidebarFooter>
@@ -116,7 +116,7 @@ export const Demo = () => {
             {page}
           </h3>
         </div>
-        <p className="text-muted-foreground text-base font-semibold text-pretty">
+        <p className="text-muted-foreground text-base font-medium text-pretty">
           Press the button next to the title to collapse the sidebar. On a
           phone, it opens the sidebar as a sheet.
         </p>

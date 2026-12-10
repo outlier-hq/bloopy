@@ -208,7 +208,7 @@ export const CommandPaletteContent = <ItemValue,>({
         <BaseDialog.Popup
           aria-label={ariaLabel}
           className={cn(
-            "chunky-static border-border bg-popover text-popover-foreground relative flex max-h-full w-full max-w-xl origin-top flex-col overflow-hidden rounded-[calc(var(--radius-lg)+0.5rem)] border-2 outline-none [--chunky-depth:var(--press-depth-lg)]",
+            "chunky-static bg-popover text-popover-foreground relative flex max-h-full w-full max-w-xl origin-top flex-col overflow-hidden rounded-[calc(var(--radius-lg)+0.5rem)] border-2 border-transparent outline-none [--chunky-shadow:var(--elevation-overlay)]",
             className
           )}
         >
@@ -260,7 +260,7 @@ export const CommandPaletteInput = ({
       </svg>
       <BaseAutocomplete.Input
         aria-label={ariaLabel ?? messages.commandPalette.search}
-        className="placeholder:text-muted-foreground h-full min-w-0 flex-1 bg-transparent text-base font-semibold outline-none placeholder:font-semibold"
+        className="placeholder:text-muted-foreground h-full min-w-0 flex-1 bg-transparent text-base font-medium outline-none placeholder:font-medium"
         {...props}
       />
     </BaseAutocomplete.InputGroup>
@@ -312,7 +312,7 @@ export const CommandPaletteEmpty = ({
   return (
     <BaseAutocomplete.Empty
       className={cn(
-        "text-muted-foreground px-4 text-center text-base font-bold text-pretty not-empty:py-10",
+        "text-muted-foreground px-4 text-center text-base font-semibold text-pretty not-empty:py-10",
         className
       )}
       {...props}
@@ -351,7 +351,7 @@ export const CommandPaletteGroupLabel = ({
 }: CommandPaletteGroupLabelProps) => (
   <BaseAutocomplete.GroupLabel
     className={cn(
-      "text-muted-foreground px-3 pt-1 pb-0.5 text-sm font-extrabold select-none",
+      "text-muted-foreground px-3 pt-1 pb-0.5 text-sm font-semibold select-none",
       className
     )}
     {...props}
@@ -390,7 +390,7 @@ export const CommandPaletteItem = ({
   return (
     <BaseAutocomplete.Item
       className={cn(
-        "text-foreground relative flex min-h-12 w-full min-w-0 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-start text-base font-bold outline-none select-none [-webkit-tap-highlight-color:transparent]",
+        "text-foreground relative flex min-h-12 w-full min-w-0 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-start text-base font-semibold outline-none select-none [-webkit-tap-highlight-color:transparent]",
         "[&>svg]:text-muted-foreground [&>svg]:size-[1.25em] [&>svg]:shrink-0",
         "data-highlighted:bg-muted data-highlighted:[&>svg]:text-foreground",
         "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60",
@@ -459,7 +459,7 @@ export const CommandPaletteFooter = ({
           </>
         ),
         className: cn(
-          "border-border text-muted-foreground flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-t-2 px-4 py-3 text-xs font-bold pointer-coarse:hidden",
+          "border-border text-muted-foreground flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-t-2 px-4 py-3 text-xs font-semibold pointer-coarse:hidden",
           className
         ),
       },

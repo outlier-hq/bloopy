@@ -11,14 +11,14 @@ import type { ButtonSize } from "./button.tsx";
 
 const tones = {
   primary:
-    "aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:[--chunky-edge:var(--primary-edge)] aria-pressed:hover:bg-[color-mix(in_oklch,var(--primary),white_8%)]",
+    "aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-[color-mix(in_oklch,var(--primary),white_8%)]",
   success:
-    "aria-pressed:bg-success aria-pressed:text-success-foreground aria-pressed:[--chunky-edge:var(--success-edge)] aria-pressed:hover:bg-[color-mix(in_oklch,var(--success),white_10%)]",
+    "aria-pressed:bg-success aria-pressed:text-success-foreground aria-pressed:hover:bg-[color-mix(in_oklch,var(--success),white_10%)]",
   warning:
-    "aria-pressed:bg-warning aria-pressed:text-warning-foreground aria-pressed:[--chunky-edge:var(--warning-edge)] aria-pressed:hover:bg-[color-mix(in_oklch,var(--warning),white_10%)]",
-  info: "aria-pressed:bg-info aria-pressed:text-info-foreground aria-pressed:[--chunky-edge:var(--info-edge)] aria-pressed:hover:bg-[color-mix(in_oklch,var(--info),white_10%)]",
+    "aria-pressed:bg-warning aria-pressed:text-warning-foreground aria-pressed:hover:bg-[color-mix(in_oklch,var(--warning),white_10%)]",
+  info: "aria-pressed:bg-info aria-pressed:text-info-foreground aria-pressed:hover:bg-[color-mix(in_oklch,var(--info),white_10%)]",
   destructive:
-    "aria-pressed:bg-destructive aria-pressed:text-destructive-foreground aria-pressed:[--chunky-edge:var(--destructive-edge)] aria-pressed:hover:bg-[color-mix(in_oklch,var(--destructive),white_8%)]",
+    "aria-pressed:bg-destructive aria-pressed:text-destructive-foreground aria-pressed:hover:bg-[color-mix(in_oklch,var(--destructive),white_8%)]",
 } as const;
 
 export type ToggleButtonTone = keyof typeof tones;

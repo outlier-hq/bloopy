@@ -19,7 +19,7 @@ export const Demo = () => {
       >
         <span className="flex flex-col items-center gap-1">
           {xp}/{goal}
-          <span className="text-muted-foreground font-sans text-sm font-extrabold">
+          <span className="text-muted-foreground font-sans text-sm font-semibold">
             XP
           </span>
         </span>

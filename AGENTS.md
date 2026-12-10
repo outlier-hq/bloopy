@@ -7,7 +7,7 @@ Instructions for AI agents that read or change this repository.
 Bloopy is an open-source React component library from Outlier. Its style is chunky, bubbly, soft, cartoonish, and gamified: "UI that feels good to press". Read [docs/product/brief.md](docs/product/brief.md) before you make design or scope decisions.
 
 - Build components on Base UI (`@base-ui/react`). Do not write accessibility primitives from scratch.
-- Style with Tailwind CSS v4 and the tokens in `packages/ui/src/styles.css`. Do not hardcode colors, radii, or press depth in components.
+- Style with Tailwind CSS v4 and the tokens in `packages/ui/src/styles.css`. Do not hardcode colors, radii, or shadows in components.
 - Keep components composable, in the shadcn style. The library will ship as a shadcn registry.
 - Design for touch first: large targets, bottom sheets, and safe areas.
 - Give every number that changes `tabular-nums`. In the display font (`font-display`, Fredoka), also wrap it in `Digits` from `src/lib/digits.tsx`. Fredoka has no tabular figures, so `tabular-nums` alone does nothing there.
@@ -16,7 +16,7 @@ Bloopy is an open-source React component library from Outlier. Its style is chun
 - Write hover styles with the `hover:` variant, never a bare `:hover` selector, so a tap on a phone does not stick in the hover look.
 - Use logical sides (`ps-`, `me-`, `start-`, `end-`, `text-start`) instead of `pl-`, `mr-`, `left-`, `right-`, or `text-left`, so components mirror right to left. Give a sideways `translate-x` an `rtl:` variant.
 - Put whole screens (blocks) in `packages/ui/src/blocks/` as `registry:block` items. Build them only from Bloopy components.
-- Take the principles of Duolingo-style UI (press depth, springs, bright colors, round shapes). Do not copy Duolingo's shapes, colors, or characters.
+- Take the principles of Duolingo-style UI (a press you can feel, bright colors for meaning, rewards). Do not copy Duolingo's shapes, colors, or characters.
 
 ## Layout
 
@@ -51,20 +51,17 @@ Do not create empty directories for future work. Add a package or app only when 
 
 ## Design skills from outside the repo
 
-You may have general design skills installed, such as Emil Kowalski's `emil-*` skills. Use them to find bugs: gestures that jump, contrast, layout shift, truncation, and frame drops. Bloopy follows the skills on motion: durations, bounce, the press, and reduced motion ([ADR-0013](docs/engineering/decision-records/0013-follow-emil-kowalski-on-motion.md), `proposed`). Where they still disagree with Bloopy, Bloopy's docs win.
+You may have general design skills installed, such as Emil Kowalski's `emil-*` skills. Use them to find bugs: gestures that jump, contrast, layout shift, truncation, and frame drops. Bloopy follows the skills on motion: durations, bounce, the press, and reduced motion ([ADR-0013](docs/engineering/decision-records/0013-follow-emil-kowalski-on-motion.md), `proposed`). It also follows them on depth, pop-ins, and style: layered shadows, no pop-in from `scale-0`, an ink primary, modest radii, and semibold labels ([ADR-0014](docs/engineering/decision-records/0014-follow-emil-kowalski-on-depth-and-style.md), `proposed`). Where they still disagree with Bloopy, Bloopy's docs win.
 
 | Topic | The skills say | Bloopy does |
 | --- | --- | --- |
-| Depth | Layered soft shadows. | A solid edge and a top shine. No drop shadows or gradients. |
-| Pop in | Never animate from `scale(0)`. | A small indicator, such as a radio dot, may pop in from `scale-0`. |
-| Style | A violet primary, big radii, and heavy labels look AI-made. | These are recorded Bloopy choices. See `docs/design/foundations.md`. |
 | Loading | Disable the button and change its label. | Pass `loading` to `Button`. |
 | Element swaps | `asChild` and `forwardRef`. | The `render` prop on every part, and `ref` as a prop. |
 | Libraries | cmdk, Sonner, input-otp, and Motion. | Base UI first ([ADR-0001](docs/engineering/decision-records/0001-build-on-base-ui-and-tailwind.md)). |
 | Docs | Split `DESIGN.md` into small files. | Keep one `DESIGN.md`. The build reads it. |
 | Writing | A personal voice. | The rules under Writing below. |
 
-Do not use `remove-animations`, `pick-ui-library`, `ask-sonner`, or `emil-surfaces` on Bloopy. They remove the rewards, pick other libraries, cover a toast library Bloopy does not use, or replace the edge with soft shadows. A skill that saves design rules to `DESIGN.md`, such as `learn-taste`, must put rules for contributors in this file instead. Apps read `DESIGN.md`.
+Do not use `remove-animations`, `pick-ui-library`, or `ask-sonner` on Bloopy. They remove the rewards, pick other libraries, or cover a toast library Bloopy does not use. `emil-surfaces` is allowed: Bloopy now uses its layered shadows. A skill that saves design rules to `DESIGN.md`, such as `learn-taste`, must put rules for contributors in this file instead. Apps read `DESIGN.md`.
 
 ## Writing
 

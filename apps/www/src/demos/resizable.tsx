@@ -8,13 +8,13 @@ const lessons = ["Greetings", "At the café", "Numbers 1–10", "Family"];
 
 export const Demo = () => (
   // The group fills its parent, so the parent sets the size.
-  <div className="border-border bg-card chunky-static h-64 w-full max-w-xl rounded-xl border-2">
+  <div className="bg-card chunky-static h-64 w-full max-w-xl rounded-xl border-2 border-transparent">
     <ResizablePanelGroup>
       <ResizablePanel defaultSize="40%" minSize="25%" className="p-4">
         <h3 className="font-display mb-2 text-lg font-semibold">Unit 1</h3>
         <ul className="flex flex-col gap-1">
           {lessons.map((lesson) => (
-            <li key={lesson} className="truncate text-sm font-extrabold">
+            <li key={lesson} className="truncate text-sm font-semibold">
               {lesson}
             </li>
           ))}

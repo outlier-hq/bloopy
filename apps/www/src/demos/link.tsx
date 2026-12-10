@@ -1,7 +1,7 @@
 import { Link } from "@/components/ui/link";
 
 export const Demo = () => (
-  <div className="flex max-w-sm flex-col gap-4 text-base font-semibold">
+  <div className="flex max-w-sm flex-col gap-4 text-base font-medium">
     <p className="text-pretty">
       Finish one lesson a day to keep your streak. Read{" "}
       <Link href="#how-streaks-work">how streaks work</Link>, or{" "}

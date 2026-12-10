@@ -20,7 +20,7 @@ export const Demo = () => {
   return (
     // `--fab-offset` lifts the button above the tab bar.
     <div className="border-border bg-background relative flex h-80 w-full max-w-sm flex-col overflow-hidden rounded-[calc(var(--radius-lg)+0.75rem)] border-2 [--fab-offset:5.5rem]">
-      <p className="text-muted-foreground flex flex-1 items-center justify-center p-6 text-center font-bold">
+      <p className="text-muted-foreground flex flex-1 items-center justify-center p-6 text-center font-semibold">
         Your lessons show here.
       </p>
       <Fab

@@ -11,8 +11,8 @@ import { RadioGroup } from "./radio-group.tsx";
 import type { RadioGroupProps } from "./radio-group.tsx";
 
 /**
- * The default icon: a plump star with round tips and a shine. It paints with `currentColor`, and
- * its outline and shine with `--rating-stroke` and `--rating-shine`, which the rating sets.
+ * The default icon: a plump star with round tips. It paints with `currentColor`, and its outline
+ * with `--rating-stroke`, which the rating sets.
  */
 const Star = () => (
   <svg viewBox="0 0 32 32" aria-hidden="true" className="size-full">
@@ -22,14 +22,6 @@ const Star = () => (
       stroke="var(--rating-stroke, currentColor)"
       strokeWidth={2}
       strokeLinejoin="round"
-    />
-    <ellipse
-      cx="14"
-      cy="10.5"
-      rx="1.4"
-      ry="2.6"
-      transform="rotate(25 14 10.5)"
-      fill="var(--rating-shine, transparent)"
     />
   </svg>
 );
@@ -53,28 +45,12 @@ interface IconProps {
 }
 
 /*
- * One layer of a star: the empty icon, and the filled icon on top, cut to `fill` from the start
- * side. The cut is a box that grows from `start-0`, so a right-to-left layout fills from the right.
+ * A star: the empty icon, and the filled icon on top, cut to `fill` from the start side. The cut
+ * is a box that grows from `start-0`, so a right-to-left layout fills from the right.
  */
-const IconLayer = ({
-  icon,
-  fill,
-  size,
-  delay = 0,
-  part,
-}: IconProps & {
-  /** The solid edge under the face, or the face itself. */
-  part: "edge" | "face";
-}) => (
+const IconLayer = ({ icon, fill, size, delay = 0 }: IconProps) => (
   <>
-    <span
-      className={cn(
-        "absolute inset-0 [&>svg]:size-full",
-        part === "face"
-          ? "text-muted [--rating-stroke:var(--input)]"
-          : "text-card-edge [--rating-stroke:var(--card-edge)]"
-      )}
-    >
+    <span className="text-muted absolute inset-0 [--rating-stroke:var(--input)] [&>svg]:size-full">
       {icon}
     </span>
     <span
@@ -83,11 +59,8 @@ const IconLayer = ({
         width: `${Math.round(fill * 1000) / 10}%`,
       }}
       className={cn(
-        "ease-spring absolute inset-y-0 start-0 overflow-hidden transition-[scale,opacity] duration-(--duration-release) motion-reduce:delay-0!",
-        part === "face"
-          ? "text-(--rating-fill) [--rating-shine:var(--shine)] [--rating-stroke:var(--rating-edge)]"
-          : "text-(--rating-edge) [--rating-stroke:var(--rating-edge)]",
-        fill <= 0 && "scale-50 opacity-0"
+        "ease-spring absolute inset-y-0 start-0 overflow-hidden text-(--rating-fill) transition-[scale,opacity] duration-(--duration-release) [--rating-stroke:var(--rating-edge)] motion-reduce:delay-0!",
+        fill <= 0 && "scale-95 opacity-0"
       )}
     >
       <span
@@ -102,7 +75,7 @@ const IconLayer = ({
   </>
 );
 
-/* An icon with its solid edge under it. The icon shrinks a little while the item is pressed. */
+/* A star that shrinks a little while the item is pressed. */
 const ChunkyIcon = ({
   bump,
   ...props
@@ -117,9 +90,6 @@ const ChunkyIcon = ({
       sizes[props.size].icon
     )}
   >
-    <span className="absolute inset-0 translate-y-(--rating-depth)">
-      <IconLayer {...props} part="edge" />
-    </span>
     <span
       key={bump}
       className={cn(
@@ -127,7 +97,7 @@ const ChunkyIcon = ({
         bump !== undefined && "animate-bump motion-reduce:animate-none"
       )}
     >
-      <IconLayer {...props} part="face" />
+      <IconLayer {...props} />
     </span>
   </span>
 );
@@ -202,9 +172,7 @@ export const Rating = ({
 
   const rootClassName = cn(
     "inline-flex flex-row items-center [--rating-edge:var(--xp-edge)] [--rating-fill:var(--xp)]",
-    size === "sm"
-      ? "gap-0.5 [--rating-depth:var(--press-depth-sm)]"
-      : "gap-1 [--rating-depth:var(--press-depth)]",
+    size === "sm" ? "gap-0.5" : "gap-1",
     className
   );
 

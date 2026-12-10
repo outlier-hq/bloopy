@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/preview-card";
 
 export const Demo = () => (
-  <p className="max-w-sm text-center text-base font-semibold text-pretty">
+  <p className="max-w-sm text-center text-base font-medium text-pretty">
     You passed{" "}
     <PreviewCard>
       <PreviewCardTrigger href="#ada">Ada Lovelace</PreviewCardTrigger>
@@ -15,8 +15,8 @@ export const Demo = () => (
         <div className="flex items-center gap-3">
           <Avatar name="Ada Lovelace" size="lg" />
           <div className="flex flex-col">
-            <span className="text-base font-extrabold">Ada Lovelace</span>
-            <span className="text-muted-foreground text-sm font-semibold">
+            <span className="text-base font-semibold">Ada Lovelace</span>
+            <span className="text-muted-foreground text-sm font-medium">
               Learning French and Latin
             </span>
           </div>

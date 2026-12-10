@@ -131,13 +131,13 @@ const candy = [
 ] as const;
 
 const swatch = {
-  bubblegum: "bg-bubblegum [--chunky-edge:var(--bubblegum-edge)]",
-  cherry: "bg-cherry [--chunky-edge:var(--cherry-edge)]",
-  grape: "bg-grape [--chunky-edge:var(--grape-edge)]",
-  lemon: "bg-lemon [--chunky-edge:var(--lemon-edge)]",
-  mint: "bg-mint [--chunky-edge:var(--mint-edge)]",
-  sky: "bg-sky [--chunky-edge:var(--sky-edge)]",
-  tangerine: "bg-tangerine [--chunky-edge:var(--tangerine-edge)]",
+  bubblegum: "bg-bubblegum",
+  cherry: "bg-cherry",
+  grape: "bg-grape",
+  lemon: "bg-lemon",
+  mint: "bg-mint",
+  sky: "bg-sky",
+  tangerine: "bg-tangerine",
 } as const;
 
 const Theme = () => (
@@ -154,7 +154,7 @@ const Theme = () => (
           <span
             className={`chunky-static size-16 rounded-2xl ${swatch[name]}`}
           />
-          <span className="text-sm font-extrabold capitalize">{name}</span>
+          <span className="text-sm font-semibold capitalize">{name}</span>
         </li>
       ))}
     </ul>
@@ -191,10 +191,10 @@ const Theme = () => (
         />
       ))}
     <P>
-      Try them, and tune the primary color, roundness, and press depth, in the{" "}
+      Try them, and tune the primary color and roundness in the{" "}
       <Link
         to="/themes"
-        className="focus-ring text-primary-ink rounded font-bold underline underline-offset-2"
+        className="focus-ring text-primary-ink rounded font-semibold underline underline-offset-2"
       >
         theme editor
       </Link>
@@ -224,8 +224,8 @@ const Theme = () => (
     <P>Three more tokens set the feel of the whole library:</P>
     <List
       items={[
-        "`--radius` sets how round everything is. The default is `1rem`.",
-        "`--press-depth` sets how far a surface sits above its edge. The default is `4px`.",
+        "`--radius` sets how round everything is. The default is `0.625rem` (10px).",
+        "`--elevation-raised` and `--elevation-overlay` set the layered shadows that raised surfaces and popups float on. Dark mode turns each into a faint white ring.",
         "`--spring` is the curve for presses, toggles, and popups. It does not overshoot. Reduced motion turns it into a plain ease-out.",
       ]}
     />
@@ -257,7 +257,7 @@ const CuePlayer = () => {
   return (
     <Card className="gap-5">
       <div className="flex flex-wrap gap-x-8 gap-y-3">
-        <label className="flex items-center gap-3 font-extrabold">
+        <label className="flex items-center gap-3 font-semibold">
           <Switch
             checked={sound}
             onCheckedChange={(checked) => {
@@ -266,7 +266,7 @@ const CuePlayer = () => {
           />
           Sound
         </label>
-        <label className="flex items-center gap-3 font-extrabold">
+        <label className="flex items-center gap-3 font-semibold">
           <Switch
             checked={haptics}
             onCheckedChange={(checked) => {
@@ -288,7 +288,7 @@ const CuePlayer = () => {
               }}
             >
               <span className="font-mono text-sm">{cue}</span>
-              <span className="text-muted-foreground text-xs font-semibold">
+              <span className="text-muted-foreground text-xs font-medium">
                 {use}
               </span>
             </Button>
@@ -401,7 +401,7 @@ const sources: Source[] = [
 ];
 
 const linkClass =
-  "focus-ring text-primary-ink rounded font-bold underline underline-offset-2";
+  "focus-ring text-primary-ink rounded font-semibold underline underline-offset-2";
 
 const Principles = () => (
   <>
@@ -506,7 +506,7 @@ const DirectionPreview = () => {
         </TabsList>
       </Tabs>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <label className="flex items-center gap-3 font-extrabold">
+        <label className="flex items-center gap-3 font-semibold">
           <Switch defaultChecked />
           Sound
         </label>
@@ -1198,7 +1198,7 @@ const LintRules = () => (
       colors and values, Bloopy uses{" "}
       <a
         href="https://github.com/shadcn-ui/lint"
-        className="focus-ring text-primary-ink rounded font-bold underline underline-offset-2"
+        className="focus-ring text-primary-ink rounded font-semibold underline underline-offset-2"
       >
         @shadcn/lint
       </a>

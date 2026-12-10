@@ -29,8 +29,8 @@ export const Demo = () => (
           key={word}
           className="flex items-baseline justify-between gap-3 px-5 py-2"
         >
-          <span className="font-extrabold">{word}</span>
-          <span className="text-muted-foreground text-sm font-semibold">
+          <span className="font-semibold">{word}</span>
+          <span className="text-muted-foreground text-sm font-medium">
             {meaning}
           </span>
         </li>

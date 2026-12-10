@@ -150,8 +150,8 @@ export const Indicator = ({
                   aria-hidden="true"
                   data-slot="indicator"
                   className={cn(
-                    "pointer-events-none absolute z-10 flex items-center justify-center rounded-full font-extrabold tabular-nums",
-                    "shadow-[inset_0_2px_0_0_var(--shine)] ring-2 ring-[var(--indicator-ring,var(--background))]",
+                    "pointer-events-none absolute z-10 flex items-center justify-center rounded-full font-semibold tabular-nums",
+                    "ring-2 ring-[var(--indicator-ring,var(--background))]",
                     dot ? "size-3" : "h-5 min-w-5 px-1.5 text-xs leading-none",
                     placements[placement][round ? "round" : "box"],
                     tones[tone],

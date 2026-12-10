@@ -7,7 +7,7 @@ export const Demo = () => {
 
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
-      <p className="flex justify-between font-extrabold">
+      <p className="flex justify-between font-semibold">
         Daily goal <span className="text-primary-ink">{minutes} min</span>
       </p>
       <Slider

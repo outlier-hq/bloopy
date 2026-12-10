@@ -25,7 +25,7 @@ const SearchResults = lazy(async () => {
 });
 
 const Kbd = ({ children }: { children: string }) => (
-  <kbd className="border-border bg-card text-muted-foreground rounded-md border-2 border-b-4 px-1.5 font-mono text-xs font-bold">
+  <kbd className="border-border bg-card text-muted-foreground rounded-md border-2 border-b-4 px-1.5 font-mono text-xs font-semibold">
     {children}
   </kbd>
 );
@@ -113,7 +113,7 @@ export const SiteSearch = () => {
               }}
             />
           </Suspense>
-          <p className="text-muted-foreground hidden items-center gap-2 text-xs font-bold sm:flex">
+          <p className="text-muted-foreground hidden items-center gap-2 text-xs font-semibold sm:flex">
             <Kbd>↑</Kbd>
             <Kbd>↓</Kbd> to move <Kbd>Enter</Kbd> to open <Kbd>Esc</Kbd> to
             close

@@ -24,7 +24,7 @@ export const Demo = () => {
           </WheelPickerItem>
         ))}
       </WheelPicker>
-      <p className="text-muted-foreground text-sm font-semibold">
+      <p className="text-muted-foreground text-sm font-medium">
         You are {age}.
       </p>
     </div>

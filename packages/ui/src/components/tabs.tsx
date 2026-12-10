@@ -48,13 +48,13 @@ export const TabsList = ({ className, children, ...props }: TabsListProps) => {
   return (
     <BaseTabs.List
       className={cn(
-        "bg-muted relative z-0 flex w-full gap-1 rounded-xl p-1.5 pb-2.5 shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_94%)]",
+        "bg-muted relative z-0 flex w-full gap-1 rounded-xl p-1.5 pb-2.5",
         className
       )}
       {...props}
     >
       {children}
-      <BaseTabs.Indicator className="chunky-static bg-card ease-spring absolute top-1.5 left-0 -z-1 h-[calc(100%-1rem)] w-(--active-tab-width) translate-x-(--active-tab-left) rounded-lg transition-[translate,width] duration-(--duration-release) [--chunky-depth:var(--press-depth-sm)] [--chunky-shine:transparent]" />
+      <BaseTabs.Indicator className="chunky-static bg-card ease-spring absolute top-1.5 left-0 -z-1 h-[calc(100%-1rem)] w-(--active-tab-width) translate-x-(--active-tab-left) rounded-lg transition-[translate,width] duration-(--duration-release)" />
     </BaseTabs.List>
   );
 };
@@ -64,7 +64,7 @@ export type TabsTabProps = WithClassName<ComponentProps<typeof BaseTabs.Tab>>;
 export const TabsTab = ({ className, ...props }: TabsTabProps) => (
   <BaseTabs.Tab
     className={cn(
-      "focus-ring hit-area text-muted-foreground relative flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-extrabold whitespace-nowrap transition-[color,scale] duration-150 select-none",
+      "focus-ring hit-area text-muted-foreground relative flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap transition-[color,scale] duration-150 select-none",
       "hover:text-foreground data-active:text-primary-ink active:scale-[0.96] data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:size-5",
       className
     )}

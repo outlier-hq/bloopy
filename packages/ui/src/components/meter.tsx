@@ -63,7 +63,7 @@ export const Meter = ({
       {...props}
     >
       {label === undefined && showValue === false ? null : (
-        <div className="flex items-center justify-between gap-3 text-sm font-extrabold">
+        <div className="flex items-center justify-between gap-3 text-sm font-semibold">
           {label === undefined ? (
             <span />
           ) : (
@@ -76,7 +76,7 @@ export const Meter = ({
           )}
         </div>
       )}
-      <BaseMeter.Track className="bg-muted relative h-4 w-full overflow-hidden rounded-full shadow-[inset_0_3px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)] rtl:-scale-x-100">
+      <BaseMeter.Track className="bg-muted relative h-4 w-full overflow-hidden rounded-full rtl:-scale-x-100">
         {/*
         As in `Progress`, the fill is as wide as the track and slides in with `translate`, which
         does not lay out the page. The track is mirrored in a right-to-left layout, so the fill
@@ -87,7 +87,6 @@ export const Meter = ({
           className={cn(
             "absolute inset-0 rounded-full",
             "ease-smooth transition-[translate] duration-(--duration-fill)",
-            "after:bg-shine after:absolute after:inset-x-2 after:top-[3px] after:h-1 after:rounded-full after:content-['']",
             tones[tone]
           )}
           style={{ translate: `${(filled - 1) * 100}% 0` }}

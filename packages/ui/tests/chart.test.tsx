@@ -129,9 +129,9 @@ describe("chart", () => {
     const bars = chart.querySelectorAll(".recharts-candy-bar");
 
     expect(bars).toHaveLength(3);
-    expect(
-      bars[0]?.querySelectorAll("rect")[1]?.style.getPropertyValue("fill")
-    ).toBe("var(--color-xp)");
+    expect(bars[0]?.querySelector("rect")?.style.getPropertyValue("fill")).toBe(
+      "var(--color-xp)"
+    );
     expect(barsOf(chart).every(({ height }) => height > 0)).toBeTruthy();
   });
 

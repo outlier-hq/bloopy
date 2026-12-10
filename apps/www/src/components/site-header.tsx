@@ -178,7 +178,7 @@ export const SiteHeader = () => {
               key={link.to}
               to={link.to}
               aria-current={path === link.to ? "page" : undefined}
-              className="focus-ring text-muted-foreground hover:text-foreground aria-[current=page]:text-primary-ink rounded-lg px-3 py-2 text-sm font-extrabold transition-colors"
+              className="focus-ring text-muted-foreground hover:text-foreground aria-[current=page]:text-primary-ink rounded-lg px-3 py-2 text-sm font-semibold transition-colors"
             >
               {link.title}
             </Link>

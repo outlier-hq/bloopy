@@ -34,12 +34,12 @@ const DocsNav = ({
   <nav aria-label="Docs" className="flex flex-col gap-6">
     {docGroups.map((group) => (
       <div key={group.title} className="flex flex-col gap-1">
-        <p className="text-muted-foreground px-3 pb-1 text-xs font-extrabold tracking-wider uppercase">
+        <p className="text-muted-foreground px-3 pb-1 text-xs font-semibold tracking-wider uppercase">
           {group.title}
         </p>
         {group.links.map((link) => {
           const className =
-            "focus-ring rounded-lg px-3 py-2 font-bold transition-colors hover:bg-muted aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-ink";
+            "focus-ring rounded-lg px-3 py-2 font-semibold transition-colors hover:bg-muted aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-ink";
 
           const current = link.slug === slug ? "page" : undefined;
 
@@ -144,7 +144,7 @@ const ComponentPage = ({ slug }: { slug: string }) => {
         </Lede>
         <a
           href={`${import.meta.env.BASE_URL}docs/${slug}.md`}
-          className="focus-ring text-primary-ink w-fit rounded text-sm font-bold underline underline-offset-2"
+          className="focus-ring text-primary-ink w-fit rounded text-sm font-semibold underline underline-offset-2"
         >
           View this page as Markdown
         </a>
@@ -184,7 +184,7 @@ const ComponentPage = ({ slug }: { slug: string }) => {
 };
 
 const linkClass =
-  "focus-ring text-primary-ink rounded font-bold underline underline-offset-2";
+  "focus-ring text-primary-ink rounded font-semibold underline underline-offset-2";
 
 const BlockPage = ({ slug }: { slug: string }) => {
   const doc = blockDocs.get(slug);

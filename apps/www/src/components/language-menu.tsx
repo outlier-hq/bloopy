@@ -49,7 +49,7 @@ export const LanguageMenu = () => {
               key={item.code}
               lang={item.code}
               aria-current={item.code === language.code ? "true" : undefined}
-              className="aria-[current=true]:text-primary-ink aria-[current=true]:font-extrabold"
+              className="aria-[current=true]:text-primary-ink"
               onClick={() => {
                 setLanguage(item.code);
               }}

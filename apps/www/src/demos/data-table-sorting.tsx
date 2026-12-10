@@ -25,7 +25,7 @@ const columns: DataTableColumnDef<Lesson>[] = [
   {
     accessorKey: "name",
     cell: ({ row }) => (
-      <span className="font-extrabold whitespace-nowrap">
+      <span className="font-semibold whitespace-nowrap">
         {row.original.name}
       </span>
     ),

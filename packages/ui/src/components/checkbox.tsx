@@ -31,9 +31,9 @@ export const Checkbox = ({
     <BaseCheckbox.Root
       className={cn(
         "chunky focus-ring hit-area border-input bg-card text-primary-foreground relative inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[0.6rem] border-2",
-        "[--chunky-depth:var(--press-depth-sm)] [--chunky-shine:transparent]",
-        "data-checked:bg-primary data-checked:border-transparent data-checked:[--chunky-edge:var(--primary-edge)] data-checked:[--chunky-shine:var(--shine)]",
-        "data-indeterminate:bg-primary data-indeterminate:border-transparent data-indeterminate:[--chunky-edge:var(--primary-edge)]",
+        "[--chunky-shadow:none]",
+        "data-checked:bg-primary data-checked:border-transparent",
+        "data-indeterminate:bg-primary data-indeterminate:border-transparent",
         "data-disabled:bg-muted data-disabled:cursor-not-allowed data-disabled:opacity-60",
         "data-invalid:border-destructive",
         className
@@ -48,7 +48,7 @@ export const Checkbox = ({
       {...mergeProps(pressProps, props)}
     >
       <BaseCheckbox.Indicator
-        className="ease-spring flex transition-[scale,opacity] duration-(--duration-release) data-ending-style:scale-50 data-ending-style:opacity-0 data-starting-style:scale-0"
+        className="ease-spring flex transition-[scale,opacity] duration-(--duration-release) data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         render={(indicatorProps, state) => (
           <span {...indicatorProps}>
             <svg

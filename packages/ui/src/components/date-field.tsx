@@ -176,10 +176,10 @@ const moveTo = (box: HTMLInputElement | undefined, select: boolean) => {
 };
 
 const boxStyles = cn(
-  "border-input bg-card text-foreground h-12 min-w-0 rounded-lg border-2 px-3 text-center text-base font-semibold tabular-nums",
-  "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150",
-  "focus:border-primary outline-none focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
-  "group-data-invalid/date-field:border-destructive group-data-invalid/date-field:bg-destructive-soft group-data-invalid/date-field:focus:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
+  "border-input bg-card text-foreground h-12 min-w-0 rounded-lg border-2 px-3 text-center text-base font-medium tabular-nums",
+  "transition-[border-color,box-shadow,background-color] duration-150",
+  "focus:border-primary outline-none focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
+  "group-data-invalid/date-field:border-destructive group-data-invalid/date-field:bg-destructive-soft group-data-invalid/date-field:focus:shadow-[0_0_0_4px_color-mix(in_oklch,var(--destructive),transparent_60%)]",
   "disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed"
 );
 
@@ -281,7 +281,7 @@ const DateFieldGroup = ({
         <div key={part} className="flex flex-col gap-1">
           <label
             htmlFor={`${id}-${part}`}
-            className="text-muted-foreground text-sm font-bold"
+            className="text-muted-foreground text-sm font-semibold"
           >
             {messages.dateField[part]}
           </label>

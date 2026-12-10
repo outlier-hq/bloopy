@@ -27,8 +27,7 @@ const tones: Record<
     color: "grape",
     icon: <path d="M7.5 7.5l9 9M16.5 7.5l-9 9" />,
     mood: "sad",
-    surface:
-      "bg-destructive-soft border-destructive-edge/35 [--chunky-edge:color-mix(in_oklch,var(--destructive-edge)_35%,transparent)]",
+    surface: "bg-destructive-soft border-destructive-edge/35",
     title: "text-destructive-ink",
   },
   info: {
@@ -36,8 +35,7 @@ const tones: Record<
     color: "sky",
     icon: <path d="M12 11v6m0-10h.01" />,
     mood: "happy",
-    surface:
-      "bg-info-soft border-info-edge/35 [--chunky-edge:color-mix(in_oklch,var(--info-edge)_35%,transparent)]",
+    surface: "bg-info-soft border-info-edge/35",
     title: "text-info-ink",
   },
   success: {
@@ -45,8 +43,7 @@ const tones: Record<
     color: "mint",
     icon: <path d="m6 12.5 4 4L18 8" />,
     mood: "cheer",
-    surface:
-      "bg-success-soft border-success-edge/35 [--chunky-edge:color-mix(in_oklch,var(--success-edge)_35%,transparent)]",
+    surface: "bg-success-soft border-success-edge/35",
     title: "text-success-ink",
   },
   warning: {
@@ -54,8 +51,7 @@ const tones: Record<
     color: "tangerine",
     icon: <path d="M12 7v6m0 4h.01" />,
     mood: "wow",
-    surface:
-      "bg-warning-soft border-warning-edge/45 [--chunky-edge:color-mix(in_oklch,var(--warning-edge)_45%,transparent)]",
+    surface: "bg-warning-soft border-warning-edge/45",
     title: "text-warning-ink",
   },
 };
@@ -134,7 +130,7 @@ export const AlertIcon = ({
           </svg>
         ),
         className: cn(
-          "flex size-10 shrink-0 items-center justify-center self-start rounded-full shadow-[inset_0_2px_0_0_var(--shine)] [&_svg]:size-5",
+          "flex size-10 shrink-0 items-center justify-center self-start rounded-full [&_svg]:size-5",
           tones[tone].bubble,
           className
         ),
@@ -228,7 +224,7 @@ export const AlertDescription = ({
   useRender({
     defaultTagName: "p",
     props: mergeProps<"p">(
-      { className: cn("text-sm font-semibold text-pretty", className) },
+      { className: cn("text-sm font-medium text-pretty", className) },
       props
     ),
     render,

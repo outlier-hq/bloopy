@@ -51,7 +51,7 @@ export type SelectLabelProps = WithClassName<
 export const SelectLabel = ({ className, ...props }: SelectLabelProps) => (
   <BaseSelect.Label
     className={cn(
-      "data-disabled:text-muted-foreground text-base font-extrabold",
+      "data-disabled:text-muted-foreground text-base font-semibold",
       className
     )}
     {...props}
@@ -76,10 +76,10 @@ export const SelectTrigger = ({
   return (
     <BaseSelect.Trigger
       className={cn(
-        "group/select border-input bg-card text-foreground flex h-12 w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-lg border-2 ps-4 pe-2 text-start text-base font-semibold select-none",
-        "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150 [-webkit-tap-highlight-color:transparent]",
+        "group/select border-input bg-card text-foreground flex h-12 w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-lg border-2 ps-4 pe-2 text-start text-base font-medium select-none",
+        "transition-[border-color,box-shadow,background-color] duration-150 [-webkit-tap-highlight-color:transparent]",
         "data-popup-open:border-primary hover:border-[color-mix(in_oklch,var(--input),var(--primary)_35%)]",
-        "focus-visible:border-primary outline-none focus-visible:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
+        "focus-visible:border-primary outline-none focus-visible:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
         "data-invalid:border-destructive data-invalid:bg-destructive-soft",
         "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:hover:border-input data-disabled:cursor-not-allowed",
         className
@@ -90,7 +90,6 @@ export const SelectTrigger = ({
       <BaseSelect.Icon
         className={cn(
           "bg-primary-soft text-primary-ink flex size-8 shrink-0 items-center justify-center rounded-full",
-          "shadow-[0_var(--press-depth-sm)_0_0_color-mix(in_oklch,var(--primary-soft),var(--primary)_30%)]",
           "ease-spring transition-[scale] duration-(--duration-press)",
           "group-data-pressed/select:scale-[0.96]",
           "group-data-disabled/select:bg-border group-data-disabled/select:text-muted-foreground group-data-disabled/select:shadow-none"
@@ -165,7 +164,7 @@ export const SelectContent = ({
     >
       <BaseSelect.Popup
         className={cn(
-          "chunky-static border-border bg-popover text-popover-foreground relative flex max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) flex-col overflow-hidden rounded-xl border-2 outline-none",
+          "chunky-static bg-popover text-popover-foreground relative flex max-w-(--available-width) min-w-(--anchor-width) origin-(--transform-origin) flex-col overflow-hidden rounded-xl border-2 border-transparent outline-none [--chunky-shadow:var(--elevation-overlay)]",
           "ease-spring transition-[scale,opacity] duration-(--duration-popup) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-ending-style:ease-out data-starting-style:scale-95 data-starting-style:opacity-0",
           className
         )}
@@ -217,7 +216,7 @@ export const SelectItem = ({
 }: SelectItemProps) => (
   <BaseSelect.Item
     className={cn(
-      "text-foreground flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-base font-bold outline-none select-none [-webkit-tap-highlight-color:transparent]",
+      "text-foreground flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-base font-semibold outline-none select-none [-webkit-tap-highlight-color:transparent]",
       "data-highlighted:bg-muted data-selected:bg-primary-soft data-selected:text-primary-ink",
       "data-disabled:text-muted-foreground data-disabled:cursor-not-allowed data-disabled:opacity-60",
       className
@@ -227,7 +226,7 @@ export const SelectItem = ({
     <BaseSelect.ItemText className="min-w-0 flex-1">
       {children}
     </BaseSelect.ItemText>
-    <BaseSelect.ItemIndicator className="bg-primary text-primary-foreground ease-spring flex size-6 shrink-0 items-center justify-center rounded-full shadow-[inset_0_2px_0_0_var(--shine)] transition-[scale] duration-(--duration-release) data-ending-style:scale-0 data-starting-style:scale-0">
+    <BaseSelect.ItemIndicator className="bg-primary text-primary-foreground ease-spring flex size-6 shrink-0 items-center justify-center rounded-full transition-[scale,opacity] duration-(--duration-release) data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -266,7 +265,7 @@ export const SelectGroupLabel = ({
 }: SelectGroupLabelProps) => (
   <BaseSelect.GroupLabel
     className={cn(
-      "text-muted-foreground px-3 pt-2 pb-1 text-sm font-extrabold",
+      "text-muted-foreground px-3 pt-2 pb-1 text-sm font-semibold",
       className
     )}
     {...props}

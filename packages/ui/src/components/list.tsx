@@ -27,7 +27,7 @@ const ListContext = createContext<ListContextValue | undefined>(undefined);
 const listVariants = {
   /* One raised card, with rows divided by a soft line. */
   grouped:
-    "chunky-static border-border bg-card text-card-foreground divide-border overflow-hidden rounded-[calc(var(--radius-lg)+0.75rem)] border-2 divide-y-2",
+    "chunky-static border-transparent bg-card text-card-foreground divide-border overflow-hidden rounded-[calc(var(--radius-lg)+0.75rem)] border-2 divide-y-2",
   /* A stack of raised tiles that each shrink a little when pressed, like a list of lessons. */
   separate: "gap-3",
 } as const;
@@ -252,7 +252,7 @@ export const ListItemTitle = ({
     props: mergeProps<"p">(
       {
         className: cn(
-          "truncate text-base leading-snug font-extrabold",
+          "truncate text-base leading-snug font-semibold",
           className
         ),
         onPointerEnter: showCutOffText,
@@ -275,7 +275,7 @@ export const ListItemDescription = ({
     props: mergeProps<"p">(
       {
         className: cn(
-          "text-muted-foreground line-clamp-2 text-sm font-semibold text-pretty",
+          "text-muted-foreground line-clamp-2 text-sm font-medium text-pretty",
           className
         ),
       },
@@ -297,7 +297,7 @@ export const ListItemEnd = ({
     props: mergeProps<"div">(
       {
         className: cn(
-          "text-muted-foreground flex shrink-0 items-center gap-2 text-sm font-bold [&>svg]:size-5",
+          "text-muted-foreground flex shrink-0 items-center gap-2 text-sm font-semibold [&>svg]:size-5",
           className
         ),
       },

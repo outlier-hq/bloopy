@@ -176,7 +176,7 @@ export const AutocompleteStatus = ({
 }: AutocompleteStatusProps) => (
   <BaseAutocomplete.Status
     className={cn(
-      "text-muted-foreground flex items-center gap-2 px-4 text-base font-bold text-pretty not-empty:pt-3 not-empty:pb-1.5 empty:hidden [&_svg]:size-5 [&_svg]:shrink-0",
+      "text-muted-foreground flex items-center gap-2 px-4 text-base font-semibold text-pretty not-empty:pt-3 not-empty:pb-1.5 empty:hidden [&_svg]:size-5 [&_svg]:shrink-0",
       className
     )}
     {...props}

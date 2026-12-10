@@ -32,7 +32,6 @@ import {
   candies,
   candyRoles,
   findCandy,
-  depthRange,
   findPreset,
   presetDefaults,
   presets,
@@ -42,13 +41,13 @@ import {
 import type { Preset, ThemeChoice } from "../lib/theme.ts";
 
 const candyDot = {
-  bubblegum: "bg-bubblegum [--chunky-edge:var(--bubblegum-edge)]",
-  cherry: "bg-cherry [--chunky-edge:var(--cherry-edge)]",
-  grape: "bg-grape [--chunky-edge:var(--grape-edge)]",
-  lemon: "bg-lemon [--chunky-edge:var(--lemon-edge)]",
-  mint: "bg-mint [--chunky-edge:var(--mint-edge)]",
-  sky: "bg-sky [--chunky-edge:var(--sky-edge)]",
-  tangerine: "bg-tangerine [--chunky-edge:var(--tangerine-edge)]",
+  bubblegum: "bg-bubblegum",
+  cherry: "bg-cherry",
+  grape: "bg-grape",
+  lemon: "bg-lemon",
+  mint: "bg-mint",
+  sky: "bg-sky",
+  tangerine: "bg-tangerine",
 } as const;
 
 /* A small picture of a preset: its primary color on its background. Colors come from its CSS. */
@@ -71,11 +70,8 @@ const PresetSwatch = ({ preset }: { preset: Preset }) => (
           }}
         >
           <span
-            className="size-5 rounded-full"
-            style={{
-              backgroundColor: colors.primary,
-              boxShadow: `0 3px 0 0 ${colors.primaryEdge}`,
-            }}
+            className="shadow-raised size-5 rounded-full"
+            style={{ backgroundColor: colors.primary }}
           />
         </span>
       );
@@ -95,7 +91,7 @@ const Control = ({
   children: ReactNode;
 }) => (
   <div className="flex flex-col gap-3">
-    <p id={id} className="flex justify-between gap-3 font-extrabold">
+    <p id={id} className="flex justify-between gap-3 font-semibold">
       {title}
       {value === undefined ? null : (
         <span className="text-primary-ink tabular-nums">{value}</span>
@@ -115,12 +111,8 @@ const Controls = ({
   const preset = findPreset(choice.preset);
   const defaults = presetDefaults(preset);
   const radius = choice.radius ?? defaults.radius;
-  const depth = choice.depth ?? defaults.depth;
 
-  const tweaked =
-    choice.primary !== undefined ||
-    choice.radius !== undefined ||
-    choice.depth !== undefined;
+  const tweaked = choice.primary !== undefined || choice.radius !== undefined;
 
   const role =
     choice.primary === undefined ? undefined : candyRoles[choice.primary];
@@ -141,7 +133,7 @@ const Controls = ({
                 <PresetSwatch preset={option} />
                 <span className="flex flex-col">
                   {option.title}
-                  <span className="text-muted-foreground text-sm font-semibold">
+                  <span className="text-muted-foreground text-sm font-medium">
                     {presetDescription(option)}
                   </span>
                 </span>
@@ -173,7 +165,7 @@ const Controls = ({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "chunky-static size-6 shrink-0 rounded-full [--chunky-depth:var(--press-depth-sm)]",
+                    "chunky-static size-6 shrink-0 rounded-full",
                     candyDot[candy]
                   )}
                 />
@@ -185,7 +177,7 @@ const Controls = ({
         {role === undefined ? null : (
           <p
             id="primary-note"
-            className="text-muted-foreground text-sm font-semibold"
+            className="text-muted-foreground text-sm font-medium"
           >
             Bloopy also uses{" "}
             <span className="capitalize">{choice.primary}</span> for {role}.
@@ -202,18 +194,6 @@ const Controls = ({
           {...radiusRange}
           onValueChange={(value) => {
             onChange({ ...choice, radius: value });
-          }}
-        />
-      </Control>
-
-      <Control id="depth-label" title="Press depth" value={`${depth}px`}>
-        <Slider
-          aria-labelledby="depth-label"
-          thumbLabel="Press depth"
-          value={depth}
-          {...depthRange}
-          onValueChange={(value) => {
-            onChange({ ...choice, depth: value });
           }}
         />
       </Control>
@@ -268,10 +248,10 @@ const Preview = () => {
       </Card>
 
       <Card className="gap-5">
-        <label className="flex items-center justify-between gap-3 font-bold">
+        <label className="flex items-center justify-between gap-3 font-semibold">
           Sound effects <Switch defaultChecked />
         </label>
-        <label className="flex items-center gap-3 font-bold">
+        <label className="flex items-center gap-3 font-semibold">
           <Checkbox defaultChecked /> Remind me at 7 PM
         </label>
         <Field>
@@ -281,7 +261,7 @@ const Preview = () => {
       </Card>
 
       <Card className="gap-4">
-        <p id="preview-goal" className="font-extrabold">
+        <p id="preview-goal" className="font-semibold">
           Daily goal
         </p>
         <SegmentedControl
@@ -329,7 +309,7 @@ const Preview = () => {
 };
 
 const linkClass =
-  "focus-ring text-primary-ink rounded font-bold underline underline-offset-2";
+  "focus-ring text-primary-ink rounded font-semibold underline underline-offset-2";
 
 const UseIt = ({ choice }: { choice: ThemeChoice }) => {
   const preset = findPreset(choice.preset);
@@ -393,8 +373,8 @@ const ThemesPage = () => {
       <header className="flex flex-col gap-3">
         <H1>Themes</H1>
         <Lede>
-          Pick a preset, then tune the color, the corners, and the press. The
-          whole site changes as you go.
+          Pick a preset, then tune the color and the corners. The whole site
+          changes as you go.
         </Lede>
       </header>
       <div className="grid items-start gap-6 lg:grid-cols-[24rem_1fr]">

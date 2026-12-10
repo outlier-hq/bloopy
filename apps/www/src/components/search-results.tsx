@@ -61,8 +61,8 @@ export const SearchResults = ({
         <Autocomplete.Empty>
           <div className="flex flex-col items-center gap-2 py-8 text-center">
             <Mascot mood="sleepy" className="size-16" />
-            <p className="font-extrabold">No pages match “{query.trim()}”</p>
-            <p className="text-muted-foreground text-sm font-semibold">
+            <p className="font-semibold">No pages match “{query.trim()}”</p>
+            <p className="text-muted-foreground text-sm font-medium">
               Try a component name, such as “dialog” or “xp”.
             </p>
           </div>
@@ -78,14 +78,14 @@ export const SearchResults = ({
               className="group data-highlighted:bg-primary-soft flex min-h-14 cursor-pointer [scroll-margin-block:0.5rem] items-center gap-3 rounded-lg px-3 py-2 outline-none"
             >
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="group-data-highlighted:text-primary-ink font-extrabold">
+                <span className="group-data-highlighted:text-primary-ink font-semibold">
                   {entry.title}
                 </span>
-                <span className="text-muted-foreground line-clamp-2 text-sm font-semibold sm:line-clamp-1">
+                <span className="text-muted-foreground line-clamp-2 text-sm font-medium sm:line-clamp-1">
                   {snippets.get(entry)}
                 </span>
               </span>
-              <span className="text-muted-foreground group-data-highlighted:text-primary-ink hidden shrink-0 text-xs font-extrabold sm:block">
+              <span className="text-muted-foreground group-data-highlighted:text-primary-ink hidden shrink-0 text-xs font-semibold sm:block">
                 {entry.group}
               </span>
             </Autocomplete.Item>

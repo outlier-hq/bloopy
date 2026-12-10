@@ -837,7 +837,7 @@ export const FileUploadItem = ({
               <span
                 dir="auto"
                 title={file.name}
-                className="flex min-w-0 text-start text-base font-bold"
+                className="flex min-w-0 text-start text-base font-semibold"
               >
                 {extension === "" ? (
                   <span className="truncate">{file.name}</span>
@@ -854,11 +854,11 @@ export const FileUploadItem = ({
                 )}
               </span>
               {hasError ? (
-                <span className="text-destructive-ink text-sm font-bold">
+                <span className="text-destructive-ink text-sm font-semibold">
                   {error}
                 </span>
               ) : (
-                <span className="text-muted-foreground text-sm font-semibold tabular-nums">
+                <span className="text-muted-foreground text-sm font-medium tabular-nums">
                   {formatFileSize(file.size, locale)}
                 </span>
               )}
@@ -907,8 +907,8 @@ export const FileUploadItem = ({
           </>
         ),
         className: cn(
-          "chunky-static border-border bg-card text-card-foreground flex min-h-16 w-full items-center gap-3 rounded-xl border-2 p-2 pe-3 [--chunky-depth:var(--press-depth-sm)]",
-          "data-invalid:border-destructive data-invalid:bg-destructive-soft data-invalid:[--chunky-edge:var(--destructive-edge)]",
+          "chunky-static bg-card text-card-foreground flex min-h-16 w-full items-center gap-3 rounded-xl border-2 border-transparent p-2 pe-3",
+          "data-invalid:border-destructive data-invalid:bg-destructive-soft",
           className
         ),
       },

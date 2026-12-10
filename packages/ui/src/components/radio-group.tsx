@@ -57,15 +57,15 @@ export const Radio = ({ className, value, ...props }: RadioProps) => {
     <BaseRadio.Root
       className={cn(
         "chunky focus-ring hit-area border-input bg-card relative inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-2",
-        "[--chunky-depth:var(--press-depth-sm)] [--chunky-shine:transparent]",
-        "data-checked:border-primary data-checked:[--chunky-edge:var(--primary-edge)]",
+        "[--chunky-shadow:none]",
+        "data-checked:border-primary",
         "data-disabled:bg-muted data-disabled:cursor-not-allowed data-disabled:opacity-60",
         className
       )}
       value={value}
       {...mergeProps(pressProps, props)}
     >
-      <BaseRadio.Indicator className="bg-primary ease-spring size-3.5 rounded-full shadow-[inset_0_2px_0_0_var(--shine)] transition-[scale] duration-(--duration-release) data-ending-style:scale-0 data-starting-style:scale-0" />
+      <BaseRadio.Indicator className="bg-primary ease-spring size-3.5 rounded-full transition-[scale,opacity] duration-(--duration-release) data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0" />
     </BaseRadio.Root>
   );
 };

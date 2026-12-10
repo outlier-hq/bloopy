@@ -265,10 +265,10 @@ const TimePickerTrigger = ({
       disabled={disabled}
       render={control}
       className={cn(
-        "group/time-picker border-input bg-card text-foreground flex h-12 w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-lg border-2 ps-4 pe-2 text-start text-base font-semibold select-none",
-        "shadow-[inset_0_3px_0_0_var(--muted)] transition-[border-color,box-shadow,background-color] duration-150 [-webkit-tap-highlight-color:transparent]",
+        "group/time-picker border-input bg-card text-foreground flex h-12 w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-lg border-2 ps-4 pe-2 text-start text-base font-medium select-none",
+        "transition-[border-color,box-shadow,background-color] duration-150 [-webkit-tap-highlight-color:transparent]",
         "data-popup-open:border-primary hover:border-[color-mix(in_oklch,var(--input),var(--primary)_35%)]",
-        "focus-visible:border-primary outline-none focus-visible:shadow-[inset_0_3px_0_0_var(--muted),0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
+        "focus-visible:border-primary outline-none focus-visible:shadow-[0_0_0_4px_color-mix(in_oklch,var(--ring),transparent_55%)]",
         "data-invalid:border-destructive data-invalid:bg-destructive-soft",
         "data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:hover:border-input data-disabled:cursor-not-allowed",
         className
@@ -288,7 +288,6 @@ const TimePickerTrigger = ({
         aria-hidden="true"
         className={cn(
           "bg-primary-soft text-primary-ink flex size-8 shrink-0 items-center justify-center rounded-full",
-          "shadow-[0_var(--press-depth-sm)_0_0_color-mix(in_oklch,var(--primary-soft),var(--primary)_30%)]",
           "ease-spring transition-[scale] duration-(--duration-press)",
           "group-data-pressed/time-picker:scale-[0.96]",
           "group-data-disabled/time-picker:bg-border group-data-disabled/time-picker:text-muted-foreground group-data-disabled/time-picker:shadow-none"

@@ -204,7 +204,7 @@ export const InfiniteScroll = ({
                 </Button>
               ) : (
                 endMessage !== null && (
-                  <p className="text-muted-foreground text-center text-sm font-bold text-pretty">
+                  <p className="text-muted-foreground text-center text-sm font-semibold text-pretty">
                     {endMessage}
                   </p>
                 )

@@ -136,23 +136,19 @@ describe("labels that change weight", () => {
 
     expect(
       screen.getByRole("link", { name: "At the café" }).className
-    ).not.toMatch(/font-extrabold/u);
+    ).not.toMatch(/[\]a-z-]:font-[a-z]+/u);
   });
 
-  // The hidden `::after` copy reads `data-label` at the centered row's weight.
-  it("holds the width of the bold, centered wheel row", () => {
+  // The centered row changes color only, so every row keeps its width as the wheel spins.
+  it("keeps the weight of the centered wheel row", () => {
     render(
       <WheelPicker aria-label="Fruit" defaultValue="kiwi">
         <WheelPickerItem value="kiwi">Kiwi</WheelPickerItem>
-        <WheelPickerItem value="mango">{7}</WheelPickerItem>
       </WheelPicker>
     );
 
-    const [kiwi, seven] = screen.getAllByRole("radio");
-
-    expect(kiwi?.dataset.label).toBe("Kiwi");
-    expect(seven?.dataset.label).toBe("7");
-    expect(kiwi?.className).toMatch(/after:content-\[attr\(data-label\)\]/u);
-    expect(kiwi?.className).toMatch(/after:font-semibold/u);
+    expect(screen.getByRole("radio").className).not.toMatch(
+      /data-centered:font-/u
+    );
   });
 });

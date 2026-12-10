@@ -63,7 +63,7 @@ export const Steps = ({
                   className={
                     variant === "segments"
                       ? cn(
-                          "bg-border relative h-3 min-w-0 flex-1 overflow-hidden rounded-full shadow-[inset_0_2px_0_0_color-mix(in_oklch,var(--foreground),transparent_92%)]",
+                          "bg-border relative h-3 min-w-0 flex-1 overflow-hidden rounded-full",
                           "ease-spring transition-[scale] duration-(--duration-release)",
                           isCurrent && "scale-y-125"
                         )
@@ -89,7 +89,6 @@ export const Steps = ({
                       className={cn(
                         "bg-primary absolute inset-y-0 -start-4 w-[calc(100%+1rem)] rounded-full",
                         "ease-spring-soft transition-[translate] duration-(--duration-fill)",
-                        "after:bg-shine after:absolute after:start-6 after:end-2 after:top-[2px] after:h-1 after:rounded-full after:content-['']",
                         done || isCurrent
                           ? "translate-x-0"
                           : "-translate-x-full rtl:translate-x-full"

@@ -11,9 +11,9 @@ export type SpeechBubbleTone = "neutral" | "primary";
 
 const tones: Record<SpeechBubbleTone, string> = {
   neutral:
-    "bg-card text-card-foreground [--bubble:var(--card)] [--bubble-edge:var(--border)] [--chunky-edge:var(--card-edge)]",
+    "bg-card text-card-foreground [--bubble:var(--card)] [--bubble-edge:var(--border)]",
   primary:
-    "bg-primary-soft text-primary-ink [--bubble:var(--primary-soft)] [--bubble-edge:color-mix(in_oklch,var(--primary-soft),var(--primary)_35%)] [--chunky-edge:color-mix(in_oklch,var(--primary-soft),var(--primary)_35%)]",
+    "bg-primary-soft text-primary-ink [--bubble:var(--primary-soft)] [--bubble-edge:color-mix(in_oklch,var(--primary-soft),var(--primary)_35%)]",
 };
 
 /*
