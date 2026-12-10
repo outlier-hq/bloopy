@@ -573,7 +573,8 @@
   transition-duration: var(--duration-release);
   /* The release springs. Colors and opacity only ease, so a hover or a theme change never overshoots. */
   transition-timing-function:
-    var(--spring), var(--spring), var(--spring), ease-out, ease-out, ease-out;
+    var(--spring), var(--spring), var(--spring), var(--smooth), var(--smooth),
+    var(--smooth);
 
   &:is([data-pressed], :active):not(
       [data-disabled],

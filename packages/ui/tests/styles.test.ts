@@ -51,24 +51,27 @@ describe("styles", () => {
     expect(utility("chunky")).toMatch(/touch-action:\s*manipulation/u);
   });
 
-  it("springs movement in transition-spring, and eases colors and opacity", () => {
-    const block = utility("transition-spring");
-    const properties = values(block, "transition-property");
-    const timings = values(block, "transition-timing-function");
+  it.each(["chunky", "transition-spring"])(
+    "springs movement in %s, and eases colors and opacity",
+    (name) => {
+      const block = utility(name);
+      const properties = values(block, "transition-property");
+      const timings = values(block, "transition-timing-function");
 
-    expect(properties).toHaveLength(timings.length);
+      expect(properties).toHaveLength(timings.length);
 
-    for (const [index, property] of properties.entries()) {
-      const moves = ["translate", "scale", "rotate", "box-shadow"].includes(
-        property
-      );
+      for (const [index, property] of properties.entries()) {
+        const moves = ["translate", "scale", "rotate", "box-shadow"].includes(
+          property
+        );
 
-      expect([property, timings[index]]).toStrictEqual([
-        property,
-        moves ? "var(--spring)" : "var(--smooth)",
-      ]);
+        expect([property, timings[index]]).toStrictEqual([
+          property,
+          moves ? "var(--spring)" : "var(--smooth)",
+        ]);
+      }
     }
-  });
+  );
 
   // A bouncy spring on a color overshoots it, so a hover flashes past its color and back.
   it("does not spring colors in components", () => {
