@@ -101,7 +101,7 @@ Check each item in the browser, not only in the code. Each rule names where it c
 - **Contrast.** Text has 4.5:1, and the focus ring and control edges have 3:1, in light and dark mode. ([oklch.fyi](https://oklch.fyi))
 - **Motion.** Only `transform` and `opacity` animate. Overlays start at 90% scale from their trigger and leave faster than they came. Durations use tokens. ([Emil Kowalski, Great animations](https://emilkowal.ski/ui/great-animations))
 - **Reduced motion.** With reduced motion on, nothing slides, bounces, or shakes. ([Emil Kowalski, Good vs great animations](https://emilkowal.ski/ui/good-vs-great-animations))
-- **Layout.** Nothing spills or scrolls sideways at 390px. Numbers that change do not move the text around them. ([Vercel, Web Interface Guidelines](https://vercel.com/design/guidelines))
+- **Layout.** Nothing spills or scrolls sideways at 390px. Numbers that change do not move the text around them: add `tabular-nums`, and wrap a number in the display font (Fredoka) in `Digits`. ([Vercel, Web Interface Guidelines](https://vercel.com/design/guidelines))
 - **Shape and type.** Corners nest around the controls inside, and titles do not end with one lonely word. ([Jakub Krehel](https://jakub.kr/writing/details-that-make-interfaces-feel-better))
 - **Right to left.** Turn on right to left with the arrows button in the site header. The component mirrors, and arrow keys follow the reading direction. ([Base UI, Direction Provider](https://base-ui.com/react/utils/direction-provider))
 

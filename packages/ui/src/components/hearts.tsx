@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { Digits } from "../lib/digits.tsx";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 
@@ -115,7 +116,7 @@ const CompactHearts = ({ lives, size, change }: PartProps) => {
           sizes[size].text
         )}
       >
-        {lives}
+        <Digits>{lives}</Digits>
       </span>
     </span>
   );

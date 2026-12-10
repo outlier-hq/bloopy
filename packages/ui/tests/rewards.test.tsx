@@ -147,6 +147,11 @@ describe("reward kit", () => {
 const visibleText = (container: HTMLElement) =>
   container.querySelector("[aria-hidden='true']:not(.invisible)")?.textContent;
 
+const visibleCells = (container: HTMLElement) =>
+  container
+    .querySelector("[aria-hidden='true']:not(.invisible)")
+    ?.querySelectorAll("span.w-\\[1ch\\]");
+
 const stubReducedMotion = (matches: boolean) => {
   vi.stubGlobal(
     "matchMedia",
@@ -269,6 +274,14 @@ describe(NumberTicker, () => {
     );
 
     expect(screen.getByText("50%", { selector: ".sr-only" })).toBeTruthy();
+  });
+
+  it("puts each digit in a cell of the same width, so the number keeps its width", () => {
+    const { container } = render(<NumberTicker value={42} locale="en-US" />);
+
+    expect(
+      [...(visibleCells(container) ?? [])].map((cell) => cell.textContent)
+    ).toStrictEqual(["4", "2"]);
   });
 
   it("ticks when the value changes, but not when it appears", () => {

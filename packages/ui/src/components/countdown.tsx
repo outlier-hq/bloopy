@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { Digits } from "../lib/digits.tsx";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 import type { Messages } from "../lib/locale.tsx";
@@ -180,7 +181,10 @@ const Time = ({ seconds, ticking }: { seconds: number; ticking: boolean }) => (
       ticking && "animate-bump motion-reduce:animate-none"
     )}
   >
-    {formatTime(seconds)}
+    <span aria-hidden="true">
+      <Digits>{formatTime(seconds)}</Digits>
+    </span>
+    <span className="sr-only">{formatTime(seconds)}</span>
   </span>
 );
 

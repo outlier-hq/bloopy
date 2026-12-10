@@ -73,6 +73,8 @@ The focus ring shows at once, without a transition. `focus-ring` must not set `t
 
 Both are open source, and neither is the font of a known brand.
 
+Nunito's digits all have the same width. Fredoka's do not, and Fredoka has no tabular figures, so `tabular-nums` does nothing in it. A Fredoka number that changes, such as a timer or a count, puts each digit in a cell of the same width with `Digits` from `src/lib/digits.tsx`. Otherwise the number grows and shrinks as it changes, and the text around it moves.
+
 ## Sound and haptics
 
 - Off by default. An app turns them on with `<FeedbackProvider sound haptics>`, ideally from a user setting.

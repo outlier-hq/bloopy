@@ -58,7 +58,7 @@ export const Badge = ({
     props: mergeProps<"span">(
       {
         className: cn(
-          "inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-extrabold whitespace-nowrap [&_svg]:size-4",
+          "inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-extrabold whitespace-nowrap tabular-nums [&_svg]:size-4",
           variant === "solid" && "shadow-[inset_0_2px_0_0_var(--shine)]",
           tones[tone][variant],
           className

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
+import { Digits } from "../lib/digits.tsx";
 import { useFeedback } from "../lib/feedback.tsx";
 import { useLocale } from "../lib/locale.tsx";
 
@@ -174,7 +175,7 @@ export const ProgressRing = ({
                 celebrate && "animate-bump motion-reduce:animate-none"
               )}
             >
-              {children}
+              <Digits>{children}</Digits>
             </span>
           )}
         </span>
