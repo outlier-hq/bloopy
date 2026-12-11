@@ -20,4 +20,5 @@ updated: 2026-12-09
 | [Architecture decision records](engineering/decision-records/README.md) | Important decisions, their alternatives, and their consequences |
 | [Issue tracker](agents/issue-tracker.md) | Where issues live, and how agents read and change them |
 | [Triage labels](agents/triage-labels.md) | The five triage labels and their meanings |
+| [Domain docs](agents/domain.md) | Which domain docs agents read first, and the ADR format |
 | [DESIGN.md](../DESIGN.md) | Style rules for agents and contributors |
