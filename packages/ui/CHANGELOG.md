@@ -1,5 +1,53 @@
 # @bloopy/ui
 
+## 0.14.0
+
+### Minor Changes
+
+- [#78](https://github.com/outlier-hq/bloopy/pull/78) [`b4e1ebe`](https://github.com/outlier-hq/bloopy/commit/b4e1ebec801ba519afb5b7553e1c03bba94e2124) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add lint rules for apps that use Bloopy, exported as `@bloopy/ui/oxlint` with a `recommended` config. They work in Oxlint and ESLint: `bloopy/prefer-bloopy-input`, `bloopy/no-onclick-navigation`, and `bloopy/logical-sides`. Each warning names the fix. A `shadcnLint` config sets up `@shadcn/lint` for hardcoded colors and values, with Bloopy's nested corners allowed. See ADR-0011.
+
+- [#83](https://github.com/outlier-hq/bloopy/pull/83) [`ba5f3aa`](https://github.com/outlier-hq/bloopy/commit/ba5f3aa8ee43cf9af4b49d2c9c84415c6fe2b982) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Fix bugs and accessibility gaps from a review with outside design skills:
+
+  - `Avatar` initials keep a whole emoji or accented letter, so "🦄 Kim" shows "🦄K", not "�K". A photo has a thin outline inside its edge, so a light photo stands apart from a light card.
+  - The share in a `Poll` keeps its width as it changes. `NumberStepper` shows its number in Nunito, whose digits all have one width.
+  - Text that ends with an ellipsis shows in full on hover while it is cut off: `ListItemTitle`, `TopAppBarTitle`, `BreadcrumbPage`, and the label of a `SidebarItem`. The new `showCutOffText` helper (registry item `cut-off-text`) does this for your own text. A long file name in `FileUpload` cuts off before its extension, and shows in full on hover.
+  - The active leaf of a `TreeView` keeps its weight, so its label no longer rewraps. The centered row of a `WheelPicker` keeps the width of the wheel.
+  - `chunky` sets `touch-action: manipulation`, so two quick taps on a `Button` press it twice instead of zooming in iOS Safari.
+  - A link in `Prose` changes its underline on hover only on screens that can hover.
+  - In dark mode, `--muted-foreground` is lighter in every theme, so muted text reaches APCA Lc 60 on the background, the card, and `muted`.
+
+- [#80](https://github.com/outlier-hq/bloopy/pull/80) [`f5c01f5`](https://github.com/outlier-hq/bloopy/commit/f5c01f5ca5024b30719e8484c30ba243275bbcec) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Numbers that change keep their width. Fredoka, the display font, has no tabular figures, so `tabular-nums` did nothing in it. The time in `Countdown`, the count in `NumberTicker`, `PointsCounter`, `StreakCounter`, and compact `Hearts`, and the text in `ProgressRing` now put each digit in a cell of the same width. The new `Digits` helper (registry item `digits`) does this for your own numbers. `Badge` and the `Progress` value also get `tabular-nums`.
+
+- [#81](https://github.com/outlier-hq/bloopy/pull/81) [`d1627b7`](https://github.com/outlier-hq/bloopy/commit/d1627b7d1803f62c7c7509299b8dc8cc14969372) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Fix gestures and motion, and make three prop names match the rest of Bloopy. These are breaking changes:
+
+  - `toast()` takes `tone` instead of `type`. The tones are `primary`, `success`, `warning`, `destructive`, `info`, and `xp`: `default` is now `primary`, and `reward` is now `xp`. `ToastType` is now `ToastTone`.
+  - `Poll` takes `onValueChange` instead of `onVote`.
+  - `CoachMarks` takes `onIndexChange` instead of `onStepChange`. The value is still the index from 0.
+
+  Fixes:
+
+  - The fill of `Progress` and `XpBar` has a 2px outline in its ink color. A bright fill, such as lemon or mint, was too close to the track to see where it ends (1.2:1). The outline has 3:1 or more in every theme (WCAG 1.4.11).
+  - A `SwipeItem` row that is still springing can be caught without a jump.
+  - `PullToRefresh` moves its content directly, so a pull no longer restyles every row of a long list on each move. A pull that starts while the content springs back no longer jumps.
+  - With reduced motion, a toast appears in place instead of sliding in.
+  - `chunky` surfaces ease their colors instead of springing them, so a hover or a switch to dark mode does not overshoot.
+
+- [#87](https://github.com/outlier-hq/bloopy/pull/87) [`de410bd`](https://github.com/outlier-hq/bloopy/commit/de410bd40d8c704bdacf75bd4b04279704463b4e) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - A page now scrolls when a finger flicks up or down on a `Slider` or a `ColorPicker` slider. A finger on the track waits until it has moved 8px: a move along the slider starts a drag, a move across it scrolls, and a tap jumps to that spot when the finger lifts. A finger on a thumb, a mouse, and a pen work as before. The new `useSliderTouch` hook does this, and is in the registry.
+
+- [#86](https://github.com/outlier-hq/bloopy/pull/86) [`c076a4f`](https://github.com/outlier-hq/bloopy/commit/c076a4fddf39d832fd62f5c6877f5d2beb3b4b84) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - - The knob of a `Switch` that is on takes the new `--knob-on` token, which follows `--primary-foreground`. It now stands out on the track in every theme: in Licorice's dark mode it was almost the color of the light track (1.4:1), and so was a white knob on a bright candy from the theme editor.
+  - More text that ends with an ellipsis shows in full on hover while it is cut off: `SelectValue`, a `Combobox` chip, the value of `DatePicker` and `TimePicker`, `CodeBlockTitle`, the current section in a collapsed `TableOfContents`, and a `SidebarGroup` label.
+
+### Patch Changes
+
+- [#84](https://github.com/outlier-hq/bloopy/pull/84) [`e0b93dd`](https://github.com/outlier-hq/bloopy/commit/e0b93dd586ae1bbf979bb66c1fe4b578377b895b) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Calm the motion that should not bounce:
+
+  - A hover or an arrow-key highlight no longer springs past its color. Menu items, rows, tabs, dots, and about 20 other flat controls use the new `transition-spring` utility. It springs the squish and eases colors and opacity. `chunky` now eases its colors with the same curve, `--smooth`.
+  - The command palette fades in and out quickly, instead of growing from 90%.
+  - The selected day in `Calendar` and `DatePicker`, and a `ComboboxChip`, pop when someone picks them, not when they first appear with a value.
+  - Every overlay leaves the same way, with `--smooth`. Popovers and tooltips no longer spring out. A sheet's backdrop fades as long as the sheet slides.
+  - Close and clear buttons press with the press tokens: they shrink fast and spring back.
+  - `NumberTicker` writes each frame to the page instead of rendering with React on each frame.
+
 ## 0.13.0
 
 ### Minor Changes
