@@ -49,6 +49,20 @@ Do not create empty directories for future work. Add a package or app only when 
 - Do not add AI-tool attribution to commits or pull requests: no `Co-Authored-By` trailer for an AI tool, and no "Generated with" line.
 - When a user corrects how you built something, apply the fix and add the reusable rule to this file in the same task.
 
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues on `outlier-hq/bloopy`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Triage uses the five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single context. There is no `GLOSSARY.md` yet. ADRs live in `docs/engineering/decision-records/` and keep their own format. See `docs/agents/domain.md`.
+
 ## Design skills from outside the repo
 
 You may have general design skills installed, such as Emil Kowalski's `emil-*` skills. Use them to find bugs: gestures that jump, contrast, layout shift, truncation, and frame drops. Where they disagree with Bloopy, Bloopy's docs win. The skills assume a calm, minimal interface. Bloopy is bouncy on purpose.
