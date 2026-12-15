@@ -22,7 +22,7 @@ jobs:
     runs-on: ${{ vars.RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: voidzero-dev/setup-vp@v1.22.0
+      - uses: voidzero-dev/setup-vp@v1.22.1
         with:
           node-version-file: .node-version
           cache: true
