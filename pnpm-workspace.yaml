@@ -8,7 +8,7 @@ catalog:
   "@base-ui/react": ^1.9.0
   "@bloopy/ui": workspace:*
   "@changesets/changelog-github": ^2.0.1
-  "@changesets/cli": ^3.1.0
+  "@changesets/cli": ^3.2.0
   "@fontsource-variable/fredoka": ^5.3.1
   "@fontsource-variable/nunito": ^5.3.1
   "@shadcn/lint": ^0.2.5
@@ -16,8 +16,8 @@ catalog:
   "@tanstack/react-table": ^9.3.1
   "@testing-library/dom": ^10.4.2
   "@testing-library/react": ^16.3.3
-  "@testing-library/user-event": ^14.6.14
-  "@types/node": ^24.19.4
+  "@testing-library/user-event": ^14.6.15
+  "@types/node": ^24.19.5
   "@types/react": ^19.3.3
   "@types/react-dom": ^19.3.0
   "@vitejs/plugin-react": ^6.3.1
@@ -25,16 +25,16 @@ catalog:
   "@vitest/browser-playwright": 5.1.2
   axe-core: ^4.14.1
   clsx: ^2.1.1
-  jsdom: ^31.0.1
-  knip: ^6.53.0
+  jsdom: ^31.2.0
+  knip: ^6.55.0
   oxfmt: ^0.82.0
   oxlint: ^1.97.0
   oxlint-tsgolint: ^7.0.2009
   # Exact, because the browser tests run in the Playwright Docker image of this version.
-  playwright: 1.65.2
+  playwright: 1.66.0
   react: ^19.3.1
   react-day-picker: ^10.0.2
-  react-resizable-panels: ^4.27.2
+  react-resizable-panels: ^4.27.3
   react-dom: ^19.3.1
   react-is: ^19.3.1
   recharts: ^3.11.3
