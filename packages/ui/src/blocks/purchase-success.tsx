@@ -18,7 +18,7 @@ import { Mascot } from "../components/mascot.tsx";
 import { cn } from "../lib/cn.ts";
 import { useFeedback } from "../lib/feedback.tsx";
 
-export interface PurchasePerk {
+interface PurchasePerk {
   title: ReactNode;
   description?: ReactNode;
   /** An icon. The default is a check mark. */

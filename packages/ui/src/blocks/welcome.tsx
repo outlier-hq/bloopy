@@ -15,7 +15,7 @@ import { Mascot } from "../components/mascot.tsx";
 import type { MascotColor, MascotMood } from "../components/mascot.tsx";
 import { cn } from "../lib/cn.ts";
 
-export interface WelcomeSlide {
+interface WelcomeSlide {
   title: ReactNode;
   text: ReactNode;
   /** The picture on the slide. The default is Bloop with `mood` and `color`. */
@@ -38,7 +38,7 @@ export interface WelcomeProps extends Omit<ComponentProps<"section">, "title"> {
   onSignIn?: () => void;
 }
 
-export const defaultWelcomeSlides: WelcomeSlide[] = [
+const defaultSlides: WelcomeSlide[] = [
   {
     color: "grape",
     mood: "happy",
@@ -107,7 +107,7 @@ const Footer = ({
  * screen and keeps clear of the notch and the home indicator.
  */
 export const Welcome = ({
-  slides = defaultWelcomeSlides,
+  slides = defaultSlides,
   label = "Welcome",
   nextLabel = "Next",
   getStartedLabel = "Get started",
