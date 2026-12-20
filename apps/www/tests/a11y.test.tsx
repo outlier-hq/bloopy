@@ -91,6 +91,9 @@ const rtlPaths = [
   "/docs/pagination",
   "/docs/sidebar",
   "/docs/lesson-complete",
+  "/docs/welcome",
+  "/docs/purchase-success",
+  "/docs/streak-milestone",
 ];
 
 describe("accessibility", () => {

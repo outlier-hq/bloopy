@@ -427,6 +427,18 @@
     "lesson-complete": {
       "initial": 23400,
       "lazy": 0
+    },
+    "purchase-success": {
+      "initial": 19900,
+      "lazy": 0
+    },
+    "streak-milestone": {
+      "initial": 19100,
+      "lazy": 0
+    },
+    "welcome": {
+      "initial": 19200,
+      "lazy": 0
     }
   },
   "site": {

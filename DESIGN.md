@@ -155,6 +155,9 @@ In Next.js, server components can render Bloopy components and `BloopyProvider`.
 | Cheer someone on | `Mascot` | A stock illustration |
 | Let Bloop, or a tutor, say something | `SpeechBubble` next to a `Mascot` or an `Avatar` | A `Card` or a `Tooltip` |
 | Show the end of a lesson | The `lesson-complete` block | A `Celebration` on top of the lesson |
+| Show what an app does on its first screen | The `welcome` block | A long page of text before sign-up |
+| Thank people after a purchase | The `purchase-success` block | A `Toast` that disappears |
+| Mark a streak milestone, such as 30 days | The `streak-milestone` block | A `Celebration` on every day of the streak |
 | Show data people compare across rows and columns, on a desktop screen | `Table` | A grid of `div`s, or a `List` with columns |
 | Let people sort, search, select, or hide the columns of data | `DataTable` with `useDataTable` | A `Table` with sort and filter state you wire by hand |
 | Move through the pages of a long list or table | `Pagination` | A row of `Button`s, or Previous and Next alone |
