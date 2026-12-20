@@ -158,7 +158,9 @@ export const StreakWeek = ({
           <>
             {days.map((day, index) => (
               <li
-                key={day.label}
+                // Day labels repeat, such as the two "T"s of a week, so the place is the key.
+                // oxlint-disable-next-line react/no-array-index-key -- The days are a fixed list in order.
+                key={index}
                 className="flex min-w-0 flex-col items-center gap-1.5"
               >
                 <span

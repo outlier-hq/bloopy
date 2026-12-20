@@ -160,7 +160,12 @@ export const docGroups: DocGroup[] = [
     title: "Desktop",
   },
   {
-    links: [{ slug: "lesson-complete", title: "Lesson complete" }],
+    links: [
+      { slug: "lesson-complete", title: "Lesson complete" },
+      { slug: "welcome", title: "Welcome" },
+      { slug: "purchase-success", title: "Purchase success" },
+      { slug: "streak-milestone", title: "Streak milestone" },
+    ],
     title: "Blocks",
   },
 ];

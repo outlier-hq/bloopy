@@ -1027,5 +1027,29 @@ export const registry = {
         "A lesson-complete screen: Bloop cheers, confetti bursts, the stats count up, the XP bar fills, the streak grows, and a big Continue button waits at the bottom.",
       files: ["src/blocks/lesson-complete.tsx"],
     },
+    {
+      name: "welcome",
+      type: "registry:block",
+      title: "Welcome",
+      description:
+        "The first screen of an app: slides with Bloop that say what the app does, dots, one Next button that turns into Get started, and a way in for people who already have an account.",
+      files: ["src/blocks/welcome.tsx"],
+    },
+    {
+      name: "purchase-success",
+      type: "registry:block",
+      title: "Purchase success",
+      description:
+        "The screen after a purchase: Bloop cheers, confetti bursts, a badge names the plan, and a short list shows what the person unlocked.",
+      files: ["src/blocks/purchase-success.tsx"],
+    },
+    {
+      name: "streak-milestone",
+      type: "registry:block",
+      title: "Streak milestone",
+      description:
+        "The screen for a streak milestone: the big flame grows by a day, confetti bursts, and the week shows each day the goal was met.",
+      files: ["src/blocks/streak-milestone.tsx"],
+    },
   ],
 } satisfies { homepage: string; name: string; items: RegistrySourceItem[] };
