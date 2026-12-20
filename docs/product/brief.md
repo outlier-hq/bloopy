@@ -2,7 +2,7 @@
 title: Product brief
 status: approved
 owner: Founder
-updated: 2026-12-09
+updated: 2026-12-20
 ---
 
 # Product brief
@@ -192,10 +192,11 @@ These wait for v1 (founder, 2026-12-09):
 ## Business model
 
 - **Free (MIT):** components, the reward kit, and one sample block (`lesson-complete`) that shows what blocks are.
-- **Paid, later:** blocks and templates, for example onboarding flows, paywalls, streak and progress screens, and mobile web app starters. Most blocks will be paid, and some may be free. The scheme is not decided yet (founder, 2026-12-09).
-- **Not sold:** a Figma kit.
+- **Free blocks:** one block from each pack, so people see the quality before they pay.
+- **Paid:** block packs, such as Onboarding, Paywall and shop, and Streaks and progress. One licence, paid once, unlocks every pack, now and later. Buyers pay through Polar and install with the shadcn CLI from a private registry. See [ADR-0018](../engineering/decision-records/0018-sell-block-packs-through-a-private-registry.md) (founder, 2026-12-20).
+- **Not sold:** whole app starters, a subscription, and a Figma kit (founder, 2026-12-20).
 
-Prices and launch dates: TBD.
+Prices and launch dates are recorded in Outlier's Linear. Paid blocks launch after the custom domain, because the registry URL must not change.
 
 ## Name
 
