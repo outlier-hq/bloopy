@@ -45,6 +45,10 @@ const descriptions = new Map([
     "A chunky, bubbly React component library with a reward kit built in: streaks, XP bars, confetti, and a friendly blob named Bloop. Built on Base UI and Tailwind CSS.",
   ],
   [
+    "/blocks",
+    "Whole app screens built from Bloopy components, in packs: onboarding, paywall and shop, and streaks and progress. One free block in each.",
+  ],
+  [
     "/changelog",
     "What changed in each release of @bloopy/ui, newest first. Follow it with the RSS feed.",
   ],

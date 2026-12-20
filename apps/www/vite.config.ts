@@ -168,6 +168,13 @@ export default defineConfig(({ command }) => ({
   define: {
     __SITE_URL__: JSON.stringify(siteUrl.href.replace(/\/$/u, "")),
     __BLOOPY_VERSION__: JSON.stringify(version),
+    // The Blocks page shows previews and a Buy button only when these are set. See ADR-0018.
+    __BLOOPY_BLOCKS_URL__: JSON.stringify(
+      (process.env.BLOOPY_BLOCKS_URL ?? "").replace(/\/$/u, "")
+    ),
+    __BLOOPY_CHECKOUT_URL__: JSON.stringify(
+      process.env.BLOOPY_CHECKOUT_URL ?? ""
+    ),
   },
   plugins: [react(), tailwindcss(), routePages()],
   test: {
