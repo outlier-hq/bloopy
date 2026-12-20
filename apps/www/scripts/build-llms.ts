@@ -336,6 +336,8 @@ const text = [
   "Blocks are whole screens built only from Bloopy components. Each one installs into `components/` and pulls in the components it uses. `bloopy.json` does not include blocks: add the ones you want.",
   "",
   ...blocks,
+  `Paid block packs (onboarding, paywall and shop, streaks and progress) come from a private registry with a licence key. See ${siteUrl}/blocks. Do not copy their code from anywhere else.`,
+  "",
   "## Optional",
   "",
   `- [Demo app](${siteUrl}/demo): a daily quiz app made only of Bloopy components.`,

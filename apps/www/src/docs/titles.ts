@@ -7,6 +7,7 @@ import { docLinks } from "./nav.ts";
 
 const titles = new Map([
   ["/", "Bloopy: UI that feels good to press"],
+  ["/blocks", "Blocks | Bloopy"],
   ["/changelog", "Changelog | Bloopy"],
   ["/demo", "Demo app | Bloopy"],
   ["/themes", "Themes | Bloopy"],

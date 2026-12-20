@@ -16,6 +16,12 @@ import { NotFoundPage } from "./pages/not-found.tsx";
  * These pages load on their own, so the main bundle stays small: the docs carry the text of every
  * component page, and the theme editor the registry data.
  */
+const BlocksPage = lazy(async () => {
+  const { BlocksPage: Page } = await import("./pages/blocks.tsx");
+
+  return { default: Page };
+});
+
 const ChangelogPage = lazy(async () => {
   const { ChangelogPage: Page } = await import("./pages/changelog.tsx");
 
@@ -46,6 +52,10 @@ const Page = () => {
     return <ThemesPage />;
   }
 
+  if (path === "/blocks") {
+    return <BlocksPage />;
+  }
+
   if (path === "/changelog") {
     return <ChangelogPage />;
   }
@@ -62,7 +72,7 @@ const Page = () => {
   return path === "/" ? <HomePage /> : <NotFoundPage />;
 };
 
-/** The Bloopy site: the landing page, the docs, the theme editor, the changelog, and the demo app. */
+/** The Bloopy site: the landing page, the docs, the block packs, the theme editor, the changelog, and the demo app. */
 export const App = () => (
   <SettingsProvider>
     <TooltipProvider>
