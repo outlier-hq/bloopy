@@ -71,6 +71,7 @@ const renderWelcome = async (onIndexChange?: (index: number) => void) => {
 
 describe("carousel", () => {
   beforeEach(spyOnScroll);
+
   afterEach(cleanup);
 
   it("names the carousel and each slide", async () => {
@@ -143,6 +144,7 @@ describe("carousel", () => {
     await waitFor(() => {
       expect(screen.getByTestId("status").textContent).toBe("2/3");
     });
+
     expect(onIndexChange).toHaveBeenCalledWith(1);
     expect(
       screen
@@ -211,6 +213,7 @@ const pressNext = async (title: string) => {
 
 describe("coach marks", () => {
   beforeEach(spyOnScroll);
+
   afterEach(cleanup);
 
   it("opens on the first step, brings its target into view, and focuses Next", async () => {
@@ -228,11 +231,13 @@ describe("coach marks", () => {
         .closest("li")
         ?.getAttribute("aria-current")
     ).toBe("step");
+
     await waitFor(() => {
       expect(document.activeElement).toBe(
         screen.getByRole("button", { name: "Next" })
       );
     });
+
     expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
   });
 
@@ -261,6 +266,7 @@ describe("coach marks", () => {
 
     expect(onComplete).toHaveBeenCalledOnce();
     expect(onOpenChange).toHaveBeenLastCalledWith(false);
+
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull();
     });
@@ -304,6 +310,7 @@ describe("coach marks", () => {
     await userEvent.keyboard("{Escape}");
 
     expect(onOpenChange).toHaveBeenLastCalledWith(false);
+
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull();
     });

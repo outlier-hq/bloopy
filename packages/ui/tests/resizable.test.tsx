@@ -177,12 +177,15 @@ describe("resizable", () => {
     await laidOut();
 
     fireEvent.keyDown(handle(), { key: "ArrowRight" });
+
     expect(value()).toBeGreaterThan(50);
 
     fireEvent.keyDown(handle(), { key: "Home" });
+
     expect(value()).toBe(20);
 
     fireEvent.keyDown(handle(), { key: "End" });
+
     expect(value()).toBe(100);
   });
 
@@ -199,6 +202,7 @@ describe("resizable", () => {
     expect(handle().getAttribute("aria-controls")).toBe(panelId("Notes"));
 
     fireEvent.keyDown(handle(), { key: "ArrowLeft" });
+
     expect(value()).toBeLessThan(50);
   });
 
@@ -210,6 +214,7 @@ describe("resizable", () => {
     );
 
     await laidOut();
+
     expect(handle().getAttribute("aria-controls")).toBe(panelId("Lessons"));
 
     rerender(
@@ -218,6 +223,7 @@ describe("resizable", () => {
       </Direction>
     );
     await laidOut();
+
     expect(handle().getAttribute("aria-controls")).toBe(panelId("Notes"));
   });
 
@@ -230,6 +236,7 @@ describe("resizable", () => {
     await laidOut();
 
     fireEvent.keyDown(handle(), { key: "ArrowDown" });
+
     expect(value()).toBeGreaterThan(50);
   });
 });

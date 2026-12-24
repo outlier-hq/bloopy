@@ -133,6 +133,7 @@ describe(FieldCount, () => {
 
 describe(TimePicker, () => {
   beforeEach(stubDesktop);
+
   afterEach(tearDown);
 
   it("shows hour, minute, and AM and PM wheels on a 12-hour clock", () => {
@@ -339,6 +340,7 @@ const lastWeek: DatePickerRange = {
 
 describe("date picker with a range", () => {
   beforeEach(stubDesktop);
+
   afterEach(tearDown);
 
   it("shows the range on the trigger in the reader's format", () => {
@@ -388,6 +390,7 @@ describe("date picker with a range", () => {
       from: new Date(2026, 11, 10),
       to: new Date(2026, 11, 14),
     });
+
     await waitFor(() => {
       expect(screen.queryByRole("grid")).toBeNull();
     });

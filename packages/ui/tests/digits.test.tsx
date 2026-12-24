@@ -58,6 +58,7 @@ describe(Digits, () => {
       writeDigits(written, text);
 
       expect(written.innerHTML).toBe(container.innerHTML);
+
       cleanup();
     }
   });

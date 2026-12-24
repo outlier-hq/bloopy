@@ -44,7 +44,7 @@ catalog:
   typescript: ^7.0.2
   ultracite: ^8.4.0
   # Must match the vite-plus-core version that vite-plus pins (Dependabot leaves it alone).
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   vite-plus: 1.11.1
 
 overrides:

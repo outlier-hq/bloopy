@@ -211,6 +211,7 @@ describe("code block", () => {
         ?.closest("[dir]")
         ?.getAttribute("dir")
     ).toBe("ltr");
+
     await waitFor(() => {
       expect(
         screen.getByText("greet.py").closest("[dir]")?.getAttribute("dir")
@@ -226,6 +227,7 @@ describe("code block", () => {
     expect(() => render(<CodeBlockContent />)).toThrow(
       "CodeBlockContent must be inside a CodeBlock."
     );
+
     vi.restoreAllMocks();
   });
 });
