@@ -24,7 +24,7 @@ jobs:
         with:
           # The changelog feed dates each release from its git tag.
           fetch-depth: 0
-      - uses: voidzero-dev/setup-vp@v1.22.0
+      - uses: voidzero-dev/setup-vp@v1.23.1
         with:
           node-version-file: .node-version
           cache: true
@@ -39,7 +39,7 @@ jobs:
           # See docs/engineering/decision-records/0018-sell-block-packs-through-a-private-registry.md.
           BLOOPY_BLOCKS_URL: ${{ vars.BLOOPY_BLOCKS_URL }}
           BLOOPY_CHECKOUT_URL: ${{ vars.BLOOPY_CHECKOUT_URL }}
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: apps/www/dist
 
