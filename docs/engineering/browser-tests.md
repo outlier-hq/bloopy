@@ -7,21 +7,23 @@ updated: 2026-12-24
 
 # Browser tests
 
-The tests in `packages/ui/tests` run in jsdom. jsdom has no layout and no colors, so it cannot check contrast or how a component looks. The browser tests in `apps/www/tests` fill that gap. They render the real site in Chromium. [ADR-0009](decision-records/0009-test-in-the-browser-with-vitest-and-playwright.md) records why they work this way.
+The tests in `packages/ui/tests` run in jsdom. jsdom has no layout and no colors, so it cannot check contrast or how a component looks. The browser tests in `apps/www/tests` fill that gap. They render the real site in a real browser. [ADR-0009](decision-records/0009-test-in-the-browser-with-vitest-and-playwright.md) records why they work this way.
 
-| Test | File | What it checks | Where it runs |
-| --- | --- | --- | --- |
-| Accessibility | `apps/www/tests/a11y.test.tsx` | axe-core on every page of the site, in light and dark mode, and on a set of pages right to left. It also opens each overlay demo and runs axe-core with the overlay open. A serious or critical violation fails. | Any computer, and CI |
-| Visual regression | `apps/www/tests/visual.test.tsx` | A screenshot of each demo in light and dark mode, each theme preset on a few pages, a few pages right to left, and the popup of each open overlay in light, dark, and right to left. Any changed pixel fails. | Linux only: Docker or CI |
+| Test | File | What it checks | Browsers | Where it runs |
+| --- | --- | --- | --- | --- |
+| Accessibility | `apps/www/tests/a11y.test.tsx` | axe-core on every page of the site, in light and dark mode, and on a set of pages right to left. It also opens each overlay demo and runs axe-core with the overlay open. A serious or critical violation fails. | Chromium and WebKit | Any computer, and CI |
+| Visual regression | `apps/www/tests/visual.test.tsx` | A screenshot of each demo in light and dark mode, each theme preset on a few pages, a few pages right to left, and the popup of each open overlay in light, dark, and right to left. Any changed pixel fails. | Chromium | Linux only: Docker or CI |
+
+The accessibility tests also run in WebKit, the engine of Safari, because most phone users of a touch-first library are on iOS. A screenshot from WebKit would differ from Chromium's, so the visual tests run only in Chromium.
 
 `vp run ready` does not run the browser tests, so it works without a browser. CI runs them in the `Browser tests` job, next to `Ready`.
 
 ## Run the accessibility tests
 
-Install Chromium for Playwright once:
+Install Chromium and WebKit for Playwright once:
 
 ```sh
-vp exec playwright install chromium
+vp exec playwright install chromium webkit
 ```
 
 Then run the tests from the repository root:
@@ -31,7 +33,7 @@ vp run test:a11y
 vp run test:a11y -t "/docs/button"   # one page
 ```
 
-A failure lists each violation: the axe rule, its impact, and the first elements that fail.
+A failure names the browser, such as `a11y (webkit)`, and lists each violation: the axe rule, its impact, and the first elements that fail. WebKit on macOS is close to the WebKit that CI runs on Linux, but not the same.
 
 ### Open overlays
 
@@ -41,7 +43,7 @@ When you add a demo that opens an overlay, add it to `overlayDemos`. Its new scr
 
 ### When a rule fails
 
-Fix the component or the site. When the violation is a false positive, or the fix needs a design decision, add an entry to `exceptions` in `a11y.test.tsx` for that one page, or for that one demo with its overlay open, with the reason. Do not turn a rule off for every page. List each new exception in the pull request.
+Fix the component or the site. When the violation is a false positive, or the fix needs a design decision, add an entry to `exceptions` in `a11y.test.tsx` for that one page, or for that one demo with its overlay open, with the reason. Give it a `browser` when only one browser fails. Do not turn a rule off for every page. List each new exception in the pull request.
 
 ## Run the visual tests
 

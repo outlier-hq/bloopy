@@ -182,7 +182,14 @@ export default defineConfig(({ command }) => ({
       {
         extends: true,
         test: {
-          browser: browser(),
+          browser: {
+            ...browser(),
+            // Most phone users are on iOS Safari, which uses WebKit. Screenshots stay on Chromium.
+            instances: [
+              { browser: "chromium" as const },
+              { browser: "webkit" as const },
+            ],
+          },
           include: ["tests/a11y.test.tsx"],
           name: "a11y",
         },

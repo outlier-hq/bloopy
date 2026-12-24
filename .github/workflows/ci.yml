@@ -69,7 +69,7 @@ jobs:
           cache: true
           run-install: false
       - run: vp install --frozen-lockfile
-      - name: Accessibility (axe-core)
+      - name: Accessibility (axe-core, in Chromium and WebKit)
         run: vp test --project a11y
         working-directory: apps/www
       - name: Visual regression

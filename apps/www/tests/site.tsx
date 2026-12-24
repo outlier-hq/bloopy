@@ -28,8 +28,18 @@ let root: Root | undefined;
 let container: HTMLElement | undefined;
 const startUrl = window.location.href;
 
+/*
+ * WebKit throws when a page calls history.replaceState() more than 100 times in 10 seconds, so
+ * change the URL only when it differs.
+ */
+const goTo = (url: string) => {
+  if (window.location.href !== new URL(url, window.location.href).href) {
+    window.history.replaceState(null, "", url);
+  }
+};
+
 /** Removes the page and the settings, so the next visit starts clean. */
-export const leave = () => {
+const clear = () => {
   root?.unmount();
   root = undefined;
   container?.remove();
@@ -39,12 +49,17 @@ export const leave = () => {
   document.documentElement.className = "";
   document.documentElement.removeAttribute("dir");
   document.documentElement.removeAttribute("style");
-  window.history.replaceState(null, "", startUrl);
+};
+
+/** Removes the page and the settings, and goes back to the test runner's URL. */
+export const leave = () => {
+  clear();
+  goTo(startUrl);
 };
 
 /** Renders the site at a path and waits until its demos, fonts, and animations are ready. */
 export const visit = async ({ path, mode, direction, preset }: Visit) => {
-  leave();
+  clear();
 
   // The same settings a visitor picks in the site header. index.html is not loaded, so set its
   // attributes here.
@@ -74,7 +89,7 @@ export const visit = async ({ path, mode, direction, preset }: Visit) => {
   }
 
   document.title = "Bloopy";
-  window.history.replaceState(null, "", path);
+  goTo(path);
 
   container = document.createElement("div");
   container.id = "root";
