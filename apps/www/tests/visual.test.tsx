@@ -13,12 +13,14 @@ import { blockDocs } from "../src/docs/blocks.ts";
 import { componentDocs } from "../src/docs/components.ts";
 import { docLinks } from "../src/docs/nav.ts";
 import { presets } from "../src/lib/theme.ts";
+import { openOverlay, overlays } from "./overlays.ts";
 import { leave, visit } from "./site.tsx";
 import type { Mode, Visit } from "./site.tsx";
 
 /*
  * Screenshots each demo on the docs pages and compares it with its reference image in
- * __screenshots__. Fonts and anti-aliasing differ between operating systems, so the reference
+ * __screenshots__. It also opens each overlay demo, such as a dialog or a menu, and screenshots
+ * the open popup. Fonts and anti-aliasing differ between operating systems, so the reference
  * images come from Linux, in the Playwright Docker image. See docs/engineering/browser-tests.md.
  */
 
@@ -133,6 +135,27 @@ describe.runIf(linux)("visual", () => {
       });
     }
   );
+
+  describe.each<{ group: string; visit: Omit<Visit, "path"> }>([
+    { group: "open/light", visit: { mode: "light" } },
+    { group: "open/dark", visit: { mode: "dark" } },
+    { group: "open/rtl", visit: { direction: "rtl", mode: "light" } },
+  ])("open overlays in $group", ({ group, visit: settings }) => {
+    it.each(overlays)("$demo", async ({ demo, path }) => {
+      const frames = await visitDemos({ ...settings, path });
+      const frame = frames.find((element) => element.dataset.demo === demo);
+
+      if (frame === undefined) {
+        throw new Error(`${path} has no demo "${demo}".`);
+      }
+
+      const popup = await openOverlay(frame);
+
+      await expect
+        .element(page.elementLocator(popup))
+        .toMatchScreenshot(`${group}/${demo}`);
+    });
+  });
 
   describe("right to left", () => {
     it.each(rtlPages)("%s", async (slug) => {
