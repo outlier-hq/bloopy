@@ -95,11 +95,26 @@ const trigger = (frame: HTMLElement) => {
   return element;
 };
 
-/** The open popup that a demo put on the page, outside its own frame. The newest comes last. */
-const openPopup = (frame: HTMLElement) =>
-  [...document.querySelectorAll<HTMLElement>(popupSelector)].findLast(
+/**
+ * The open popup that a demo put on the page, outside its own frame. A popup can hold another
+ * element with a popup role, such as the list in the command palette, so take the outermost, and
+ * the newest of those. A list's role sits inside the positioned popup, so take that popup, which
+ * Base UI marks with `data-side`.
+ */
+const openPopup = (frame: HTMLElement) => {
+  const popups = [
+    ...document.querySelectorAll<HTMLElement>(popupSelector),
+  ].filter(
     (element) => !frame.contains(element) && element.getClientRects().length > 0
   );
+
+  const popup = popups.findLast(
+    (element) =>
+      !popups.some((other) => other !== element && other.contains(element))
+  );
+
+  return popup?.closest<HTMLElement>("[data-side]") ?? popup;
+};
 
 /** Opens the overlay of a demo, waits until it is still, and returns its popup. */
 export const openOverlay = async (frame: HTMLElement) => {
