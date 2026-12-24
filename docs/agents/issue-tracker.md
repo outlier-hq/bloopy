@@ -9,7 +9,7 @@ updated: 2026-12-11
 
 Issues and specs for Bloopy live in [GitHub Issues](https://github.com/outlier-hq/bloopy/issues) on `outlier-hq/bloopy`. Agent skills, such as `triage`, `to-tickets`, `to-spec`, and `wayfinder`, read issues from there and write issues there.
 
-Bug reports and proposals from the public also arrive there. Outlier plans some internal work in Linear (Outlier CD-0024, CD-0065). See [Linear](#linear) below. Skills do not write to Linear.
+Bug reports and proposals from the public also arrive there, through the issue forms in `.github/ISSUE_TEMPLATE/`. Each form adds `needs-triage`. Blank issues are off in the web interface, but `gh issue create --body` still works. Outlier plans some internal work in Linear (Outlier CD-0024, CD-0065). See [Linear](#linear) below. Skills do not write to Linear.
 
 ## Commands
 

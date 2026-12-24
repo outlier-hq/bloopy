@@ -1,0 +1,7 @@
+# Bug reports and proposals use the forms in this folder, so each new issue gets `needs-triage`.
+# Maintainers and agents still create blank issues with `gh issue create --body`.
+blank_issues_enabled: false
+contact_links:
+  - name: Docs
+    url: https://outlier-hq.github.io/bloopy/docs/getting-started
+    about: Read how to install, use, and theme Bloopy components.
