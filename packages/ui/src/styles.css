@@ -198,6 +198,18 @@
   --info-soft: var(--sky-soft);
   --info-ink: var(--sky-ink);
 
+  /*
+   * The fill of a button under the pointer. It moves away from the color of its text: toward
+   * black under white text, toward white under dark ink. So hover never lowers the contrast of
+   * the label. A theme that gives a fill text of the other kind also flips its hover token, as
+   * Licorice does for its light primary color in dark mode.
+   */
+  --primary-hover: color-mix(in oklch, var(--primary), black 8%);
+  --destructive-hover: color-mix(in oklch, var(--destructive), black 8%);
+  --success-hover: color-mix(in oklch, var(--success), white 10%);
+  --warning-hover: color-mix(in oklch, var(--warning), white 10%);
+  --info-hover: color-mix(in oklch, var(--info), white 10%);
+
   /* Rewards */
   --xp: var(--lemon);
   --xp-foreground: var(--candy-foreground);
@@ -360,6 +372,7 @@
   --color-primary-edge: var(--primary-edge);
   --color-primary-soft: var(--primary-soft);
   --color-primary-ink: var(--primary-ink);
+  --color-primary-hover: var(--primary-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-edge: var(--secondary-edge);
@@ -370,21 +383,25 @@
   --color-destructive-edge: var(--destructive-edge);
   --color-destructive-soft: var(--destructive-soft);
   --color-destructive-ink: var(--destructive-ink);
+  --color-destructive-hover: var(--destructive-hover);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-success-edge: var(--success-edge);
   --color-success-soft: var(--success-soft);
   --color-success-ink: var(--success-ink);
+  --color-success-hover: var(--success-hover);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
   --color-warning-edge: var(--warning-edge);
   --color-warning-soft: var(--warning-soft);
   --color-warning-ink: var(--warning-ink);
+  --color-warning-hover: var(--warning-hover);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
   --color-info-edge: var(--info-edge);
   --color-info-soft: var(--info-soft);
   --color-info-ink: var(--info-ink);
+  --color-info-hover: var(--info-hover);
   --color-xp: var(--xp);
   --color-xp-foreground: var(--xp-foreground);
   --color-xp-edge: var(--xp-edge);

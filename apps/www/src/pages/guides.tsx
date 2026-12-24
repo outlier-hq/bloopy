@@ -206,8 +206,8 @@ const Theme = () => (
     <P>
       Change a role in your CSS to rebrand every component. For example, to make
       the primary color sky blue. Sky is a bright candy, so its text is dark
-      ink, not white. Set <Code>.dark</Code> too, because a theme installed with
-      shadcn sets the roles again there.
+      ink, not white, and hover lightens it. Set <Code>.dark</Code> too, because
+      a theme installed with shadcn sets the roles again there.
     </P>
     <CodeBlock
       language="css"
@@ -215,6 +215,7 @@ const Theme = () => (
 .dark {
   --primary: var(--sky);
   --primary-foreground: var(--candy-foreground);
+  --primary-hover: color-mix(in oklch, var(--primary), white 10%);
   --primary-edge: var(--sky-edge);
   --primary-soft: var(--sky-soft);
   --primary-ink: var(--sky-ink);

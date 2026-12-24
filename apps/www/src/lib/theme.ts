@@ -100,9 +100,13 @@ export const tweakCss = ({ primary, radius, depth }: ThemeChoice) => {
   }
 
   if (primary !== undefined) {
+    const deep = deepCandies.has(primary);
+
+    // Hover moves the fill away from its text: darker under white, lighter under dark ink.
     lines.push(
       `--primary: var(--${primary});`,
-      `--primary-foreground: ${deepCandies.has(primary) ? "oklch(1 0 0)" : "var(--candy-foreground)"};`,
+      `--primary-foreground: ${deep ? "oklch(1 0 0)" : "var(--candy-foreground)"};`,
+      `--primary-hover: color-mix(in oklch, var(--primary), ${deep ? "black 8%" : "white 10%"});`,
       `--primary-edge: var(--${primary}-edge);`,
       `--primary-soft: var(--${primary}-soft);`,
       `--primary-ink: var(--${primary}-ink);`,
