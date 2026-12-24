@@ -12,17 +12,17 @@ import { Spinner } from "./spinner.tsx";
 
 const variants = {
   primary:
-    "bg-primary text-primary-foreground [--chunky-edge:var(--primary-edge)] hover:bg-[color-mix(in_oklch,var(--primary),white_8%)]",
+    "bg-primary text-primary-foreground [--chunky-edge:var(--primary-edge)] hover:bg-primary-hover",
   secondary:
     "bg-secondary text-secondary-foreground border-2 border-border [--chunky-edge:var(--secondary-edge)] hover:bg-muted",
   soft: "bg-primary-soft text-primary-ink [--chunky-edge:color-mix(in_oklch,var(--primary-soft),var(--primary)_30%)] [--chunky-shine:transparent] hover:bg-[color-mix(in_oklch,var(--primary-soft),var(--primary)_8%)]",
   success:
-    "bg-success text-success-foreground [--chunky-edge:var(--success-edge)] hover:bg-[color-mix(in_oklch,var(--success),white_10%)]",
+    "bg-success text-success-foreground [--chunky-edge:var(--success-edge)] hover:bg-success-hover",
   warning:
-    "bg-warning text-warning-foreground [--chunky-edge:var(--warning-edge)] hover:bg-[color-mix(in_oklch,var(--warning),white_10%)]",
-  info: "bg-info text-info-foreground [--chunky-edge:var(--info-edge)] hover:bg-[color-mix(in_oklch,var(--info),white_10%)]",
+    "bg-warning text-warning-foreground [--chunky-edge:var(--warning-edge)] hover:bg-warning-hover",
+  info: "bg-info text-info-foreground [--chunky-edge:var(--info-edge)] hover:bg-info-hover",
   destructive:
-    "bg-destructive text-destructive-foreground [--chunky-edge:var(--destructive-edge)] hover:bg-[color-mix(in_oklch,var(--destructive),white_8%)]",
+    "bg-destructive text-destructive-foreground [--chunky-edge:var(--destructive-edge)] hover:bg-destructive-hover",
   ghost:
     "text-primary-ink [--chunky-depth:0px] [--chunky-edge:transparent] [--chunky-shine:transparent] hover:bg-primary-soft",
 } as const;

@@ -65,6 +65,8 @@
 
   --primary: oklch(0.86 0.008 280);
   --primary-foreground: oklch(0.2 0.015 280);
+  /* The label is dark here, so hover lightens the fill instead of darkening it. */
+  --primary-hover: color-mix(in oklch, var(--primary), white 8%);
   --primary-edge: oklch(0.6 0.012 280);
   --primary-soft: oklch(0.31 0.01 280);
   --primary-ink: oklch(0.93 0.006 280);

@@ -9,6 +9,7 @@ import {
   apcaPairs,
   contrast,
   contrastPairs,
+  mixFill,
   readStylesheet,
   resolveTokens,
   tokenBlocks,
@@ -63,6 +64,28 @@ describe("themes", () => {
     );
 
     it.each(["light", "dark"] as const)(
+      "keeps button labels as readable on hover in %s mode",
+      (mode) => {
+        const tokens = resolveTokens(stylesheets, mode);
+        const roles = ["primary", "destructive", "success", "warning", "info"];
+
+        const failures = roles.flatMap((role) => {
+          const text = tokens[`--${role}-foreground`] ?? "";
+          const atRest = contrast(text, tokens[`--${role}`] ?? "");
+          const onHover = contrast(text, tokens[`--${role}-hover`] ?? "");
+
+          return onHover < atRest
+            ? [
+                `${role}: ${atRest.toFixed(2)} at rest, ${onHover.toFixed(2)} on hover`,
+              ]
+            : [];
+        });
+
+        expect(failures).toStrictEqual([]);
+      }
+    );
+
+    it.each(["light", "dark"] as const)(
       "gives muted text APCA Lc 60 in %s mode",
       (mode) => {
         const tokens = resolveTokens(stylesheets, mode);
@@ -96,10 +119,15 @@ describe("themes", () => {
               ? "oklch(1 0 0)"
               : (tokens["--candy-foreground"] ?? "");
 
+            const hover = deep.has(candy)
+              ? mixFill(fill, "black", 0.08)
+              : mixFill(fill, "white", 0.1);
+
             const ink = tokens[`--${candy}-ink`] ?? "";
 
             const pairs = [
               ["text on fill", contrast(text, fill)],
+              ["text on hover", contrast(text, hover)],
               ["ink on soft", contrast(ink, tokens[`--${candy}-soft`] ?? "")],
               [
                 "ink on background",

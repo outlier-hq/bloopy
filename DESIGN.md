@@ -287,6 +287,7 @@ Every role and candy hue has four shades. Pick one:
 
 - A filled shape: the bare name, such as `bg-success`. Put text on it with `-foreground`: `bg-primary text-primary-foreground`.
 - A soft tint behind text: `-soft`. Put text on it with `-ink`: `bg-success-soft text-success-ink`. The plain fill color on a tint is below 4.5:1.
+- A filled shape under the pointer: `-hover`, for `primary`, `destructive`, `success`, `warning`, and `info`: `hover:bg-primary-hover`. It keeps the label at 4.5:1 or more. A white mix such as `color-mix(in oklch, var(--primary), white 10%)` drops white text below that.
 
 ```tsx
 // Do: a role for meaning, a candy hue for decoration

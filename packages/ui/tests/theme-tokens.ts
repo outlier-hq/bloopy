@@ -73,7 +73,10 @@ export const resolveTokens = (stylesheets: string[], mode: Mode) => {
         );
 
   return Object.fromEntries(
-    Object.entries(raw).map(([name, value]) => [name, resolve(value)])
+    Object.entries(raw).map(([name, value]) => [
+      name,
+      evaluateHover(resolve(value)),
+    ])
   );
 };
 
@@ -109,6 +112,54 @@ const luminance = (color: string) => {
   const [red, green, blue] = linearRgb(color);
 
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+};
+
+const oklchPattern = /oklch\((?<l>[\d.]+) (?<c>[\d.]+) (?<h>[\d.]+)\)/u;
+
+const oklchParts = (color: string) => {
+  const match = oklchPattern.exec(color);
+
+  if (match?.groups === undefined) {
+    throw new Error(`Not an opaque oklch() color: ${color}`);
+  }
+
+  return [
+    Number(match.groups.l),
+    Number(match.groups.c),
+    Number(match.groups.h),
+  ] as const;
+};
+
+/**
+ * A fill mixed `amount` (0 to 1) of the way toward black or white in oklch, as the `--*-hover`
+ * tokens in styles.css mix it. Black and white have no chroma and no hue, so the fill keeps its
+ * hue.
+ */
+export const mixFill = (
+  fill: string,
+  toward: "black" | "white",
+  amount: number
+) => {
+  const [lightness, chroma, hue] = oklchParts(fill);
+  const target = toward === "white" ? 1 : 0;
+
+  return `oklch(${lightness * (1 - amount) + target * amount} ${chroma * (1 - amount)} ${hue})`;
+};
+
+/* The hover tokens, after var() is replaced, so contrast() can measure them. */
+const hoverPattern =
+  /^color-mix\( ?in oklch, (?<fill>oklch\([^)]*\)), (?<toward>black|white) (?<amount>[\d.]+)% ?\)$/u;
+
+const evaluateHover = (value: string) => {
+  const groups = hoverPattern.exec(value)?.groups;
+
+  return groups === undefined
+    ? value
+    : mixFill(
+        groups.fill ?? "",
+        groups.toward === "white" ? "white" : "black",
+        Number(groups.amount) / 100
+      );
 };
 
 /** The WCAG 2 contrast ratio of two opaque `oklch()` colors. */
@@ -196,6 +247,12 @@ export const contrastPairs: Pair[] = [
     { min: 4.5, on: role, text: `${role}-foreground` },
     { min: 4.5, on: `${role}-soft`, text: `${role}-ink` },
   ]),
+  // A filled button under the pointer keeps its label readable.
+  ...["primary", "destructive", "success", "warning", "info"].map((role) => ({
+    min: 4.5,
+    on: `${role}-hover`,
+    text: `${role}-foreground`,
+  })),
   { min: 4.5, on: "accent", text: "accent-foreground" },
   { min: 4.5, on: "background", text: "primary-ink" },
   { min: 4.5, on: "card", text: "primary-ink" },
