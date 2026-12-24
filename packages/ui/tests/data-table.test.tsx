@@ -161,6 +161,7 @@ describe("data table", () => {
     expect(within(header).getByRole("button").dataset.sorted).toBe("desc");
 
     await userEvent.keyboard(" ");
+
     expect(header.getAttribute("aria-sort")).toBe("ascending");
   });
 

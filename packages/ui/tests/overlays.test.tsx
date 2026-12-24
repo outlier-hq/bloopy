@@ -55,6 +55,7 @@ describe("alert dialog", () => {
 
     expect(dialog.getAttribute("aria-describedby")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
+
     await waitFor(() => {
       expect(document.activeElement).toBe(
         screen.getByRole("button", { name: "Keep going" })
@@ -72,6 +73,7 @@ describe("alert dialog", () => {
     );
 
     expect(onQuit).toHaveBeenCalledOnce();
+
     await waitFor(() => {
       expect(screen.queryByRole("alertdialog")).toBeNull();
     });
@@ -147,6 +149,7 @@ describe("menu", () => {
       );
     });
     await userEvent.keyboard("{ArrowDown}");
+
     expect(document.activeElement).toBe(
       screen.getByRole("menuitem", { name: "Report a problem" })
     );
@@ -154,6 +157,7 @@ describe("menu", () => {
     await userEvent.keyboard("{ArrowUp}{Enter}");
 
     expect(onShare).toHaveBeenCalledOnce();
+
     await waitFor(() => {
       expect(menu.isConnected).toBeFalsy();
     });
@@ -180,6 +184,7 @@ describe("menu", () => {
     await userEvent.click(screen.getByRole("button", { name: "Share" }));
 
     expect(onShare).toHaveBeenCalledOnce();
+
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull();
     });

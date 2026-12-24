@@ -175,6 +175,7 @@ describe("context menu", () => {
     await userEvent.click(screen.getByRole("menuitem", { name: "Share" }));
 
     expect(onShare).toHaveBeenCalledOnce();
+
     await waitFor(() => {
       expect(menu.isConnected).toBeFalsy();
     });
@@ -449,6 +450,7 @@ describe("command palette", () => {
     await waitFor(() => {
       expect(document.activeElement).toBe(input);
     });
+
     expect(screen.getByRole("group", { name: "Lessons" })).toBeTruthy();
     expect(screen.getAllByRole("option")).toHaveLength(3);
 
@@ -459,6 +461,7 @@ describe("command palette", () => {
     await userEvent.keyboard("{Enter}");
 
     expect(onRun).toHaveBeenCalledWith("dark-mode");
+
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull();
     });
