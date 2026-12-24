@@ -1,6 +1,7 @@
 import axe from "axe-core";
 import type { ImpactValue, Result } from "axe-core";
 import { afterAll, describe, expect, it } from "vite-plus/test";
+import { server } from "vite-plus/test/browser";
 
 import { routes } from "../src/docs/nav.ts";
 import { openOverlay, overlays } from "./overlays.ts";
@@ -20,6 +21,8 @@ const failing = new Set<ImpactValue>(["serious", "critical"]);
 /** A rule to skip on one page, or on one demo while its overlay is open. */
 type Exception = ({ path: string } | { demo: string }) & {
   mode?: Mode;
+  /** Skip the rule only in this browser, such as `webkit`. */
+  browser?: string;
   rule: string;
   reason: string;
 };
@@ -37,7 +40,19 @@ const exceptions: Exception[] = [
   "combobox",
   "combobox-groups",
   "combobox-multiple",
-].map((demo) => ({ demo, reason: comboboxReason, rule: "aria-hidden-focus" }));
+].map((demo): Exception => ({
+  demo,
+  reason: comboboxReason,
+  rule: "aria-hidden-focus",
+}));
+
+exceptions.push({
+  browser: "webkit",
+  demo: "menubar",
+  reason:
+    "In WebKit, Base UI gives its focus guards role=button for VoiceOver, and an open menu puts them inside the menubar.",
+  rule: "aria-required-children",
+});
 
 /** The axe rule settings for a page, or for a demo with its overlay open: exceptions turned off. */
 const rulesFor = ({ path, mode }: Visit, demo?: string) =>
@@ -46,7 +61,8 @@ const rulesFor = ({ path, mode }: Visit, demo?: string) =>
       ("demo" in exception
         ? exception.demo === demo
         : exception.path === path && demo === undefined) &&
-      (exception.mode === undefined || exception.mode === mode)
+      (exception.mode === undefined || exception.mode === mode) &&
+      (exception.browser === undefined || exception.browser === server.browser)
         ? [[exception.rule, { enabled: false }]]
         : []
     )
@@ -66,7 +82,15 @@ const describeViolations = (violations: Result[]) =>
 
 /** Runs axe-core on the page as it is, and returns its serious and critical violations. */
 const checkPage = async (page: Visit, demo?: string) => {
-  const results = await axe.run(document, {
+  // Base UI's focus guards are hidden sentinels around a popup that keep focus inside it. In
+  // WebKit they get role="button" on purpose, so VoiceOver's cursor moves through them. They are
+  // not content, so leave them out.
+  const context = {
+    exclude: [["[data-base-ui-focus-guard]"]],
+    include: [["html"]],
+  };
+
+  const results = await axe.run(context, {
     resultTypes: ["violations"],
     rules: rulesFor(page, demo),
     runOnly: {

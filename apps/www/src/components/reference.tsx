@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 
 import type { KeyDoc, PartDoc } from "../docs/components.ts";
@@ -18,7 +19,9 @@ const Table = ({
   wide?: boolean;
   children: ReactNode;
 }) => (
-  <div className="border-border max-w-full overflow-x-auto rounded-xl border-2">
+  // ScrollArea makes the frame focusable when the table is wider, so a keyboard can scroll it.
+  // Chromium lets a keyboard focus any scroller, but Safari does not.
+  <ScrollArea className="border-border max-w-full rounded-xl border-2">
     <table
       className={cn(
         "w-full border-collapse text-start text-sm",
@@ -38,7 +41,7 @@ const Table = ({
         {children}
       </tbody>
     </table>
-  </div>
+  </ScrollArea>
 );
 
 /** One table per part, with the props that Bloopy adds and the ones people need most. */
