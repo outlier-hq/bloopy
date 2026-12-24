@@ -211,6 +211,7 @@ describe("date picker", () => {
     const popup = await screen.findByRole("dialog", { name: "Pick a date" });
 
     expect(screen.getByRole("grid", { name: "December 2026" })).toBeTruthy();
+
     await waitFor(() => {
       expect(document.activeElement).toBe(day(/December 9,/u));
     });
@@ -219,9 +220,11 @@ describe("date picker", () => {
 
     expect(onValueChange).toHaveBeenCalledWith(new Date(2026, 11, 10));
     expect(vibrate).toHaveBeenCalledWith(10);
+
     await waitFor(() => {
       expect(popup.isConnected).toBeFalsy();
     });
+
     expect(trigger.textContent).toContain("Dec 10, 2026");
   });
 
@@ -254,6 +257,7 @@ describe("date picker", () => {
     await expect(
       screen.findByRole("grid", { name: "February 2027" })
     ).resolves.toBeTruthy();
+
     await userEvent.click(day(/February 20,/u));
 
     await waitFor(() => {
@@ -275,6 +279,7 @@ describe("date picker", () => {
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull();
     });
+
     expect(
       screen.getByRole("button", { name: /Pick a date|Dec/u }).textContent
     ).toContain("24");
@@ -343,7 +348,9 @@ describe("date picker", () => {
     const trigger = screen.getByRole("button", { name: /Pick a date/u });
 
     expect(trigger.hasAttribute("disabled")).toBeTruthy();
+
     await userEvent.click(trigger);
+
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 });

@@ -139,6 +139,7 @@ describe("combobox", () => {
     );
 
     expect(screen.queryAllByRole("option")).toHaveLength(0);
+
     const status = await screen.findByRole("status");
 
     expect(status.textContent).toBe("No country matches that.");

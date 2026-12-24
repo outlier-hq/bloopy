@@ -110,6 +110,7 @@ describe.runIf(linux)("visual", () => {
       const frames = await visitDemos({ mode, path: `/docs/${slug}` });
 
       expect(frames.length).toBeGreaterThan(0);
+
       await matchScreenshots(frames, mode);
     });
   });
@@ -127,6 +128,7 @@ describe.runIf(linux)("visual", () => {
         });
 
         expect(frames.length).toBeGreaterThan(0);
+
         await matchScreenshots(frames, `${item}/${mode}`);
       });
     }
@@ -141,6 +143,7 @@ describe.runIf(linux)("visual", () => {
       });
 
       expect(frames.length).toBeGreaterThan(0);
+
       await matchScreenshots(frames, "rtl");
     });
   });

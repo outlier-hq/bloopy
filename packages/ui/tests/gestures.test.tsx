@@ -407,6 +407,7 @@ describe(PullToRefresh, () => {
     await waitFor(() => {
       expect(screen.getByText("Updated")).toBeTruthy();
     });
+
     expect(vibrate).toHaveBeenLastCalledWith(10);
   });
 
