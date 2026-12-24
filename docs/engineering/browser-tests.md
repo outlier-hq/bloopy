@@ -2,7 +2,7 @@
 title: Browser tests
 status: draft
 owner: Founder
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Browser tests
@@ -11,8 +11,8 @@ The tests in `packages/ui/tests` run in jsdom. jsdom has no layout and no colors
 
 | Test | File | What it checks | Where it runs |
 | --- | --- | --- | --- |
-| Accessibility | `apps/www/tests/a11y.test.tsx` | axe-core on every page of the site, in light and dark mode, and on a set of pages right to left. A serious or critical violation fails. | Any computer, and CI |
-| Visual regression | `apps/www/tests/visual.test.tsx` | A screenshot of each demo in light and dark mode, each theme preset on a few pages, and a few pages right to left. Any changed pixel fails. | Linux only: Docker or CI |
+| Accessibility | `apps/www/tests/a11y.test.tsx` | axe-core on every page of the site, in light and dark mode, and on a set of pages right to left. It also opens each overlay demo and runs axe-core with the overlay open. A serious or critical violation fails. | Any computer, and CI |
+| Visual regression | `apps/www/tests/visual.test.tsx` | A screenshot of each demo in light and dark mode, each theme preset on a few pages, a few pages right to left, and the popup of each open overlay in light, dark, and right to left. Any changed pixel fails. | Linux only: Docker or CI |
 
 `vp run ready` does not run the browser tests, so it works without a browser. CI runs them in the `Browser tests` job, next to `Ready`.
 
@@ -33,9 +33,15 @@ vp run test:a11y -t "/docs/button"   # one page
 
 A failure lists each violation: the axe rule, its impact, and the first elements that fail.
 
+### Open overlays
+
+A page renders dialogs, sheets, popovers, menus, selects, comboboxes, and the command palette closed. `apps/www/tests/overlays.ts` lists the demos that open one, and opens each: it clicks the demo's first popup trigger, or does what the list says, such as a right-click for a context menu. Then it moves the pointer away, so the checks see the colors at rest, and waits until the popup is still.
+
+When you add a demo that opens an overlay, add it to `overlayDemos`. Its new screenshots fail until you make them.
+
 ### When a rule fails
 
-Fix the component or the site. When the violation is a false positive, or the fix needs a design decision, add an entry to `exceptions` in `a11y.test.tsx` for that one page, with the reason. Do not turn a rule off for every page. List each new exception in the pull request.
+Fix the component or the site. When the violation is a false positive, or the fix needs a design decision, add an entry to `exceptions` in `a11y.test.tsx` for that one page, or for that one demo with its overlay open, with the reason. Do not turn a rule off for every page. List each new exception in the pull request.
 
 ## Run the visual tests
 
@@ -51,7 +57,7 @@ vp run test:visual --update           # write new reference screenshots
 
 The script `apps/www/tests/docker/run.sh` builds a small image from the Playwright image, mounts the repository, and keeps the container's `node_modules` in Docker volumes. It runs the image for x86-64, as CI does. On an Apple silicon Mac, Docker emulates it, so the first run takes a few minutes.
 
-The reference screenshots are in `apps/www/tests/__screenshots__/visual.test.tsx/`, in one folder per group: `light`, `dark`, `rtl`, and one folder for each preset, such as `theme-lagoon/dark`.
+The reference screenshots are in `apps/www/tests/__screenshots__/visual.test.tsx/`, in one folder per group: `light`, `dark`, `rtl`, one folder for each preset, such as `theme-lagoon/dark`, and `open/light`, `open/dark`, and `open/rtl` for the open overlays.
 
 ### When a screenshot changes
 
