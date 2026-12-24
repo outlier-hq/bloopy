@@ -27,9 +27,9 @@ catalog:
   clsx: ^2.1.1
   jsdom: ^31.0.1
   knip: ^6.53.0
-  oxfmt: ^0.82.0
-  oxlint: ^1.97.0
-  oxlint-tsgolint: ^7.0.2009
+  oxfmt: ^0.83.0
+  oxlint: ^1.98.0
+  oxlint-tsgolint: ^7.1.2000
   # Exact, because the browser tests run in the Playwright Docker image of this version.
   playwright: 1.65.2
   react: ^19.3.1
@@ -42,10 +42,10 @@ catalog:
   tailwind-merge: ^3.7.3
   tailwindcss: ^4.3.5
   typescript: ^7.0.2
-  ultracite: ^8.3.2
+  ultracite: ^8.4.0
   # Must match the vite-plus-core version that vite-plus pins (Dependabot leaves it alone).
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
-  vite-plus: 1.9.0
+  vite-plus: 1.11.1
 
 overrides:
   vite@*: "catalog:"
