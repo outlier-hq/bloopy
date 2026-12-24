@@ -16,6 +16,9 @@ updates:
     ignore:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # jsdom 31.3.0 breaks Vitest 5.1.2. See the note on jsdom in pnpm-workspace.yaml.
+      - dependency-name: "jsdom"
+        versions: [">=31.3.0"]
     commit-message:
       prefix: "chore"
       include: scope

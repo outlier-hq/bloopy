@@ -222,8 +222,10 @@ describe("coach marks", () => {
     const step = await startTour();
 
     expect(step.textContent).toContain("Keep it alive every day.");
+    // The open tour hides the page from screen readers with aria-hidden, which also empties
+    // the button's accessible name, so find it by its text.
     expect(scrolled).toHaveBeenCalledWith(
-      screen.getByRole("button", { hidden: true, name: "Streak" })
+      screen.getByText("Streak").closest("button")
     );
     expect(
       screen
