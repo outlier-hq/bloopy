@@ -1,0 +1,54 @@
+name: Proposal
+description: Propose a new component, a change to a component, or another improvement.
+labels:
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the idea. Please search the [open issues](https://github.com/outlier-hq/bloopy/issues) first, and read the [contributing guide](https://github.com/outlier-hq/bloopy/blob/main/CONTRIBUTING.md).
+
+        Bloopy is still settling its style, so we may decline large changes. Open this proposal before you write code for a new component or a design change.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of proposal
+      options:
+        - A new component
+        - A change to a component
+        - Documentation
+        - A translation
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What do you want to build, and what stops you today?
+      placeholder: My quiz app needs a timer that counts down each question, and no component does that.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should Bloopy add or change? For a component, describe its parts, its props, and how it behaves on touch, mouse, and keyboard.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other ways to solve the problem that you thought about, and what you do today.
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples
+      description: Links, screenshots, or sketches of similar UI. Do not paste art or code that you do not have the rights to share.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I want to open a pull request for this proposal.

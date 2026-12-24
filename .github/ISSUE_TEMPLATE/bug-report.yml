@@ -1,0 +1,66 @@
+name: Bug report
+description: A Bloopy component does not work as it should.
+labels:
+  - bug
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Please search the [open issues](https://github.com/outlier-hq/bloopy/issues) first, so we do not get the same report twice.
+
+        Do not report a security problem here. Issues are public. Follow the [security policy](https://github.com/outlier-hq/bloopy/blob/main/SECURITY.md) instead.
+  - type: input
+    id: version
+    attributes:
+      label: Bloopy version
+      description: The `@bloopy/ui` version from the [releases page](https://github.com/outlier-hq/bloopy/releases). If you copied the code from the registry with shadcn, write "copied from the registry" and the date you copied it.
+      placeholder: '0.14.0, or "copied from the registry on 2026-12-20"'
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: The component or components that have the bug, for example `Sheet` or `XpBar`.
+      placeholder: Sheet
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      description: The browser and its version, the operating system, and the device. Add the input you used, such as touch, mouse, keyboard, or a screen reader.
+      placeholder: Safari 19 on iOS 26, iPhone 16, touch
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The steps that make the bug happen. A link to a small example, such as a StackBlitz or a repository, helps a lot.
+      placeholder: |
+        1. Open a `Sheet` with snap points.
+        2. Drag it to the top snap point.
+        3. Rotate the phone.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead. Add screenshots, a recording, or console errors if you have them.
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: More information
+      description: Anything else that helps, such as the theme preset, the locale, or right-to-left layout.
