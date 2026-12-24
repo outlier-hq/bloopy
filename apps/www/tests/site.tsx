@@ -109,7 +109,7 @@ const nextFrames = async () => {
 };
 
 /** Waits for the transitions and animations that end, such as a dialog opening. */
-const settle = async () => {
+export const settle = async () => {
   const finite = document
     .getAnimations()
     .filter(
