@@ -2,7 +2,7 @@
 title: Releases and deploys
 status: draft
 owner: Founder
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 # Releases and deploys
@@ -27,6 +27,16 @@ A release does not control the deploy. The registry always serves the code on `m
 5. Merge it by hand. The release workflow then tags the version (for example `@bloopy/ui@0.1.0`) and creates a GitHub Release.
 
 The `www` app is not versioned. Changesets ignores it.
+
+## Pick the bump
+
+Before 1.0, a minor release may break things. [ADR-0019](decision-records/0019-version-and-keep-the-api-stable-after-1-0.md) sets the rules from 1.0.0 on. It is `proposed` until the founder approves it. Under it, Bloopy follows Semantic Versioning, and one version covers the npm package and the registry. The ADR says:
+
+- What the public API is: exports, props, parts, tokens and CSS variables, utilities, `data-*` attributes, `Messages` keys, registry items, and lint rules.
+- Which changes need a major, minor, or patch release.
+- How long a deprecated name stays: at least six months, and until the next major release.
+- What a breaking change means for people who copy the source, and how they update a component they changed.
+- How a changeset marks a change: start it with `**Breaking:**` or `**Deprecated:**`.
 
 ## Deploy
 
