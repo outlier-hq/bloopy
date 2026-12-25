@@ -127,6 +127,23 @@ describe("file upload", () => {
     ]);
   });
 
+  it("adds a file once when one pick holds it twice, and keeps files that only share a name", async () => {
+    render(<Upload multiple />);
+
+    await user().upload(fileInput(), [
+      file("one.png", 10, "image/png"),
+      file("one.png", 10, "image/png"),
+      file("one.png", 20, "image/png"),
+    ]);
+
+    expect(
+      screen.getAllByRole("listitem").map((item) => item.textContent)
+    ).toStrictEqual([
+      expect.stringContaining(formatFileSize(10)),
+      expect.stringContaining(formatFileSize(20)),
+    ]);
+  });
+
   it("rejects a file of the wrong type and says why through the field", async () => {
     const onFileReject = vi.fn<(rejections: FileUploadRejection[]) => void>();
 
