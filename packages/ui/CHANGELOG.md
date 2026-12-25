@@ -1,5 +1,31 @@
 # @bloopy/ui
 
+## 0.15.0
+
+### Minor Changes
+
+- [#119](https://github.com/outlier-hq/bloopy/pull/119) [`ec8b3b3`](https://github.com/outlier-hq/bloopy/commit/ec8b3b3741dafccf4a78bf72ee91a018ba24df00) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Add three free blocks, one from each paid pack: `welcome` (Onboarding), `purchase-success` (Paywall and shop), and `streak-milestone` (Streaks and progress). `StreakWeek` no longer warns about duplicate keys when two days share a label, such as the two "T"s of a week.
+
+### Patch Changes
+
+- [#127](https://github.com/outlier-hq/bloopy/pull/127) [`e7b479a`](https://github.com/outlier-hq/bloopy/commit/e7b479aff2947a219079fd499ad01545a7b00a59) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `@base-ui/react` to 1.10, `react-day-picker` to 10.0.3, `react-resizable-panels` to 4.27.6, `@tanstack/react-table` to 9.3.3, and `shiki` to 4.7. While coach marks are open, Base UI now hides the rest of the page from screen readers with `aria-hidden`.
+
+- [#133](https://github.com/outlier-hq/bloopy/pull/133) [`7b45a63`](https://github.com/outlier-hq/bloopy/commit/7b45a63e59a6436ab990febbd17229ec69f9160c) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Keep button labels readable on hover. Filled `Button` and pressed `ToggleButton` variants now use new `--primary-hover`, `--destructive-hover`, `--success-hover`, `--warning-hover`, and `--info-hover` tokens. Each moves the fill away from its label color, so the label keeps 4.5:1 contrast or more in every theme. Primary and destructive now darken on hover instead of lightening. A custom theme that gives a fill dark text should set that role's hover token to mix toward white, as the Licorice preset does in dark mode.
+
+- [#143](https://github.com/outlier-hq/bloopy/pull/143) [`25c7fb7`](https://github.com/outlier-hq/bloopy/commit/25c7fb727e4954b2df7150afdbb25a46769485ff) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Play a cue once when a setting of `FeedbackProvider` changes. An open toast or `Celebration`, and the purchase and streak screens, used to play their cue again. `play` from `useFeedback` now stays the same function.
+
+- [#142](https://github.com/outlier-hq/bloopy/pull/142) [`1dd5408`](https://github.com/outlier-hq/bloopy/commit/1dd5408ce25d998c6072c352caece42537fb86c1) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Select a row in a long `DataTable` with about half the work. A change to one row no longer renders the `DataTableSelectRow` checkbox of every other row on the page again.
+
+- [#139](https://github.com/outlier-hq/bloopy/pull/139) [`8629cb2`](https://github.com/outlier-hq/bloopy/commit/8629cb255bb3eb8f26ebff2784ec1aad1649204b) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - End the hold when an app sets `disabled` on a `HoldButton` that someone is holding. It used to keep running and call `onConfirm`.
+
+- [#141](https://github.com/outlier-hq/bloopy/pull/141) [`d26d2e2`](https://github.com/outlier-hq/bloopy/commit/d26d2e2ba5e8031f597038cd6ca61a7f0a08581c) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Make `FileUpload` fast for hundreds of files. Adding files no longer compares each new file with every other file, and the list makes one size formatter for each unit instead of one for each row on every render.
+
+- [#143](https://github.com/outlier-hq/bloopy/pull/143) [`25c7fb7`](https://github.com/outlier-hq/bloopy/commit/25c7fb727e4954b2df7150afdbb25a46769485ff) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Read the time in the lesson complete screen as "1 minute 1 second" to screen readers, not "1 minutes 1 seconds".
+
+- [#143](https://github.com/outlier-hq/bloopy/pull/143) [`25c7fb7`](https://github.com/outlier-hq/bloopy/commit/25c7fb727e4954b2df7150afdbb25a46769485ff) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Make `render` work on `TabBarItem` and `CarouselPrevious`. They ignored it, so `render={<a href="/learn" />}` gave a button instead of a link.
+
+- [#140](https://github.com/outlier-hq/bloopy/pull/140) [`fa37682`](https://github.com/outlier-hq/bloopy/commit/fa37682fdaa8b2bfc2a89bcbbc672f8efcf87387) Thanks [@ahargunyllib](https://github.com/ahargunyllib)! - Make `CodeBlock` fast for code that grows, such as an answer that streams in. It now highlights only the new text and renders only the lines that changed. Before, each new piece highlighted and rendered the whole block again.
+
 ## 0.14.0
 
 ### Minor Changes
