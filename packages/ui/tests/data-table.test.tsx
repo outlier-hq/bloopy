@@ -1,5 +1,6 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import type { ComponentProps } from "react";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {
@@ -102,6 +103,43 @@ const NameSearch = () => {
   return (
     <DataTable table={table}>
       <DataTableSearch column="name" aria-label="Search names" />
+      <DataTableContent aria-label="Learners" />
+    </DataTable>
+  );
+};
+
+/* Counts how often each row's checkbox renders, by its name. */
+const checkboxRenders = new Map<string, number>();
+
+const renderCounted = (props: ComponentProps<"span">) => {
+  const name = props["aria-label"] ?? "";
+  checkboxRenders.set(name, (checkboxRenders.get(name) ?? 0) + 1);
+
+  return <span {...props} />;
+};
+
+const countingColumns: DataTableColumnDef<Learner>[] = [
+  {
+    cell: ({ row }) => (
+      <DataTableSelectRow
+        row={row}
+        aria-label={`Select ${row.original.name}`}
+        render={renderCounted}
+      />
+    ),
+    id: "select",
+  },
+];
+
+const CountedLearners = () => {
+  const table = useDataTable({
+    columns: countingColumns,
+    data: learners,
+    getRowId,
+  });
+
+  return (
+    <DataTable table={table}>
       <DataTableContent aria-label="Learners" />
     </DataTable>
   );
@@ -225,6 +263,19 @@ describe("data table", () => {
         .getByRole("checkbox", { name: "Select all rows on this page" })
         .getAttribute("aria-checked")
     ).toBe("mixed");
+  });
+
+  it("renders only the checkbox of the row that changes", async () => {
+    const user = userEvent.setup();
+    render(<CountedLearners />);
+    checkboxRenders.clear();
+
+    await user.click(screen.getByRole("checkbox", { name: "Select Bea" }));
+
+    expect(
+      screen.getByRole("checkbox", { name: "Select Bea" }).ariaChecked
+    ).toBe("true");
+    expect([...checkboxRenders.keys()]).toStrictEqual(["Select Bea"]);
   });
 
   it("selects every row on the page from the header", async () => {

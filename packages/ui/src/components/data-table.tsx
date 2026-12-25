@@ -38,7 +38,7 @@ import type {
   RowData,
   TableOptions,
 } from "@tanstack/react-table";
-import { createContext, use, useId } from "react";
+import { createContext, memo, use, useId } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 
 import { cn } from "../lib/cn.ts";
@@ -677,6 +677,29 @@ export type DataTableSelectRowProps<TData extends RowData = RowData> = Omit<
   row: Row<DataTableFeatures, TData>;
 };
 
+interface RowCheckboxProps extends CheckboxProps {
+  row: Pick<Row<DataTableFeatures, RowData>, "getToggleSelectedHandler">;
+}
+
+/*
+ * A change to one row renders every row on the page again, and the checkbox is the slowest part of
+ * a row. It renders only when its own row or props change.
+ */
+const RowCheckbox = memo(({ row, ...props }: RowCheckboxProps) => (
+  <Checkbox
+    onCheckedChange={(checked, details) => {
+      // TanStack's handler reads the checked value and the Shift key from the event.
+      row.getToggleSelectedHandler()({
+        shiftKey: details.event instanceof MouseEvent && details.event.shiftKey,
+        target: { checked },
+      });
+    }}
+    {...props}
+  />
+));
+
+RowCheckbox.displayName = "RowCheckbox";
+
 /**
  * The checkbox in a row of a selection column. Shift and a click select every row between this one
  * and the one before. Give it an `aria-label` that names the row, such as "Select Ada".
@@ -689,18 +712,11 @@ export const DataTableSelectRow = <TData extends RowData>({
   const { messages } = useLocale();
 
   return (
-    <Checkbox
+    <RowCheckbox
+      row={row}
       aria-label={ariaLabel ?? messages.dataTable.selectRow}
       checked={row.getIsSelected()}
       disabled={!row.getCanSelect()}
-      onCheckedChange={(checked, details) => {
-        // TanStack's handler reads the checked value and the Shift key from the event.
-        row.getToggleSelectedHandler()({
-          shiftKey:
-            details.event instanceof MouseEvent && details.event.shiftKey,
-          target: { checked },
-        });
-      }}
       {...props}
     />
   );
