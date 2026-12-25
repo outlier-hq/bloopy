@@ -1,3 +1,6 @@
+import { Suspense, memo, use, useDeferredValue } from "react";
+import { componentPages } from "virtual:component-docs";
+
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonStyles } from "@/components/ui/button";
 import {
@@ -7,18 +10,17 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 
-import design from "../../../../DESIGN.md?raw";
 import { CodeBlock, installCommand } from "../components/code-block.tsx";
 import { DemoFrame } from "../components/demo-frame.tsx";
 import { BookIcon } from "../components/icons.tsx";
 import { Code, H1, H2, Inline, Lede, List, P } from "../components/prose.tsx";
 import { ApiReference, KeyboardTable } from "../components/reference.tsx";
 import { blockDocs } from "../docs/blocks.ts";
-import { componentDocs } from "../docs/components.ts";
 import { docGroups, docLinks } from "../docs/nav.ts";
-import { notForBySlug, parsePicks, pickSentence } from "../docs/pickers.ts";
+import { pickSentence } from "../docs/pickers.ts";
 import { Link } from "../lib/router.tsx";
 import { guides } from "./guides.tsx";
 
@@ -121,17 +123,31 @@ const Pager = ({ slug }: { slug: string }) => {
   );
 };
 
-/** What each component is not for, from the "Pick the right component" table in DESIGN.md. */
-const notFor = notForBySlug(parsePicks(design), componentDocs);
+type LoadPage = NonNullable<ReturnType<typeof componentPages.get>>;
 
-const ComponentPage = ({ slug }: { slug: string }) => {
-  const doc = componentDocs.get(slug);
-  const picks = notFor.get(slug) ?? [];
+interface LoadedPage {
+  text: ReturnType<LoadPage>;
+}
+
+const loadedPages = new Map<string, LoadedPage>();
+
+/** Loads the text of a component page once. `use` needs the same promise on each render. */
+const loadPage = (slug: string, load: LoadPage): LoadedPage => {
+  const page = loadedPages.get(slug) ?? { text: load() };
+  loadedPages.set(slug, page);
+
+  return page;
+};
+
+const ComponentPage = ({
+  slug,
+  text,
+}: {
+  slug: string;
+  text: LoadedPage["text"];
+}) => {
+  const { doc, picks } = use(text).default;
   const title = docLinks.find((link) => link.slug === slug)?.title ?? slug;
-
-  if (doc === undefined) {
-    return null;
-  }
 
   return (
     <>
@@ -215,13 +231,13 @@ const BlockPage = ({ slug }: { slug: string }) => {
       <CodeBlock language="shell" code={installCommand(doc.item)} />
       <H2>Built from</H2>
       <ul className="flex flex-wrap gap-2">
-        {doc.uses.map((use) => (
-          <li key={use}>
+        {doc.uses.map((part) => (
+          <li key={part}>
             <Link
-              to={`/docs/${use}`}
+              to={`/docs/${part}`}
               className={buttonStyles({ size: "sm", variant: "secondary" })}
             >
-              {docLinks.find((link) => link.slug === use)?.title ?? use}
+              {docLinks.find((link) => link.slug === part)?.title ?? part}
             </Link>
           </li>
         ))}
@@ -241,15 +257,13 @@ const NotFound = () => (
   </header>
 );
 
-/** The docs: a sidebar and one page per guide or component. */
-export const DocsPage = ({ slug }: { slug: string }) => {
+const DocsContent = memo(({ slug }: { slug: string }) => {
   const guide = guides.get(slug);
-
-  let content = <NotFound />;
 
   if (guide !== undefined) {
     const Body = guide.body;
-    content = (
+
+    return (
       <>
         <header className="flex flex-col gap-3">
           <H1>{guide.title}</H1>
@@ -258,11 +272,23 @@ export const DocsPage = ({ slug }: { slug: string }) => {
         <Body />
       </>
     );
-  } else if (componentDocs.has(slug)) {
-    content = <ComponentPage slug={slug} />;
-  } else if (blockDocs.has(slug)) {
-    content = <BlockPage slug={slug} />;
   }
+
+  const load = componentPages.get(slug);
+
+  if (load !== undefined) {
+    return <ComponentPage slug={slug} text={loadPage(slug, load).text} />;
+  }
+
+  return blockDocs.has(slug) ? <BlockPage slug={slug} /> : <NotFound />;
+});
+
+DocsContent.displayName = "DocsContent";
+
+/** The docs: a sidebar and one page per guide or component. */
+export const DocsPage = ({ slug }: { slug: string }) => {
+  // The text of a component page loads on its own. Until it is here, the page before it stays.
+  const shownSlug = useDeferredValue(slug);
 
   return (
     <div className="mx-auto flex max-w-6xl gap-10 px-4 pt-6 pb-24 lg:pt-10">
@@ -272,13 +298,22 @@ export const DocsPage = ({ slug }: { slug: string }) => {
       <main id="main" className="flex min-w-0 flex-1 flex-col gap-5">
         <div className="flex items-center justify-between gap-3 lg:hidden">
           <MobileNav slug={slug} />
-          {componentDocs.has(slug) ? (
+          {componentPages.has(shownSlug) ? (
             <Badge tone="neutral">Component</Badge>
           ) : null}
-          {blockDocs.has(slug) ? <Badge tone="neutral">Block</Badge> : null}
+          {blockDocs.has(shownSlug) ? (
+            <Badge tone="neutral">Block</Badge>
+          ) : null}
         </div>
-        {content}
-        <Pager slug={slug} />
+        <Suspense
+          // The browser tests wait until nothing shows `data-demo-loading`.
+          fallback={
+            <Spinner data-demo-loading="" className="text-muted-foreground" />
+          }
+        >
+          <DocsContent slug={shownSlug} />
+        </Suspense>
+        <Pager slug={shownSlug} />
       </main>
     </div>
   );

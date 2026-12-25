@@ -2,9 +2,9 @@
  * Client-side search over the docs. The index is built from the same data as the docs pages,
  * so a new component or guide is searchable as soon as it is in `nav.ts`.
  */
-import { guides } from "../pages/guides.tsx";
 import { componentDocs } from "./components.ts";
 import { docGroups } from "./nav.ts";
+import { pageMeta } from "./pages.ts";
 
 export interface SearchEntry {
   /** The site path, for example `/docs/button`. */
@@ -39,7 +39,7 @@ const pageEntries = docGroups.flatMap((group) =>
         body: [],
         group: group.title,
         keywords: [],
-        summary: plain(guides.get(link.slug)?.lede ?? ""),
+        summary: plain(pageMeta(to).description),
         title: link.title,
         to,
       };
