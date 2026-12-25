@@ -303,7 +303,6 @@ export const CarouselPrevious = ({
   disabled,
   onClick,
   "aria-label": ariaLabel,
-  render,
   ...props
 }: CarouselButtonProps) => {
   const context = use(CarouselContext);

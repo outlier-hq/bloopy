@@ -74,6 +74,18 @@ describe("carousel", () => {
 
   afterEach(cleanup);
 
+  it("renders the previous and next buttons as other elements", () => {
+    render(
+      <Carousel aria-label="Tour">
+        <CarouselPrevious nativeButton={false} render={<div id="back" />} />
+        <CarouselNext nativeButton={false} render={<div id="on" />} />
+      </Carousel>
+    );
+
+    expect(document.querySelector("div#back")).toBeTruthy();
+    expect(document.querySelector("div#on")).toBeTruthy();
+  });
+
   it("names the carousel and each slide", async () => {
     await renderWelcome();
 

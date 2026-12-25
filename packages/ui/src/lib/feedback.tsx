@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, use, useMemo } from "react";
+import {
+  createContext,
+  use,
+  useCallback,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+} from "react";
 import type { ReactNode } from "react";
 
 /** The sounds and vibrations that Bloopy components can play. */
@@ -177,21 +184,30 @@ export const FeedbackProvider = ({
   volume = 0.6,
   children,
 }: FeedbackProviderProps) => {
-  const value = useMemo<Feedback>(
-    () => ({
-      haptics,
-      play: (cue) => {
-        if (sound) {
-          playTones(cue, Math.min(1, Math.max(0, volume)));
-        }
+  const settings = useRef({ haptics, sound, volume });
 
-        if (haptics) {
-          vibrate(cue);
-        }
-      },
-      sound,
-    }),
-    [sound, haptics, volume]
+  // A layout effect runs before the effects that play a cue, so they hear the new settings.
+  useLayoutEffect(() => {
+    settings.current = { haptics, sound, volume };
+  }, [haptics, sound, volume]);
+
+  // `play` stays the same function when a setting changes. An effect that plays a cue depends on
+  // it, and would play the cue again.
+  const play = useCallback((cue: FeedbackCue) => {
+    const { current } = settings;
+
+    if (current.sound) {
+      playTones(cue, Math.min(1, Math.max(0, current.volume)));
+    }
+
+    if (current.haptics) {
+      vibrate(cue);
+    }
+  }, []);
+
+  const value = useMemo<Feedback>(
+    () => ({ haptics, play, sound }),
+    [haptics, play, sound]
   );
 
   return <FeedbackContext value={value}>{children}</FeedbackContext>;

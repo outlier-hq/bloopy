@@ -186,4 +186,17 @@ describe("surfaces and overlays", () => {
         .getAttribute("aria-current")
     ).toBe("page");
   });
+
+  it("renders a tab bar item as a link", () => {
+    render(
+      <TabBarItem
+        icon="🏠"
+        label="Learn"
+        nativeButton={false}
+        render={<a href="/learn">Learn</a>}
+      />
+    );
+
+    expect(document.querySelector("a")?.getAttribute("href")).toBe("/learn");
+  });
 });
