@@ -1,7 +1,7 @@
 "use client";
 
 import { Button as BaseButton } from "@base-ui/react/button";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ComponentProps } from "react";
 
 import { cn } from "../lib/cn.ts";
@@ -114,22 +114,28 @@ export const HoldButton = ({
     onConfirmRef.current = onConfirm;
   }, [onConfirm]);
 
-  const clearTimers = () => {
+  const clearTimers = useCallback(() => {
     for (const timer of timers.current) {
       clearTimeout(timer);
     }
 
     timers.current = [];
-  };
+  }, []);
 
-  useEffect(
-    () => () => {
-      for (const timer of timers.current) {
-        clearTimeout(timer);
-      }
-    },
-    []
-  );
+  useEffect(() => clearTimers, [clearTimers]);
+
+  // An app can turn the button off during a hold. A disabled button gets no pointer or key
+  // events, so nothing else ends the hold, and it would still confirm.
+  if (disabled === true && holding) {
+    setHolding(false);
+  }
+
+  useEffect(() => {
+    if (disabled === true) {
+      clearTimers();
+      heldKey.current = null;
+    }
+  }, [clearTimers, disabled]);
 
   const start = () => {
     if (disabled === true || done || holding) {

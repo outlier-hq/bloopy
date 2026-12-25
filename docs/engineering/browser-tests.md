@@ -2,7 +2,7 @@
 title: Browser tests
 status: draft
 owner: Founder
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Browser tests
@@ -17,7 +17,7 @@ The tests in `packages/ui/tests` run in jsdom. jsdom has no layout and no colors
 
 The accessibility tests also run in WebKit, the engine of Safari, because most phone users of a touch-first library are on iOS. A screenshot from WebKit would differ from Chromium's, so the visual tests run only in Chromium.
 
-`vp run ready` does not run the browser tests, so it works without a browser. CI runs them in the `Browser tests` job, next to `Ready`.
+`vp run ready` does not run the browser tests, so it works without a browser. CI runs them next to `Ready`, in three `Browser tests` jobs at the same time: axe in Chromium, axe in WebKit, and the screenshots.
 
 ## Run the accessibility tests
 
@@ -64,7 +64,7 @@ The reference screenshots are in `apps/www/tests/__screenshots__/visual.test.tsx
 
 ### When a screenshot changes
 
-When a test fails, Vitest saves the new screenshot and a diff in `apps/www/.vitest/`. In CI, download the `browser-test-failures` artifact from the run.
+When a test fails, Vitest saves the new screenshot and a diff in `apps/www/.vitest/`. In CI, download the `browser-test-failures-visual` artifact from the run.
 
 - If the change is a bug, fix it.
 - If the change is on purpose, update the reference screenshots with `vp run test:visual --update`, and look at each changed image before you commit it.

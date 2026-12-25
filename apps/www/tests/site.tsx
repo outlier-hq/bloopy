@@ -57,6 +57,11 @@ export const leave = () => {
   goTo(startUrl);
 };
 
+/*
+ * How to wait for the page. The default checks every 50 ms, which adds up over hundreds of visits.
+ */
+const waiting = { interval: 5, timeout: 15_000 };
+
 /** Renders the site at a path and waits until its demos, fonts, and animations are ready. */
 export const visit = async ({ path, mode, direction, preset }: Visit) => {
   clear();
@@ -98,12 +103,13 @@ export const visit = async ({ path, mode, direction, preset }: Visit) => {
   root.render(<App />);
 
   await expect
-    .poll(() => document.querySelector("main") !== null, { timeout: 15_000 })
+    .poll(() => document.querySelector("main") !== null, waiting)
     .toBeTruthy();
   await expect
-    .poll(() => document.querySelectorAll("[data-demo-loading]").length, {
-      timeout: 15_000,
-    })
+    .poll(
+      () => document.querySelectorAll("[data-demo-loading]").length,
+      waiting
+    )
     .toBe(0);
   await document.fonts.ready;
   await settle();

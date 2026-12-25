@@ -70,15 +70,20 @@ describe(BloopyProvider, () => {
   });
 
   it("puts the nonce on the inline styles of Base UI parts", () => {
+    // React keeps one copy of these styles for each document, so use a new one. Another test may
+    // have put a copy without the nonce in the shared document.
+    const page = document.implementation.createHTMLDocument();
+
     render(
       <BloopyProvider nonce="n0nce">
         <ScrollArea className="h-40">
           <p>Unit 1</p>
         </ScrollArea>
-      </BloopyProvider>
+      </BloopyProvider>,
+      { container: page.body }
     );
 
-    const styles = [...document.querySelectorAll("style")];
+    const styles = [...page.querySelectorAll("style")];
 
     expect(styles.length).toBeGreaterThan(0);
     expect(styles.every((style) => style.nonce === "n0nce")).toBeTruthy();

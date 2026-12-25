@@ -48,6 +48,30 @@ export type FileUploadChange =
 
 const sizeUnits = ["byte", "kilobyte", "megabyte", "gigabyte"] as const;
 
+/* A formatter is slow to make, and a long list needs the same few, so each one is made once. */
+const sizeFormats = new Map<string, Intl.NumberFormat>();
+
+const sizeFormatOf = (
+  unit: number,
+  locale: Intl.LocalesArgument | undefined
+) => {
+  const key = `${unit} ${String(locale)}`;
+  let format = sizeFormats.get(key);
+
+  if (format === undefined) {
+    format = new Intl.NumberFormat(locale, {
+      maximumFractionDigits: unit > 1 ? 1 : 0,
+      style: "unit",
+      unit: sizeUnits[unit],
+      unitDisplay: unit === 0 ? "long" : "short",
+    });
+
+    sizeFormats.set(key, format);
+  }
+
+  return format;
+};
+
 /**
  * A file size in the units people know, such as "2.4 MB". It counts in thousands, as phones and
  * Finder do.
@@ -64,12 +88,7 @@ export const formatFileSize = (
     unit += 1;
   }
 
-  return new Intl.NumberFormat(locale, {
-    maximumFractionDigits: unit > 1 ? 1 : 0,
-    style: "unit",
-    unit: sizeUnits[unit],
-    unitDisplay: unit === 0 ? "long" : "short",
-  }).format(size);
+  return sizeFormatOf(unit, locale).format(size);
 };
 
 /* Whether a file matches `accept`, as the browser's file dialog does: `.png`, `image/png`, or `image/*`. */
@@ -97,8 +116,9 @@ const matchesAccept = (file: File, accept: string | undefined) => {
     });
 };
 
-const sameFile = (a: File, b: File) =>
-  a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
+/* Two files with the same identity are the same file, picked twice. */
+const identityOf = (file: File) =>
+  `${file.size} ${file.lastModified} ${file.name}`;
 
 const defaultErrorMessage = (
   rejections: FileUploadRejection[],
@@ -154,20 +174,20 @@ const sortPick = (
   const kept = multiple ? files : [];
   const added: File[] = [];
   const rejected: FileUploadRejection[] = [];
+  const identities = new Set(kept.map(identityOf));
 
   for (const file of picked) {
     if (!matchesAccept(file, accept)) {
       rejected.push({ file, reason: "type" });
     } else if (maxSize !== undefined && file.size > maxSize) {
       rejected.push({ file, reason: "size" });
-    } else if (
-      [...kept, ...added].some((existing) => sameFile(existing, file))
-    ) {
+    } else if (identities.has(identityOf(file))) {
       // The same file again adds nothing, and is not an error.
     } else if (kept.length + added.length >= maxFiles) {
       rejected.push({ file, reason: "count" });
     } else {
       added.push(file);
+      identities.add(identityOf(file));
     }
   }
 

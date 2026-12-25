@@ -111,6 +111,47 @@ describe("code block", () => {
     expect(codeElement().textContent).toBe(python.trimEnd());
   });
 
+  it("colors code that grows piece by piece as it colors whole code", async () => {
+    const whole = `def greet():
+    """Say hi.
+
+    def is only a word here.
+    """
+    return "Hi"`;
+
+    const { rerender } = render(<Example code="def" />);
+    await screen.findByText("def", { selector: ".text-bubblegum-ink" });
+
+    for (let end = 4; end <= whole.length; end += 3) {
+      rerender(<Example code={whole.slice(0, end)} />);
+
+      expect(codeElement().textContent).toBe(
+        whole.slice(0, end).replace(/\n+$/u, "")
+      );
+    }
+
+    rerender(<Example code={whole} />);
+
+    // The text between the quotes stays a comment, though it started many pieces ago.
+    expect(screen.getByText("def is only a word here.").className).toContain(
+      "italic"
+    );
+    expect(screen.getByText("return").className).toContain(
+      "text-bubblegum-ink"
+    );
+    expect(codeElement().textContent).toBe(whole);
+  });
+
+  it("colors code again when a line in the middle changes", async () => {
+    const { rerender } = render(<Example code={"a = 1\nb = 2\nc = 3"} />);
+    await screen.findAllByText("=", { selector: ".text-bubblegum-ink" });
+
+    rerender(<Example code={'a = 1\nb = """\nc = 3'} />);
+
+    expect(codeElement().textContent).toBe('a = 1\nb = """\nc = 3');
+    expect(screen.getByText("c = 3").className).toContain("text-mint-ink");
+  });
+
   it("keeps text and unknown languages plain", () => {
     // SAFETY: apps without TypeScript can pass any name, and this checks what they get.
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
