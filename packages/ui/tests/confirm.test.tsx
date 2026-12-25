@@ -119,6 +119,35 @@ describe(HoldButton, () => {
     expect(vibrate).toHaveBeenLastCalledWith(success);
   });
 
+  it("ends the hold when the app disables it", () => {
+    const onConfirm = vi.fn<() => void>();
+
+    const { rerender } = render(
+      <HoldButton onConfirm={onConfirm}>Hold to delete</HoldButton>
+    );
+
+    const button = screen.getByRole("button");
+
+    fireEvent.pointerDown(button, { button: 0 });
+    advance(500);
+    rerender(
+      <HoldButton disabled onConfirm={onConfirm}>
+        Hold to delete
+      </HoldButton>
+    );
+
+    expect(Object.hasOwn(button.dataset, "holding")).toBeFalsy();
+
+    advance(1500);
+
+    expect(onConfirm).not.toHaveBeenCalled();
+
+    rerender(<HoldButton onConfirm={onConfirm}>Hold to delete</HoldButton>);
+    hold(button);
+
+    expect(onConfirm).toHaveBeenCalledOnce();
+  });
+
   it("stays done, without the hold description", () => {
     const onConfirm = vi.fn<() => void>();
     render(<HoldButton onConfirm={onConfirm}>Hold to delete</HoldButton>);
