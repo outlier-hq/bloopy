@@ -2,9 +2,17 @@
 
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { createContext, use, useEffect, useMemo, useReducer } from "react";
+import {
+  createContext,
+  memo,
+  use,
+  useEffect,
+  useMemo,
+  useReducer,
+} from "react";
 import type { ReactNode } from "react";
 import type {
+  GrammarState,
   HighlighterCore,
   LanguageRegistration,
   ThemedToken,
@@ -173,31 +181,120 @@ const loadGrammar = async (grammar: Grammar) => {
   }
 };
 
+type Token = Pick<ThemedToken, "content" | "color">;
+
+/* Highlighted code, and the place in it where code that grows can go on. */
+interface Highlighted {
+  grammar: Grammar;
+  tokens: Token[][];
+  /** The start of the code, up to the end of a line, whose tokens do not change when it grows. */
+  settled: string;
+  /** How many lines `settled` has. */
+  settledLines: number;
+  /** The state of the grammar at the end of `settled`. */
+  state: GrammarState | undefined;
+}
+
 /* Recent results, so a block that renders again does not highlight its code again. */
-const tokenCache = new Map<string, ThemedToken[][]>();
+const highlightCache = new Map<string, Highlighted>();
+
+/* Shiki stops at a line that takes longer than this many milliseconds, and leaves it plain. */
+const lineTimeLimit = 500;
+
+/* Code is highlighted in batches of whole lines, of at least this many characters. */
+const batchSize = 2000;
+
+/*
+ * Highlights the code. Code often grows at the end, such as an answer that streams in. It then
+ * goes on from the last whole line it knows, so a new piece costs about the same however long the
+ * code is, and the lines before it keep the same token arrays.
+ */
+const highlight = (
+  shiki: HighlighterCore,
+  code: string,
+  grammar: Grammar
+): Highlighted => {
+  let known: Highlighted | undefined;
+
+  for (const entry of highlightCache.values()) {
+    if (
+      entry.grammar === grammar &&
+      entry.settled.length > (known?.settled.length ?? 0) &&
+      code.startsWith(entry.settled)
+    ) {
+      known = entry;
+    }
+  }
+
+  const run = (text: string, grammarState: GrammarState | undefined) =>
+    shiki.codeToTokens(text, {
+      grammarState,
+      lang: grammar,
+      theme: "bloopy",
+      tokenizeTimeLimit: lineTimeLimit,
+    });
+
+  const tokens = known?.tokens.slice(0, known.settledLines) ?? [];
+  let settledLines = tokens.length;
+  let settledEnd = known?.settled.length ?? 0;
+  let settledState = known?.state;
+
+  const lastLine = code.lastIndexOf("\n") + 1;
+  let state = settledState;
+  let start = settledEnd;
+  let inTime = true;
+
+  while (start < lastLine) {
+    const end = code.indexOf("\n", start + batchSize) + 1 || lastLine;
+    const startTime = performance.now();
+    const batch = run(code.slice(start, end), state);
+
+    // The batch ends with a newline, so its last line is empty. The next batch starts there.
+    for (const line of batch.tokens.slice(0, -1)) {
+      tokens.push(line);
+    }
+
+    state = batch.grammarState;
+    start = end;
+
+    // Shiki may have stopped at a line in a slow batch, such as the first one, which also prepares
+    // the grammar. Do not build on it, so the next piece highlights it again.
+    inTime &&= performance.now() - startTime < lineTimeLimit;
+
+    if (inTime) {
+      settledLines = tokens.length;
+      settledEnd = end;
+      settledState = state;
+    }
+  }
+
+  return {
+    grammar,
+    settled: code.slice(0, settledEnd),
+    settledLines,
+    state: settledState,
+    tokens: [...tokens, ...run(code.slice(lastLine), state).tokens],
+  };
+};
 
 /* The tokens of each line, or `undefined` until Shiki and the grammar have loaded. */
 const tokenize = (code: string, grammar: Grammar) => {
   const key = `${grammar}\n${code}`;
-  let tokens = tokenCache.get(key);
+  let highlighted = highlightCache.get(key);
 
   if (
-    tokens === undefined &&
+    highlighted === undefined &&
     readyHighlighter?.getLoadedLanguages().includes(grammar) === true
   ) {
-    ({ tokens } = readyHighlighter.codeToTokens(code, {
-      lang: grammar,
-      theme: "bloopy",
-    }));
+    highlighted = highlight(readyHighlighter, code, grammar);
+    highlightCache.set(key, highlighted);
 
-    tokenCache.set(key, tokens);
-
-    if (tokenCache.size > 100) {
-      tokenCache.delete(tokenCache.keys().next().value ?? "");
+    if (highlightCache.size > 100) {
+      highlightCache.delete(highlightCache.keys().next().value ?? "");
     }
   }
 
-  return tokens;
+  return highlighted?.tokens;
 };
 
 /*
@@ -416,6 +513,57 @@ export const CodeBlockCopyButton = ({
   );
 };
 
+interface CodeLineProps {
+  /** The colored tokens of the line, or its plain text. */
+  line: Token[] | string;
+  /** The line number to show, if any. */
+  number: number | undefined;
+  highlighted: boolean;
+  last: boolean;
+}
+
+/* One line. It renders again only when the line changes, so code that grows costs one line. */
+const CodeLine = memo(({ line, number, highlighted, last }: CodeLineProps) => {
+  // oxlint-disable-next-line anti-slop/no-runtime-typeof -- `line` is text or tokens by its type.
+  const tokens = typeof line === "string" ? [{ content: line }] : line;
+
+  return (
+    <span
+      data-slot="code-block-line"
+      data-highlighted={highlighted ? "" : undefined}
+      className={cn(
+        "min-h-lh px-4",
+        number === undefined ? "block" : "col-span-full grid grid-cols-subgrid",
+        highlighted && "bg-primary-soft border-primary border-s-4 ps-3"
+      )}
+    >
+      {number !== undefined && (
+        <span
+          aria-hidden="true"
+          className="text-muted-foreground pe-4 text-end tabular-nums select-none"
+        >
+          {number}
+        </span>
+      )}
+      <span>
+        {tokens.map((token: Token, index) => (
+          <span
+            // Tokens have no identity other than their position.
+            // oxlint-disable-next-line react/no-array-index-key
+            key={index}
+            className={tokenStyles.get(token.color ?? "")}
+          >
+            {token.content}
+          </span>
+        ))}
+        {!last && "\n"}
+      </span>
+    </span>
+  );
+});
+
+CodeLine.displayName = "CodeLine";
+
 const noLines: number[] = [];
 
 export type CodeBlockContentProps = Omit<
@@ -446,8 +594,7 @@ export const CodeBlockContent = ({
   const tokens = useTokens(code, toGrammar(language));
   const marked = new Set(highlightLines);
 
-  const lines: Pick<ThemedToken, "content" | "color">[][] =
-    tokens ?? code.split("\n").map((content) => [{ content }]);
+  const lines = tokens ?? code.split("\n");
 
   const pre = useRender({
     defaultTagName: "pre",
@@ -462,46 +609,17 @@ export const CodeBlockContent = ({
           >
             {lines.map((line, index) => {
               const number = startLine + index;
-              const highlighted = marked.has(number);
 
               return (
-                <span
+                <CodeLine
                   // Lines have no identity other than their position.
                   // oxlint-disable-next-line react/no-array-index-key
                   key={index}
-                  data-slot="code-block-line"
-                  data-highlighted={highlighted ? "" : undefined}
-                  className={cn(
-                    "min-h-lh px-4",
-                    lineNumbers
-                      ? "col-span-full grid grid-cols-subgrid"
-                      : "block",
-                    highlighted &&
-                      "bg-primary-soft border-primary border-s-4 ps-3"
-                  )}
-                >
-                  {lineNumbers && (
-                    <span
-                      aria-hidden="true"
-                      className="text-muted-foreground pe-4 text-end tabular-nums select-none"
-                    >
-                      {number}
-                    </span>
-                  )}
-                  <span>
-                    {line.map((token, tokenIndex) => (
-                      <span
-                        // Tokens have no identity other than their position.
-                        // oxlint-disable-next-line react/no-array-index-key
-                        key={tokenIndex}
-                        className={tokenStyles.get(token.color ?? "")}
-                      >
-                        {token.content}
-                      </span>
-                    ))}
-                    {index < lines.length - 1 && "\n"}
-                  </span>
-                </span>
+                  line={line}
+                  number={lineNumbers ? number : undefined}
+                  highlighted={marked.has(number)}
+                  last={index === lines.length - 1}
+                />
               );
             })}
           </code>
