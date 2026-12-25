@@ -12,6 +12,7 @@ The tests in `packages/ui/tests` run in jsdom. jsdom has no layout and no colors
 | Test | File | What it checks | Browsers | Where it runs |
 | --- | --- | --- | --- | --- |
 | Accessibility | `apps/www/tests/a11y.test.tsx` | axe-core on every page of the site, in light and dark mode, and on a set of pages right to left. It also opens each overlay demo and runs axe-core with the overlay open. A serious or critical violation fails. | Chromium and WebKit | Any computer, and CI |
+| Site search | `apps/www/tests/search.test.tsx` | People can type in the site search before its results load, and the text stays. It runs with the accessibility tests. | Chromium and WebKit | Any computer, and CI |
 | Visual regression | `apps/www/tests/visual.test.tsx` | A screenshot of each demo in light and dark mode, each theme preset on a few pages, a few pages right to left, and the popup of each open overlay in light, dark, and right to left. Any changed pixel fails. | Chromium | Linux only: Docker or CI |
 
 The accessibility tests also run in WebKit, the engine of Safari, because most phone users of a touch-first library are on iOS. A screenshot from WebKit would differ from Chromium's, so the visual tests run only in Chromium.

@@ -190,7 +190,7 @@ export default defineConfig(({ command }) => ({
               { browser: "webkit" as const },
             ],
           },
-          include: ["tests/a11y.test.tsx"],
+          include: ["tests/a11y.test.tsx", "tests/search.test.tsx"],
           name: "a11y",
         },
       },

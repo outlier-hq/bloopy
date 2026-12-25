@@ -1,5 +1,5 @@
 import { Autocomplete } from "@base-ui/react/autocomplete";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import type { RefObject } from "react";
 
 import { Input } from "@/components/ui/field";
@@ -7,7 +7,7 @@ import { Mascot } from "@/components/ui/mascot";
 
 import { searchDocs, searchEntries } from "../docs/search.ts";
 import type { SearchEntry } from "../docs/search.ts";
-import { SearchIcon } from "./icons.tsx";
+import { SearchInput, searchInputProps } from "./search-input.tsx";
 
 /**
  * The search input and its results, as a Base UI Autocomplete with an inline list. The arrow
@@ -16,16 +16,22 @@ import { SearchIcon } from "./icons.tsx";
  */
 export const SearchResults = ({
   inputRef,
+  query,
+  onQueryChange,
   onPick,
 }: {
   inputRef: RefObject<HTMLInputElement | null>;
+  query: string;
+  onQueryChange: (query: string) => void;
   onPick: (to: string) => void;
 }) => {
-  const [query, setQuery] = useState("");
-
-  // The first time, this chunk loads after the dialog has placed focus, so move it to the input.
+  // The first time, this input takes the place of a plain one that has the focus and may have text.
+  // Focus it, with the caret after the text.
   useEffect(() => {
-    inputRef.current?.focus();
+    const input = inputRef.current;
+
+    input?.focus();
+    input?.setSelectionRange(input.value.length, input.value.length);
   }, [inputRef]);
 
   const results = useMemo(() => searchDocs(query), [query]);
@@ -42,21 +48,18 @@ export const SearchResults = ({
       items={searchEntries}
       filteredItems={results.map((result) => result.entry)}
       value={query}
-      onValueChange={setQuery}
+      onValueChange={onQueryChange}
       itemToStringValue={(entry: SearchEntry) => entry.title}
       autoHighlight="always"
       keepHighlight
     >
-      <div className="relative">
-        <SearchIcon className="text-muted-foreground pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2" />
+      <SearchInput>
         <Autocomplete.Input
           ref={inputRef}
           render={<Input />}
-          aria-label="Search the docs"
-          placeholder="Button, sheet, streak…"
-          className="ps-12"
+          {...searchInputProps}
         />
-      </div>
+      </SearchInput>
       <div className="-mx-2 min-h-0 flex-1 [scroll-padding-block:0.5rem] overflow-y-auto overscroll-contain px-2">
         <Autocomplete.Empty>
           <div className="flex flex-col items-center gap-2 py-8 text-center">
