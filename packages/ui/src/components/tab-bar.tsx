@@ -49,7 +49,6 @@ export const TabBarItem = ({
   icon,
   label,
   active = false,
-  render,
   ...props
 }: TabBarItemProps) => {
   const pressProps = usePress();
