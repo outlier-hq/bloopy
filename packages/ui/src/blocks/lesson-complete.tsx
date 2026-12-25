@@ -97,14 +97,17 @@ const clock = (seconds: number) => {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 };
 
+const counted = (count: number, unit: string) =>
+  `${count} ${unit}${count === 1 ? "" : "s"}`;
+
 const spoken = (seconds: number) => {
   const whole = Math.max(Math.round(seconds), 0);
   const minutes = Math.floor(whole / 60);
   const rest = whole % 60;
 
   return minutes === 0
-    ? `${rest} seconds`
-    : `${minutes} minutes ${rest} seconds`;
+    ? counted(rest, "second")
+    : `${counted(minutes, "minute")} ${counted(rest, "second")}`;
 };
 
 /* When each reward lands, in milliseconds after the screen appears. */

@@ -59,6 +59,16 @@ describe("lesson complete", () => {
     expect(screenRegion.textContent).toContain("2 minutes 15 seconds");
   });
 
+  it.each([
+    [1, "1 second"],
+    [61, "1 minute 1 second"],
+    [120, "2 minutes 0 seconds"],
+  ])("reads %i seconds as %s", (seconds, spoken) => {
+    render(<LessonComplete {...lesson} seconds={seconds} />);
+
+    expect(screen.getByText(spoken)).toBeTruthy();
+  });
+
   it("fills the XP bar and grows the streak after it appears", () => {
     vi.useFakeTimers();
     render(<LessonComplete {...lesson} />);
