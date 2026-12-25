@@ -52,9 +52,24 @@ jobs:
         run: vp run size --site
 
   browser-tests:
-    name: Browser tests
-    # Apart from Ready, so Ready stays fast. The Playwright image pins Chromium and the fonts, so
+    name: Browser tests (${{ matrix.name }})
+    # Apart from Ready, so Ready stays fast. Each suite gets its own runner, because one after the
+    # other they take about five minutes. The Playwright image pins Chromium and the fonts, so
     # screenshots match the reference images. See docs/engineering/browser-tests.md.
+    strategy:
+      # A failure in one suite must not hide a failure in another.
+      fail-fast: false
+      matrix:
+        include:
+          - name: axe in Chromium
+            id: a11y-chromium
+            project: a11y (chromium)
+          - name: axe in WebKit
+            id: a11y-webkit
+            project: a11y (webkit)
+          - name: screenshots
+            id: visual
+            project: visual (chromium)
     runs-on: ${{ vars.RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
     timeout-minutes: 20
     container:
@@ -69,17 +84,14 @@ jobs:
           cache: true
           run-install: false
       - run: vp install --frozen-lockfile
-      - name: Accessibility (axe-core, in Chromium and WebKit)
-        run: vp test --project a11y
-        working-directory: apps/www
-      - name: Visual regression
-        run: vp test --project visual
+      - name: Run the ${{ matrix.name }} tests
+        run: vp test --project "${{ matrix.project }}"
         working-directory: apps/www
       - name: Upload the failed screenshots and diffs
         if: failure()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: browser-test-failures
+          name: browser-test-failures-${{ matrix.id }}
           path: apps/www/.vitest/
           if-no-files-found: ignore
 
