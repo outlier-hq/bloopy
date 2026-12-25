@@ -27,7 +27,7 @@ import type { FeedbackCue } from "@/lib/feedback";
 import { CodeBlock, installCommand } from "../components/code-block.tsx";
 import { DemoFrame } from "../components/demo-frame.tsx";
 import { Code, H2, Inline, List, P } from "../components/prose.tsx";
-import { guideLedes } from "../docs/pages.ts";
+import { guideLedes } from "../docs/guide-ledes.ts";
 import { languages } from "../lib/languages.ts";
 import { Link } from "../lib/router.tsx";
 import { useSettings } from "../lib/settings.tsx";

@@ -8,8 +8,10 @@ import type { Plugin } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
 
 import uiPackage from "../../packages/ui/package.json" with { type: "json" };
+import { componentDocs } from "./src/docs/components.ts";
 import { routes } from "./src/docs/nav.ts";
 import { pageMeta } from "./src/docs/pages.ts";
+import { notForBySlug, parsePicks } from "./src/docs/pickers.ts";
 
 // The production URL. The site and the registry build both read it.
 const siteUrl = new URL(
@@ -143,6 +145,45 @@ const routePages = (): Plugin => {
 };
 
 /*
+ * `virtual:component-docs` maps each component page to a loader for its own text, so a docs page
+ * downloads its text and not the text of every component. The text stays in src/docs/components.ts
+ * and in the "Pick the right component" table of DESIGN.md. See src/env.d.ts for the types.
+ */
+const componentPages = (): Plugin => {
+  const id = "virtual:component-docs";
+  const design = path.resolve(import.meta.dirname, "../../DESIGN.md");
+
+  return {
+    load(resolved) {
+      if (resolved === `\0${id}`) {
+        const entries = [...componentDocs.keys()].map(
+          (slug) => `["${slug}", () => import("${id}/${slug}")]`
+        );
+
+        return `export const componentPages = new Map([${entries.join(",")}]);`;
+      }
+
+      if (!resolved.startsWith(`\0${id}/`)) {
+        return null;
+      }
+
+      this.addWatchFile(design);
+
+      const slug = resolved.slice(`\0${id}/`.length);
+      const picks = parsePicks(readFileSync(design, "utf-8"));
+
+      return `export default ${JSON.stringify({
+        doc: componentDocs.get(slug),
+        picks: notForBySlug(picks, componentDocs).get(slug) ?? [],
+      })}`;
+    },
+    name: "bloopy-component-docs",
+    resolveId: (source) =>
+      source === id || source.startsWith(`${id}/`) ? `\0${source}` : null,
+  };
+};
+
+/*
  * The browser tests (see docs/engineering/browser-tests.md). They run in Chromium through
  * Playwright, with reduced motion and a fixed locale and time zone, so pages render the same on
  * every run.
@@ -176,7 +217,7 @@ export default defineConfig(({ command }) => ({
       process.env.BLOOPY_CHECKOUT_URL ?? ""
     ),
   },
-  plugins: [react(), tailwindcss(), routePages()],
+  plugins: [react(), tailwindcss(), componentPages(), routePages()],
   test: {
     projects: [
       {
