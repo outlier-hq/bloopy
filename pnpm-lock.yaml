@@ -180,8 +180,8 @@ catalogs:
       specifier: ^5.3.1
       version: 5.3.1
     '@fontsource-variable/nunito':
-      specifier: ^5.3.1
-      version: 5.3.1
+      specifier: ^6.0.0
+      version: 6.0.0
     '@shadcn/lint':
       specifier: ^0.2.5
       version: 0.2.5
@@ -330,7 +330,7 @@ importers:
         version: 5.3.1
       '@fontsource-variable/nunito':
         specifier: 'catalog:'
-        version: 5.3.1
+        version: 6.0.0
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -624,8 +624,8 @@ packages:
   '@fontsource-variable/fredoka@5.3.1':
     resolution: {integrity: sha512-3LRAz0YVjTw/B4oa9T3J0uN/cuEbrGYXEeWHRvAkqLuhYwgAnLRJA7aeTBC0K2VezY+wXSfYRbhgVLVvJtbr9w==}
 
-  '@fontsource-variable/nunito@5.3.1':
-    resolution: {integrity: sha512-u19JtI1Qw2Hn0875WF1a3ggiLj+hy5pgS+/JDuYOh/YpzK9cOa4M+DyIWXveA23BMaPKXzacelgz7RSswOXjPQ==}
+  '@fontsource-variable/nunito@6.0.0':
+    resolution: {integrity: sha512-qByJzvwLcMfSxFI0w32xCHpchUTwcvzn2eKBpR7zz33fpDF6VX828xUqrl7JS0dA+IOEKbXHlmZM9Rszb5kpkg==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -3351,7 +3351,7 @@ snapshots:
 
   '@fontsource-variable/fredoka@5.3.1': {}
 
-  '@fontsource-variable/nunito@5.3.1': {}
+  '@fontsource-variable/nunito@6.0.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
