@@ -177,8 +177,8 @@ catalogs:
       specifier: ^3.2.0
       version: 3.2.0
     '@fontsource-variable/fredoka':
-      specifier: ^5.3.1
-      version: 5.3.1
+      specifier: ^6.0.0
+      version: 6.0.0
     '@fontsource-variable/nunito':
       specifier: ^5.3.1
       version: 5.3.1
@@ -327,7 +327,7 @@ importers:
         version: link:../../packages/ui
       '@fontsource-variable/fredoka':
         specifier: 'catalog:'
-        version: 5.3.1
+        version: 6.0.0
       '@fontsource-variable/nunito':
         specifier: 'catalog:'
         version: 5.3.1
@@ -621,8 +621,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource-variable/fredoka@5.3.1':
-    resolution: {integrity: sha512-3LRAz0YVjTw/B4oa9T3J0uN/cuEbrGYXEeWHRvAkqLuhYwgAnLRJA7aeTBC0K2VezY+wXSfYRbhgVLVvJtbr9w==}
+  '@fontsource-variable/fredoka@6.0.0':
+    resolution: {integrity: sha512-QZaWCyfSs/bl+kb+txg5sSknBKN5kvmN/HOI4qBuzEBt+dLiaZa8pcNzpk6UB1KMCADozGAEHWBFidGniuFmIA==}
 
   '@fontsource-variable/nunito@5.3.1':
     resolution: {integrity: sha512-u19JtI1Qw2Hn0875WF1a3ggiLj+hy5pgS+/JDuYOh/YpzK9cOa4M+DyIWXveA23BMaPKXzacelgz7RSswOXjPQ==}
@@ -3349,7 +3349,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource-variable/fredoka@5.3.1': {}
+  '@fontsource-variable/fredoka@6.0.0': {}
 
   '@fontsource-variable/nunito@5.3.1': {}
 
