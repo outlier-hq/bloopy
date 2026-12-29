@@ -24,7 +24,7 @@ jobs:
         with:
           # The changelog feed dates each release from its git tag.
           fetch-depth: 0
-      - uses: voidzero-dev/setup-vp@v1.23.1
+      - uses: voidzero-dev/setup-vp@v1.23.2
         with:
           node-version-file: .node-version
           cache: true
