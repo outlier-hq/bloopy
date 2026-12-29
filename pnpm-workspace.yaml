@@ -13,14 +13,14 @@ catalog:
   "@fontsource-variable/nunito": ^5.3.1
   "@shadcn/lint": ^0.2.5
   "@tailwindcss/vite": ^4.3.5
-  "@tanstack/react-table": ^9.3.3
+  "@tanstack/react-table": ^9.3.8
   "@testing-library/dom": ^10.4.2
   "@testing-library/react": ^16.3.3
   "@testing-library/user-event": ^14.6.15
   "@types/node": ^24.19.5
   "@types/react": ^19.3.4
   "@types/react-dom": ^19.3.0
-  "@vitejs/plugin-react": ^6.3.1
+  "@vitejs/plugin-react": ^6.4.0
   # Must match the Vitest version that vite-plus bundles.
   "@vitest/browser-playwright": 5.1.2
   axe-core: ^4.14.1
@@ -28,7 +28,7 @@ catalog:
   # jsdom 31.3.0 breaks Vitest 5.1.2 ("Vitest cannot read the bytes of a jsdom Blob").
   # Raise the cap when vite-plus bundles a Vitest that fixes it.
   jsdom: ~31.2.0
-  knip: ^6.57.0
+  knip: ^6.58.0
   oxfmt: ^0.83.0
   oxlint: ^1.98.0
   oxlint-tsgolint: ^7.1.2000
@@ -36,7 +36,7 @@ catalog:
   playwright: 1.66.1
   react: ^19.3.1
   react-day-picker: ^10.0.3
-  react-resizable-panels: ^4.27.6
+  react-resizable-panels: ^4.28.1
   react-dom: ^19.3.1
   react-is: ^19.3.1
   recharts: ^3.11.3
